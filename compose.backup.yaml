@@ -1,0 +1,109 @@
+services:
+  api:
+    volumes:
+      - backup-state:/run/ccs-backup-state:ro
+      - verify-state:/run/ccs-verify-state:ro
+    environment:
+      CCS_BACKUP_STATUS_FILE: /run/ccs-backup-state/backup
+      CCS_VERIFY_STATUS_FILE: /run/ccs-verify-state/verify
+  backup:
+    profiles: [backup]
+    image: ccs-local:dev
+    command: ["php","bin/schedule-backup.php","backup"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ccs
+      PGUSER: ccs
+      PGPASSWORD: ${CCS_DB_PASSWORD:-}
+      CCS_BACKUP_PUBLIC_FILE: /run/secrets/recovery_public
+      CCS_BACKUP_SCOPE: ${CCS_BACKUP_SCOPE:-}
+      CCS_BACKUP_CERT_FILE: /run/secrets/backup_signer_certificate
+      CCS_BACKUP_SIGNER_FILE: /run/secrets/backup_signer_private
+      CCS_S3_ENDPOINT: ${CCS_S3_ENDPOINT:-}
+      CCS_S3_BUCKET: ${CCS_S3_BUCKET:-}
+      CCS_S3_REGION: ${CCS_S3_REGION:-us-east-1}
+      CCS_S3_CA_FILE:
+      CCS_KEEP_DAYS:
+      CCS_KEEP_WEEKS:
+      CCS_KEEP_MONTHS:
+      CCS_S3_ACCESS_KEY: ${CCS_S3_ACCESS_KEY:-}
+      CCS_S3_SECRET_KEY: ${CCS_S3_SECRET_KEY:-}
+    volumes:
+      - keys:/run/ccs:ro
+      - type: bind
+        source: ${CCS_BACKUP_CERT_PATH:-./secrets/backup-signing.crt}
+        target: /run/secrets/backup_signer_certificate
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${CCS_BACKUP_SIGNER_PATH:-./secrets/backup-signing.key}
+        target: /run/secrets/backup_signer_private
+        read_only: true
+        bind: {create_host_path: false}
+      - backups:/backups
+      - backup-state:/schedule
+      - ${CCS_RECIPIENT_DIR:-./secrets/recipient}/public:/run/secrets/recovery_public:ro
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+  restore-db:
+    profiles: [backup]
+    image: ccs-postgres:17.12
+    networks: [recovery]
+    environment:
+      POSTGRES_USER: verify
+      POSTGRES_PASSWORD: ${CCS_RESTORE_PASSWORD:-}
+    tmpfs:
+      - /var/lib/postgresql/data:uid=70,gid=70,mode=0700
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","verify","-d","postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  verifier:
+    profiles: [backup]
+    image: ccs-local:dev
+    command: ["php","bin/schedule-backup.php","verify"]
+    networks: [recovery]
+    environment:
+      PGHOST: restore-db
+      PGUSER: verify
+      PGPASSWORD: ${CCS_RESTORE_PASSWORD:-}
+      CCS_DB_USER: verify
+      CCS_DB_PASSWORD: ${CCS_RESTORE_PASSWORD:-}
+      CCS_RESTORE_ISOLATED: "1"
+      CCS_BACKUP_PRIVATE_FILE: /run/secrets/recovery_private
+      CCS_BACKUP_SCOPE: ${CCS_BACKUP_SCOPE:-}
+      CCS_BACKUP_CERT_FILE: /run/secrets/backup_verifier_certificate
+      CCS_BACKUP_CHECKPOINT_FILE: /run/ccs-checkpoints/backup.json
+    volumes:
+      - backups:/backups:ro
+      - type: bind
+        source: ${CCS_BACKUP_TRUST_PATH:-./secrets/trust/backup.crt}
+        target: /run/secrets/backup_verifier_certificate
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${CCS_BACKUP_CHECKPOINT_DIR:-./secrets/trust/checkpoints}
+        target: /run/ccs-checkpoints
+        read_only: true
+        bind: {create_host_path: false}
+      - verify-state:/schedule
+      - ${CCS_RECIPIENT_DIR:-./secrets/recipient}/private:/run/secrets/recovery_private:ro
+    depends_on:
+      restore-db:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    cap_drop: [ALL]
+networks:
+  recovery:
+    internal: true
+volumes:
+  backups:
+  backup-state:
+  verify-state:

@@ -1,0 +1,16 @@
+services:
+  k6:
+    image: grafana/k6:1.2.3
+    profiles: [load]
+    environment:
+      CCS_SCENARIO: ${CCS_SCENARIO:-smoke}
+      CCS_REPORT: ${CCS_REPORT:-}
+      CCS_SECONDS: ${CCS_SECONDS:-10}
+      CCS_VUS: ${CCS_VUS:-1}
+      CCS_BYTES: ${CCS_BYTES:-1024}
+      CCS_CLIENTS: ${CCS_CLIENTS:-0}
+      CCS_WRITE_PERCENT: ${CCS_WRITE_PERCENT:-5}
+    volumes:
+      - ./tests/load:/scripts:ro
+      - ./docs/test-results:/results
+    command: ["run","--quiet","/scripts/workload.js"]

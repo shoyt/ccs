@@ -1,0 +1,89 @@
+# Collect system entry points into the same report as the Xdebug unit/integration run.
+param(
+    [Parameter(Mandatory=$true)][string]$Image,
+    [Parameter(Mandatory=$true)][string]$Measurement,
+    [string]$MinioBinary
+)
+$ErrorActionPreference='Stop'
+$repo=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$measurementPath=(Resolve-Path -LiteralPath $Measurement).Path
+$receipts=(Resolve-Path -LiteralPath (Join-Path $measurementPath 'runs')).Path
+$project='ccs-system-coverage-'+[guid]::NewGuid().ToString('N')
+$services=[ordered]@{}
+$bind=$receipts.Replace('\','/')
+foreach ($role in 'api','init','worker','dispatcher','notifier','maintenance') {
+    $services[$role]=@{image=$Image;environment=@{CCS_COVERAGE_DIR='/coverage'};volumes=@("${bind}:/coverage")}
+}
+$metricsToken=[guid]::NewGuid().ToString('N')
+$metricsFile=Join-Path $measurementPath ($project+'.token')
+[IO.File]::WriteAllText($metricsFile,$metricsToken)
+$services.api.environment.CCS_METRICS_TOKEN_FILE='/run/metrics-token'
+$services.api.environment.CCS_BACKUP_STATUS_FILE='/tmp/coverage-backup.json'
+$services.api.environment.CCS_VERIFY_STATUS_FILE='/tmp/coverage-verify.json'
+$services.api.volumes+=($metricsFile.Replace('\','/')+':/run/metrics-token:ro')
+$override=Join-Path $measurementPath ($project+'.json')
+[IO.File]::WriteAllText($override,(@{services=$services}|ConvertTo-Json -Depth 6))
+$env:COMPOSE_FILE=(Join-Path $repo 'compose.yaml')+[IO.Path]::PathSeparator+$override
+$env:CCS_DB_PASSWORD='disposable-'+[guid]::NewGuid().ToString('N')
+$env:CCS_BROKER_PASSWORD='disposable-'+[guid]::NewGuid().ToString('N')
+$env:CCS_LOCAL_PORT='0'
+function checkExit([string]$action) {if ($LASTEXITCODE) {throw "Failed $action."}}
+$probe="if (!extension_loaded('xdebug') || ini_get('auto_prepend_file') !== '/opt/ccs-test/collect.php') {exit(1);}"
+& docker run --pull never --rm --network none $Image php -r $probe
+checkExit 'coverage image preflight'
+Push-Location $repo
+try {
+    & docker compose -p $project up -d --no-build --wait --wait-timeout 180
+    checkExit 'coverage services'
+    $authority=(& docker compose -p $project port api 8080).Trim()
+    if ($authority -notmatch '^127\.0\.0\.1:[0-9]+$') {throw 'Expected disposable loopback HTTP.'}
+    $url='http://'+$authority
+    foreach ($state in 'live','ready') {
+        $response=Invoke-RestMethod -Uri "$url/health/$state"
+        if ($response.status -cne $state) {throw "Unexpected $state health response."}
+    }
+    try {
+        Invoke-RestMethod -Uri "$url/metrics" -ErrorAction Stop | Out-Null
+        throw 'Metrics accepted an anonymous request.'
+    } catch {
+        if ([int]$_.Exception.Response.StatusCode -ne 403) {throw}
+    }
+    $metrics=Invoke-RestMethod -Uri "$url/metrics" -Headers @{Authorization=('bEaReR '+$metricsToken)}
+    foreach ($line in 'ccs_pending_operations [0-9]+','ccs_key_rotation_unixtime [0-9]+','ccs_backup_last_success_unixtime\{job="backup"\} 0','ccs_backup_last_failure_unixtime\{job="verify"\} 0') {
+        if ($metrics -cnotmatch ("(?m)^"+$line+'\r?$')) {throw 'A required numeric metric is missing.'}
+    }
+    & docker run --pull never --rm --network ($project+'_default') -v ("${repo}/tests:/app/tests:ro") $Image php tests/System/http-contract.php
+    checkExit 'HTTP interface'
+    foreach ($command in 'migrate','keys:upgrade-usage','keys:rotate','keys:rewrap') {
+        & docker compose -p $project exec -T api php bin/ccs.php $command
+        checkExit $command
+    }
+    & docker compose -p $project run --rm -T --no-deps -e CCS_KEY_DIR=/run/ccs/coverage-fixture init php bin/ccs.php keys:init
+    checkExit 'isolated key initialization'
+    $options=@{Project=$project;Image=$Image;CoverageDirectory=$receipts;ExerciseReplay=$true}
+    if ($MinioBinary) {$options.MinioBinary=$MinioBinary}
+    & "$repo/tests/Recovery/verify-backup.ps1" @options
+    checkExit 'signed restore and replay'
+    # Provision fresh least-privilege PostgreSQL roles inside this disposable installation.
+    $env:CCS_RUNTIME_PASSWORD='fixture-'+[guid]::NewGuid().ToString('N')
+    $env:CCS_BACKUP_PASSWORD='fixture-'+[guid]::NewGuid().ToString('N')
+    foreach ($attempt in 1,2) {
+        & docker compose -p $project run --rm -T --no-deps -e CCS_PROVISION_ROLES=1 -e CCS_RUNTIME_PASSWORD -e CCS_BACKUP_PASSWORD init php bin/initialize.php
+        checkExit 'role provisioning and restart'
+    }
+    & docker compose -p $project stop worker dispatcher maintenance notifier
+    checkExit 'graceful worker stop'
+    foreach ($role in 'worker','dispatcher','maintenance','notifier') {
+        $id= & docker compose -p $project ps -aq $role
+        $status= & docker inspect -f '{{.State.ExitCode}}' $id
+        if ($LASTEXITCODE -or $status -ne '0') {throw "Worker $role did not exit cleanly."}
+    }
+} finally {
+    & docker compose -p $project down --volumes
+    $shutdown=$LASTEXITCODE
+    Remove-Item -LiteralPath $metricsFile
+    Pop-Location
+    if ($shutdown) {throw 'Disposable coverage service cleanup failed.'}
+}
+& docker run --rm --pull never --network none -v ("${repo}/tests:/app/tests:ro") -v ("${measurementPath}:/measurement") $Image php tests/coverage/report.php /measurement/inventory /measurement/runs /measurement/system-report
+exit $LASTEXITCODE

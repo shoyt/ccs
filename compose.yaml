@@ -1,0 +1,108 @@
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: ccs-local:dev
+  environment: &settings
+    CCS_DSN: pgsql:host=postgres;dbname=ccs
+    CCS_DB_USER: ccs
+    CCS_DB_PASSWORD: ${CCS_DB_PASSWORD:-}
+    CCS_BROKER_USER: ccs
+    CCS_BROKER_PASSWORD: ${CCS_BROKER_PASSWORD:-}
+    CCS_KEY_DIR: /run/ccs/keys
+    CCS_MAX_BODY:
+    CCS_MAX_DEPTH:
+    CCS_MAX_DOCUMENT:
+    CCS_MAX_CLIENTS:
+    CCS_MAX_PENDING:
+    CCS_RATE_WRITE:
+    CCS_RATE_AUTH:
+    CCS_RATE_READ:
+    CCS_TOKEN_TTL:
+    CCS_CREDENTIAL_OVERLAP_SECONDS:
+    CCS_ROTATE_SECONDS:
+    CCS_WORKER_ATTEMPTS:
+    CCS_CALLBACK_WINDOW:
+    CCS_CALLBACK_PRIVATE_ALLOWLIST:
+    CCS_CALLBACK_CA_FILE:
+    CCS_METRICS_TOKEN_FILE:
+  volumes:
+    - keys:/run/ccs
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  depends_on:
+    init:
+      condition: service_completed_successfully
+
+services:
+  postgres:
+    image: ccs-postgres:17.12
+    build:
+      context: docker
+      dockerfile: service.Dockerfile
+      target: postgres
+      args:
+        SERVICE_BASE: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: ccs
+      POSTGRES_USER: ccs
+      POSTGRES_PASSWORD: ${CCS_DB_PASSWORD:-}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","ccs","-d","ccs"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  rabbitmq:
+    image: ccs-rabbitmq:4.4.1
+    build:
+      context: docker
+      dockerfile: service.Dockerfile
+      target: rabbitmq
+      args:
+        SERVICE_BASE: rabbitmq:4-alpine@sha256:c71e1fed771e837b535e8dc6f54f09b6048190b71e85003d02afc07e6542f0df
+    environment:
+      RABBITMQ_DEFAULT_USER: ccs
+      RABBITMQ_DEFAULT_PASS: ${CCS_BROKER_PASSWORD:-}
+    volumes:
+      - rabbitmq:/var/lib/rabbitmq
+      - ./docker/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","ping"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
+  init:
+    <<: *app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["php","bin/initialize.php"]
+  api:
+    <<: *app
+    tmpfs: [/tmp]
+    environment:
+      <<: *settings
+      CCS_INTERNAL_HTTP: "1"
+    ports:
+      - "127.0.0.1:${CCS_LOCAL_PORT:-8080}:8080"
+  dispatcher:
+    <<: *app
+    command: ["php","bin/worker.php","dispatch"]
+  worker:
+    <<: *app
+    stop_grace_period: 30s
+    command: ["php","bin/worker.php","consume"]
+  notifier:
+    <<: *app
+    command: ["php","bin/worker.php","notify"]
+  maintenance:
+    <<: *app
+    command: ["php","bin/worker.php","maintain"]
+volumes:
+  keys:
+  postgres:
+  rabbitmq:

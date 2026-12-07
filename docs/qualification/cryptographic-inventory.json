@@ -1,0 +1,137 @@
+{
+  "scope": "December 2026 Linux/amd64 evaluation and rebuilt candidate. External algorithms, provider versions and custody require operator discovery. Inventory remains open until independently reconciled.",
+  "runtimeEvidence": "candidate-verification.json",
+  "earlierRuntimeEvidence": "../test-results/hardening-verification.json",
+  "entries": [
+    {
+      "purpose": "JWT signing and verification",
+      "implementation": "src/Auth/Tokens.php, src/Crypto/MlDsa65.php, src/Crypto/KeyStore.php",
+      "algorithmsAndProtocol": "Pure ML-DSA-65 JWS for all token classes. The original beta used EdDSA with Ed25519.",
+      "provider": "PHP 8.6.0 OpenSSL extension and OpenSSL CLI in the application image",
+      "keyOriginStorageLifecycle": "CCS generates a key pair on rotation. The AES-wrapped ring holds the private key and retains previous verifier keys until retirement.",
+      "assumptions": "Issuers must protect signing keys. Verifiers trust configured public keys. Provider assurance, production custody and caller interoperability require review.",
+      "migration": "The coordinated upgrade replaces legacy signing material. Callers exchange existing credentials for fresh tokens. The verifier rejects classical signatures.",
+      "evidence": "tests/Security/TokensTest.php, tests/Security/rfc9964-vector.php and tests/System/database-upgrade.ps1 passed in local qualification."
+    },
+    {
+      "purpose": "Credential exchange, rotation and registration recovery",
+      "implementation": "src/Auth/Credentials.php, src/Auth/RegistrationRecovery.php",
+      "algorithmsAndProtocol": "32-byte random credentials, SHA-256 prehash and PHP PASSWORD_DEFAULT; recovery stores the SHA-256 commitment",
+      "provider": "PHP random_bytes, hash, password API",
+      "keyOriginStorageLifecycle": "CCS creates credentials and revokes database identities. Caller creates the recovery proof and retains it until the recovery deadline.",
+      "assumptions": "Offline guessing depends on secret entropy. A captured bearer or recovery proof permits use during its validity. Quantum search reduces exhaustive-search margins.",
+      "migration": "Enforce TLS identity at ingress and maintain live database authorization. Verify independent custody, entropy and revocation.",
+      "evidence": "tests/Integration/RegistrationRecoveryTest.php and CredentialRotationTest.php"
+    },
+    {
+      "purpose": "Configuration, pending operations, credential results and encrypted key ring",
+      "implementation": "src/Crypto/Envelope.php, src/Crypto/KeyStore.php",
+      "algorithmsAndProtocol": "AES-256-GCM, 96-bit random IV, 128-bit tag, fresh 256-bit DEK per seal; AES-GCM wraps each DEK with separate AAD",
+      "provider": "PHP OpenSSL / OpenSSL 3.5.10",
+      "keyOriginStorageLifecycle": "CCS generates DEKs, wrapping keys and local root. Root file and encrypted ring share a protected volume. Rotation rewrites wraps and retains keys for recovery.",
+      "assumptions": "Key search and authentication bounds differ. Repeated random nonces under the same wrap/root key limit safety. Host compromise exposes local custody.",
+      "migration": "Enforce per-key global usage and recovery limits, threat-model copies of old key state and rehearse separate custody.",
+      "evidence": "tests/Recovery/WrapBudgetTest.php verifies the 1,048,576 ceiling, committed charges, interrupted root updates and stale writers. Off-host fencing is an operator obligation."
+    },
+    {
+      "purpose": "Callback payload authentication",
+      "implementation": "src/Notifications/Delivery.php, src/Notifications/CallbackKeys.php",
+      "algorithmsAndProtocol": "HKDF-SHA-256 recipient key, HMAC-SHA-256 over timestamp, delivery ID and raw payload",
+      "provider": "PHP hash extension",
+      "keyOriginStorageLifecycle": "CCS stores a 256-bit root in the encrypted ring and derives per-subscription keys. Receiver protects retrieved shared secret.",
+      "assumptions": "Symmetric authentication assumes both endpoints protect their shared key; anyone holding it can create a valid tag.",
+      "migration": "Preserve key separation, freshness and deduplication. Qualify receiver custody and TLS separately.",
+      "evidence": "tests/Security/CallbackTest.php; receiver operational evidence open"
+    },
+    {
+      "purpose": "Callback transport",
+      "implementation": "src/Notifications/Delivery.php, src/Notifications/Destination.php",
+      "algorithmsAndProtocol": "HTTPS with certificate/hostname validation and DNS pinning; no mandatory PQ handshake or chain policy",
+      "provider": "libcurl / TLS backend in CCS; recipient-operated endpoint",
+      "keyOriginStorageLifecycle": "External CA, certificate and server key lifecycle belongs to each recipient.",
+      "assumptions": "A classical-only TLS signature permits future quantum impersonation. DNS checks do not establish PQ authentication.",
+      "migration": "Require supported PQ identity and groups for each enabled external recipient; verify actual handshake and fallback rejection.",
+      "evidence": "tests/Security/CallbackTest.php; actual recipient/CA unavailable"
+    },
+    {
+      "purpose": "Backup confidentiality and completeness",
+      "implementation": "src/Recovery/Recipient.php, src/Recovery/Archive.php, bin/backup.php",
+      "algorithmsAndProtocol": "ML-KEM-768, HKDF-SHA-256 with backup ID, secretstream XChaCha20-Poly1305 with final frame",
+      "provider": "libsodium 1.0.22 and PHP hash",
+      "keyOriginStorageLifecycle": "Operator provisions recipient keypair. Writer receives public key; isolated verifier receives private key. Old private keys must remain recoverable for old archives.",
+      "assumptions": "ML-KEM protects establishment, and symmetric frame authentication protects integrity under that key. Possession of a public recipient key is insufficient to establish sender identity.",
+      "migration": "Authenticate archive origin and freshness with a separately trusted signer before restore. Preserve fenced historical-format recovery.",
+      "evidence": "Archive tests, a same-host MinIO restore and a bidirectional OpenSSL/sodium ML-KEM-768 exchange passed. The candidate checks detached ML-DSA-65 CMS and a separately held monotonic checkpoint before decrypting. Production custody and off-host freshness remain open."
+    },
+    {
+      "purpose": "Object storage upload and restore",
+      "implementation": "src/Recovery/ObjectStore.php, compose.backup.yaml",
+      "algorithmsAndProtocol": "S3 AWS SigV4, SHA-256 content digest and HTTPS",
+      "provider": "libcurl and external S3 service",
+      "keyOriginStorageLifecycle": "Operator supplies scoped credentials and trust roots. Service operator controls certificates and retention.",
+      "assumptions": "Symmetric request authentication leaves peer identity and transport dependent on the TLS chain. Retained archives can be rolled back.",
+      "migration": "Measure actual PQ group, peer and chain for staging storage. Verify immutable retention, custody, replay checks and restoration on a separate host.",
+      "evidence": "local MinIO fixture previously verified; off-host evidence open"
+    },
+    {
+      "purpose": "Client-to-proxy TLS and FastCGI",
+      "implementation": "compose.production.yaml, public/index.php",
+      "algorithmsAndProtocol": "Operator TLS; same-host FastCGI on 127.0.0.1",
+      "provider": "Ubuntu staging: Apache 2.4.66 and OpenSSL 3.5.5 with a disposable ML-DSA-65 CA for strict TLS tests. Production CA and custody remain open. Provider fixture: OpenSSL 3.5.10.",
+      "keyOriginStorageLifecycle": "Proxy operator provisions private key, leaf and CA chain; clients must establish trust anchors independently.",
+      "assumptions": "Classical key exchange threatens confidentiality of recorded traffic. Classical authentication allows quantum impersonation despite hybrid establishment. Local FastCGI trusts the host.",
+      "migration": "Qualify TLS 1.3 hybrid exchange, peer signature, trusted chain, normal client behavior, resumption, renewal, revocation and local isolation.",
+      "evidence": "Operator staging drills and workstation probes are recorded in v1.md. On the disposable listener a CRL update alone did not retire an existing TLS 1.3 ticket. An old ticket after rotation and graceful reload required a new handshake. The strict Apache profile requires full handshakes through disabled tickets and caching. On December 6 the operator verified full handshakes with offered tickets, rejection of the revoked leaf after a CRL-only update, and pinned replacement readiness on the isolated Ubuntu Apache listener. Production PKI and fleet-wide qualification remain open."
+    },
+    {
+      "purpose": "PostgreSQL connections, WAL and recovery",
+      "implementation": "src/Persistence/Database.php, compose.yaml, compose.backup.yaml",
+      "algorithmsAndProtocol": "libpq password authentication; configuration does not enforce PQ TLS; application envelope encryption covers selected fields",
+      "provider": "libpq and PostgreSQL service image",
+      "keyOriginStorageLifecycle": "Installation provisions distinct roles and mounts password files; backup verifier uses its own database. Host controls volumes and WAL.",
+      "assumptions": "Single-host network and host privileges are trust assumptions. Database metadata and volume protection are separate from document AEAD.",
+      "migration": "Verify no external routes or unintended network peers; require authenticated secure transport for any remote database or omit that topology from strict scope.",
+      "evidence": "production role and restore fixtures; host evidence open"
+    },
+    {
+      "purpose": "Queue transport and worker identity",
+      "implementation": "src/Messaging/Broker.php, compose.production.yaml",
+      "algorithmsAndProtocol": "STOMP over socket and broker credential; no required PQ-authenticated transport",
+      "provider": "PHP streams and RabbitMQ service image",
+      "keyOriginStorageLifecycle": "Installer creates broker password. Mounted only where needed. Broker messages carry references.",
+      "assumptions": "Trusted local network and host isolation required. A Docker network shared with an untrusted peer is outside that assumption.",
+      "migration": "Restrict network membership, verify port exposure and isolate workers. Qualify separate authenticated transport before multi-host support.",
+      "evidence": "broker outage and commit/ack tests; native host isolation evidence open"
+    },
+    {
+      "purpose": "Administrative and monitoring access",
+      "implementation": "bin/ccs.php, public/index.php, docs/operations.md",
+      "algorithmsAndProtocol": "Docker/OS authorization, optional SSH or VPN; metrics bearer credential; operator alerting path",
+      "provider": "Host, SSH, proxy, alert receiver versions unreported",
+      "keyOriginStorageLifecycle": "Operator controls admin keys, daemon access, metrics tokens and alert destinations.",
+      "assumptions": "Classical SSH host/user signatures and TLS chains, if used, are quantum-vulnerable. Docker administration can read CCS secrets.",
+      "migration": "Inventory actual management route, algorithms, credential custody and revocation. Independently qualify monitoring and incident drills.",
+      "evidence": "Host, management client and alert receiver outstanding"
+    },
+    {
+      "purpose": "Release distribution, CI, build dependencies and provenance",
+      "implementation": "docker/Dockerfile, docker/service.Dockerfile, .github/workflows/ci.yml, scripts/verify-build.ps1, install.ps1",
+      "algorithmsAndProtocol": "OCI and evidence SHA-256, registry HTTPS, Git authentication, upstream APK signing and hashes, pinned action revision; the local candidate verifies detached ML-DSA-65/SHA-512 CMS over the complete release manifest",
+      "provider": "Docker/BuildKit, GitHub, Docker Hub and upstream publishers",
+      "keyOriginStorageLifecycle": "Upstream controls its signing and transport keys. The operator must provision the offline release signer and distribute the pinned certificate and checkpoint independently.",
+      "assumptions": "A digest authenticates bytes only when its source is already trusted. Upstream algorithms and CI identity are external dependencies.",
+      "migration": "Sign an immutable release manifest with independently provisioned verification trust. Include source, image, SBOM, CBOM, provenance, upgrade and recovery tools. Verify before executing installation.",
+      "evidence": "custody-verification.json includes a synthetic signed installation. Protected builder and real signed release pending."
+    },
+    {
+      "purpose": "Host disks, external key custody and recovery tooling",
+      "implementation": "install.ps1, bin/backup.php, docs/backup-restore.md",
+      "algorithmsAndProtocol": "Host/backup media encryption, offline key archives and any hardware-backed keys are operator-specific",
+      "provider": "Actual machine, firmware, disk encryption and escrow providers unreported",
+      "keyOriginStorageLifecycle": "Host operator controls disk keys, access, destruction, boot chain and key backups.",
+      "assumptions": "Application encryption cannot protect a running host controlled by an adversary. Copies of recovery material extend the exposure window.",
+      "migration": "Record actual providers, versions and trust boundaries, restore on a separate host and prove stale deployment fenced.",
+      "evidence": "Off-host infrastructure, operator measurements and independent review required"
+    }
+  ]
+}

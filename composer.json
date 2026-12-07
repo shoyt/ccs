@@ -1,0 +1,17 @@
+{
+    "name": "ccs/service",
+    "description": "Centralized configuration and secrets service",
+    "type": "project",
+    "require": {
+        "php": "^8.6",
+        "ext-curl": "*",
+        "ext-openssl": "*",
+        "ext-pdo_pgsql": "*",
+        "ext-sodium": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "CCS\\": "src/"
+        }
+    }
+}

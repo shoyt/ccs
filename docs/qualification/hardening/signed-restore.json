@@ -1,0 +1,17 @@
+{
+    "backupId":  "20261207T015022Z-ef86b6ff-f002-4a14-9aa5-e4c7257aedc8",
+    "status":  "verified",
+    "versionsDecrypted":  4,
+    "operationsReplayed":  2,
+    "deferredOperationsVerified":  1,
+    "legacySigningMigrated":  false,
+    "restoreToFirstAuthorizedReadMilliseconds":  2203.9,
+    "restoredAccessVerified":  true,
+    "resumedSameBackupAfterS3Outage":  true,
+    "incompleteDownloadCleaned":  true,
+    "verificationMilliseconds":  3843,
+    "provisionAndVerifyMilliseconds":  7691,
+    "historicalSymmetricRestoreVerified":  true,
+    "fencedHistoricalInventoryVerified":  true,
+    "oldWrapBudgetsRetired":  true
+}

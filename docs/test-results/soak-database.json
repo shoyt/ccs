@@ -1,0 +1,569 @@
+[
+    {
+        "utc":  "2026-12-05T20:31:55.032789+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1,
+        "versions":  1,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  39.81
+    },
+    {
+        "utc":  "2026-12-05T20:32:53.808612+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  17,
+        "versions":  17,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  121.31
+    },
+    {
+        "utc":  "2026-12-05T20:33:51.70122+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  30,
+        "versions":  30,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  1271.98
+    },
+    {
+        "utc":  "2026-12-05T20:34:49.793437+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  44,
+        "versions":  44,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  205.40
+    },
+    {
+        "utc":  "2026-12-05T20:35:47.606897+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  66,
+        "versions":  65,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  166.23
+    },
+    {
+        "utc":  "2026-12-05T20:36:46.499521+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  87,
+        "versions":  86,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  124.00
+    },
+    {
+        "utc":  "2026-12-05T20:37:44.319879+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  108,
+        "versions":  106,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  119.50
+    },
+    {
+        "utc":  "2026-12-05T20:38:42.173599+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  129,
+        "versions":  127,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  114.44
+    },
+    {
+        "utc":  "2026-12-05T20:39:39.952054+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  151,
+        "versions":  148,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  116.71
+    },
+    {
+        "utc":  "2026-12-05T20:40:37.765685+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  160,
+        "versions":  157,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  110.71
+    },
+    {
+        "utc":  "2026-12-05T20:41:35.540697+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  179,
+        "versions":  176,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  160.00
+    },
+    {
+        "utc":  "2026-12-05T20:42:33.310896+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  195,
+        "versions":  192,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  167.01
+    },
+    {
+        "utc":  "2026-12-05T20:43:31.067226+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  216,
+        "versions":  212,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  99.89
+    },
+    {
+        "utc":  "2026-12-05T20:44:28.824128+00:00",
+        "connections":  5,
+        "outstanding":  1,
+        "operations":  234,
+        "versions":  229,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  145.19
+    },
+    {
+        "utc":  "2026-12-05T20:45:26.561301+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  253,
+        "versions":  249,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  124.81
+    },
+    {
+        "utc":  "2026-12-05T20:46:24.329999+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  271,
+        "versions":  267,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  173.91
+    },
+    {
+        "utc":  "2026-12-05T20:47:22.065998+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  293,
+        "versions":  287,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  114.70
+    },
+    {
+        "utc":  "2026-12-05T20:48:19.81951+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  316,
+        "versions":  310,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  112.60
+    },
+    {
+        "utc":  "2026-12-05T20:49:17.561571+00:00",
+        "connections":  4,
+        "outstanding":  0,
+        "operations":  332,
+        "versions":  326,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  133.38
+    },
+    {
+        "utc":  "2026-12-05T20:50:15.297803+00:00",
+        "connections":  4,
+        "outstanding":  0,
+        "operations":  354,
+        "versions":  347,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  112.92
+    },
+    {
+        "utc":  "2026-12-05T20:51:13.063686+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  377,
+        "versions":  369,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  109.69
+    },
+    {
+        "utc":  "2026-12-05T20:52:10.828576+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  404,
+        "versions":  396,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  117.85
+    },
+    {
+        "utc":  "2026-12-05T20:53:08.57758+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  423,
+        "versions":  415,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  122.55
+    },
+    {
+        "utc":  "2026-12-05T20:54:06.379593+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  441,
+        "versions":  432,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  296.14
+    },
+    {
+        "utc":  "2026-12-05T20:55:04.137077+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  457,
+        "versions":  448,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  159.47
+    },
+    {
+        "utc":  "2026-12-05T20:56:01.876784+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  482,
+        "versions":  472,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  361.85
+    },
+    {
+        "utc":  "2026-12-05T20:56:59.67784+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  499,
+        "versions":  489,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  110.19
+    },
+    {
+        "utc":  "2026-12-05T20:57:57.422026+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  526,
+        "versions":  515,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  116.85
+    },
+    {
+        "utc":  "2026-12-05T20:58:55.147681+00:00",
+        "connections":  5,
+        "outstanding":  1,
+        "operations":  549,
+        "versions":  537,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  120.17
+    },
+    {
+        "utc":  "2026-12-05T20:59:52.93083+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  569,
+        "versions":  558,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  121.35
+    },
+    {
+        "utc":  "2026-12-05T21:00:50.665774+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  575,
+        "versions":  563,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  120.77
+    },
+    {
+        "utc":  "2026-12-05T21:01:48.555874+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  597,
+        "versions":  585,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  97.71
+    },
+    {
+        "utc":  "2026-12-05T21:02:46.304826+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  618,
+        "versions":  606,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  125.26
+    },
+    {
+        "utc":  "2026-12-05T21:03:44.041175+00:00",
+        "connections":  5,
+        "outstanding":  1,
+        "operations":  642,
+        "versions":  629,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  109.58
+    },
+    {
+        "utc":  "2026-12-05T21:04:41.775647+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  656,
+        "versions":  644,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  122.56
+    },
+    {
+        "utc":  "2026-12-05T21:05:39.536533+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  683,
+        "versions":  670,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  108.71
+    },
+    {
+        "utc":  "2026-12-05T21:06:37.272134+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  699,
+        "versions":  685,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  161.75
+    },
+    {
+        "utc":  "2026-12-05T21:07:35.020883+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  716,
+        "versions":  702,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  277.04
+    },
+    {
+        "utc":  "2026-12-05T21:08:32.765158+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  733,
+        "versions":  717,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  121.53
+    },
+    {
+        "utc":  "2026-12-05T21:09:30.538293+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  756,
+        "versions":  740,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  112.38
+    },
+    {
+        "utc":  "2026-12-05T21:10:28.325966+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  780,
+        "versions":  763,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  116.70
+    },
+    {
+        "utc":  "2026-12-05T21:11:26.071485+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  798,
+        "versions":  781,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  133.80
+    },
+    {
+        "utc":  "2026-12-05T21:12:23.846395+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  811,
+        "versions":  794,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  255.14
+    },
+    {
+        "utc":  "2026-12-05T21:13:21.601117+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  832,
+        "versions":  815,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  111.23
+    },
+    {
+        "utc":  "2026-12-05T21:14:19.331196+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  849,
+        "versions":  832,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  128.46
+    },
+    {
+        "utc":  "2026-12-05T21:15:17.061686+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  872,
+        "versions":  854,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  114.54
+    },
+    {
+        "utc":  "2026-12-05T21:16:14.816323+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  898,
+        "versions":  877,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  112.12
+    },
+    {
+        "utc":  "2026-12-05T21:17:12.57794+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  914,
+        "versions":  893,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  268.81
+    },
+    {
+        "utc":  "2026-12-05T21:18:10.305524+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  931,
+        "versions":  909,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  119.39
+    },
+    {
+        "utc":  "2026-12-05T21:19:08.043909+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  952,
+        "versions":  930,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  126.91
+    },
+    {
+        "utc":  "2026-12-05T21:20:05.953235+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  970,
+        "versions":  948,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  105.27
+    },
+    {
+        "utc":  "2026-12-05T21:21:03.762698+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  987,
+        "versions":  965,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  106.08
+    },
+    {
+        "utc":  "2026-12-05T21:22:01.514712+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1003,
+        "versions":  981,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  209.06
+    },
+    {
+        "utc":  "2026-12-05T21:22:59.247685+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1018,
+        "versions":  996,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  128.68
+    },
+    {
+        "utc":  "2026-12-05T21:23:57.00785+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1042,
+        "versions":  1018,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  119.26
+    },
+    {
+        "utc":  "2026-12-05T21:24:54.746046+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1058,
+        "versions":  1032,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  449.54
+    },
+    {
+        "utc":  "2026-12-05T21:25:52.489785+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  1073,
+        "versions":  1047,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  136.92
+    },
+    {
+        "utc":  "2026-12-05T21:26:50.230761+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1094,
+        "versions":  1067,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  113.55
+    },
+    {
+        "utc":  "2026-12-05T21:27:47.972927+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1117,
+        "versions":  1090,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  104.32
+    },
+    {
+        "utc":  "2026-12-05T21:28:45.712489+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1133,
+        "versions":  1106,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  181.09
+    },
+    {
+        "utc":  "2026-12-05T21:29:43.445686+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1157,
+        "versions":  1130,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  172.24
+    },
+    {
+        "utc":  "2026-12-05T21:30:41.182422+00:00",
+        "connections":  5,
+        "outstanding":  0,
+        "operations":  1179,
+        "versions":  1151,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  546.69
+    },
+    {
+        "utc":  "2026-12-05T21:31:38.920937+00:00",
+        "connections":  6,
+        "outstanding":  0,
+        "operations":  1196,
+        "versions":  1167,
+        "pending_callbacks":  0,
+        "recent_commit_p95_ms":  112.94
+    }
+]

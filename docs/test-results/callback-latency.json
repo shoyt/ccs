@@ -1,0 +1,7 @@
+{
+    "clientSubscriptions": 8,
+    "operationCallbacks": 1,
+    "delivered": 9,
+    "medianMs": 1865.43,
+    "p95Ms": 1893.71
+}

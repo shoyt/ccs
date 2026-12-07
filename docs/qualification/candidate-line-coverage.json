@@ -1,0 +1,400 @@
+{
+  "scope": "In-process line coverage for all 30 src files during the full 67-test suite on the independently rebuilt local application. Children and programs outside src are excluded from this measurement. Branch coverage is unmeasured.",
+  "platformManifest": "sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c",
+  "phpdbg": "8.6.0",
+  "debuggerSha256": "8c3e9f53a6ee22c1715a948628cd4092dadd1467e48232fb58ed980948105a0c",
+  "tests": 67,
+  "assertions": 1842,
+  "sourceFiles": 30,
+  "covered": 867,
+  "executable": 1085,
+  "fileCoverage": {
+    "src/Api/Admission.php": {
+      "covered": 10,
+      "executable": 12,
+      "uncovered": [
+        14,
+        16
+      ]
+    },
+    "src/Api/Input.php": {
+      "covered": 12,
+      "executable": 12,
+      "uncovered": []
+    },
+    "src/Api/Problem.php": {
+      "covered": 3,
+      "executable": 3,
+      "uncovered": []
+    },
+    "src/Api/Service.php": {
+      "covered": 55,
+      "executable": 57,
+      "uncovered": [
+        70,
+        86
+      ]
+    },
+    "src/Auth/Credentials.php": {
+      "covered": 59,
+      "executable": 73,
+      "uncovered": [
+        24,
+        65,
+        69,
+        70,
+        76,
+        92,
+        93,
+        95,
+        96,
+        98,
+        117,
+        137,
+        142,
+        150
+      ]
+    },
+    "src/Auth/RegistrationRecovery.php": {
+      "covered": 21,
+      "executable": 24,
+      "uncovered": [
+        22,
+        28,
+        34
+      ]
+    },
+    "src/Auth/Tokens.php": {
+      "covered": 49,
+      "executable": 50,
+      "uncovered": [
+        26
+      ]
+    },
+    "src/Configuration/ConfigurationWrite.php": {
+      "covered": 6,
+      "executable": 6,
+      "uncovered": []
+    },
+    "src/Configuration/DocumentJson.php": {
+      "covered": 106,
+      "executable": 106,
+      "uncovered": []
+    },
+    "src/Configuration/JsonNumber.php": {
+      "covered": 3,
+      "executable": 3,
+      "uncovered": []
+    },
+    "src/Configuration/Pointer.php": {
+      "covered": 52,
+      "executable": 52,
+      "uncovered": []
+    },
+    "src/Configuration/Template.php": {
+      "covered": 40,
+      "executable": 40,
+      "uncovered": []
+    },
+    "src/Crypto/Envelope.php": {
+      "covered": 31,
+      "executable": 33,
+      "uncovered": [
+        43,
+        67
+      ]
+    },
+    "src/Crypto/KeyStore.php": {
+      "covered": 58,
+      "executable": 74,
+      "uncovered": [
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        33,
+        41,
+        64,
+        68,
+        83,
+        90,
+        112,
+        116,
+        117,
+        132
+      ]
+    },
+    "src/Crypto/MlDsa65.php": {
+      "covered": 23,
+      "executable": 28,
+      "uncovered": [
+        23,
+        32,
+        41,
+        59,
+        71
+      ]
+    },
+    "src/Messaging/Broker.php": {
+      "covered": 0,
+      "executable": 57,
+      "uncovered": [
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        35,
+        36,
+        37,
+        38,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        55,
+        56,
+        57,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        70,
+        71,
+        73,
+        74,
+        75,
+        77,
+        79,
+        80,
+        81,
+        83,
+        88,
+        93,
+        94,
+        95,
+        96,
+        97,
+        103,
+        108,
+        110,
+        111,
+        112,
+        113,
+        114,
+        116,
+        117
+      ]
+    },
+    "src/Notifications/CallbackKeys.php": {
+      "covered": 7,
+      "executable": 7,
+      "uncovered": []
+    },
+    "src/Notifications/Delivery.php": {
+      "covered": 33,
+      "executable": 36,
+      "uncovered": [
+        26,
+        51,
+        74
+      ]
+    },
+    "src/Notifications/Destination.php": {
+      "covered": 28,
+      "executable": 34,
+      "uncovered": [
+        15,
+        26,
+        27,
+        29,
+        30,
+        33
+      ]
+    },
+    "src/Operations/Operations.php": {
+      "covered": 119,
+      "executable": 129,
+      "uncovered": [
+        34,
+        38,
+        46,
+        50,
+        56,
+        62,
+        124,
+        132,
+        215,
+        254
+      ]
+    },
+    "src/Persistence/Database.php": {
+      "covered": 18,
+      "executable": 18,
+      "uncovered": []
+    },
+    "src/Persistence/DatabaseRoles.php": {
+      "covered": 0,
+      "executable": 16,
+      "uncovered": [
+        15,
+        22,
+        23,
+        24,
+        30,
+        33,
+        35,
+        36,
+        53,
+        54,
+        55,
+        61,
+        68,
+        69,
+        71,
+        77
+      ]
+    },
+    "src/Persistence/Migrations.php": {
+      "covered": 18,
+      "executable": 18,
+      "uncovered": []
+    },
+    "src/Recovery/Archive.php": {
+      "covered": 32,
+      "executable": 36,
+      "uncovered": [
+        20,
+        45,
+        59,
+        65
+      ]
+    },
+    "src/Recovery/ObjectStore.php": {
+      "covered": 18,
+      "executable": 81,
+      "uncovered": [
+        20,
+        32,
+        34,
+        35,
+        36,
+        37,
+        33,
+        39,
+        40,
+        41,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        52,
+        53,
+        54,
+        55,
+        57,
+        58,
+        59,
+        60,
+        62,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        91,
+        92,
+        94,
+        103,
+        104,
+        105,
+        106,
+        108,
+        109,
+        110,
+        112,
+        114,
+        115,
+        116,
+        117,
+        120,
+        121,
+        122,
+        125,
+        126,
+        128,
+        129,
+        130,
+        131,
+        132,
+        135,
+        142,
+        143,
+        144,
+        151
+      ]
+    },
+    "src/Recovery/Recipient.php": {
+      "covered": 8,
+      "executable": 10,
+      "uncovered": [
+        15,
+        20
+      ]
+    },
+    "src/Recovery/Retention.php": {
+      "covered": 19,
+      "executable": 21,
+      "uncovered": [
+        15,
+        26
+      ]
+    },
+    "src/Runtime.php": {
+      "covered": 27,
+      "executable": 31,
+      "uncovered": [
+        38,
+        42,
+        55,
+        59
+      ]
+    },
+    "src/Workers/Dispatcher.php": {
+      "covered": 0,
+      "executable": 6,
+      "uncovered": [
+        15,
+        20,
+        21,
+        22,
+        24,
+        25
+      ]
+    },
+    "src/Workers/Maintenance.php": {
+      "covered": 12,
+      "executable": 12,
+      "uncovered": []
+    }
+  }
+}

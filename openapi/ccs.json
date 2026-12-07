@@ -1,0 +1,1291 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CCS",
+    "version": "1.0.0",
+    "description": "POST requests require the application/json media type (case-insensitive, parameters permitted). Missing or unsupported media types return 415 UNSUPPORTED_MEDIA_TYPE. Duplicate member names at any depth, including equivalent JSON escapes, return 400 INVALID_JSON. Member names in separate objects are independent. The get endpoint preserves its error envelope."
+  },
+  "paths": {
+    "/api/v1/put": {
+      "post": {
+        "operationId": "put",
+        "summary": "Durably accept a configuration operation",
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Accepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Put"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/get": {
+      "post": {
+        "operationId": "get",
+        "summary": "Read an authorized configuration view",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Read"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Read failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Read"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Get"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/token": {
+      "post": {
+        "operationId": "token",
+        "summary": "Exchange a long-lived credential",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Identity"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operations/{operationId}": {
+      "get": {
+        "operationId": "status",
+        "summary": "Read an operation outcome and result references",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operationId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/operations/{operationId}/recovery/status": {
+      "post": {
+        "operationId": "registrationRecoveryStatus",
+        "summary": "Read the generation of an open registration recovery",
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operationId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "appId",
+                  "ownerId",
+                  "recoveryProof"
+                ],
+                "properties": {
+                  "appId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "ownerId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "recoveryProof": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "writeOnly": true
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recovery generation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "generation",
+                    "errors"
+                  ],
+                  "properties": {
+                    "generation": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "errors": {
+                      "type": "array",
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, proof unavailable, generation conflict or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operations/{operationId}/recovery/replace": {
+      "post": {
+        "operationId": "replaceBootstrapCredential",
+        "summary": "Replace an unclaimed owner credential once per request",
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operationId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "appId",
+                  "ownerId",
+                  "recoveryProof",
+                  "requestId",
+                  "expectedGeneration"
+                ],
+                "properties": {
+                  "appId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "ownerId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "recoveryProof": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$",
+                    "writeOnly": true
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "expectedGeneration": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Only the first successful replacement returns a new credential. A duplicate returns the original generation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "generation",
+                    "errors"
+                  ],
+                  "properties": {
+                    "generation": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "errors": {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    "ownerCredential": {
+                      "type": "string",
+                      "readOnly": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request, proof unavailable, generation conflict or rate limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operations/{operationId}/lookup": {
+      "post": {
+        "operationId": "lookup",
+        "summary": "Bootstrap operation lookup",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Identity"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operationId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/operations/{operationId}/retry": {
+      "post": {
+        "operationId": "retry",
+        "summary": "Retry a failed initial registration",
+        "security": [],
+        "responses": {
+          "202": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Retry"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "operationId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/credentials": {
+      "post": {
+        "operationId": "provision",
+        "summary": "Manage active client credentials",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Manage"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/credentials/rotate": {
+      "post": {
+        "operationId": "rotate",
+        "summary": "Manage active client credentials",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Manage"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/credentials/revoke": {
+      "post": {
+        "operationId": "revokeCredential",
+        "summary": "Manage active client credentials",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Manage"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/credential-results/{resultId}": {
+      "get": {
+        "operationId": "consume",
+        "summary": "Retrieve a generated secret once",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Secret"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "resultId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/callback-keys": {
+      "post": {
+        "operationId": "callbackKey",
+        "summary": "Retrieve or rotate a recipient signing key",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SigningKey"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallbackKey"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "operationId": "metrics",
+        "summary": "Read operational counters with the configured metrics token",
+        "security": [{"metricsToken": []}],
+        "responses": {
+          "200": {"description": "Prometheus exposition", "content": {"text/plain": {"schema": {"type": "string"}}}},
+          "403": {"description": "Metrics access denied"}
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "live",
+        "summary": "Service health",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "operationId": "ready",
+        "summary": "Service health",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "metricsToken": {"type": "http", "scheme": "bearer", "description": "Bearer scheme matching is case-insensitive. Supply the exact metrics token."},
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+          "description": "Bearer scheme matching is case-insensitive. Supply the exact CCS-issued JWT after one space. The token-migration revision requires RFC 9964 ML-DSA-65, typ JWT, a known kid, unique member names and the configured lifetime. Previously issued Ed25519 tokens require a fresh credential exchange. Credential-result tokens are scoped to the indicated one-time result."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "BODY_TOO_LARGE", "CLIENT_NOT_FOUND", "DOCUMENT_TOO_LARGE", "FORBIDDEN",
+              "HTTPS_REQUIRED", "IDEMPOTENCY_CONFLICT", "INVALID_APP_ID", "INVALID_CALLBACK",
+              "INVALID_CALLBACK_KEY_REQUEST", "INVALID_CLIENTS", "INVALID_EXCLUSION", "INVALID_ID",
+              "INVALID_JSON", "INVALID_MODE", "INVALID_OPERATION", "INVALID_OVERLAY",
+              "INVALID_PATH", "INVALID_PATHS", "INVALID_REQUEST", "INVALID_VERSION",
+              "INVALID_WRITE_MODE", "KEY_ALREADY_RETRIEVED", "NOT_FOUND", "OVERLOADED",
+              "PATH_NOT_FOUND", "PATH_SELECTION_FAILED", "PROCESSING_FAILED", "QUERY_UNSUPPORTED",
+              "RATE_LIMITED", "RESULT_UNAVAILABLE", "RETRY_UNAVAILABLE", "SERVICE_UNAVAILABLE",
+              "UNAUTHORIZED", "VERSION_CONFLICT", "VERSION_NOT_FOUND", "INVALID_EXPIRY", "OPERATION_EXPIRED"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "Failure": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "Identity": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "credential": {
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "appId",
+          "credential"
+        ]
+      },
+      "Put": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "callbackUri": {
+            "type": "string",
+            "format": "uri",
+            "description": "Optional HTTPS operation outcome recipient"
+          },
+          "recoveryCommitment": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Initial registration only. Lowercase hexadecimal SHA-256 of 32 cryptographically random bytes retained by the caller."
+          },
+          "writeMode": {
+            "enum": [
+              "full",
+              "partial"
+            ],
+            "default": "full"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "description": "Optional UTC deadline at whole-second precision. PostgreSQL checks its clock at version advancement. Expired writes finish as failed with OPERATION_EXPIRED and preserve the current version."
+          },
+          "configuration": {},
+          "revertToVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "enum": [
+              "revoke",
+              "reinstate"
+            ]
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "configuration"
+            ]
+          },
+          {
+            "required": [
+              "revertToVersion"
+            ]
+          },
+          {
+            "required": [
+              "action"
+            ]
+          }
+        ],
+        "dependentSchemas": {
+          "recoveryCommitment": {"required": ["idempotencyKey","configuration"], "not": {"required": ["appId"]}}
+        },
+        "dependentRequired": {
+          "appId": [
+            "expectedVersion"
+          ],
+          "expectedVersion": [
+            "appId"
+          ],
+          "writeMode": [
+            "configuration"
+          ]
+        },
+        "additionalProperties": false
+      },
+      "Accepted": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerCredential": {
+            "type": "string",
+            "description": "One-time bootstrap credential"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "required": [
+          "appId",
+          "operationId",
+          "idempotencyKey",
+          "status",
+          "errors"
+        ]
+      },
+      "Get": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "enum": [
+              "base",
+              "template",
+              "resolved"
+            ]
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path": {
+            "type": "string"
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "appId"
+        ],
+        "not": {
+          "required": [
+            "path",
+            "paths"
+          ]
+        }
+      },
+      "Read": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "lastUpdate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "configuration": {},
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "required": [
+          "appId",
+          "version",
+          "lastUpdate",
+          "configuration",
+          "errors"
+        ]
+      },
+      "Token": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "const": "Bearer"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "required": [
+          "accessToken",
+          "tokenType",
+          "expiresIn",
+          "errors"
+        ]
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "enum": [
+              "accepted",
+              "queued",
+              "processing",
+              "completed",
+              "failed",
+              "conflict"
+            ]
+          },
+          "version": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "credentialResults": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "clientId": {
+                  "type": "string"
+                },
+                "resultId": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "deliveries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "deliveryId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "attempts": {
+                  "type": "integer",
+                  "description": "Number of attempt outcomes recorded by CCS. A recipient can see the same delivery ID again if the sender loses its claim after sending."
+                },
+                "lastHttpStatus": {
+                  "type": ["integer", "null"],
+                  "description": "HTTP response code for the most recent attempt. Null before the first attempt, when no response was received, or when historical data is unavailable."
+                },
+                "deliveredAt": {
+                  "type": ["string", "null"],
+                  "format": "date-time",
+                  "description": "UTC time CCS recorded successful delivery, when known."
+                },
+                "terminalAt": {
+                  "type": ["string", "null"],
+                  "format": "date-time",
+                  "description": "UTC time CCS recorded a delivered or undelivered outcome, when known."
+                }
+              }
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          },
+          "acceptedAt": {
+            "type": "string"
+          },
+          "terminalAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "operationId",
+          "appId",
+          "status",
+          "errors"
+        ]
+      },
+      "Retry": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Identity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "idempotencyKey": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "idempotencyKey"
+            ]
+          }
+        ]
+      },
+      "Manage": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appId",
+          "clientId"
+        ]
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "resultToken": {
+            "type": "string",
+            "description": "Client self-rotation token restricted to consumption of this result."
+          },
+          "resultId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "required": [
+          "resultId",
+          "errors"
+        ]
+      },
+      "Secret": {
+        "type": "object",
+        "properties": {
+          "credential": {
+            "type": "string",
+            "readOnly": true
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "required": [
+          "credential",
+          "errors"
+        ]
+      },
+      "CallbackKey": {
+        "type": "object",
+        "properties": {
+          "appId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientId": {
+            "type": "string"
+          },
+          "callbackUri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "rotate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "appId",
+          "callbackUri"
+        ]
+      },
+      "SigningKey": {
+        "type": "object",
+        "properties": {
+          "keyId": {
+            "type": "string"
+          },
+          "signingKey": {
+            "type": "string"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "required": [
+          "keyId",
+          "signingKey",
+          "errors"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    }
+  }
+}

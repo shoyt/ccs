@@ -1,0 +1,138 @@
+{
+    "date":  "2026-12-06",
+    "sourceCommit":  "6d2292ed5398243a5dc3ed0bcfba5c56716cbc8f",
+    "platform":  "Windows PowerShell and Docker Desktop Linux/amd64",
+    "dockerEngine":  "29.10.1",
+    "compose":  "5.8.1",
+    "vcpus":  6,
+    "dockerMemoryBytes":  4018253824,
+    "phpunitSourceRuntime":  "sha256:015e4cc7882dd16f1f06ad2c2ccace75f41965cd2a408ada2fda0aadf8827e45",
+    "phpunit":  {
+                    "php":  "8.6.0",
+                    "phpunit":  "12.5.1",
+                    "exitCode":  0,
+                    "tests":  46,
+                    "assertions":  1550,
+                    "errors":  0,
+                    "failures":  0,
+                    "skipped":  0
+                },
+    "phpunitPharSha256":  "21f4c1d4cb06d9f5dd3e4bebe53d99ae78f6529581d763c11bb7011d1f1c5953",
+    "phpstan":  {
+                    "version":  "2.1.32",
+                    "pharSha256":  "14a4a22c51c88d00370e0c43d0d2b4f5d31f46a1e38d692bca1f803096d1a625",
+                    "scope":  [
+                                  "src",
+                                  "bin",
+                                  "public"
+                              ],
+                    "memoryLimit":  "512M",
+                    "level5Exit":  0,
+                    "maxExit":  1,
+                    "maxGlobalErrors":  0,
+                    "maxFileDiagnostics":  389
+                },
+    "http":  {
+                 "fixture":  "tests/System/http-contract.php",
+                 "exit":  0,
+                 "transport":  "development HTTP, release application image",
+                 "runtimeFileMatches":  41
+             },
+    "k6Smoke":  {
+                    "fixture":  "tests/load/workload.js",
+                    "scenario":  "smoke",
+                    "vus":  1,
+                    "targetSeconds":  10,
+                    "payloadBytes":  1024,
+                    "clientOverlays":  0,
+                    "exit":  0,
+                    "checks":  {
+                                   "rate":  1,
+                                   "passes":  349,
+                                   "fails":  0
+                               },
+                    "iterations":  58,
+                    "accepted":  58,
+                    "committed":  58,
+                    "httpMilliseconds":  {
+                                             "avg":  33.653392277777776,
+                                             "p(50)":  27.6279425,
+                                             "p(95)":  46.36284085,
+                                             "p(99)":  233.02856703999993,
+                                             "max":  313.719311
+                                         },
+                    "acceptMilliseconds":  {
+                                               "avg":  37.310344827586206,
+                                               "p(50)":  32,
+                                               "p(95)":  49.94999999999998,
+                                               "p(99)":  139.23999999999995,
+                                               "max":  235
+                                           },
+                    "acceptToCommitMilliseconds":  {
+                                                       "p(95)":  227.59999999999997,
+                                                       "p(99)":  312.84,
+                                                       "max":  363,
+                                                       "avg":  146.81034482758622,
+                                                       "p(50)":  138
+                                                   }
+                },
+    "plaintext":  {
+                      "syntheticValues":  4,
+                      "databasePhases":  2,
+                      "matches":  0,
+                      "serviceLogsChecked":  7
+                  },
+    "trackedReportsWithOwnerCredential":  26,
+    "trackedReportsWithJwt":  23,
+    "catalog":  {
+                    "runtimeRole":  "ccs",
+                    "rolsuper":  true
+                },
+    "checks":  {
+                   "phpFilesChecked":  69,
+                   "sourceFindings":  0,
+                   "baseGuidePages":  10,
+                   "gitPrivatePaths":  31,
+                   "gitPublishablePaths":  5,
+                   "secretScannerFindings":  0,
+                   "composerValidateExit":  0,
+                   "composerAuditExit":  1,
+                   "composerAuditReason":  "No installed Composer packages",
+                   "composerManifestWarning":  "No license specified"
+               },
+    "trivy":  {
+                  "version":  "0.77.0",
+                  "advisoryDatabaseUtc":  "2026-12-06T13:05:18.395091984Z",
+                  "scanMode":  "local exports with network disabled",
+                  "images":  [
+                                 {
+                                     "artifact":  "stevenhoyt/ccs:1.0.0-beta.1",
+                                     "localImage":  "sha256:d52de4ef4ec6f21e6ca795475de6e3fcd4b8814dc24a52c7017256be68e28354",
+                                     "scannedImage":  "sha256:62a9bf05d7d31f29189f83a387160533c850547bd2f30832f42f3131f5e709b3",
+                                     "findings":  0,
+                                     "exit":  0
+                                 },
+                                 {
+                                     "artifact":  "ccs-postgres:17.12",
+                                     "localImage":  "sha256:3ae8b2b6e6b35d3918a57c437b984cf4da61e551181143530dea9053c30726fa",
+                                     "scannedImage":  "sha256:274b2491f4bff26d5def8c276666063e4ddddc8ec729999f2389576f8b71a61b",
+                                     "findings":  0,
+                                     "exit":  0
+                                 },
+                                 {
+                                     "artifact":  "ccs-rabbitmq:4.4.1",
+                                     "localImage":  "sha256:3293f6b530ca46de87132495d9a6541f74559aca2ef04de8f0ff199b31600b6e",
+                                     "scannedImage":  "sha256:5ac824c14e449842295f5183cd440b56c17f0485327963db5a3ac649bf810e3c",
+                                     "findings":  0,
+                                     "exit":  0
+                                 }
+                             ]
+              },
+    "historical":  {
+                       "mixedSoakSource":  "docs/test-results/release-verification.json",
+                       "mixedSoakSha256":  "13b0a3b94cb7fa1187b8ccaf05cb6f3822b107c5c1ab667e3308d9938bcda51e",
+                       "freshOneHourSoak":  false,
+                       "freshOffHostRestore":  false,
+                       "stagingConfigured":  false
+                   }
+}

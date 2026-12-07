@@ -1,0 +1,402 @@
+{
+  "scope": "Local evaluation of the published linux/amd64 application. Qualification tests include unpublished working-tree additions. No production deployment or independent assessment.",
+  "date": "2026-12-06",
+  "publishedSource": "1531076e30821c5db68ce501665ce2e9e5911dfe",
+  "application": "stevenhoyt/ccs@sha256:d6ce53766b13ea1f4d5e529a63370a64b9c76ea30eb7217bac3064d8fa536afe",
+  "postgresManifest": "sha256:8331cc60d461af277dc465b8cabe955fc059fed4866bc8d3873102172207dce0",
+  "rabbitmqManifest": "sha256:42e14221ceee0f071e31bb1341e1b0d45259e0707a66475f64b6d12443b15582",
+  "host": {
+    "platform": "linux/amd64",
+    "docker": "29.10.1",
+    "cpus": 6,
+    "memoryBytes": 4018249728
+  },
+  "phpunit": {
+    "version": "12.5.1",
+    "tests": 64,
+    "assertions": 1827,
+    "failed": 0,
+    "skipped": 0
+  },
+  "http": {
+    "contract": "passed",
+    "databaseOutageHttp": 503,
+    "afterRecovery": {
+      "replayed": 1,
+      "version": 1,
+      "reissuedSecrets": 0
+    }
+  },
+  "queue": {
+    "brokerOutageAccepted": 1,
+    "deduplicated": 1,
+    "committedVersion": 1,
+    "killedBeforeCommit": true,
+    "killedAfterCommitBeforeAck": true,
+    "redeliveryAcked": true,
+    "audits": 1,
+    "expiredConfirmLeaseRecovered": true,
+    "pendingAfterReplay": 0
+  },
+  "recovery": {
+    "store": "local isolated MinIO",
+    "versionsDecrypted": 6,
+    "operationsReplayed": 2,
+    "deferredOperationsVerified": 1,
+    "restoredAccessVerified": true,
+    "resumedSameBackupAfterStorageOutage": true,
+    "incompleteDownloadCleaned": true,
+    "verificationMilliseconds": 1441,
+    "limitation": "Restore database shares the Docker host. Verifier interval excludes provisioning, failover and recovery of keys."
+  },
+  "security": {
+    "plaintextMarkers": 4,
+    "databasePhases": 2,
+    "serviceLogsChecked": 7,
+    "matches": 0,
+    "providerProbes": [
+      "pq-signature-provider.sh",
+      "pq-tls-provider.sh",
+      "cms-design-probe.sh"
+    ],
+    "providerLimit": "Shared OpenSSL provider and disposable custody.",
+    "trivy": {
+      "version": "0.77.0",
+      "databaseUpdatedUTC": "2026-12-06T13:05:18.395091984Z",
+      "scope": "OS package vulnerability scan of three local image exports",
+      "reportedVulnerabilities": {
+        "application": 0,
+        "postgres": 0,
+        "rabbitmq": 0
+      }
+    },
+    "composer": {
+      "externalPhpPackages": 0,
+      "strictValidation": "Warning: no license declared",
+      "audit": "No installed packages to audit"
+    }
+  },
+  "staticAnalysis": {
+    "phpstan": "2.1.32",
+    "scope": [
+      "src",
+      "bin",
+      "public"
+    ],
+    "level5": 0,
+    "level6": 74,
+    "max": 408,
+    "maximumLevelDiagnostics": "evaluation-phpstan.csv"
+  },
+  "targetedAssurance": {
+    "serviceLineCoverage": "evaluation-line-coverage.json",
+    "configurationLineCoverage": {
+      "runtime": "Workstation PHPDBG 8.4.7",
+      "tests": 22,
+      "assertions": 1365,
+      "files": 5,
+      "executed": 207,
+      "executable": 207
+    },
+    "configurationMutations": {
+      "introduced": 7,
+      "killed": 7
+    },
+    "soakHarness": {
+      "acceptedHours": [
+        1,
+        24
+      ],
+      "rejectedUnderrun": true,
+      "maximumAcceptedByK6Seconds": 86400
+    },
+    "limitation": "Curated configuration mutants and line coverage for five files. Full product coverage, branch coverage, mutation score and final 24-hour workload remain open."
+  },
+  "performance": {
+    "channel": "Compose-internal HTTP, synthetic data, shared local engine",
+    "profiles": [
+      {
+        "profile": "hot-app",
+        "seconds": 11.226,
+        "requests": 250,
+        "requestsPerSecond": 22.27,
+        "passed": 340,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 332.97,
+        "p95ms": 882.03,
+        "p99ms": 2041.88
+      },
+      {
+        "profile": "independent-writes",
+        "seconds": 10.932,
+        "requests": 245,
+        "requestsPerSecond": 22.41,
+        "passed": 383,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 96.74,
+        "p95ms": 238.17,
+        "p99ms": 778.52
+      },
+      {
+        "profile": "mixed-20",
+        "seconds": 13.131,
+        "requests": 308,
+        "requestsPerSecond": 23.46,
+        "passed": 549,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 160.55,
+        "p95ms": 170.87,
+        "p99ms": 449.31
+      },
+      {
+        "profile": "mixed-5",
+        "seconds": 11.563,
+        "requests": 320,
+        "requestsPerSecond": 27.67,
+        "passed": 618,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 157.02,
+        "p95ms": 172.5,
+        "p99ms": 235.41
+      },
+      {
+        "profile": "read-1-1024",
+        "seconds": 10.785,
+        "requests": 307,
+        "requestsPerSecond": 28.47,
+        "passed": 610,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 31.42,
+        "p95ms": 38.65,
+        "p99ms": 71.91
+      },
+      {
+        "profile": "read-1-10240",
+        "seconds": 10.756,
+        "requests": 308,
+        "requestsPerSecond": 28.63,
+        "passed": 612,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 31.59,
+        "p95ms": 34.4,
+        "p99ms": 144.98
+      },
+      {
+        "profile": "read-1-102400",
+        "seconds": 10.751,
+        "requests": 289,
+        "requestsPerSecond": 26.88,
+        "passed": 574,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 33.29,
+        "p95ms": 38.65,
+        "p99ms": 83.84
+      },
+      {
+        "profile": "read-1-1048576",
+        "seconds": 10.861,
+        "requests": 183,
+        "requestsPerSecond": 16.85,
+        "passed": 362,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 50.54,
+        "p95ms": 61.07,
+        "p99ms": 238.62
+      },
+      {
+        "profile": "read-10-1024",
+        "seconds": 11.045,
+        "requests": 199,
+        "requestsPerSecond": 18.02,
+        "passed": 394,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 312.52,
+        "p95ms": 1930.18,
+        "p99ms": 3817.29
+      },
+      {
+        "profile": "read-10-10240",
+        "seconds": 11.049,
+        "requests": 321,
+        "requestsPerSecond": 29.05,
+        "passed": 638,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 315.87,
+        "p95ms": 368.12,
+        "p99ms": 383.34
+      },
+      {
+        "profile": "read-10-102400",
+        "seconds": 11.065,
+        "requests": 306,
+        "requestsPerSecond": 27.66,
+        "passed": 608,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 334.36,
+        "p95ms": 381.7,
+        "p99ms": 402.75
+      },
+      {
+        "profile": "read-10-1048576",
+        "seconds": 11.332,
+        "requests": 217,
+        "requestsPerSecond": 19.15,
+        "passed": 430,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 487.8,
+        "p95ms": 498.63,
+        "p99ms": 504.08
+      },
+      {
+        "profile": "read-100-1024",
+        "seconds": 14.361,
+        "requests": 417,
+        "requestsPerSecond": 29.04,
+        "passed": 830,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 3112.74,
+        "p95ms": 3715.34,
+        "p99ms": 3752.05
+      },
+      {
+        "profile": "read-100-10240",
+        "seconds": 13.997,
+        "requests": 413,
+        "requestsPerSecond": 29.51,
+        "passed": 822,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 3163.24,
+        "p95ms": 3292.4,
+        "p99ms": 3319.55
+      },
+      {
+        "profile": "read-100-102400",
+        "seconds": 14.077,
+        "requests": 394,
+        "requestsPerSecond": 27.99,
+        "passed": 784,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 3299.15,
+        "p95ms": 3634.79,
+        "p99ms": 3636.42
+      },
+      {
+        "profile": "read-100-1048576",
+        "seconds": 16.049,
+        "requests": 303,
+        "requestsPerSecond": 18.88,
+        "passed": 602,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 4828.64,
+        "p95ms": 5091.08,
+        "p99ms": 5166.88
+      },
+      {
+        "profile": "scale-1",
+        "seconds": 11.011,
+        "requests": 333,
+        "requestsPerSecond": 30.24,
+        "passed": 662,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 305.3,
+        "p95ms": 351.34,
+        "p99ms": 372.05
+      },
+      {
+        "profile": "scale-2",
+        "seconds": 10.93,
+        "requests": 588,
+        "requestsPerSecond": 53.8,
+        "passed": 1172,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 169.71,
+        "p95ms": 316.99,
+        "p99ms": 355.36
+      },
+      {
+        "profile": "scale-write-1",
+        "seconds": 10.923,
+        "requests": 213,
+        "requestsPerSecond": 19.5,
+        "passed": 337,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 164.04,
+        "p95ms": 1050.43,
+        "p99ms": 1196.92
+      },
+      {
+        "profile": "scale-write-2",
+        "seconds": 11.014,
+        "requests": 443,
+        "requestsPerSecond": 40.22,
+        "passed": 685,
+        "failed": 0,
+        "httpErrorRate": 0,
+        "p50ms": 93,
+        "p95ms": 260.52,
+        "p99ms": 628.37
+      }
+    ]
+  },
+  "testFileChecksums": [
+    {
+      "path": "tests/Recovery/ArchiveTest.php",
+      "sha256": "1347c97143108d00a5eb442c72c58340d3afb1ad038a358404d38e1f9f1c9635"
+    },
+    {
+      "path": "tests/Integration/LifecycleTest.php",
+      "sha256": "c092dbe1dbc12e9aa4f5ec44e18dc7ae22226c6bea834cd0b357489b61e87909"
+    },
+    {
+      "path": "tests/Unit/DocumentJsonTest.php",
+      "sha256": "a9e1c3f44bf767b9bd0fd744dc446f2b9d9b67f0c36181edf5c8e59266d103a3"
+    },
+    {
+      "path": "tests/Unit/ResolverTest.php",
+      "sha256": "f555ada571f63cb72940a3639c615d0f655ba8123dc49be6d1d1c096672780aa"
+    },
+    {
+      "path": "tests/Unit/configuration-mutations.sh",
+      "sha256": "39dad884a7405509b305edc633a71796f5192f1859b58210fafac77742cc2fbf"
+    },
+    {
+      "path": "tests/Unit/configuration-coverage.php",
+      "sha256": "bd3ce935d7d19041887f85733096818ea3654ec1f955975b8646fcaa4c6b3270"
+    },
+    {
+      "path": "tests/load/workload.js",
+      "sha256": "f33a90456739fb1d7ae7d243550abf124883ecc14e0c75c6910d0dfa23556b7c"
+    },
+    {
+      "path": "tests/load/soak.ps1",
+      "sha256": "acf99d3d63cf204912b9ae480c9a6a584966e23e3df83e84b45264792c4bdaeb"
+    },
+    {
+      "path": "tests/load/soak-duration.ps1",
+      "sha256": "e9ea5daed68136f30832420d18c419456a2bafd1fe28b3793f502daef9de005c"
+    },
+    {
+      "path": "scripts/verify-release-soak.ps1",
+      "sha256": "17caf1cee0471afabfc94e6fc96102563f8b57de11e591c53379cfcab6fa55e6"
+    }
+  ]
+}

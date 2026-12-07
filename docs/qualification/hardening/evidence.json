@@ -1,0 +1,179 @@
+{
+    "format":  1,
+    "purpose":  "Local qualification evidence index. This unsigned record cannot authorize release or installation.",
+    "qualified":  false,
+    "parentCommit":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "sourceDescription":  "Uncommitted working tree. Hash lists bind deployment and test inputs, and packaged runtime sources. No protected CI attestation.",
+    "platform":  "linux/amd64",
+    "reproducibleImages":  {
+                               "application":  "sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7",
+                               "postgres":  "sha256:79221a63d986f1c4196eea09393523d439b2107ea0fcc38abee363abf1c25787",
+                               "rabbitmq":  "sha256:6205e3f40086f2e3774311f57f3289702547731f24816505ca7c59a9615af1da"
+                           },
+    "systemDrillImages":  {
+                              "application":  "sha256:6e4e50ff2bd45f174286d9cc344237065d43d7c65f83c4a44a0b3d16fb6c56a9",
+                              "postgresPlatform":  "sha256:e1e9140e5239b11262455d2ead736d5210d63331c79525a033197e3720c17e12",
+                              "rabbitmqPlatform":  "sha256:f823491104d9556444a8bece0b25ce380a89e0273279e2bad50f6ca9eed00069",
+                              "postgresIndex":  "sha256:7ef145a7e7f0c272a656749e7574d6f511571103ba291f7d87bb69b8dfcf99b9",
+                              "rabbitmqIndex":  "sha256:36425b03a125844ba1e3834adb4aef2232fe75c2c15486ecc246e5572d1f8b74"
+                          },
+    "coverageDerivative":  "sha256:1f43c75e42d3e5adbfad120839cf61cf7b802e208ddf3ed5570cfa647dcc92f5",
+    "baseline":  {
+                     "receipt":  "../custody-verification.json",
+                     "tests":  70,
+                     "assertions":  1899,
+                     "maxDiagnostics":  348,
+                     "earlierCoverage":  "Smaller scope. Do not compare percentages."
+                 },
+    "gates":  {
+                  "source":  {
+                                 "status":  "internally verified",
+                                 "packagedFiles":  56,
+                                 "matchesBothApplicationImages":  true
+                             },
+                  "regression":  {
+                                     "status":  "internally verified",
+                                     "applicationBuilds":  [
+                                                               "systemDrillImages",
+                                                               "reproducibleImages"
+                                                           ],
+                                     "result":  {
+                                                    "php":  "8.6.0",
+                                                    "phpunit":  "12.5.1",
+                                                    "exitCode":  0,
+                                                    "tests":  78,
+                                                    "assertions":  1947,
+                                                    "errors":  0,
+                                                    "failures":  0,
+                                                    "skipped":  0
+                                                }
+                                 },
+                  "staticAnalysis":  {
+                                         "status":  "internally verified",
+                                         "scope":  "bootstrap.php src bin public",
+                                         "level":  "max",
+                                         "image":  "reproducibleImages.application",
+                                         "diagnostics":  0,
+                                         "globalErrors":  0
+                                     },
+                  "coverage":  {
+                                   "status":  "failed",
+                                   "image":  "coverageDerivative",
+                                   "scope":  "All 43 production PHP files, also declared security critical",
+                                   "counts":  {
+                                                  "lines":  {
+                                                                "covered":  2146,
+                                                                "applicable":  2435
+                                                            },
+                                                  "branches":  {
+                                                                   "covered":  2619,
+                                                                   "applicable":  3194
+                                                               },
+                                                  "decisionEdges":  {
+                                                                        "covered":  1867,
+                                                                        "applicable":  2775
+                                                                    }
+                                              },
+                                   "interruptedReceipts":  4,
+                                   "lineFloor":  95,
+                                   "basicBlockFloor":  90,
+                                   "decisionEdgeFloor":  90
+                               },
+                  "mutation":  {
+                                   "status":  "internally verified for selected catalog",
+                                   "criticalApplicable":  9,
+                                   "criticalDetected":  9,
+                                   "configurationApplicable":  7,
+                                   "configurationDetected":  7,
+                                   "survivors":  0,
+                                   "limitation":  "Selected mutation catalog. Comprehensive security-critical operator coverage remains open."
+                               },
+                  "crypto":  {
+                                 "status":  "internally verified for exercised paths",
+                                 "subject":  "reproducibleImages.application",
+                                 "checks":  [
+                                                "RFC 9964 public JWS fixture",
+                                                "ML-DSA-65 PHP and CLI interoperability",
+                                                "signed manifest role and freshness checks",
+                                                "ML-KEM-768 archive and CLI interoperability"
+                                            ]
+                             },
+                  "faults":  {
+                                 "status":  "partial",
+                                 "subject":  "systemDrillImages",
+                                 "checked":  [
+                                                 "broker loss",
+                                                 "termination before SQL commit",
+                                                 "termination after commit before ACK",
+                                                 "migration rollback and advisory lock release",
+                                                 "queue consumer graceful stop"
+                                             ],
+                                 "combinedOutageReceipt":  "compound-outage.json",
+                                 "combinedOutageImages":  "reproducibleImages",
+                                 "open":  "Additional compound-failure, prolonged-outage and host-promotion qualification"
+                             },
+                  "scans":  {
+                                "status":  "internally verified for local scan database",
+                                "report":  "scans.json",
+                                "inventories":  "Three CycloneDX inventories for reproducibleImages",
+                                "composer":  "Manifest validated with unspecified-license warning. No third-party Composer package to audit. Empty lock audit returned no installed packages."
+                            },
+                  "signedInstall":  {
+                                        "status":  "internally verified for disposable beta fixture",
+                                        "images":  "reproducibleImages",
+                                        "metadata":  "Synthetic beta checkout, signers, trust, provenance and attachments",
+                                        "authenticatedFastcgiRead":  true,
+                                        "stableSigned":  false
+                                    },
+                  "reproducibility":  {
+                                          "status":  "internally verified",
+                                          "images":  "reproducibleImages",
+                                          "report":  "repeat-build.json",
+                                          "independentBuilder":  false
+                                      },
+                  "performance":  {
+                                      "status":  "unexecuted",
+                                      "strictSoakHours":  0,
+                                      "requiredHours":  24,
+                                      "limitation":  "No absolute throughput or latency claim for this candidate."
+                                  },
+                  "recovery":  {
+                                   "status":  "local signed-restore verified; independent exercise outstanding",
+                                   "report":  "signed-restore.json",
+                                   "independentRto":  null,
+                                   "independentRpo":  null
+                               },
+                  "transport":  {
+                                    "status":  "partial",
+                                    "limitation":  "Prior isolated Ubuntu ingress tests. Strict authentication of every enabled peer requires additional work or approved topology."
+                                },
+                  "provenance":  {
+                                     "status":  "externally blocked",
+                                     "required":  "Protected builder, enrolled offline release custodian and signed final source identity"
+                                 },
+                  "independentReview":  {
+                                            "status":  "externally blocked",
+                                            "review":  null
+                                        }
+              },
+    "artifactsSha256":  {
+                            "ack-boundary.json":  "e43c1a5eca12c1c24d815d58328dca883b8a5d8da6d4deaaf8e021aea0af5632",
+                            "application.cdx.json":  "6b124b7fc6ed8f0ed42442659b8ae504ae231cb705eb1d0681afe1888bfe1e6c",
+                            "broker-outage.json":  "45f5abb889d07a139073f697006ed9d7ce7be97b1050b1b13fd536d7cb4e1506",
+                            "checkout-changes.txt":  "b7b3aa6a1fed6080ee8e53ea94c94b6d161555d870996de57f162b8df8f58c8d",
+                            "compound-outage.json":  "c25e8907573cecb8dfabf2bb778c700c512e2b425295d3fddb612dbabeab9690",
+                            "coverage.html":  "866fe12e876edd5a5ff6d8ec56fd5917e44225d7139ecce96077414404bb1afc",
+                            "coverage.json":  "ada02900a23d60576bdf56e56d6f6a5e0a3824865ff1eea26c3a0373d504b3c2",
+                            "increment-files.txt":  "8fe8628888607a5e1c93ce10131e5acd29a19a0ec811955b2ec9ad674f9dbed9",
+                            "mutations.json":  "9e9349b46e3dadf3e69177df516bfcbbea3da482d2e6ffe3e2aef4b643af28bf",
+                            "phpstan-max.json":  "54e6eb194ee0b354574ec566f17799b533a8be4c7d81b0e9a532389caf087687",
+                            "postgres.cdx.json":  "ff86efc5bfb0167bb79c11254effab037a9ff336c6feea481759d6a797913e04",
+                            "qualification-inputs.sha256":  "5865e616c177ba482cd8e4f6bb767077112ba5f2ff6bd36aaf2157785e060b0a",
+                            "rabbitmq.cdx.json":  "e3c976770935cdf3ab82d60e058cf2a0f0a5c6ba384245cb9de970f9db01c162",
+                            "regression.json":  "6b47f34655e7d0513cb328866c526e005eaf66db4c360c820cdbb127bd782e4f",
+                            "repeat-build.json":  "0393176bb9897810e25e8b3895fa0f498940a1b756b4725c2470bbf28b08934c",
+                            "runtime-files.sha256":  "af57e2b20de79ab21dd41feabfee600354b23595562f93e399b9348f4f37820c",
+                            "scans.json":  "dc055f1152dfac3b829160c12d6529f7682a165d4a38a069c3282154eb70ad93",
+                            "signed-restore.json":  "14a5014bb8d63f6171c804edaf51bd05103443c33130a4bed34ea0f3b7b32bd6"
+                        }
+}

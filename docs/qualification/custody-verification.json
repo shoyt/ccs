@@ -1,0 +1,102 @@
+{
+  "scope": "Locally executed signing and wrapping-quota increment. Synthetic identities, signers, archives and checkpoints on one Windows Docker Desktop Linux/amd64 host. No production rollout or independent audit.",
+  "testedUtc": "2026-12-07",
+  "evaluationSnapshot": {
+    "source": "59dac5de0a2c2c09e6ecba844c762afd90d89e35",
+    "image": "sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c",
+    "publishedBeforeThisIncrement": true
+  },
+  "localCandidate": {
+    "platform": "linux/amd64",
+    "applicationManifest": "sha256:44867749f44b0a38abca7767dbc73cba4cc745ab19c8805881a565ff1ccb9c15",
+    "applicationConfig": "sha256:936d41fc33c3dd41b655737f473773f874cb1a20dd389c262199dce8e9b08a91",
+    "postgresManifest": "sha256:8331cc60d461af277dc465b8cabe955fc059fed4866bc8d3873102172207dce0",
+    "rabbitmqManifest": "sha256:42e14221ceee0f071e31bb1341e1b0d45259e0707a66475f64b6d12443b15582",
+    "build": "docker build --provenance=false -f docker/Dockerfile -t ccs-custody-review:final ."
+  },
+  "regression": {
+    "runner": "tests/run.php via compose.test.yaml and compose.release-test.yaml",
+    "tests": 70,
+    "assertions": 1899,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 40.844,
+    "fixture": "Fresh, uniquely named Compose project. Reusing a surviving test key volume after replacing its tmpfs database correctly refused encryption because the ledger had disappeared. Remove both parts when disposing of the fixture."
+  },
+  "staticChecks": {
+    "phpstan": "2.1.32",
+    "level5Errors": 0,
+    "maximumDiagnostics": 348,
+    "maximumBeyondRecordedBaseline": 0,
+    "filesLinted": 99,
+    "sourceCheckFindings": 0
+  },
+  "localImageScan": {
+    "scanner": "Trivy 0.77.0, existing local vulnerability database, network disabled",
+    "configDigest": "sha256:936d41fc33c3dd41b655737f473773f874cb1a20dd389c262199dce8e9b08a91",
+    "osVulnerabilities": 0,
+    "secretMatches": 0
+  },
+  "signedArtifacts": {
+    "test": "tests/Security/signed-bundles.sh",
+    "checks": [
+      "separate keys, wrong pin, channel and role rejection",
+      "encrypted offline signing key using mounted passphrase",
+      "missing signature, embedded content, bundled certificate, multi-signer CMS, trailing DER and duplicate manifest member rejected",
+      "extra or altered payload rejected",
+      "missing checkpoint, older signed bundle and backward checkpoint advance rejected",
+      "idempotent same-artifact advance",
+      "offline signer rotation with new pin, older key rejected, checkpoint preserved"
+    ]
+  },
+  "installer": {
+    "test": "tests/System/signed-install.ps1",
+    "mode": "Disposable Windows installation from a synthetic signed source bundle and actual exported images. Inventories, tool archives and qualification attachments were fixture data.",
+    "verified": [
+      "exactly signed Git revision and installer blob",
+      "signed image digests observed in running services",
+      "authenticated configuration read at version 1"
+    ],
+    "additionalGates": [
+      "tests/System/production.ps1 checked role grants, backup schedule and isolated verification",
+      "tests/System/installer.ps1 checked reinstall, secret and version preservation",
+      "tests/System/database-upgrade.ps1 resumed interrupted administrator-password promotion, rejected the retired password and verified authenticated access"
+    ]
+  },
+  "recovery": {
+    "test": "tests/Recovery/verify-backup.ps1 -ExerciseReplay -MinioBinary <pinned local binary>",
+    "restoredVersions": 2,
+    "replayed": 2,
+    "deferred": 1,
+    "sameArchiveAfterUploadInterruption": true,
+    "incompleteDownloadRemoved": true,
+    "authenticatedRead": true,
+    "allOldWrappingBudgetsRetired": true,
+    "strictUnsignedRestoreRejected": true,
+    "fencedThreeFileHistoricalInventoryAccepted": true,
+    "fencedTwoFileHistoricalEscrowAccepted": true,
+    "badHistoricalInventoryRejectedBeforeDatabaseImport": true,
+    "millisecondsToAuthorizedReadInVerifier": 802.664,
+    "millisecondsToProvisionAndVerify": 5029
+  },
+  "wrapBudget": {
+    "tests": "tests/Recovery/WrapBudgetTest.php",
+    "ceiling": 1048576,
+    "checks": [
+      "committed charge survives business rollback and process kill",
+      "one winner among eight competitors for last charge",
+      "stale writer fails, historic ciphertext decrypts",
+      "root rollover and interrupted pair publication recover"
+    ],
+    "timing": {
+      "test": "tests/load/wrap-budget.php",
+      "scope": "Single process on ccs_test, tmpfs PostgreSQL on a shared Docker host. Each sample opens a connection and commits one charge. HTTP, cryptography and cluster replication are excluded.",
+      "samples": 250,
+      "p50Milliseconds": 16.31312,
+      "p95Milliseconds": 27.351968,
+      "p99Milliseconds": 44.330297
+    }
+  },
+  "releaseDecision": "Hold v1. Real off-host trust, key custody and freshness, compromised key replacement, protected build provenance, independent cryptographic review, operator recovery objectives and the 24-hour strict TLS deployment workload remain open. Re-run qualification on the final signed release."
+}

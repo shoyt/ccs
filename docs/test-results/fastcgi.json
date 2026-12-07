@@ -1,0 +1,10 @@
+{
+    "ready":  true,
+    "unauthenticatedRead":  401,
+    "noStore":  true,
+    "registration":  202,
+    "readVersion":  1,
+    "tracedRequestToAudit":  true,
+    "mountedDatabaseSecret":  true,
+    "verifiedProtectedMetrics":  true
+}

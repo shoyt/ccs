@@ -1,0 +1,145 @@
+{
+  "scope": "One-hour evaluation of the published application digest on an isolated Compose project. Loopback-hosted Docker, internal HTTP, synthetic configurations. Several local qualification exercises shared the engine during this run. The three short read repeats ran after its teardown.",
+  "publishedSource": "1531076e30821c5db68ce501665ce2e9e5911dfe",
+  "host": {
+    "platform": "linux/amd64",
+    "docker": "29.10.1",
+    "cpus": 6,
+    "memoryBytes": 4018249728
+  },
+  "workload": {
+    "vus": 2,
+    "configurationBytes": 10240,
+    "targetWritePercent": 5
+  },
+  "verified": {
+    "releaseImage": "stevenhoyt/ccs@sha256:d6ce53766b13ea1f4d5e529a63370a64b9c76ea30eb7217bac3064d8fa536afe",
+    "imageDigest": "sha256:d6ce53766b13ea1f4d5e529a63370a64b9c76ea30eb7217bac3064d8fa536afe",
+    "servicesChecked": [
+      "api",
+      "worker",
+      "dispatcher",
+      "notifier",
+      "maintenance"
+    ],
+    "startedAtUtc": "2026-12-06T22:19:40.9484770Z",
+    "requiredHours": 1,
+    "durationMs": 3601008.421057,
+    "iterations": 23237,
+    "checksPassed": 50743,
+    "checksFailed": 0,
+    "httpFailureRate": 0,
+    "acceptedWrites": 1130,
+    "committedWrites": 1107,
+    "versionConflicts": 23,
+    "httpP95Ms": 88.73909404999999,
+    "commitP95Ms": 347.8000000000002,
+    "finalDatabase": {
+      "operations": 1131,
+      "committed": 1107,
+      "conflicts": 23,
+      "outstanding": 0,
+      "missing_trace": 0
+    },
+    "soakReportSha256": "92a5fbf711b178551d78f6c2966e5187a19c0681ce7c33a3605dd28f0ed47b06"
+  },
+  "http": {
+    "requests": 26400,
+    "medianMs": 41.1283995,
+    "p99Ms": 232.11021269999983
+  },
+  "databaseSampling": {
+    "samples": 62,
+    "firstUtc": "2026-12-06T22:19:44.954775+00:00",
+    "lastUtc": "2026-12-06T23:18:53.852336+00:00",
+    "maxConnections": 6,
+    "maxPendingOutbox": 1
+  },
+  "resources": [
+    {
+      "service": "api",
+      "samples": 62,
+      "maxCpuPercent": 57.7,
+      "maxMemoryMiB": 13.36
+    },
+    {
+      "service": "dispatcher",
+      "samples": 62,
+      "maxCpuPercent": 1.87,
+      "maxMemoryMiB": 9.016
+    },
+    {
+      "service": "notifier",
+      "samples": 62,
+      "maxCpuPercent": 3.35,
+      "maxMemoryMiB": 8.883
+    },
+    {
+      "service": "postgres",
+      "samples": 62,
+      "maxCpuPercent": 54.32,
+      "maxMemoryMiB": 103.3
+    },
+    {
+      "service": "rabbitmq",
+      "samples": 62,
+      "maxCpuPercent": 128.05,
+      "maxMemoryMiB": 212.5
+    },
+    {
+      "service": "worker",
+      "samples": 62,
+      "maxCpuPercent": 1.56,
+      "maxMemoryMiB": 9.141
+    }
+  ],
+  "readRepeats": {
+    "vus": 10,
+    "configurationBytes": 1024,
+    "targetSeconds": 10,
+    "previousSharedHostP95Ms": 1930,
+    "measurements": [
+      {
+        "repetition": 1,
+        "durationMs": 11080.418678,
+        "requests": 310,
+        "requestsPerSecond": 27.977282177567915,
+        "httpFailureRate": 0,
+        "checksFailed": 0,
+        "medianMs": 315.683215,
+        "p95Ms": 384.32459854999996,
+        "p99Ms": 620.14000791
+      },
+      {
+        "repetition": 2,
+        "durationMs": 11023.100211,
+        "requests": 328,
+        "requestsPerSecond": 29.75569428940575,
+        "httpFailureRate": 0,
+        "checksFailed": 0,
+        "medianMs": 312.167349,
+        "p95Ms": 334.20106925,
+        "p99Ms": 345.04490946
+      },
+      {
+        "repetition": 3,
+        "durationMs": 11049.265928,
+        "requests": 325,
+        "requestsPerSecond": 29.413718713784945,
+        "httpFailureRate": 0,
+        "checksFailed": 0,
+        "medianMs": 312.970631,
+        "p95Ms": 360.5758516,
+        "p99Ms": 375.93843688
+      }
+    ]
+  },
+  "limitations": "Same-host sampling excludes transient peaks between observations. These results do not qualify strict-TLS capacity, the rebuilt backup fix or the final signed image and 24-hour deployment workload.",
+  "rawK6Report": "evaluation-soak-k6.json",
+  "workloadFilesSha256": {
+    "tests/load/soak.ps1": "acf99d3d63cf204912b9ae480c9a6a584966e23e3df83e84b45264792c4bdaeb",
+    "tests/load/workload.js": "f33a90456739fb1d7ae7d243550abf124883ecc14e0c75c6910d0dfa23556b7c",
+    "tests/load/report.js": "b9e336e612fa6507ad5288aea535b6f7054174502f410c899359961ac2ccd64b",
+    "scripts/verify-release-soak.ps1": "17caf1cee0471afabfc94e6fc96102563f8b57de11e591c53379cfcab6fa55e6"
+  }
+}

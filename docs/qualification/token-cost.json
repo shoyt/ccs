@@ -1,0 +1,47 @@
+{
+    "environment":  "Shared Linux/amd64 6-CPU Docker engine, one PHP process per image, ten warmups and 1000 sequential owner tokens; excludes HTTP and database",
+    "runs":  [
+                 {
+                     "image":  "ccs-rebuild-2ae550f8b3c944079697528aefc8ea71@sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                     "result":  {
+                                    "algorithm":  "EdDSA",
+                                    "samples":  1000,
+                                    "bearerValueBytes":  573,
+                                    "unit":  "microseconds",
+                                    "sign":  {
+                                                 "p50":  35.201,
+                                                 "p95":  47.201,
+                                                 "p99":  89.502,
+                                                 "p99.9":  184.003
+                                             },
+                                    "verify":  {
+                                                   "p50":  81.701,
+                                                   "p95":  115.502,
+                                                   "p99":  198.604,
+                                                   "p99.9":  404.806
+                                               }
+                                }
+                 },
+                 {
+                     "image":  "ccs-auth-review-706e12c6@sha256:d6ce53766b13ea1f4d5e529a63370a64b9c76ea30eb7217bac3064d8fa536afe",
+                     "result":  {
+                                    "algorithm":  "ML-DSA-65",
+                                    "samples":  1000,
+                                    "bearerValueBytes":  4905,
+                                    "unit":  "microseconds",
+                                    "sign":  {
+                                                 "p50":  1116.218,
+                                                 "p95":  3096.45,
+                                                 "p99":  4102.366,
+                                                 "p99.9":  5774.493
+                                             },
+                                    "verify":  {
+                                                   "p50":  500.208,
+                                                   "p95":  604.71,
+                                                   "p99":  771.113,
+                                                   "p99.9":  1291.221
+                                               }
+                                }
+                 }
+             ]
+}

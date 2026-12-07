@@ -1,0 +1,10 @@
+{
+    "php": "8.6.0",
+    "phpunit": "12.5.1",
+    "exitCode": 0,
+    "tests": 46,
+    "assertions": 1550,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+}

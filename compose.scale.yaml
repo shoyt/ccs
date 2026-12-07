@@ -1,0 +1,4 @@
+# Internal load runs can scale api without competing for a published host port.
+services:
+  api:
+    ports: !override []

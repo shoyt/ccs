@@ -1,0 +1,22 @@
+{
+  "finding": "CCS-015",
+  "date": "2026-12-06",
+  "scope": "Local qualification candidate with one changed application file layered on the published evaluation image. No registry publication.",
+  "publishedBase": "stevenhoyt/ccs@sha256:d6ce53766b13ea1f4d5e529a63370a64b9c76ea30eb7217bac3064d8fa536afe",
+  "localCandidatePlatformManifest": "sha256:1e6cf21904b92f1742c7098932e324b14491a630e656b491210143cc85d8db0e",
+  "changedRuntimeFile": "src/Recovery/ObjectStore.php",
+  "runtimeFileSha256": "40131fd31277c0677b4a238f0575af42da704ad65323f77dbf317d05ac7b170d",
+  "regression": "tests/Recovery/ObjectStoreTest.php::testIncompleteLocalBackupFailsBeforeAnUploadRequest",
+  "regressionSha256": "e5d86d0d8e304b15abecf5b2227d6b72eb38e6ee6aec2030800bf722253d30fb",
+  "before": "The missing last component test reached request credential lookup before detecting the missing file.",
+  "publishedImageWithCurrentSuite": {"tests":65,"assertions":1828,"errors":0,"failures":1,"skipped":0},
+  "subsequentCleanBuildLineCoverage": "candidate-line-coverage.json",
+  "after": "Missing and empty last components are rejected before a request. Completed transfers write their completion marker last.",
+  "phpunit": {"tests":65,"assertions":1829,"errors":0,"failures":0,"skipped":0},
+  "phpstanLevel5": {"diagnostics":0},
+  "sameHostMinioRestore": {
+    "versionsDecrypted":6,"operationsReplayed":2,"deferredOperationsVerified":1,"restoredAccessVerified":true,
+    "resumedSameBackupAfterStorageOutage":true,"incompleteDownloadCleaned":true,"verificationMilliseconds":5337
+  },
+  "remaining": "Independent off-host custody, cryptographic archive producer authentication and final-image qualification."
+}

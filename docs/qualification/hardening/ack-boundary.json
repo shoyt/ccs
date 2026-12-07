@@ -1,0 +1,7 @@
+{
+    "beforeCommitKilled":  true,
+    "afterCommitBeforeAckKilled":  true,
+    "redeliveryAcked":  true,
+    "version":  1,
+    "auditEvents":  1
+}

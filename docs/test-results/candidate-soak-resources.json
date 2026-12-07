@@ -1,0 +1,2648 @@
+[
+    {
+        "utc":  "2026-12-06T16:42:58.1469077Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "11.30%",
+        "memory":  "11.46MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:42:58.1658829Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.47%",
+        "memory":  "8.191MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:42:58.1658829Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.59%",
+        "memory":  "8.438MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:42:58.1658829Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "30.66%",
+        "memory":  "69.87MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T16:42:58.1658829Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.29%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:42:58.1668825Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.41%",
+        "memory":  "8.207MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:43:56.1116712Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.47%",
+        "memory":  "11.55MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:43:56.1116712Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.36%",
+        "memory":  "7.766MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:43:56.1126766Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.48%",
+        "memory":  "8.242MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:43:56.1126766Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "23.84%",
+        "memory":  "74.86MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T16:43:56.1126766Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.41%",
+        "memory":  "120.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:43:56.1126766Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.30%",
+        "memory":  "8.383MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:44:54.0615744Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "9.83%",
+        "memory":  "11.36MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:44:54.0645775Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.17%",
+        "memory":  "8.258MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:44:54.0675869Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.47%",
+        "memory":  "8MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:44:54.0705875Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "21.33%",
+        "memory":  "81.48MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:44:54.0705875Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.42%",
+        "memory":  "121.1MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:44:54.0715849Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.37%",
+        "memory":  "7.695MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:45:51.9241353Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.49%",
+        "memory":  "11.48MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:45:51.9241353Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.32%",
+        "memory":  "7.762MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:45:51.9241353Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "1.29%",
+        "memory":  "8.012MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:45:51.9241353Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "33.81%",
+        "memory":  "81.52MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:45:51.9251418Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.34%",
+        "memory":  "121.5MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:45:51.9251418Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.695MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:46:49.6941027Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "9.88%",
+        "memory":  "11.64MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:46:49.6941027Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.36%",
+        "memory":  "7.762MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:46:49.6951011Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.46%",
+        "memory":  "8MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:46:49.6951011Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "28.07%",
+        "memory":  "84.61MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T16:46:49.6951011Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.38%",
+        "memory":  "121MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:46:49.6961005Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.50%",
+        "memory":  "8.18MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:47:48.4853300Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "0.00%",
+        "memory":  "10.75MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:47:48.4858775Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.41%",
+        "memory":  "7.777MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:47:48.4858775Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "7.75MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:47:48.4864218Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "21.51%",
+        "memory":  "85.23MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T16:47:48.4864218Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.33%",
+        "memory":  "131.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:47:48.4869615Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.695MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:48:46.5109293Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.10%",
+        "memory":  "11.77MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:48:46.5109293Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.31%",
+        "memory":  "8.008MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:48:46.5109293Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.44%",
+        "memory":  "8.254MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:48:46.5119348Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "24.43%",
+        "memory":  "84.85MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:48:46.5119348Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.37%",
+        "memory":  "133.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:48:46.5119348Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.32%",
+        "memory":  "8.41MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:49:44.3004539Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.08%",
+        "memory":  "11.28MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:49:44.3295226Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.19%",
+        "memory":  "7.781MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:49:44.3295226Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.52%",
+        "memory":  "7.754MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:49:44.3305268Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "20.07%",
+        "memory":  "85.15MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:49:44.3305268Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.20%",
+        "memory":  "133.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:49:44.3305268Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.711MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:50:42.1105573Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "4.39%",
+        "memory":  "11.55MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:50:42.1105573Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.40%",
+        "memory":  "7.766MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:50:42.1110765Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.53%",
+        "memory":  "8.25MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:50:42.1110765Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "34.95%",
+        "memory":  "86.96MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T16:50:42.1116364Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.44%",
+        "memory":  "134MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:50:42.1116364Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.711MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:51:39.8972553Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.50%",
+        "memory":  "11.56MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:51:39.8978593Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.24%",
+        "memory":  "7.766MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:51:39.8978593Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.47%",
+        "memory":  "7.516MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:51:39.8978593Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "24.73%",
+        "memory":  "85.57MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:51:39.8984178Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.11%",
+        "memory":  "138.1MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:51:39.8984178Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.711MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:52:37.7916407Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "11.31%",
+        "memory":  "11.57MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:52:37.7916407Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.30%",
+        "memory":  "7.77MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:52:37.7921724Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.46%",
+        "memory":  "7.77MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:52:37.7921724Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "32.41%",
+        "memory":  "86.3MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:52:37.7921724Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "13.44%",
+        "memory":  "171.2MiB / 768MiB",
+        "pids":  "63"
+    },
+    {
+        "utc":  "2026-12-06T16:52:37.7931787Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.746MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:53:35.5839169Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.21%",
+        "memory":  "12.07MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:53:35.5839169Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.31%",
+        "memory":  "7.785MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:53:35.5839169Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "8.02MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:53:35.5839169Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "31.37%",
+        "memory":  "87.07MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:53:35.5849307Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.37%",
+        "memory":  "138.5MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:53:35.5849307Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:54:33.8992567Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.64%",
+        "memory":  "12.1MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:54:33.8999222Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.35%",
+        "memory":  "7.785MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:54:33.9004518Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "1.29%",
+        "memory":  "7.77MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:54:33.9004518Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "44.26%",
+        "memory":  "89.6MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T16:54:33.9010073Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.95%",
+        "memory":  "138.3MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:54:33.9015383Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.746MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:55:31.8676447Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.03%",
+        "memory":  "12.2MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:55:31.8676447Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.35%",
+        "memory":  "8.027MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:55:31.8681694Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.48%",
+        "memory":  "7.77MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:55:31.8681694Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "39.48%",
+        "memory":  "87.87MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:55:31.8687334Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.18%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:55:31.8687334Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.61%",
+        "memory":  "8.242MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:56:29.6600552Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.83%",
+        "memory":  "11.98MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:56:29.6600552Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.26%",
+        "memory":  "7.785MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:56:29.6610611Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.44%",
+        "memory":  "7.77MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:56:29.6610611Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "24.37%",
+        "memory":  "87.93MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:56:29.6610611Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.16%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:56:29.6620637Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.484MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:57:27.4564820Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.58%",
+        "memory":  "11.72MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:57:27.4571579Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.42%",
+        "memory":  "7.785MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:57:27.4571579Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.77%",
+        "memory":  "8.27MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:57:27.4576921Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "19.56%",
+        "memory":  "88.73MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:57:27.4576921Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.16%",
+        "memory":  "138.3MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:57:27.4582208Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.746MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:58:25.2376635Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.23%",
+        "memory":  "12.24MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:58:25.2382120Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.32%",
+        "memory":  "7.547MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:58:25.2382120Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "8.027MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:58:25.2382120Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "30.95%",
+        "memory":  "90.74MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T16:58:25.2387375Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.65%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:58:25.2387375Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "1.34%",
+        "memory":  "8.746MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:59:23.0147768Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.18%",
+        "memory":  "12.48MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:59:23.0147768Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.30%",
+        "memory":  "7.793MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:59:23.0153260Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.46%",
+        "memory":  "8.023MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T16:59:23.0153260Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "18.73%",
+        "memory":  "89.75MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T16:59:23.0153260Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.18%",
+        "memory":  "138.6MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T16:59:23.0153260Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.758MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:00:20.7505929Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.27%",
+        "memory":  "11.66MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:00:20.7505929Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.29%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:00:20.7505929Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.45%",
+        "memory":  "7.766MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:00:20.7515985Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "17.25%",
+        "memory":  "89.68MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:00:20.7515985Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.16%",
+        "memory":  "138.6MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:00:20.7515985Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.004MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:01:18.5563495Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.33%",
+        "memory":  "12.37MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:01:18.5563495Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.32%",
+        "memory":  "8.293MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:01:18.5563495Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "7.523MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:01:18.5573555Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "38.96%",
+        "memory":  "91.66MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:01:18.5573555Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.65%",
+        "memory":  "139.1MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:01:18.5573555Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "1.31%",
+        "memory":  "8.73MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:02:16.3499148Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.81%",
+        "memory":  "11.91MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:02:16.3504587Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.34%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:02:16.3504587Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.47%",
+        "memory":  "8.023MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:02:16.3504587Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "18.78%",
+        "memory":  "87.56MiB / 768MiB",
+        "pids":  "9"
+    },
+    {
+        "utc":  "2026-12-06T17:02:16.3509999Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.22%",
+        "memory":  "139.3MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:02:16.3509999Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.754MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:03:14.1660977Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.60%",
+        "memory":  "12.2MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:03:14.1666620Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.19%",
+        "memory":  "8.527MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:03:14.1666620Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.40%",
+        "memory":  "7.777MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:03:14.1672161Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "32.87%",
+        "memory":  "90.93MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:03:14.1672161Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.67%",
+        "memory":  "138.7MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:03:14.1672161Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.33%",
+        "memory":  "8.008MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:04:11.9301780Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.06%",
+        "memory":  "12.22MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:04:11.9301780Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.29%",
+        "memory":  "8.035MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:04:11.9301780Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.46%",
+        "memory":  "8.016MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:04:11.9312061Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "21.75%",
+        "memory":  "90.21MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:04:11.9312061Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.13%",
+        "memory":  "138.7MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:04:11.9312061Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.996MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:05:09.6941237Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.84%",
+        "memory":  "12.24MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:05:09.6941237Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.31%",
+        "memory":  "7.801MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:05:09.6946343Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.48%",
+        "memory":  "8.266MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:05:09.6946343Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "32.48%",
+        "memory":  "88.68MiB / 768MiB",
+        "pids":  "9"
+    },
+    {
+        "utc":  "2026-12-06T17:05:09.6946343Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.39%",
+        "memory":  "139.2MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:05:09.6952171Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.14%",
+        "memory":  "8.512MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:06:07.4667740Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "14.12%",
+        "memory":  "12.43MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:06:07.4667740Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.33%",
+        "memory":  "7.797MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:06:07.4673364Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.41%",
+        "memory":  "8.023MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:06:07.4673364Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "41.72%",
+        "memory":  "91.39MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:06:07.4673364Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.73%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:06:07.4678934Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.02%",
+        "memory":  "8.004MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:07:05.2076896Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.39%",
+        "memory":  "12.39MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:07:05.2076896Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.30%",
+        "memory":  "8.555MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:07:05.2076896Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.40%",
+        "memory":  "8.266MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:07:05.2086951Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "22.08%",
+        "memory":  "91.93MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:07:05.2086951Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.15%",
+        "memory":  "138.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:07:05.2086951Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.758MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:08:02.9479474Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.56%",
+        "memory":  "12.15MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:08:02.9484952Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.32%",
+        "memory":  "7.555MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:08:02.9484952Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "8.023MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:08:02.9484952Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "29.01%",
+        "memory":  "91.98MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:08:02.9490391Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.14%",
+        "memory":  "138.7MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:08:02.9490391Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:09:03.7927791Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "1.00%",
+        "memory":  "11.51MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:09:03.7927791Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.26%",
+        "memory":  "8.301MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:09:03.7927791Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "8.035MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:09:03.7937887Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "9.11%",
+        "memory":  "94.63MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:09:03.7937887Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.12%",
+        "memory":  "138.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:09:03.7937887Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.31%",
+        "memory":  "8.008MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:01.5656484Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.19%",
+        "memory":  "12.57MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:01.5662046Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.31%",
+        "memory":  "8.301MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:01.5662046Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.44%",
+        "memory":  "8.039MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:01.5667740Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "20.44%",
+        "memory":  "93.95MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:10:01.5667740Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.12%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:10:01.5667740Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.027MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:59.3510497Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.31%",
+        "memory":  "11.79MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:59.3516188Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.30%",
+        "memory":  "8.055MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:59.3516188Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.47%",
+        "memory":  "8.035MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:10:59.3516188Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "23.63%",
+        "memory":  "92.79MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:10:59.3516188Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.16%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:10:59.3521655Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:11:57.2651860Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.10%",
+        "memory":  "12.64MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:11:57.2651860Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.27%",
+        "memory":  "8.051MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:11:57.2651860Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.36%",
+        "memory":  "7.547MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:11:57.2651860Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "27.56%",
+        "memory":  "95.96MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:11:57.2661930Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.14%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:11:57.2661930Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:12:55.0333975Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.29%",
+        "memory":  "12.52MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:12:55.0333975Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.29%",
+        "memory":  "7.805MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:12:55.0333975Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:12:55.0333975Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "28.55%",
+        "memory":  "93.65MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:12:55.0333975Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.13%",
+        "memory":  "138.5MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:12:55.0333975Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.012MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:13:52.7683510Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.48%",
+        "memory":  "12.6MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:13:52.7683510Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.55%",
+        "memory":  "8.055MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:13:52.7693515Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.81%",
+        "memory":  "8.027MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:13:52.7693515Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "22.03%",
+        "memory":  "93.87MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:13:52.7693515Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.22%",
+        "memory":  "139MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:13:52.7693515Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.246MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:14:50.4983441Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.20%",
+        "memory":  "12.39MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:14:50.4983441Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.31%",
+        "memory":  "7.555MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:14:50.4988782Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.40%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:14:50.4988782Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "24.87%",
+        "memory":  "93.74MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:14:50.4988782Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.28%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:14:50.4988782Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.85%",
+        "memory":  "7.766MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:15:48.2199393Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.25%",
+        "memory":  "13.06MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:15:48.2199393Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.26%",
+        "memory":  "7.805MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:15:48.2204928Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.47%",
+        "memory":  "7.543MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:15:48.2204928Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "24.17%",
+        "memory":  "96.3MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:15:48.2204928Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.19%",
+        "memory":  "138.5MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:15:48.2204928Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.26%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:16:46.0404731Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "9.20%",
+        "memory":  "12.65MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:16:46.0410314Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.52%",
+        "memory":  "7.805MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:16:46.0415539Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.88%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:16:46.0420827Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "39.44%",
+        "memory":  "94.5MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:16:46.0420827Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.27%",
+        "memory":  "138.5MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:16:46.0426885Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.785MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:17:44.0188193Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.16%",
+        "memory":  "12.18MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:17:44.0188193Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.15%",
+        "memory":  "8.555MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:17:44.0194260Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.45%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:17:44.0194260Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "27.93%",
+        "memory":  "95.25MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:17:44.0194260Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.55%",
+        "memory":  "138.6MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:17:44.0204323Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.789MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:18:41.7527435Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.22%",
+        "memory":  "12.75MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:18:41.7527435Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.29%",
+        "memory":  "8.055MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:18:41.7533035Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.44%",
+        "memory":  "7.797MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:18:41.7533035Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "20.51%",
+        "memory":  "95.41MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:18:41.7533035Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.12%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:18:41.7533035Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.781MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:19:39.5131226Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.28%",
+        "memory":  "12.84MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:19:39.5141238Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.30%",
+        "memory":  "8.055MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:19:39.5141238Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.44%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:19:39.5141238Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "28.69%",
+        "memory":  "95.61MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:19:39.5141238Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.33%",
+        "memory":  "139MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:19:39.5151246Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.504MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:20:37.2656815Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.29%",
+        "memory":  "12.29MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:20:37.2656815Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.26%",
+        "memory":  "7.805MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:20:37.2666889Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "7.543MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:20:37.2666889Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "18.28%",
+        "memory":  "93.11MiB / 768MiB",
+        "pids":  "9"
+    },
+    {
+        "utc":  "2026-12-06T17:20:37.2666889Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.24%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:20:37.2676888Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:21:35.0307524Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.09%",
+        "memory":  "12.98MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:21:35.0307524Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.19%",
+        "memory":  "8.551MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:21:35.0307524Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "1.29%",
+        "memory":  "8.281MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:21:35.0307524Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "19.32%",
+        "memory":  "98.32MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:21:35.0307524Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.29%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:21:35.0317513Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:22:33.1428975Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "13.87%",
+        "memory":  "13MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:22:33.1428975Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.42%",
+        "memory":  "7.559MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:22:33.1428975Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.68%",
+        "memory":  "8.035MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:22:33.1428975Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "28.86%",
+        "memory":  "95.62MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:22:33.1428975Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.62%",
+        "memory":  "139.3MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:22:33.1439298Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:23:31.1307145Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "12.07%",
+        "memory":  "13.09MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:23:31.1307145Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.35%",
+        "memory":  "8.055MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:23:31.1307145Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:23:31.1307145Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "31.09%",
+        "memory":  "98.09MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:23:31.1307145Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.65%",
+        "memory":  "139.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:23:31.1307145Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.62%",
+        "memory":  "8.25MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:24:28.9063633Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "11.08%",
+        "memory":  "12.59MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:24:28.9069344Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.32%",
+        "memory":  "7.809MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:24:28.9069344Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "7.781MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:24:28.9074820Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "30.71%",
+        "memory":  "99.66MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:24:28.9074820Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.35%",
+        "memory":  "138.8MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:24:28.9074820Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.27%",
+        "memory":  "8.008MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:25:26.6713158Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.24%",
+        "memory":  "13.12MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:25:26.6713158Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.26%",
+        "memory":  "8.301MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:25:26.6713158Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "7.797MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:25:26.6713158Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "16.71%",
+        "memory":  "98.04MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:25:26.6713158Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.14%",
+        "memory":  "139.1MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:25:26.6713158Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.023MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:26:24.4408146Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.25%",
+        "memory":  "12.71MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:26:24.4413730Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.15%",
+        "memory":  "7.809MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:26:24.4413730Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "7.785MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:26:24.4419411Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "21.08%",
+        "memory":  "97.92MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:26:24.4419411Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.64%",
+        "memory":  "139.1MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:26:24.4419411Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:27:22.1674558Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.12%",
+        "memory":  "12.69MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:27:22.1680109Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.26%",
+        "memory":  "7.805MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:27:22.1680109Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "8.281MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:27:22.1680109Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "18.83%",
+        "memory":  "98.36MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:27:22.1690162Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.13%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:27:22.1690162Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.012MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:28:19.9719898Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.18%",
+        "memory":  "12.96MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:28:19.9719898Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.30%",
+        "memory":  "8.055MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:28:19.9725529Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.41%",
+        "memory":  "8.039MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:28:19.9725529Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "24.20%",
+        "memory":  "98.01MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:28:19.9725529Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.14%",
+        "memory":  "138.6MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:28:19.9735594Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:29:17.7336674Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "12.43%",
+        "memory":  "12.8MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:29:17.7346725Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.34%",
+        "memory":  "8.309MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:29:17.7346725Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "1.29%",
+        "memory":  "8.531MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:29:17.7346725Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "38.19%",
+        "memory":  "98.72MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:29:17.7346725Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.59%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:29:17.7346725Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.746MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:30:15.5126782Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.41%",
+        "memory":  "12.64MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:30:15.5126782Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.29%",
+        "memory":  "7.805MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:30:15.5132891Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.48%",
+        "memory":  "8.039MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:30:15.5132891Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "22.37%",
+        "memory":  "98.12MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:30:15.5132891Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.39%",
+        "memory":  "139MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:30:15.5139040Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:31:13.3910637Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "13.27%",
+        "memory":  "12.35MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:31:13.3915763Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.39%",
+        "memory":  "8.051MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:31:13.3915763Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.63%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:31:13.3920990Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "35.03%",
+        "memory":  "101.8MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:31:13.3920990Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.48%",
+        "memory":  "138.6MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:31:13.3920990Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:32:11.2449727Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.04%",
+        "memory":  "12.98MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:32:11.2449727Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.28%",
+        "memory":  "8.301MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:32:11.2455268Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.41%",
+        "memory":  "8.027MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:32:11.2455268Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "18.31%",
+        "memory":  "98.66MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:32:11.2455268Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.35%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:32:11.2455268Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.785MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:33:09.0214199Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.57%",
+        "memory":  "12.84MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:33:09.0224195Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.25%",
+        "memory":  "8.305MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:33:09.0224195Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.45%",
+        "memory":  "7.789MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:33:09.0224195Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "26.63%",
+        "memory":  "100.2MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:33:09.0224195Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.37%",
+        "memory":  "139.6MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:33:09.0224195Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.004MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:34:06.8200070Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "13.07%",
+        "memory":  "13.11MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:34:06.8200070Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.21%",
+        "memory":  "8.293MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:34:06.8206073Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "1.25%",
+        "memory":  "8.039MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:34:06.8206073Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "20.66%",
+        "memory":  "100.9MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:34:06.8206073Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.31%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:34:06.8211336Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.23MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:35:04.5899449Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.36%",
+        "memory":  "13.09MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:35:04.5899449Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.32%",
+        "memory":  "7.805MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:35:04.5909510Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "7.793MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:35:04.5909510Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "24.86%",
+        "memory":  "101.3MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:35:04.5909510Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.61%",
+        "memory":  "139.3MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:35:04.5909510Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.29%",
+        "memory":  "8.25MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:36:02.3506067Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.22%",
+        "memory":  "13.08MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:36:02.3506067Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.30%",
+        "memory":  "7.812MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:36:02.3516157Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "8.031MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:36:02.3516157Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "14.54%",
+        "memory":  "102.2MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:36:02.3516157Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.12%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:36:02.3516157Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "7.762MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:00.1327682Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "10.66%",
+        "memory":  "12.84MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:00.1327682Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.31%",
+        "memory":  "8.047MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:00.1327682Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.45%",
+        "memory":  "8.027MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:00.1337719Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "18.25%",
+        "memory":  "101.6MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:37:00.1337719Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.13%",
+        "memory":  "139.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:37:00.1337719Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.254MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:57.8901781Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.40%",
+        "memory":  "13.35MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:57.8901781Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.17%",
+        "memory":  "7.809MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:57.8901781Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.43%",
+        "memory":  "8.527MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:37:57.8901781Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "15.25%",
+        "memory":  "100.8MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:37:57.8901781Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.22%",
+        "memory":  "139.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:37:57.8911817Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.012MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:38:55.6554813Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "6.37%",
+        "memory":  "13.02MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:38:55.6554813Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.27%",
+        "memory":  "8.055MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:38:55.6554813Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.46%",
+        "memory":  "7.543MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:38:55.6554813Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "20.50%",
+        "memory":  "99.44MiB / 768MiB",
+        "pids":  "9"
+    },
+    {
+        "utc":  "2026-12-06T17:38:55.6560303Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "73.17%",
+        "memory":  "202.4MiB / 768MiB",
+        "pids":  "63"
+    },
+    {
+        "utc":  "2026-12-06T17:38:55.6570679Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.02%",
+        "memory":  "8.012MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:39:53.5816023Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "8.22%",
+        "memory":  "13.03MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:39:53.5816023Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.53%",
+        "memory":  "8.547MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:39:53.5816023Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.63%",
+        "memory":  "7.543MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:39:53.5822090Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "18.37%",
+        "memory":  "102MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:39:53.5822090Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.38%",
+        "memory":  "138.9MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:39:53.5822090Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:40:51.3353940Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.30%",
+        "memory":  "13.27MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:40:51.3359301Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.27%",
+        "memory":  "7.809MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:40:51.3359301Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.42%",
+        "memory":  "8.031MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:40:51.3359301Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "30.53%",
+        "memory":  "105MiB / 768MiB",
+        "pids":  "11"
+    },
+    {
+        "utc":  "2026-12-06T17:40:51.3364875Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.13%",
+        "memory":  "139.4MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:40:51.3364875Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.00%",
+        "memory":  "8.254MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:41:49.1113902Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.34%",
+        "memory":  "13.3MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:41:49.1119696Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "0.27%",
+        "memory":  "8.551MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:41:49.1119696Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "0.44%",
+        "memory":  "7.781MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:41:49.1119696Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "16.92%",
+        "memory":  "100.8MiB / 768MiB",
+        "pids":  "10"
+    },
+    {
+        "utc":  "2026-12-06T17:41:49.1119696Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.22%",
+        "memory":  "139.2MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:41:49.1125115Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.03%",
+        "memory":  "7.938MiB / 256MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:42:46.8675947Z",
+        "service":  "ccs-system-qual-160a338465f8-api-1",
+        "cpu":  "7.16%",
+        "memory":  "12.96MiB / 384MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:42:46.8675947Z",
+        "service":  "ccs-system-qual-160a338465f8-dispatcher-1",
+        "cpu":  "1.19%",
+        "memory":  "8.535MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:42:46.8675947Z",
+        "service":  "ccs-system-qual-160a338465f8-notifier-1",
+        "cpu":  "1.34%",
+        "memory":  "8.043MiB / 128MiB",
+        "pids":  "1"
+    },
+    {
+        "utc":  "2026-12-06T17:42:46.8685946Z",
+        "service":  "ccs-system-qual-160a338465f8-postgres-1",
+        "cpu":  "21.92%",
+        "memory":  "99.79MiB / 768MiB",
+        "pids":  "9"
+    },
+    {
+        "utc":  "2026-12-06T17:42:46.8685946Z",
+        "service":  "ccs-system-qual-160a338465f8-rabbitmq-1",
+        "cpu":  "0.53%",
+        "memory":  "139.6MiB / 768MiB",
+        "pids":  "33"
+    },
+    {
+        "utc":  "2026-12-06T17:42:46.8685946Z",
+        "service":  "ccs-system-qual-160a338465f8-worker-1",
+        "cpu":  "0.02%",
+        "memory":  "7.992MiB / 256MiB",
+        "pids":  "1"
+    }
+]

@@ -1,0 +1,19 @@
+# CCS project instructions
+
+Read PROJECT_CCS_AGENT_SPEC.md in full. It is the original v2 contract. Apply the following owner amendments wherever the original differs.
+
+- Name the service CCS. Use the PHP namespace CCS.
+- The owner approved RFC 9964 ML-DSA-65 for application JWTs and a fenced, explicit key-ring cutover. Existing long-lived credentials exchange for new tokens. The strict verifier rejects EdDSA. The enterprise v1 release criteria and their status are tracked in docs/qualification/v1.md.
+- Use lower camelCase for project-defined PowerShell functions, including guide examples. Invoke PowerShell cmdlets by their standard names.
+- Operation callbackUri is optional on every put. An absent URI creates no operation callback delivery. Always persist the outcome for authenticated status retrieval. Per-client change subscriptions are independently optional.
+- Support full replacement and partial configuration writes. Merge partial writes recursively into the current stored template before normalizing it and reconciling clients. Preserve omitted keys. Store explicit nulls, including at newly introduced paths. Replace arrays as whole values. Verify expectedVersion and commit the resulting snapshot atomically.
+- Follow NIST post-quantum guidance for encryption. Use FIPS 203 and SP 800-227 for public-key establishment where applicable. Document the cryptographic design and review its implementation before use.
+- Use only third-party tools named in the specification. Before using any additional tool or dependency, explain the need and obtain the owner's permission.
+- Use the owner's existing TLS proxy with its FastCGI / PHP-FPM upstream. The owner approved PHPStan and Composer checks, a local isolated MinIO test with synthetic backups, and local Trivy scans of the project and exported images. Keep scan inputs local.
+
+Implement in reviewed increments. Track requirement coverage, run the specified tests, retain reproducible results, and keep human review checkpoints for security-sensitive code.
+
+At each completed design or feature change, update affected Markdown, OpenAPI and the HTML user guide and specification. Regenerate the PDF with `php scripts/build-guide.php` and verify it with `--check`. Keep installation, caller examples, administration and the asset inventory current in both editions.
+
+Use small caps for section and subsection headings in both guide editions. When production qualification passes, update both editions with the qualified version, image digest, verified installation steps and release evidence.
+- The owner approved separate externally pinned ML-DSA-65/SHA-512 CMS signing roles, independent checkpoints, and a committed reservation before each wrap, capped at 1,048,576 per key. Provision fresh wrapping keys before restored replay.

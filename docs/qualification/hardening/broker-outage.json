@@ -1,0 +1,6 @@
+{
+    "outage":  "rabbitmq",
+    "accepted":  1,
+    "deduplicated":  1,
+    "committedVersion":  1
+}

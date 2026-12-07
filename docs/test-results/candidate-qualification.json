@@ -1,0 +1,561 @@
+{
+    "scope": "Local uncommitted hardening candidate; no site or release approval",
+    "baseGitCommit": "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "runtimeManifestFormat": "SHA-256 of bytewise path-sorted lines containing lowercase file SHA-256, two spaces, slash-separated relative path, LF",
+    "soak": {
+        "releaseImage": "ccs-review@sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+        "imageDigest": "sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+        "servicesChecked": [
+            "api",
+            "worker",
+            "dispatcher",
+            "notifier",
+            "maintenance"
+        ],
+        "startedAtUtc": "2026-12-06T16:42:54.4646634Z",
+        "durationMs": 3601288.185921,
+        "iterations": 24583,
+        "checksPassed": 53801,
+        "checksFailed": 0,
+        "httpFailureRate": 0,
+        "acceptedWrites": 1198,
+        "committedWrites": 1178,
+        "versionConflicts": 20,
+        "httpP95Ms": 72.040144,
+        "commitP95Ms": 284.14999999999986,
+        "finalDatabase": {
+            "operations": 1199,
+            "committed": 1178,
+            "conflicts": 20,
+            "outstanding": 0,
+            "missing_trace": 0
+        },
+        "soakReportSha256": "d41764d6a6cfffd772f06110216e4b44482ef6143b8febc19faa3ff1ce4d97de"
+    },
+    "reportsSha256": {
+        "mixed-soak": "d41764d6a6cfffd772f06110216e4b44482ef6143b8febc19faa3ff1ce4d97de",
+        "soak-database": "61fc657de176385a75aeaa5647399bb7946d5afe04b862b84f8f260c6e13e258",
+        "soak-resources": "6adac485d55ce3354e8f303ffcf55470f12e3a98590e3dc286a850df40139ad4",
+        "packages": "f4714fad57c82eed4bfd3bc567b85e977c7d7ef06efee30b60272cba9f3bfd06",
+        "load": "e197c66d1d4c388530c058354138cecb28d67066a0b281bdb97e7ad7605a7b51"
+    },
+    "checks": {
+        "phpunit-summary": {
+            "php": "8.6.0",
+            "phpunit": "12.5.1",
+            "exitCode": 0,
+            "tests": 51,
+            "assertions": 1703,
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0
+        },
+        "callback-latency": {
+            "clientSubscriptions": 8,
+            "operationCallbacks": 1,
+            "delivered": 9,
+            "medianMs": 1754.28,
+            "p95Ms": 1783.77
+        },
+        "candidate-replicas": {
+            "replicas": 2,
+            "allowedToAuthenticate": 3,
+            "rateLimited": 5,
+            "untrustedForwardingIgnored": true,
+            "readBudgetIndependent": true
+        },
+        "candidate-containers": [
+            {
+                "service": "api",
+                "uid": 10001,
+                "readOnlyRoot": true,
+                "allCapabilitiesDropped": true,
+                "noNewPrivileges": true,
+                "runtimeSecretOnlyForDatabase": true,
+                "memoryLimit": 402653184,
+                "restartCount": 0
+            },
+            {
+                "service": "worker",
+                "uid": 10001,
+                "readOnlyRoot": true,
+                "allCapabilitiesDropped": true,
+                "noNewPrivileges": true,
+                "runtimeSecretOnlyForDatabase": true,
+                "memoryLimit": 268435456,
+                "restartCount": 0
+            },
+            {
+                "service": "dispatcher",
+                "uid": 10001,
+                "readOnlyRoot": true,
+                "allCapabilitiesDropped": true,
+                "noNewPrivileges": true,
+                "runtimeSecretOnlyForDatabase": true,
+                "memoryLimit": 134217728,
+                "restartCount": 0
+            },
+            {
+                "service": "notifier",
+                "uid": 10001,
+                "readOnlyRoot": true,
+                "allCapabilitiesDropped": true,
+                "noNewPrivileges": true,
+                "runtimeSecretOnlyForDatabase": true,
+                "memoryLimit": 134217728,
+                "restartCount": 0
+            },
+            {
+                "service": "maintenance",
+                "uid": 10001,
+                "readOnlyRoot": true,
+                "allCapabilitiesDropped": true,
+                "noNewPrivileges": true,
+                "runtimeSecretOnlyForDatabase": true,
+                "memoryLimit": 268435456,
+                "restartCount": 0
+            }
+        ],
+        "candidate-analysis": {
+            "6": {
+                "categories": {
+                    "missingType.property": 1,
+                    "missingType.parameter": 7,
+                    "missingType.iterableValue": 64
+                },
+                "diagnostics": 72,
+                "exit": 1
+            },
+            "max": {
+                "categories": {
+                    "foreach.nonIterable": 4,
+                    "clone.nonObject": 1,
+                    "missingType.parameter": 7,
+                    "method.nonObject": 4,
+                    "offsetAccess.invalidOffset": 5,
+                    "return.type": 10,
+                    "missingType.iterableValue": 64,
+                    "argument.type": 173,
+                    "binaryOp.invalid": 19,
+                    "assignOp.invalid": 1,
+                    "encapsedStringPart.nonString": 21,
+                    "property.nonObject": 9,
+                    "missingType.property": 1,
+                    "cast.int": 2,
+                    "offsetAccess.notFound": 19,
+                    "offsetAccess.nonOffsetAccessible": 61
+                },
+                "diagnostics": 401,
+                "exit": 1
+            }
+        },
+        "candidate-crypto": [
+            {
+                "bytes": 1024,
+                "samples": 50,
+                "sealMedianMs": 0.0115,
+                "sealP95Ms": 0.0218,
+                "openMedianMs": 0.0115,
+                "openP95Ms": 0.0148
+            },
+            {
+                "bytes": 10240,
+                "samples": 50,
+                "sealMedianMs": 0.0383,
+                "sealP95Ms": 0.0609,
+                "openMedianMs": 0.064901,
+                "openP95Ms": 0.0986
+            },
+            {
+                "bytes": 102400,
+                "samples": 50,
+                "sealMedianMs": 0.336701,
+                "sealP95Ms": 0.941905,
+                "openMedianMs": 0.648504,
+                "openP95Ms": 3.007017
+            },
+            {
+                "bytes": 1048576,
+                "samples": 50,
+                "sealMedianMs": 6.816437,
+                "sealP95Ms": 14.82368,
+                "openMedianMs": 10.458757,
+                "openP95Ms": 19.595605
+            }
+        ],
+        "candidate-admission": {
+            "sharedAddress": {
+                "workers": 4,
+                "admitted": 1000,
+                "requestsPerSecond": 5252.4,
+                "p50Us": 632,
+                "p95Us": 1091,
+                "p99Us": 2084,
+                "addedRows": 1,
+                "observations": 48,
+                "observationsWithLockWait": 13
+            },
+            "separateAddresses": {
+                "workers": 4,
+                "admitted": 1000,
+                "requestsPerSecond": 4885.4,
+                "p50Us": 589,
+                "p95Us": 1178,
+                "p99Us": 2426,
+                "addedRows": 4,
+                "observations": 46,
+                "observationsWithLockWait": 0
+            }
+        },
+        "candidate-runtime-hash": {
+            "files": 48,
+            "sha256": "b351dd1fbef9d99a9e3aaeab3e1e11645e980353a2472a91f5bf93c825509fcd"
+        },
+        "candidate-soak-platform": {
+            "api": {
+                "imageIndex": "sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+                "platformManifest": "sha256:c25106d08d1e5351e8ce67729a5855c30a30be82e34f1c356f617867c02e5603"
+            },
+            "postgres": {
+                "imageIndex": "sha256:1b6279e0ef3afd0c16734bbbc39a012ba49169128ea6782a577218efa0fb2b72",
+                "platformManifest": "sha256:12e18fd4e621225437e6497b976e0c240d0befc31fa689da5367e06798ea5929"
+            },
+            "rabbitmq": {
+                "imageIndex": "sha256:cafb5f100570b067a9e51d5122b3ffa85f8150df52711acc47abbeaf78f034d9",
+                "platformManifest": "sha256:37d77afdbf629f551da7d9706f3da3e38ea5dbea4951908bbb86bf6503f0c263"
+            }
+        },
+        "candidate-image": {
+            "artifact": "ccs-review@sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+            "findings": [],
+            "scanner": "Trivy 0.77.0",
+            "localImage": "sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+            "image": "sha256:05147691df8b4705512ea2e302b15e259b67cf485c59c80b1118dd6be7c00681"
+        },
+        "candidate-postgres": {
+            "artifact": "ccs-postgres:17.12",
+            "findings": [],
+            "scanner": "Trivy 0.77.0",
+            "localImage": "sha256:1b6279e0ef3afd0c16734bbbc39a012ba49169128ea6782a577218efa0fb2b72",
+            "image": "sha256:ba171623e062afb30f335fe1f5adaee944283ebaa114f1f6e2e1f1a8bba9c44d"
+        },
+        "candidate-broker": {
+            "artifact": "ccs-rabbitmq:4.4.1",
+            "findings": [],
+            "scanner": "Trivy 0.77.0",
+            "localImage": "sha256:cafb5f100570b067a9e51d5122b3ffa85f8150df52711acc47abbeaf78f034d9",
+            "image": "sha256:252aa6505c0da6fda4314288364ad1d0145bf6c2e6938233f1b7c203c24a5549"
+        },
+        "candidate-image-hygiene": {
+            "runtimePhp": "8.6.0",
+            "privatePathsChecked": 8,
+            "imageCredentialsFound": 0,
+            "displayErrors": false,
+            "exceptionArgumentsHidden": true
+        },
+        "fastcgi": {
+            "ready": true,
+            "unauthenticatedRead": 401,
+            "noStore": true,
+            "registration": 202,
+            "readVersion": 1,
+            "tracedRequestToAudit": true,
+            "mountedDatabaseSecret": true,
+            "verifiedProtectedMetrics": true
+        },
+        "ack-boundary": {
+            "beforeCommitKilled": true,
+            "afterCommitBeforeAckKilled": true,
+            "redeliveryAcked": true,
+            "version": 1,
+            "auditEvents": 1
+        },
+        "broker-outage": {
+            "outage": "rabbitmq",
+            "accepted": 1,
+            "deduplicated": 1,
+            "committedVersion": 1
+        },
+        "lease-replay": {
+            "referenceExpired": true,
+            "failedSendRecovered": true,
+            "reissued": true,
+            "duplicateAcked": true,
+            "status": "completed",
+            "version": 1,
+            "audits": 1,
+            "credentials": 1,
+            "pending": 0
+        },
+        "restart": {
+            "reissuedSecrets": 0,
+            "replayed": 1,
+            "databaseOutageHttp": 503,
+            "committedVersion": 1,
+            "acknowledged": 1
+        },
+        "plaintext": {
+            "syntheticValues": 4,
+            "databasePhases": 2,
+            "matches": 0,
+            "serviceLogsChecked": 7
+        },
+        "burst": {
+            "accepted": 3,
+            "rateLimited429": 24,
+            "committed": 3,
+            "submitted": 30,
+            "overCapacity503": 3
+        },
+        "suiteRepeats": [
+            {
+                "php": "8.6.0",
+                "phpunit": "12.5.1",
+                "exitCode": 0,
+                "tests": 51,
+                "assertions": 1703,
+                "errors": 0,
+                "failures": 0,
+                "skipped": 0
+            },
+            {
+                "php": "8.6.0",
+                "phpunit": "12.5.1",
+                "exitCode": 0,
+                "tests": 51,
+                "assertions": 1703,
+                "errors": 0,
+                "failures": 0,
+                "skipped": 0
+            }
+        ],
+        "httpContract": {
+            "partialNulls": true,
+            "exactNumbers": true,
+            "arrayReplaced": true,
+            "noStore": true,
+            "unauthenticatedRead": 401,
+            "excessiveDepth": 400,
+            "excessiveBody": 413
+        },
+        "phpstan": {
+            "version": "2.1.32",
+            "level": 5,
+            "diagnostics": 0
+        },
+        "composer": {
+            "manifestValidated": true,
+            "dependenciesInstalled": 0,
+            "auditApplicable": false,
+            "emptyAuditExit": 1
+        },
+        "restores": {
+            "restore": {
+                "status": "verified",
+                "versionsDecrypted": 2,
+                "operationsReplayed": 2,
+                "deferredOperationsVerified": 1,
+                "restoredAccessVerified": true,
+                "verificationMilliseconds": 1442
+            },
+            "s3-restore": {
+                "status": "verified",
+                "versionsDecrypted": 15,
+                "operationsReplayed": 2,
+                "deferredOperationsVerified": 1,
+                "restoredAccessVerified": true,
+                "resumedSameBackupAfterS3Outage": true,
+                "incompleteDownloadCleaned": true,
+                "verificationMilliseconds": 1463
+            }
+        },
+        "scheduler": [
+            {
+                "status": "completed",
+                "job": "backup",
+                "completedAt": 1796575675
+            },
+            {
+                "status": "verified",
+                "versionsDecrypted": 1,
+                "operationsReplayed": 0,
+                "deferredOperationsVerified": 0,
+                "job": "verify",
+                "completedAt": 1796575679
+            }
+        ],
+        "installer": {
+            "fastcgiReads": 2,
+            "imageDigest": "sha256:ece37b3e2824cb1de1b6775482d620e42f3f5517b79b312cf05a7d682b6d8ee7",
+            "missingSecretRejected": true,
+            "installs": 2,
+            "preservedSecretFiles": 7,
+            "preservedVersions": 1,
+            "verifiedServiceImages": 8
+        },
+        "rebuild": {
+            "matchingOrderedRootfsLayers": 21,
+            "equalImageIndex": false
+        },
+        "queryPlans": {
+            "sampleUtc": "2026-12-06T17:34:15.5625774Z",
+            "tables": {
+                "operations": 1032,
+                "versions": 1013,
+                "outbox": 0,
+                "notifications": 0
+            },
+            "plans": {
+                "operationStatus": {
+                    "executionMs": 0.166,
+                    "sharedReadBlocks": 0,
+                    "sharedHitBlocks": 5,
+                    "nodes": [
+                        {
+                            "operation": "Index Scan",
+                            "index": "operations_pkey",
+                            "rows": 1,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Limit",
+                            "index": null,
+                            "rows": 1,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Seq Scan",
+                            "index": null,
+                            "rows": 1,
+                            "loops": 1
+                        }
+                    ]
+                },
+                "idempotency": {
+                    "executionMs": 0.096,
+                    "sharedReadBlocks": 0,
+                    "sharedHitBlocks": 5,
+                    "nodes": [
+                        {
+                            "operation": "Index Scan",
+                            "index": "operations_idempotency_key_key",
+                            "rows": 1,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Limit",
+                            "index": null,
+                            "rows": 1,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Seq Scan",
+                            "index": null,
+                            "rows": 1,
+                            "loops": 1
+                        }
+                    ]
+                },
+                "historicalVersion": {
+                    "executionMs": 0.277,
+                    "sharedReadBlocks": 0,
+                    "sharedHitBlocks": 7,
+                    "nodes": [
+                        {
+                            "operation": "Index Only Scan",
+                            "index": "configuration_versions_configuration_id_version_id_key",
+                            "rows": 1,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Limit",
+                            "index": null,
+                            "rows": 1,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Seq Scan",
+                            "index": null,
+                            "rows": 1,
+                            "loops": 1
+                        }
+                    ]
+                },
+                "dueOutbox": {
+                    "executionMs": 0.089,
+                    "sharedReadBlocks": 0,
+                    "sharedHitBlocks": 2,
+                    "nodes": [
+                        {
+                            "operation": "Limit",
+                            "index": null,
+                            "rows": 0,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Index Only Scan",
+                            "index": "outbox_pending",
+                            "rows": 0,
+                            "loops": 1
+                        }
+                    ]
+                },
+                "dueNotification": {
+                    "executionMs": 0.117,
+                    "sharedReadBlocks": 0,
+                    "sharedHitBlocks": 7,
+                    "nodes": [
+                        {
+                            "operation": "Limit",
+                            "index": null,
+                            "rows": 0,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Sort",
+                            "index": null,
+                            "rows": 0,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Bitmap Heap Scan",
+                            "index": null,
+                            "rows": 0,
+                            "loops": 1
+                        },
+                        {
+                            "operation": "Bitmap Index Scan",
+                            "index": "notification_pending",
+                            "rows": 0,
+                            "loops": 1
+                        }
+                    ]
+                }
+            }
+        },
+        "scanDatabaseUpdatedUtc": "2026-12-06T13:05:18.395091984Z",
+        "upgradeResume": {
+            "betaUpgrade": true,
+            "resumedAfterDatabasePasswordRotation": true,
+            "originalVersionPreserved": true,
+            "retiredPasswordRefused": true,
+            "authenticatedFastCgiRead": true,
+            "probePlatformMatchedInstalled": true,
+            "cleanupExit": 0
+        },
+        "localSourceChecks": {
+            "phpFiles": 77,
+            "lintAndConventionsExit": 0,
+            "ignoredPrivatePathExamples": 38,
+            "indexContainsIgnoredPaths": false,
+            "preReportScanFiles": 202,
+            "preReportScanSecretFindings": 0
+        },
+        "guideSetupSmoke": {
+            "verifiedRunningImageIds": 5,
+            "checksPassed": 292,
+            "checksFailed": 0,
+            "cleanupExit": 0
+        }
+    }
+}

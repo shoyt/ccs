@@ -1,0 +1,11 @@
+{
+    "referenceExpired":  true,
+    "failedSendRecovered":  true,
+    "reissued":  true,
+    "duplicateAcked":  true,
+    "status":  "completed",
+    "version":  1,
+    "audits":  1,
+    "credentials":  1,
+    "pending":  0
+}

@@ -1,0 +1,17 @@
+[
+    {
+        "backupId":  "20261205T203445Z-77bc67a5-6a87-4f51-946c-b1fe6c2ea606",
+        "status":  "completed",
+        "job":  "backup",
+        "completedAt":  1796502886
+    },
+    {
+        "backupId":  "20261205T203445Z-77bc67a5-6a87-4f51-946c-b1fe6c2ea606",
+        "status":  "verified",
+        "versionsDecrypted":  1,
+        "operationsReplayed":  0,
+        "deferredOperationsVerified":  0,
+        "job":  "verify",
+        "completedAt":  1796502890
+    }
+]

@@ -1,0 +1,109 @@
+<?php
+
+declare(strict_types=1);
+
+namespace CCS\Tests\Recovery;
+
+use CCS\Crypto\ManifestSignature;
+use CCS\Recovery\SignedBundle;
+use PHPUnit\Framework\TestCase;
+use RuntimeException;
+
+final class BundleValidationTest extends TestCase
+{
+    private string $dir;
+    private string $payload;
+    private array $info = [
+        'backupId'=>'20261206T190000Z-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
+        'schema'=>'010_wrap_usage','recipientSha256'=>'',
+        'encryption'=>'ML-KEM-768/HKDF-SHA256/XChaCha20-Poly1305',
+    ];
+
+    protected function setUp(): void
+    {
+        $this->dir = sys_get_temp_dir().'/ccs-bundle-'.bin2hex(random_bytes(12));
+        $this->payload = "$this->dir/payload";
+        mkdir($this->dir,0700);
+        mkdir($this->payload,0700);
+        foreach (SignedBundle::BACKUP as $name) { file_put_contents("$this->payload/$name","synthetic $name"); }
+        $this->info['recipientSha256'] = hash('sha256','synthetic recipient');
+    }
+
+    protected function tearDown(): void
+    {
+        SignedBundle::discard($this->payload);
+        foreach (glob($this->dir.'/*') as $file) { unlink($file); }
+        rmdir($this->dir);
+    }
+
+    private function refuse(callable $call, string $message): void
+    {
+        try { $call(); } catch (RuntimeException $error) {
+            self::assertSame($message,$error->getMessage());
+            return;
+        }
+        self::fail('Unexpected authorization of an invalid bundle.');
+    }
+
+    private function sign(string $role,array $info): void
+    {
+        SignedBundle::sign($this->payload,$role,'fixture',1,$info,"$this->dir/cert","$this->dir/key");
+    }
+
+    public function testWriterRequiresUnambiguousRoleAndMetadata(): void
+    {
+        foreach ([['schema','older'],['recipientSha256',false],['recipientSha256','short'],['backupId',null],
+            ['encryption','unknown'],['additional',true]] as [$k,$v]) {
+            $this->refuse(fn()=>$this->sign('backup',array_replace($this->info,[$k=>$v])),'Invalid backup manifest metadata.');
+        }
+        $this->refuse(fn()=>$this->sign('backup',array_replace($this->info,['backupId'=>'no-date'])),'Invalid backup identity.');
+        $release = ['version'=>'1.0.0-rc.2','sourceCommit'=>str_repeat('a',40),'platform'=>'linux/amd64',
+            'images'=>array_fill_keys(['application','postgres','rabbitmq'],'sha256:'.str_repeat('a',64))];
+        foreach ([['version',12],['version','next'],['platform','other'],['sourceCommit',false],['sourceCommit','short'],
+            ['images',null],['images',[]]] as [$k,$v]) {
+            $this->refuse(fn()=>$this->sign('release',array_replace($release,[$k=>$v])),'Invalid release manifest metadata.');
+        }
+        foreach ([false,'short'] as $digest) {
+            $release['images']['postgres'] = $digest;
+            $this->refuse(fn()=>$this->sign('release',$release),'Invalid release image digest.');
+        }
+        $this->refuse(fn()=>$this->sign('other',[]),'Unknown signing role.');
+        self::assertFileDoesNotExist("$this->payload/manifest.json");
+        self::assertFileDoesNotExist("$this->payload/manifest.cms");
+    }
+
+    public function testPinnedSignerAndSignedContentsAreBothRequired(): void
+    {
+        $null = ['file','/dev/null','w'];
+        $proc = proc_open(['/usr/bin/openssl','req','-x509','-newkey','ML-DSA-65','-noenc','-days','1','-subj',
+            '/CN=Disposable-Backup','-addext','keyUsage=critical,digitalSignature','-keyout',"$this->dir/key",'-out',"$this->dir/cert"],
+            [0=>['file','/dev/null','r'],1=>$null,2=>$null],$pipes);
+        self::assertSame(0,proc_close($proc));
+        $this->sign('backup',$this->info);
+        $manifest = "$this->payload/manifest.json";
+        $cms = "$this->payload/manifest.cms";
+        $cert = "$this->dir/cert";
+        $original = json_decode(file_get_contents($manifest),true,flags:JSON_THROW_ON_ERROR);
+        $inspect = fn()=>SignedBundle::inspect($this->payload,'backup','fixture',$cert);
+        self::assertSame($this->info['backupId'],$inspect()['artifact']);
+        foreach ([['format',0],['product','different'],['role','release'],['scope','different'],['sequence','1'],['sequence',0],
+            ['createdUtc',null],['createdUtc','invalid'],['metadata',false],['newField',1]] as [$field,$value]) {
+            file_put_contents($manifest,json_encode(array_replace($original,[$field=>$value]),JSON_THROW_ON_ERROR));
+            ManifestSignature::sign($manifest,$cert,"$this->dir/key",$cms);
+            $this->refuse($inspect,'Signed manifest scope or format mismatch.');
+        }
+        file_put_contents($manifest,json_encode($original,JSON_THROW_ON_ERROR));
+        ManifestSignature::sign($manifest,$cert,"$this->dir/key",$cms);
+        foreach (['short','larger than the original keys component'] as $contents) {
+            file_put_contents("$this->payload/keys",$contents);
+            clearstatcache();
+            $copy = "$this->dir/checked";
+            $this->refuse(fn()=>SignedBundle::copy($this->payload,$copy,'backup',$cert),
+                strlen($contents) < strlen('synthetic keys') ? 'Artifact length changed.' : 'Artifact copy failed.');
+            self::assertDirectoryDoesNotExist($copy);
+            $this->refuse($inspect,'Signed payload size or hash mismatch.');
+        }
+        unlink("$this->payload/keys");
+        $this->refuse($inspect,'Unexpected or missing bundle file.');
+    }
+}

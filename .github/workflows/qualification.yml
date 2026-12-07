@@ -1,0 +1,68 @@
+name: CCS release qualification checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CCS_TEST_PASSWORD: qualification-disposable
+      CCS_RELEASE_IMAGE: ccs-qualification-coverage:local
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the candidate and its test-only coverage derivative
+        run: |
+          docker build --target extensions -t ccs-coverage-compiler:local -f docker/Dockerfile .
+          docker build -t ccs-qualification:local -f docker/Dockerfile .
+          docker build --build-arg CANDIDATE=ccs-qualification:local -t "$CCS_RELEASE_IMAGE" -f tests/coverage/Dockerfile tests/coverage
+          docker compose build postgres rabbitmq
+      - name: Verify compound outage recovery using the uninstrumented candidate
+        run: pwsh -NoProfile -File tests/Recovery/compound-outage.ps1 -Image ccs-qualification:local -Postgres ccs-postgres:17.12 -Rabbitmq ccs-rabbitmq:4.4.1 -Report "$RUNNER_TEMP/ccs-compound.json"
+      - name: Measure executable lines and branches in a disposable test stack
+        run: |
+          out="$RUNNER_TEMP/ccs-results"
+          mkdir -m 777 "$out"
+          docker compose -p ccs-test-coverage -f compose.test.yaml -f compose.release-test.yaml run --rm -T \
+            -v "$out:/app/docs/test-results" tests sh tests/coverage/run.sh /app/docs/test-results/measurement --collect
+      - name: Include HTTP, workers, administrative commands, signed backups and restores before evaluating thresholds
+        run: sudo pwsh -NoProfile -File tests/coverage/system.ps1 -Image "$CCS_RELEASE_IMAGE" -Measurement "$RUNNER_TEMP/ccs-results/measurement"
+      - name: Record coverage measurements for the reviewed source
+        if: always()
+        run: |
+          path="$RUNNER_TEMP/ccs-results/measurement/system-report/coverage.json"
+          if ! sudo test -s "$path"; then
+            echo "Coverage measurement unavailable for $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "Measured coverage for $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          sudo php -r '
+            $r=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
+            foreach ($r["totals"] as $metric=>$count) {
+                printf("* %s — %d / %d\n",$metric,$count["covered"],$count["applicable"]);
+            }
+            printf("* Interrupted receipts — %d\n",count($r["interruptedReceipts"]));
+            printf("* Report SHA-256 — %s\n",hash_file("sha256",$argv[1]));
+          ' "$path" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the disposable test stack
+        if: always()
+        run: docker compose -p ccs-test-coverage -f compose.test.yaml down --volumes
+  maximum-static-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Analyze the packaged production code and bootstrap at maximum level
+        run: |
+          docker build -t ccs-qualification:local -f docker/Dockerfile .
+          phar="$RUNNER_TEMP/phpstan.phar"
+          curl --fail --silent --show-error --location https://github.com/phpstan/phpstan/releases/download/2.1.32/phpstan.phar --output "$phar"
+          printf '%s  %s\n' 14a4a22c51c88d00370e0c43d0d2b4f5d31f46a1e38d692bca1f803096d1a625 "$phar" | sha256sum -c -
+          docker run --rm --read-only --tmpfs /tmp --network none -v "$phar:/phpstan.phar:ro" ccs-qualification:local \
+            php /phpstan.phar analyse --level=max --no-progress --memory-limit=512M bootstrap.php src bin public

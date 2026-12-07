@@ -1,0 +1,23 @@
+# Include after the base, production and backup Compose files.
+services:
+  backup:
+    environment:
+      PGPASSWORD: !reset null
+      PGUSER: ccs_backup
+      PGPASSWORD_FILE: /run/secrets/ccs_backup
+    secrets: [ccs_backup]
+  restore-db:
+    environment:
+      POSTGRES_PASSWORD: !reset null
+      POSTGRES_PASSWORD_FILE: /run/secrets/ccs_restore
+    secrets: [ccs_restore]
+  verifier:
+    environment:
+      PGPASSWORD: !reset null
+      PGPASSWORD_FILE: /run/secrets/ccs_restore
+      CCS_DB_PASSWORD: !reset null
+      CCS_DB_PASSWORD_FILE: /run/secrets/ccs_restore
+    secrets: [ccs_restore]
+secrets:
+  ccs_restore:
+    file: ${CCS_RESTORE_SECRET_PATH:-./secrets/restore-password}

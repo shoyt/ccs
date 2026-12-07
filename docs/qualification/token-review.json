@@ -1,0 +1,26 @@
+{
+    "scope":  "local token review only, Ubuntu server qualification pending",
+    "image":  "ccs-auth-review-706e12c6@sha256:d6ce53766b13ea1f4d5e529a63370a64b9c76ea30eb7217bac3064d8fa536afe",
+    "baselineCommit":  "6bd9c91b989c722acc522cf1c26a32aac90b7d3a",
+    "runtimeFiles":  48,
+    "runtimeSourceListSha256":  "6d388cdf65d42516c56f16f65d93a8296b0d221669f45f0a28483572ecaaf649",
+    "phpunit":  {
+                    "php":  "8.6.0",
+                    "phpunit":  "12.5.1",
+                    "exitCode":  0,
+                    "tests":  57,
+                    "assertions":  1767,
+                    "errors":  0,
+                    "failures":  0,
+                    "skipped":  0
+                },
+    "phpstanLevel5Errors":  0,
+    "apkPackages":  45,
+    "sbomSha256":  "189a79081f46f31efdf8d01cead1ea76d39f11136c0bc771d6cb77aa3fcd2d7f",
+    "trivyOsFindings":  0,
+    "trivySecretFindings":  0,
+    "stagingChecksumListSha256":  "f260225ec25eaa49b94ecc869a7b05b8007914282c376edc4ee6a000c3fa45f7",
+    "nativeStaging":  "unverified",
+    "liveBetaUpgrade":  "freshly built from same working source; old JWT refused, original credential re-exchanged, original version read, old archive verified and database password promotion resumed",
+    "cms":  "isolated design probe only"
+}

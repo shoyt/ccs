@@ -1,0 +1,9 @@
+{
+    "fastcgiReads":  2,
+    "imageDigest":  "sha256:d52de4ef4ec6f21e6ca795475de6e3fcd4b8814dc24a52c7017256be68e28354",
+    "missingSecretRejected":  true,
+    "installs":  2,
+    "preservedSecretFiles":  5,
+    "preservedVersions":  1,
+    "verifiedServiceImages":  8
+}

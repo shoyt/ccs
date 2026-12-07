@@ -1,0 +1,188 @@
+{
+  "scope": "Local behavior of the CCS evaluation image and the subsequent signing candidate. Consult custody-verification.json for candidate-only controls. Standards references identify related controls. Independent applicability, deployment controls and full ASVS Level 3 assessment are pending.",
+  "standards": {
+    "asvs": "OWASP ASVS 5.0.0",
+    "asvsSource": "https://asvs.owasp.org/",
+    "nist": "NIST SP 800-53 Rev. 5",
+    "nistSource": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+  },
+  "qualificationEvidence": "docs/qualification/evaluation-checks.json",
+  "invariants": [
+    {
+      "id": "wrap-reservation",
+      "requirement": "Owner amendment to SPEC-2.20",
+      "statement": "Each wrap under a managed application key consumes a separately committed reservation. Restored writers use fresh keys.",
+      "threat": "Reusing an exhausted or retired generation after a crash or rollback",
+      "asvs": "V11.2.1",
+      "nist": "SC-12",
+      "implementation": "src/Crypto/WrapBudget.php",
+      "positive": "tests/Recovery/WrapBudgetTest.php::testRootLimitAndInterruptedRingPublication",
+      "negative": "tests/Recovery/WrapBudgetTest.php::testConcurrentLastSlotAndStaleWriter"
+    },
+    {
+      "id": "manifest-custody",
+      "requirement": "Owner amendment for backup and release authenticity",
+      "statement": "Restore and signed installation require a valid role-specific signature, complete payload inventory and exact independent checkpoint.",
+      "threat": "Artifact replacement, role confusion or rollback to an authentic older snapshot",
+      "asvs": "V11.3.3",
+      "nist": "SI-7",
+      "implementation": "src/Recovery/SignedBundle.php",
+      "positive": "tests/System/signed-install.ps1",
+      "negative": "tests/Security/signed-bundles.sh"
+    },
+    {
+      "id": "tenant",
+      "requirement": "SPEC-2.11",
+      "statement": "Live credentials from one registered application cannot read or change another, even with identical external client IDs.",
+      "threat": "Cross-tenant configuration or credential disclosure",
+      "asvs": "V8.4.1",
+      "nist": "AC-3",
+      "implementation": "src/Api/Service.php",
+      "positive": "tests/Integration/LifecycleTest.php::testRegistrationAccessRevertAndCredentialLifecycle",
+      "negative": "tests/Integration/LifecycleTest.php::testValidPrincipalsCannotAccessAnotherRegisteredApplication"
+    },
+    {
+      "id": "revocation",
+      "requirement": "SPEC-2.10",
+      "statement": "Each protected operation checks the current authorization state.",
+      "threat": "A previously issued JWT retains access after revocation",
+      "asvs": "V8.3.2",
+      "nist": "AC-3",
+      "implementation": "src/Auth/Credentials.php",
+      "positive": "tests/Integration/CredentialRotationTest.php::testClientSelfRotationAndImmediateRevocation",
+      "negative": "tests/Concurrency/RevocationTest.php::testInFlightRequestsObserveRevocationWhenTheLockIsReleased"
+    },
+    {
+      "id": "tokens",
+      "requirement": "V1-001",
+      "statement": "The application verifies a signed token under its configured ML-DSA-65 profile and enforces its validity interval.",
+      "threat": "Acceptance of an expired token or a token outside the configured signing profile",
+      "asvs": "V9.1.2",
+      "nist": "IA-5",
+      "implementation": "src/Auth/Tokens.php",
+      "positive": "tests/Security/TokensTest.php::testSignedLocalProfile",
+      "negative": "tests/Security/TokensTest.php::testExpirySignatureAndRotation"
+    },
+    {
+      "id": "recovery",
+      "requirement": "ADR-004",
+      "statement": "An enrolled caller may replace a lost bootstrap credential once per generation. A failed transaction preserves the previous generation.",
+      "threat": "Duplicate disclosure or loss of ownership during recovery",
+      "asvs": "V2.3.3",
+      "nist": "IA-5",
+      "implementation": "src/Auth/RegistrationRecovery.php",
+      "positive": "tests/Integration/RegistrationRecoveryTest.php::testLostResponsesAndScopedOneTimeReplacement",
+      "negative": "tests/Concurrency/WritersTest.php::testCompetingRecoveryRequestsAtOneGenerationIssueOneCredential"
+    },
+    {
+      "id": "one-time-result",
+      "requirement": "SPEC-2.15",
+      "statement": "Only an entitled, currently authorized principal can consume a credential result, once.",
+      "threat": "Consumption by another application or repeated disclosure",
+      "asvs": "V8.2.2",
+      "nist": "AC-3",
+      "implementation": "src/Auth/Credentials.php",
+      "positive": "tests/Integration/LifecycleTest.php::testRegistrationAccessRevertAndCredentialLifecycle",
+      "negative": "tests/Integration/LifecycleTest.php::testValidPrincipalsCannotAccessAnotherRegisteredApplication"
+    },
+    {
+      "id": "overlays",
+      "requirement": "SPEC-2.8",
+      "statement": "A resolved configuration strips client metadata and applies exclusions without modifying the stored template.",
+      "threat": "Shared state mutation or exposure of another client's metadata",
+      "asvs": "V15.3.1",
+      "nist": "AC-4",
+      "implementation": "src/Configuration/Template.php",
+      "positive": "tests/Unit/ResolverTest.php::testReservedFieldsEscapingAndIsolation",
+      "negative": "tests/Unit/ResolverTest.php::testRegistryValidationAndViewBoundaries"
+    },
+    {
+      "id": "partial-write",
+      "requirement": "OWNER-PARTIAL",
+      "statement": "Partial writes preserve omitted paths, replace arrays and retain explicit nulls. A conflict cannot silently advance the version.",
+      "threat": "Secret-bearing settings overwritten by an unrelated change",
+      "asvs": "V2.3.3",
+      "nist": "SI-10",
+      "implementation": "src/Configuration/ConfigurationWrite.php",
+      "positive": "tests/Unit/ConfigurationWriteTest.php::testWrites",
+      "negative": "tests/Concurrency/WritersTest.php::testConcurrentRegistrationsAndWriters"
+    },
+    {
+      "id": "expiry",
+      "requirement": "SPEC-2.6",
+      "statement": "A write checks its deadline against database time before committing a version.",
+      "threat": "Processing stale work after a lock wait or broker outage",
+      "asvs": "V2.3.3",
+      "nist": "SI-10",
+      "implementation": "src/Operations/Operations.php",
+      "positive": "tests/Integration/LifecycleTest.php::testDeadlinePreservesStateAndIdempotencyAfterRedelivery",
+      "negative": "tests/Concurrency/WritersTest.php::testWaitingWriterCannotAdvanceAfterDeadline"
+    },
+    {
+      "id": "storage",
+      "requirement": "SPEC-2.19",
+      "statement": "Encrypted records authenticate the ciphertext and its application/version context after rewrap.",
+      "threat": "Cross-record substitution or undetected modification",
+      "asvs": "V11.3.3",
+      "nist": "SC-28",
+      "implementation": "src/Crypto/Envelope.php",
+      "positive": "tests/Security/EncryptionTest.php::testRewrapAndTenantBinding",
+      "negative": "tests/Security/EncryptionTest.php::testModifiedCiphertextRejected"
+    },
+    {
+      "id": "retained-work",
+      "requirement": "SPEC-2.18",
+      "statement": "Redelivery after a worker commit leaves one version and one audit event.",
+      "threat": "Duplicate database effects after loss of a broker acknowledgement",
+      "asvs": "V2.3.3",
+      "nist": "CP-10",
+      "implementation": "src/Operations/Operations.php",
+      "positive": "tests/Recovery/lease-replay.php",
+      "negative": "tests/Recovery/ack-boundary.php"
+    },
+    {
+      "id": "archives",
+      "requirement": "SPEC-2.20",
+      "statement": "Archive streams authenticate their expected part and final frame during isolated restore.",
+      "threat": "Using an incomplete or substituted encrypted backup",
+      "asvs": "V11.3.3",
+      "nist": "CP-9",
+      "implementation": "src/Recovery/Archive.php",
+      "positive": "tests/Recovery/ArchiveTest.php::testStreamingRoundTripAndTruncation",
+      "negative": "tests/Recovery/ArchiveTest.php::testArchiveIdentityAndEndOfStream"
+    },
+    {
+      "id": "callback-key",
+      "requirement": "SPEC-2.17",
+      "statement": "Callback signatures bind the timestamp, delivery ID and body to the recipient.",
+      "threat": "Mix-up across callback recipients or failure to detect altered payloads",
+      "asvs": "V4.1.5",
+      "nist": "SC-8",
+      "implementation": "src/Notifications/Delivery.php",
+      "positive": "tests/System/CallbackDeliveryTest.php::testIndependentEventsSignaturesAndDeliveryFailures",
+      "negative": "tests/Security/CallbackTest.php::testRecipientAndBodyBinding"
+    },
+    {
+      "id": "backup-recipient",
+      "requirement": "SPEC-2.20",
+      "statement": "Recovering the same archive key requires the matching recipient secret, intact capsule and archive identity.",
+      "threat": "Substitution of a recipient, encapsulated secret or archive identifier",
+      "asvs": "V11.2.1",
+      "nist": "SC-12",
+      "implementation": "src/Recovery/Recipient.php",
+      "positive": "tests/Recovery/provider-interop.sh",
+      "negative": "tests/Recovery/RecipientTest.php::testOnlyTheMatchingRecipientAndArchiveIdentityRecoverTheDataKey"
+    },
+    {
+      "id": "admission",
+      "requirement": "SPEC-3",
+      "statement": "Application replicas enforce shared admission state before admitting more work.",
+      "threat": "Excess pending operations or authentication traffic evading the shared budget",
+      "asvs": "V2.4.1",
+      "nist": "SC-5",
+      "implementation": "src/Api/Admission.php",
+      "positive": "tests/Integration/AdmissionTest.php::testBurstPreservesAcceptedOperationsAndAllowsIdempotentReplay",
+      "negative": "tests/Concurrency/WritersTest.php::testConcurrentAdmissionsRespectAvailableCapacity"
+    }
+  ]
+}

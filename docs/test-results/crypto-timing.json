@@ -1,0 +1,34 @@
+[
+    {
+        "bytes": 1024,
+        "samples": 50,
+        "sealMedianMs": 0.0103,
+        "sealP95Ms": 0.014501,
+        "openMedianMs": 0.010401,
+        "openP95Ms": 0.012501
+    },
+    {
+        "bytes": 10240,
+        "samples": 50,
+        "sealMedianMs": 0.033501,
+        "sealP95Ms": 0.038001,
+        "openMedianMs": 0.060002,
+        "openP95Ms": 0.081603
+    },
+    {
+        "bytes": 102400,
+        "samples": 50,
+        "sealMedianMs": 0.266409,
+        "sealP95Ms": 0.342611,
+        "openMedianMs": 0.569518,
+        "openP95Ms": 0.676521
+    },
+    {
+        "bytes": 1048576,
+        "samples": 50,
+        "sealMedianMs": 4.809351,
+        "sealP95Ms": 6.544805,
+        "openMedianMs": 7.730942,
+        "openP95Ms": 10.358824
+    }
+]

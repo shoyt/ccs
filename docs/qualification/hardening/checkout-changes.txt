@@ -1,0 +1,232 @@
+Working tree relative to parent fb8c76f0cf21e8d596c611a93b65bd4429d86aaa, excluding generated qualification receipts. Includes changes that predate this increment.
+ M .dockerignore
+ M .gitattributes
+ M .github/workflows/ci.yml
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M bin/backup.php
+ M bin/ccs.php
+ M bin/initialize.php
+ M bin/schedule-backup.php
+ M bin/worker.php
+ M bootstrap.php
+ M compose.backup.production.yaml
+ M compose.backup.yaml
+ M compose.production.yaml
+ M compose.test.yaml
+ M compose.yaml
+ M composer.json
+ M database/migrations/down.sql
+ M docker/Dockerfile
+ M docker/service.Dockerfile
+ M docs/CCS-guide.html
+ M docs/CCS-guide.pdf
+ M docs/backup-restore.md
+ M docs/decisions/002-queue-recovery.md
+ M docs/operations.md
+ M docs/requirements.md
+ M docs/threat-model.md
+ M install.ps1
+ M openapi/ccs.json
+ M public/index.php
+ M scripts/build-guide.php
+ M scripts/verify-release-soak.ps1
+ M src/Api/Admission.php
+ M src/Api/Input.php
+ M src/Api/Problem.php
+ M src/Api/Service.php
+ M src/Auth/Credentials.php
+ M src/Auth/Tokens.php
+ M src/Configuration/ConfigurationWrite.php
+ M src/Configuration/DocumentJson.php
+ M src/Configuration/JsonNumber.php
+ M src/Configuration/Pointer.php
+ M src/Configuration/Template.php
+ M src/Crypto/Envelope.php
+ M src/Crypto/KeyStore.php
+ M src/Messaging/Broker.php
+ M src/Notifications/CallbackKeys.php
+ M src/Notifications/Delivery.php
+ M src/Notifications/Destination.php
+ M src/Operations/Operations.php
+ M src/Persistence/Database.php
+ M src/Persistence/Migrations.php
+ M src/Recovery/Archive.php
+ M src/Recovery/ObjectStore.php
+ M src/Recovery/Recipient.php
+ M src/Recovery/Retention.php
+ M src/Runtime.php
+ M src/Workers/Dispatcher.php
+ M src/Workers/Maintenance.php
+ M tests/Concurrency/RevocationTest.php
+ M tests/Concurrency/WritersTest.php
+ M tests/Concurrency/reader.php
+ M tests/Concurrency/writer.php
+ M tests/Integration/AdmissionTest.php
+ M tests/Integration/CredentialRotationTest.php
+ M tests/Integration/LifecycleTest.php
+ M tests/Integration/MigrationsTest.php
+ M tests/Integration/RetryTest.php
+ M tests/Integration/SchemaTest.php
+ M tests/Integration/callback-server.php
+ M tests/Recovery/ArchiveTest.php
+ M tests/Recovery/RetentionTest.php
+ M tests/Recovery/RotationTest.php
+ M tests/Recovery/ack-boundary.php
+ M tests/Recovery/ack-boundary.ps1
+ M tests/Recovery/broker-outage.ps1
+ M tests/Recovery/lease-replay.php
+ M tests/Recovery/minio.php
+ M tests/Recovery/restart.ps1
+ M tests/Recovery/verify-backup.ps1
+ M tests/Security/CallbackTest.php
+ M tests/Security/EncryptionTest.php
+ M tests/Security/SecretFileTest.php
+ M tests/Security/TokensTest.php
+ M tests/Security/gitignore.ps1
+ M tests/Security/plaintext.ps1
+ M tests/Security/report-containment.php
+ M tests/System/CallbackDeliveryTest.php
+ M tests/System/fastcgi-smoke.php
+ M tests/System/http-contract.php
+ M tests/System/installer.ps1
+ M tests/System/production.ps1
+ M tests/Unit/ConfigurationWriteTest.php
+ M tests/Unit/ContractTest.php
+ M tests/Unit/DocumentJsonTest.php
+ M tests/Unit/PointerPropertyTest.php
+ M tests/Unit/ResolverTest.php
+ M tests/load/burst.ps1
+ M tests/load/crypto.php
+ M tests/load/matrix.ps1
+ M tests/load/scale.ps1
+ M tests/load/soak.ps1
+ M tests/load/workload.js
+ M tests/run.php
+?? .github/workflows/qualification.yml
+?? bin/artifact.php
+?? database/migrations/008_notification_claim.sql
+?? database/migrations/009_registration_recovery.sql
+?? database/migrations/010_wrap_usage.sql
+?? database/runtime-grants.sql
+?? docker/apache-ccs-strict.conf
+?? docker/qualification-packages.json
+?? docs/ccs-structure.svg
+?? docs/decisions/003-database-role-upgrade.md
+?? docs/decisions/004-bootstrap-recovery.md
+?? docs/decisions/005-validation-and-builds.md
+?? docs/decisions/006-archive-and-release-signing.md
+?? docs/decisions/007-wrapping-key-usage.md
+?? docs/engineering-review.md
+?? docs/hardening-baseline.json
+?? docs/key-custody.md
+?? docs/qualification/asvs-review.csv
+?? docs/qualification/backup-preflight.json
+?? docs/qualification/candidate-build.json
+?? docs/qualification/candidate-inventory/app.cdx.json
+?? docs/qualification/candidate-inventory/index.json
+?? docs/qualification/candidate-inventory/postgres.cdx.json
+?? docs/qualification/candidate-inventory/rabbitmq.cdx.json
+?? docs/qualification/candidate-line-coverage.json
+?? docs/qualification/candidate-phpstan.csv
+?? docs/qualification/candidate-query-plans.json
+?? docs/qualification/candidate-verification.json
+?? docs/qualification/cryptographic-inventory.json
+?? docs/qualification/custody-verification.json
+?? docs/qualification/evaluation-checks.json
+?? docs/qualification/evaluation-costs.json
+?? docs/qualification/evaluation-line-coverage.json
+?? docs/qualification/evaluation-phpstan.csv
+?? docs/qualification/evaluation-soak-k6.json
+?? docs/qualification/evaluation-soak.json
+?? docs/qualification/failure-modes.md
+?? docs/qualification/findings.json
+?? docs/qualification/hardening-assessment.md
+?? docs/qualification/hardening-matrix.md
+?? docs/qualification/image-inventory/app.cdx.json
+?? docs/qualification/image-inventory/index.json
+?? docs/qualification/image-inventory/postgres.cdx.json
+?? docs/qualification/image-inventory/rabbitmq.cdx.json
+?? docs/qualification/reproduce-hardening.md
+?? docs/qualification/security-invariants.json
+?? docs/qualification/static-analysis.json
+?? docs/qualification/token-cost.json
+?? docs/qualification/token-image.cdx.json
+?? docs/qualification/token-review.json
+?? docs/qualification/v1.md
+?? docs/release-qualification.md
+?? docs/staging.md
+?? docs/test-results/candidate-load.json
+?? docs/test-results/candidate-mixed-soak.json
+?? docs/test-results/candidate-packages.json
+?? docs/test-results/candidate-qualification.json
+?? docs/test-results/candidate-soak-database.json
+?? docs/test-results/candidate-soak-resources.json
+?? docs/test-results/hardening-build.json
+?? docs/test-results/hardening-mixed-soak.json
+?? docs/test-results/hardening-verification.json
+?? docs/validation-verification.md
+?? scripts/image-sbom.ps1
+?? scripts/prepare-staging.ps1
+?? scripts/qualify-release.php
+?? scripts/stage-ubuntu.sh
+?? scripts/verify-analysis.php
+?? scripts/verify-build.ps1
+?? scripts/verify-image-inventory.php
+?? scripts/verify-invariants.php
+?? scripts/verify-release.ps1
+?? src/Auth/RegistrationRecovery.php
+?? src/Crypto/DurableFile.php
+?? src/Crypto/ManifestSignature.php
+?? src/Crypto/MlDsa65.php
+?? src/Crypto/WrapBudget.php
+?? src/Persistence/DatabaseRoles.php
+?? src/Recovery/ReleaseQualification.php
+?? src/Recovery/SignedBundle.php
+?? tests/Concurrency/SubscriptionValidationTest.php
+?? tests/Integration/RegistrationRecoveryTest.php
+?? tests/Recovery/ObjectStoreTest.php
+?? tests/Recovery/RecipientTest.php
+?? tests/Recovery/ReleaseQualificationTest.php
+?? tests/Recovery/SigningUpgradeTest.php
+?? tests/Recovery/WrapBudgetTest.php
+?? tests/Recovery/compound-outage.ps1
+?? tests/Recovery/provider-interop.sh
+?? tests/Recovery/restored-access.php
+?? tests/Security/CriticalBoundariesTest.php
+?? tests/Security/cms-design-probe.sh
+?? tests/Security/critical-mutations.php
+?? tests/Security/pq-signature-provider.sh
+?? tests/Security/pq-tls-provider.sh
+?? tests/Security/report-index.sh
+?? tests/Security/rfc9964-vector.php
+?? tests/Security/signed-bundles.sh
+?? tests/System/analysis-gate.php
+?? tests/System/apache-strict-staging.sh
+?? tests/System/authenticated-read.php
+?? tests/System/callback-attempt.php
+?? tests/System/custody-fixture.ps1
+?? tests/System/database-upgrade.ps1
+?? tests/System/postgres-readiness.ps1
+?? tests/System/replica-admission.php
+?? tests/System/signed-install.ps1
+?? tests/System/strict-workstation.sh
+?? tests/System/ubuntu-stage.sh
+?? tests/Unit/configuration-coverage.php
+?? tests/Unit/configuration-mutations.sh
+?? tests/coverage/Dockerfile
+?? tests/coverage/collect.php
+?? tests/coverage/inventory.php
+?? tests/coverage/report.php
+?? tests/coverage/run.sh
+?? tests/coverage/system.ps1
+?? tests/load/admission.php
+?? tests/load/query-plans.ps1
+?? tests/load/soak-duration.ps1
+?? tests/load/storage-history.php
+?? tests/load/strict-soak.php
+?? tests/load/strict-soak.sh
+?? tests/load/token-cost.php
+?? tests/load/wrap-budget.php
+?? tests/php-cli.php

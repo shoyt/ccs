@@ -1,0 +1,14 @@
+{
+    "images":  {
+                   "application":  "sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7",
+                   "postgres":  "sha256:79221a63d986f1c4196eea09393523d439b2107ea0fcc38abee363abf1c25787",
+                   "rabbitmq":  "sha256:6205e3f40086f2e3774311f57f3289702547731f24816505ca7c59a9615af1da"
+               },
+    "unavailableWrite":  503,
+    "duplicateCredentialReturned":  false,
+    "workers":  2,
+    "version":  1,
+    "auditEvents":  1,
+    "readVerified":  true,
+    "recoveryMilliseconds":  11370
+}

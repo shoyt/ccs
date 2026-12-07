@@ -1,0 +1,108 @@
+<?php
+
+declare(strict_types=1);
+
+use CCS\Recovery\ObjectStore;
+
+require dirname(__DIR__,2) . '/bootstrap.php';
+
+// Executed in a disposable container with --network none. The only endpoint is loopback.
+umask(0077);
+$id = $argv[1];
+ObjectStore::checkId($id);
+mkdir('/tmp/tls',0700);
+$config = <<<CONF
+[ req ]
+distinguished_name = dn
+[ dn ]
+[ cert ]
+subjectAltName = IP:127.0.0.1
+basicConstraints = critical,CA:TRUE
+keyUsage = critical,digitalSignature,keyEncipherment,keyCertSign
+CONF;
+file_put_contents('/tmp/test.cnf', $config);
+$key = openssl_pkey_new(['private_key_bits'=>2048]);
+$options = ['config'=>'/tmp/test.cnf','digest_alg'=>'sha256'];
+$csr = openssl_csr_new(['commonName'=>'127.0.0.1'], $key, $options);
+$cert = openssl_csr_sign($csr, null, $key, 1, $options + ['x509_extensions'=>'cert']);
+openssl_x509_export_to_file($cert, '/tmp/tls/public.crt');
+openssl_pkey_export_to_file($key, '/tmp/tls/private.key');
+$secret = bin2hex(random_bytes(32));
+putenv("MINIO_ROOT_PASSWORD=$secret");
+putenv('MINIO_ROOT_USER=localtest');
+putenv("CCS_S3_SECRET_KEY=$secret");
+putenv('CCS_S3_ACCESS_KEY=localtest');
+putenv('CCS_S3_ENDPOINT=https://127.0.0.1:9000');
+putenv('CCS_S3_BUCKET=ccs-test');
+putenv('CCS_S3_CA_FILE=/tmp/tls/public.crt');
+function signedRequest(string $method, string $path, string $secret): int
+{
+    $handle = curl_init('https://127.0.0.1:9000/ccs-test'.$path);
+    curl_setopt_array($handle, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_CUSTOMREQUEST=>$method,
+        CURLOPT_AWS_SIGV4=>'aws:amz:us-east-1:s3', CURLOPT_USERPWD=>'localtest:'.$secret,
+        CURLOPT_CAINFO=>'/tmp/tls/public.crt', CURLOPT_TIMEOUT=>2, CURLOPT_HTTPHEADER=>['Content-Length: 0']]);
+    curl_exec($handle);
+    return curl_getinfo($handle, CURLINFO_HTTP_CODE);
+}
+
+function scheduleOnce(): int
+{
+    $process = proc_open([PHP_BINARY,'bin/schedule-backup.php','backup','--once'],
+        [0=>['file','/dev/null','r'],1=>['file','/dev/null','w'],2=>['file','/dev/null','w']], $pipes);
+    return proc_close($process);
+}
+
+// The writer checkpoint is the state left after a local backup finishes and its upload is due.
+mkdir('/tmp/schedule',0700);
+putenv('CCS_BACKUP_DIR=/source');
+putenv('CCS_SCHEDULE_DIR=/tmp/schedule');
+$state = '/tmp/schedule/backup';
+file_put_contents($state, json_encode(['pendingId'=>$id], JSON_THROW_ON_ERROR));
+if (scheduleOnce() === 0 || json_decode(file_get_contents($state))->pendingId !== $id) {
+    throw new RuntimeException('The S3 outage must leave the same backup pending.');
+}
+$proc = proc_open(['/fixture/minio','server','--quiet','--certs-dir','/tmp/tls','--address','127.0.0.1:9000','/tmp/data'],
+    [0=>['file','/dev/null','r'],1=>['file','/dev/null','w'],2=>['file','/dev/null','w']], $pipes);
+try {
+    for ($i=0;$i<50;++$i) {
+        if (signedRequest('PUT','',$secret) === 200) {
+            break;
+        }
+        usleep(200000);
+    }
+    if ($i === 50) {
+        throw new RuntimeException('Local HTTPS MinIO bucket setup failed.');
+    }
+    $store = new ObjectStore();
+    if (scheduleOnce() !== 0 || json_decode(file_get_contents($state))->backupId !== $id) {
+        throw new RuntimeException('Scheduler failed to upload the pending backup after S3 recovery.');
+    }
+    if (signedRequest('DELETE',"/ccs/$id/keys",$secret) !== 204) {
+        throw new RuntimeException('Could not simulate an incomplete archive.');
+    }
+    try {
+        $store->fetch('/download',$id);
+        throw new LogicException('Incomplete S3 archive should fail.');
+    } catch (RuntimeException $error) {
+        if (!str_contains($error->getMessage(),'404') || is_dir("/download/$id") || glob('/download/.download-*')) {
+            throw new RuntimeException('Incomplete S3 download was not cleaned up.', previous:$error);
+        }
+    }
+    $store->upload('/source', $id);
+    $store->fetch('/download',$id);
+    foreach (['database','keys','recipient','manifest.json','manifest.cms'] as $file) {
+        if (!hash_equals(hash_file('sha256',"/source/$id/$file"),hash_file('sha256',"/download/$id/$file"))) {
+            throw new RuntimeException('S3 archive mismatch.');
+        }
+    }
+    $store->remove($id);
+    $store->remove($id);
+    foreach (['complete.json','database','keys','recipient','manifest.json','manifest.cms'] as $file) {
+        if (signedRequest('HEAD',"/ccs/$id/$file",$secret) !== 404) {
+            throw new RuntimeException('Removed backup component still present.');
+        }
+    }
+} finally {
+    proc_terminate($proc);
+    proc_close($proc);
+}

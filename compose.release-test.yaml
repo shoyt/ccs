@@ -1,0 +1,10 @@
+# Use with compose.test.yaml to test the code baked into a specific local image.
+services:
+  tests:
+    image: ${CCS_RELEASE_IMAGE:?set the local release image ID or immutable digest}
+    volumes: !override
+      - ./tests:/app/tests:ro
+      - ./openapi:/app/openapi:ro
+      - ./phpunit.xml:/app/phpunit.xml:ro
+      - ./docs/test-results:/app/docs/test-results
+      - test-keys:/run/ccs

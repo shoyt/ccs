@@ -1,0 +1,130 @@
+<?php
+
+declare(strict_types=1);
+
+use CCS\Api\Input;
+use CCS\Api\Problem;
+use CCS\Api\Service;
+use CCS\Runtime;
+
+require dirname(__DIR__,2).'/bootstrap.php';
+
+function verifyCondition(bool $ok, string $message): void
+{
+    if (!$ok) {
+        throw new RuntimeException($message);
+    }
+}
+
+function denied(int $status, callable $action): void
+{
+    try {
+        $action();
+    } catch (Problem $error) {
+        verifyCondition($error->status === $status,'Unexpected restore authorization status.');
+        return;
+    }
+    throw new RuntimeException('Restored authorization admitted an ineligible request.');
+}
+
+function auditFingerprint(Service $service, string $app): string
+{
+    $row = $service->db->row("SELECT jsonb_agg(to_jsonb(e) ORDER BY e.id)::text AS events FROM audit_events e
+        JOIN configurations a ON a.id=e.configuration_id WHERE a.app_id=?",[$app]);
+    verifyCondition(is_string($row['events']),'Missing fixture audit history.');
+    return hash('sha256',$row['events']);
+}
+
+function seedAccess(): void
+{
+    $s = Runtime::service();
+    verifyCondition(getenv('CCS_FAULT_FIXTURE') === 'disposable' &&
+        $s->db->row('SELECT current_database() AS db')['db'] === 'ccs','Use the disposable backup fixture.');
+    // Workers and notifier are paused. Only the local test process permits this fixture destination.
+    $host = gethostbyname('postgres');
+    putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST='.json_encode([$host.':443'=>[$host]],JSON_THROW_ON_ERROR));
+    $request = (object)['configuration'=>(object)['marker'=>1,'clientIds'=>(object)['reader'=>(object)[]]],
+        'callbackUri'=>"https://$host/fixture",'idempotencyKey'=>Input::uuid()];
+    $reg = $s->ops->accept($request,null);
+    $s->ops->process($reg['operationId']);
+    $app = $reg['appId'];
+    $identity = (object)['appId'=>$app,'ownerId'=>$reg['ownerId'],'credential'=>$reg['ownerCredential']];
+    $owner = $s->auth->exchange($identity)['accessToken'];
+    $route = '/api/v1/operations/'.$reg['operationId'];
+    [, $status] = $s->handle('GET',$route,(object)[],$owner);
+    verifyCondition(count($status['deliveries']) === 1 && $status['deliveries'][0]['status'] === 'pending','Missing pending fixture callback.');
+    $consumed = '/api/v1/credential-results/'.$status['credentialResults'][0]['resultId'];
+    [, $result] = $s->handle('GET',$consumed,(object)[],$owner);
+    $client = (object)['appId'=>$app,'clientId'=>'reader','credential'=>$result['credential']];
+    $oldToken = $s->auth->exchange($client)['accessToken'];
+    [, $rotation] = $s->handle('POST','/api/v1/credentials/rotate',(object)['appId'=>$app,'clientId'=>'reader'],$owner);
+    $pending = '/api/v1/credential-results/'.$rotation['resultId'];
+    $write = $s->ops->accept((object)['appId'=>$app,'expectedVersion'=>1,'writeMode'=>'partial','configuration'=>(object)['marker'=>2]],$s->auth->principal($owner));
+    $s->ops->process($write['operationId']);
+    $proof = random_bytes(32);
+    $enrolled = $s->ops->accept((object)['configuration'=>null,'idempotencyKey'=>Input::uuid(),'recoveryCommitment'=>hash('sha256',$proof)],null);
+    $scope = (object)['appId'=>$enrolled['appId'],'ownerId'=>$enrolled['ownerId'],'recoveryProof'=>bin2hex($proof)];
+    $recovery = '/api/v1/operations/'.$enrolled['operationId'].'/recovery/status';
+    [, $open] = $s->handle('POST',$recovery,$scope,null);
+    verifyCondition($open['generation'] === 0,'Recovery proof must be open when captured.');
+    $fixture = compact('request','identity','route','consumed','client','oldToken','pending','scope','recovery','host');
+    $fixture['audit'] = auditFingerprint($s,$app);
+    $fixture['deliveries'] = $status['deliveries'];
+    [$crypto] = Runtime::keys()->load();
+    echo json_encode($crypto->seal($fixture,'ccs:test:restored-access'),JSON_THROW_ON_ERROR);
+}
+
+function verifyAccess(string $backupId): void
+{
+    $started = hrtime(true);
+    verifyCondition(getenv('CCS_RESTORE_ISOLATED') === '1' && getenv('PGHOST') === 'restore-db' &&
+        getenv('PGDATABASE') === 'ccs_restore_verify','Use a fresh isolated restore database.');
+    $sealed = json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR);
+    $process = proc_open([PHP_BINARY,'bin/backup.php','verify',$backupId],[0=>STDIN,1=>['pipe','w'],2=>STDERR],$pipes);
+    $json = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    verifyCondition(proc_close($process) === 0,'Isolated backup verification failed.');
+    $report = json_decode($json,true,flags:JSON_THROW_ON_ERROR);
+    [$crypto] = Runtime::keys()->load();
+    $f = $crypto->open($sealed,'ccs:test:restored-access');
+    $s = Runtime::service();
+    $app = $f->identity->appId;
+    $owner = $s->auth->exchange($f->identity)['accessToken'];
+    foreach ([1,2] as $version) {
+        [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'version'=>$version],$owner);
+        verifyCondition($view['configuration']->marker === $version && $view['version'] === $version,'Incorrect historical configuration.');
+        if ($version === 1) {
+            $report['restoreToFirstAuthorizedReadMilliseconds'] = round((hrtime(true)-$started)/1e6, 3);
+        }
+    }
+    denied(401,fn () => $s->auth->exchange($f->client));
+    denied(401,fn () => $s->auth->principal($f->oldToken));
+    denied(404,fn () => $s->handle('GET',$f->consumed,(object)[],$owner));
+    denied(401,fn () => $s->handle('POST',$f->recovery,$f->scope,null));
+    [, $new] = $s->handle('GET',$f->pending,(object)[],$owner);
+    denied(404,fn () => $s->handle('GET',$f->pending,(object)[],$owner));
+    $f->client->credential = $new['credential'];
+    $token = $s->auth->exchange($f->client)['accessToken'];
+    [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app],$token);
+    verifyCondition($view['configuration']->marker === 2,'Restored client read failed.');
+    putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST='.json_encode([$f->host.':443'=>[$f->host]],JSON_THROW_ON_ERROR));
+    $duplicate = $s->ops->accept($f->request,null);
+    verifyCondition(!isset($duplicate['ownerCredential']) && $f->route === '/api/v1/operations/'.$duplicate['operationId'],'Restored idempotency mismatch.');
+    [, $status] = $s->handle('GET',$f->route,(object)[],$owner);
+    verifyCondition(json_encode($status['deliveries'],JSON_THROW_ON_ERROR) === json_encode($f->deliveries,JSON_THROW_ON_ERROR),'Callback state changed across restore.');
+    verifyCondition(auditFingerprint($s,$app) === $f->audit,'Audit rows changed across restore.');
+    $update = $s->ops->accept((object)['appId'=>$app,'expectedVersion'=>2,'writeMode'=>'partial',
+        'configuration'=>(object)['marker'=>3]],$s->auth->principal($owner));
+    $s->ops->process($update['operationId']);
+    [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'mode'=>'base'],$owner);
+    verifyCondition($view['version'] === 3 && $view['configuration']->marker === 3,'Restored write did not commit.');
+    $report['verifiedRestoredWrites'] = 1;
+    $report['restoredAccessVerified'] = true;
+    echo json_encode($report,JSON_THROW_ON_ERROR).PHP_EOL;
+}
+
+match ($argv[1] ?? '') {
+    'seed' => seedAccess(),
+    'verify' => verifyAccess($argv[2]),
+    default => throw new RuntimeException('Specify a restore fixture action.'),
+};

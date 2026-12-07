@@ -1,0 +1,14 @@
+*.sh text eol=lf
+*.php text eol=lf
+*.sql text eol=lf
+composer.json text eol=lf
+docker/ccs.ini text eol=lf
+docs/test-results/mixed-soak.json text eol=lf
+# Qualification receipts name these files by their original byte SHA-256.
+docs/test-results/hardening-build.json -text
+docs/test-results/hardening-mixed-soak.json -text
+docs/qualification/image-inventory/*.cdx.json text eol=lf
+docs/qualification/candidate-inventory/*.cdx.json text eol=lf
+docs/qualification/candidate-build.json -text
+docs/qualification/*.cdx.json text eol=lf
+*.pdf binary

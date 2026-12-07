@@ -1,0 +1,54 @@
+# CCS
+
+CCS is a self-hosted configuration and secrets service for applications that share a JSON template but need different client settings. Owners can replace a template, merge a partial update, read a historical version or revert a change. Each client receives its authorized, resolved view.
+
+PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll an operation or subscribe to optional signed HTTPS callbacks. CCS supports credential rotation and revocation, ML-DSA-65 tokens, and encrypted backups with independently verifiable signatures and recovery checkpoints.
+
+## Evaluate 1.0.0-rc.2
+
+This Linux/amd64 release candidate passed 86 regression tests with 2,345 assertions. Two clean builds produced identical application, PostgreSQL and RabbitMQ manifests. Production qualification remains open for coverage, the strict 24-hour workload, independent recovery and security review. [Current measurements](docs/qualification/rc2-results.md) · [Ubuntu staging commands](docs/qualification/ubuntu-rc2.md)
+
+Retrieve the matching source and application image:
+
+```sh
+git clone --branch 1.0.0-rc.2 --depth 1 https://github.com/shoyt/ccs.git
+cd ccs
+docker pull stevenhoyt/ccs:1.0.0-rc.2@sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7
+```
+
+Use a Docker Hub account with pull access. The application image contains the PHP API and workers. The checkout includes the PostgreSQL and RabbitMQ service definitions. For a disposable evaluation, follow **Run locally for development** below. [Docker Hub](https://hub.docker.com/r/stevenhoyt/ccs)
+
+For the Windows installer, provision the backup signer, verifier trust and protected checkpoint directory first. From the matching checkout, run `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -BuildFromSource`. Existing installations require the upgrade steps for their database roles, signing keys and wrapping keys. [Key custody](docs/key-custody.md) · [HTML guide](docs/CCS-guide.html) · [PDF guide](docs/CCS-guide.pdf)
+
+## Run locally for development
+
+Copy `.env.example` to `.env` and set disposable credentials. Start the stack with `docker compose up --build -d`. The local HTTP listener binds to 127.0.0.1 on port 8080 by default. The initialization container creates the external key volume on first boot and applies PostgreSQL migrations. A missing key volume beside an existing database stops startup.
+
+Production uses the existing TLS proxy, PHP-FPM, and mounted database and broker password files. For strict Apache ingress, use the [dedicated TLS profile](docker/apache-ccs-strict.conf) and qualify each endpoint with the [session retirement check](docs/staging.md#strict-session-retirement). The [system map](docs/ccs-structure.svg) shows the request, write and callback paths. The production and backup runbooks describe how to provision those mounts. [Operations](docs/operations.md) · [Recovery](docs/backup-restore.md)
+
+## Write and read
+
+1. POST a JSON object containing `configuration` to `/api/v1/put`. Supply an `idempotencyKey` UUID before the first submission if you need to retry a lost response. Save the one-time owner credential and identifiers returned by HTTP 202 in protected storage.
+2. While registration is pending, POST the owner identity and credential to `/api/v1/operations/{operationId}/lookup`. Once the write completes, POST those same fields to `/api/v1/auth/token` for a Bearer token.
+3. POST `{"appId":"<uuid>","mode":"base"}` with the token to `/api/v1/get`. Use `path` or `paths` for JSON Pointer selection. Clients use their own credentials and the resolved view.
+4. For an update, include the current numeric `expectedVersion`. The default `writeMode` is `full`. Choose `partial` for recursive object merging. An incoming `null` sets or creates a path. Arrays replace as a unit. Omitting a client during partial merging preserves that client. Full replacement reconciles the registry to the supplied template.
+5. Poll the authenticated operation endpoint. Its `credentialResults` lists references for one-time client credentials. An optional `callbackUri` subscribes to the operation outcome. Client version-change subscriptions use the independent `$callbackUri` overlay directive.
+
+See [OpenAPI](openapi/ccs.json), the [PHP client](examples/client.php), [operations](docs/operations.md), [backup and restore](docs/backup-restore.md), and the [verification record](docs/requirements.md).
+
+Use optional `expiresAt` (UTC, whole seconds) when a write should lapse during an outage. A late request that still matches the current version ends with `OPERATION_EXPIRED`. Durable replay, callback deduplication and stale reads after a restore are covered in the [queue recovery decision](docs/decisions/002-queue-recovery.md).
+
+Keep the `X-Correlation-Id` response header to trace a write or credential change to its audit record. Each entry in an operation's `deliveries` reports its last HTTP status and known delivery and terminal times. [Operator reference](docs/operations.md)
+
+## Local secrets and version control
+
+Use an ignored `.env`, `secrets/` directory, or external mounted volume for real credentials, proxy key material, Postgres passwords, callback signing keys, and the backup recipient private key. Keep raw HTTP exchanges under `docs/test-results/raw/`. Git ignore rules match names and locations. Renaming a secret to an ordinary source filename defeats those rules. Check any custom mount path with `git check-ignore -- <path>` before populating it. The tracked example contains disposable values.
+
+## Tests
+
+Build the service image, set `CCS_TEST_PASSWORD` to a disposable password, and run `docker compose -p ccs-test -f compose.test.yaml run --rm tests`. The runner verifies the pinned PHPUnit artifact, applies migrations to the isolated database and writes JUnit results under `docs/test-results/`. The service uses PHP's bundled cryptographic extensions. The recovery command requires PHP 8.6 with ML-KEM-768 support.
+
+For HTTP smoke, load or soak tests, start a separate Compose project using synthetic data. Run `docker compose -p PROJECT -f compose.yaml -f compose.load.yaml run --rm k6` against that project. Select the scenario with `CCS_SCENARIO`. The soak default is one hour. All test connections target the Compose service named api. The reports include check totals, request latency, accepted writes, committed writes and version conflicts where applicable. [Load matrix](tests/load/matrix.ps1) · [Mixed soak and resource sampling](tests/load/soak.ps1)
+## Signing candidate
+
+The published evaluation snapshot is GitHub commit `59dac5de0a2c2c09e6ecba844c762afd90d89e35` and Docker manifest `sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c`. The subsequent local candidate adds signed backups and installation packages, independent checkpoints and per-key wrapping limits. Provision the signing and recovery roles before running the candidate installer. [Key custody and commands](docs/key-custody.md)

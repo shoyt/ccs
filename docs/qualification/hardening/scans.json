@@ -1,0 +1,102 @@
+{
+    "tool":  "Trivy 0.77.0",
+    "databaseUpdatedUtc":  "2026-12-06T13:05:18Z",
+    "mode":  "local exported images and local publishable file inventory, offline",
+    "images":  [
+                   {
+                       "role":  "application",
+                       "build":  "final",
+                       "createdAt":  "2026-12-07T01:31:34.462771745Z",
+                       "scanSha256":  "16a2cf7f22bcf2a33bde91864dcf7c4d14002baddec32a494349a73b2f2dd090",
+                       "imageConfig":  "sha256:3d438097ad323d885577079988e6fdec629671e59894d108ea36ea03bd94c7b5",
+                       "os":  {
+                                  "Family":  "alpine",
+                                  "Name":  "3.24.4"
+                              },
+                       "vulnerabilities":  0,
+                       "high":  0,
+                       "critical":  0,
+                       "secretFindings":  0
+                   },
+                   {
+                       "role":  "application",
+                       "build":  "release",
+                       "createdAt":  "2026-12-07T01:53:55.876392433Z",
+                       "scanSha256":  "a4508c22b666b6754e1048e819a0b65109ccd57a13bcde99ceb437313bc8d7c7",
+                       "imageConfig":  "sha256:539a533c31feafc9caf415adca53e9e05e43308c2cc409d15d4b5565777cfafa",
+                       "os":  {
+                                  "Family":  "alpine",
+                                  "Name":  "3.24.4"
+                              },
+                       "vulnerabilities":  0,
+                       "high":  0,
+                       "critical":  0,
+                       "secretFindings":  0
+                   },
+                   {
+                       "role":  "postgres",
+                       "build":  "final",
+                       "createdAt":  "2026-12-07T01:32:06.197619896Z",
+                       "scanSha256":  "5f07e564195829206fb075a71c0c33330aa32120f03434859ea8f04778df7ff6",
+                       "imageConfig":  "sha256:828fb3e2851598889499b920026ba388d55a25216ba16e0bf62fee1d971a0c15",
+                       "os":  {
+                                  "Family":  "alpine",
+                                  "Name":  "3.24.4"
+                              },
+                       "vulnerabilities":  0,
+                       "high":  0,
+                       "critical":  0,
+                       "secretFindings":  0
+                   },
+                   {
+                       "role":  "postgres",
+                       "build":  "release",
+                       "createdAt":  "2026-12-07T01:54:52.410009078Z",
+                       "scanSha256":  "1a1f9462750c5430989e4d5e4f950d0e5a2935d24dfdadfdf63ebeffd41df887",
+                       "imageConfig":  "sha256:ea7af376ae9f233d4f93aaf0d1a4d8c28c079ee918bc4f1ded862a373f651387",
+                       "os":  {
+                                  "Family":  "alpine",
+                                  "Name":  "3.24.4"
+                              },
+                       "vulnerabilities":  0,
+                       "high":  0,
+                       "critical":  0,
+                       "secretFindings":  0
+                   },
+                   {
+                       "role":  "rabbitmq",
+                       "build":  "final",
+                       "createdAt":  "2026-12-07T01:32:39.221130358Z",
+                       "scanSha256":  "a14e34a2b52768a835ae2e23c57b6a99d3f01cde1768f5edce26354b4a742bc3",
+                       "imageConfig":  "sha256:4f1c1eb576277f99c1da90eb37b1233c90cda2ec3a25006a78aac1713223c21c",
+                       "os":  {
+                                  "Family":  "alpine",
+                                  "Name":  "3.24.4"
+                              },
+                       "vulnerabilities":  0,
+                       "high":  0,
+                       "critical":  0,
+                       "secretFindings":  0
+                   },
+                   {
+                       "role":  "rabbitmq",
+                       "build":  "release",
+                       "createdAt":  "2026-12-07T01:55:36.165343641Z",
+                       "scanSha256":  "2ac2768fd414352d868e98f835bb997101384627211424b2ee2b34878a822fcd",
+                       "imageConfig":  "sha256:bf21b551453d199ef9cf87f43726d2b63654cf4517beeecb99412627c79fbe23",
+                       "os":  {
+                                  "Family":  "alpine",
+                                  "Name":  "3.24.4"
+                              },
+                       "vulnerabilities":  0,
+                       "high":  0,
+                       "critical":  0,
+                       "secretFindings":  0
+                   }
+               ],
+    "source":  {
+                   "createdAt":  "2026-12-07T02:09:27.154851826Z",
+                   "secretFindings":  0,
+                   "rawSha256":  "415a34e95e357ce03ce94b8ba5b1166878d646b3ec51560659dbdc64bc34579b"
+               }
+}

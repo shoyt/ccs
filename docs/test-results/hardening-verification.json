@@ -1,0 +1,484 @@
+{
+    "evaluationCommit": "6bd9c91b989c722acc522cf1c26a32aac90b7d3a",
+    "scope": "local post-evaluation working tree, Linux/amd64, shared qualification host",
+    "engine": "29.10.1",
+    "cpus": 6,
+    "dockerMemoryBytes": 4018249728,
+    "images": {
+        "app": {
+            "manifest": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+            "matchingColdBuilds": 4,
+            "scan": {
+                "artifact": "ccs-rebuild-2ae550f8b3c944079697528aefc8ea71@sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "findings": [],
+                "scanner": "Trivy 0.77.0",
+                "localImage": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "image": "sha256:8acdc614a9185ce2241a37c992f43c716aeee45495f62a83f0dc82d28115c3be"
+            }
+        },
+        "postgres": {
+            "manifest": "sha256:8331cc60d461af277dc465b8cabe955fc059fed4866bc8d3873102172207dce0",
+            "matchingColdBuilds": 4,
+            "scan": {
+                "artifact": "ccs-rebuild-2ae550f8b3c944079697528aefc8ea71@sha256:8331cc60d461af277dc465b8cabe955fc059fed4866bc8d3873102172207dce0",
+                "findings": [],
+                "scanner": "Trivy 0.77.0",
+                "localImage": "sha256:8331cc60d461af277dc465b8cabe955fc059fed4866bc8d3873102172207dce0",
+                "image": "sha256:ac219e4402b68a7e88b7551c7b24cd2d54c46dae934c6d8143231c6d1c0dfa0c"
+            }
+        },
+        "rabbitmq": {
+            "manifest": "sha256:42e14221ceee0f071e31bb1341e1b0d45259e0707a66475f64b6d12443b15582",
+            "matchingColdBuilds": 4,
+            "scan": {
+                "artifact": "ccs-rebuild-2ae550f8b3c944079697528aefc8ea71@sha256:42e14221ceee0f071e31bb1341e1b0d45259e0707a66475f64b6d12443b15582",
+                "findings": [],
+                "scanner": "Trivy 0.77.0",
+                "localImage": "sha256:42e14221ceee0f071e31bb1341e1b0d45259e0707a66475f64b6d12443b15582",
+                "image": "sha256:ed6beaeae29b027fd975f57bda255e5383a10883549cf462872396bc83c4ffc4"
+            }
+        }
+    },
+    "buildReceiptSha256": "b6cd629877a656cc1d015dc31baa02ee5b20f905193fdd9f1d4aef9002c64f6e",
+    "soak": {
+        "releaseImage": "ccs-rebuild-2ae550f8b3c944079697528aefc8ea71@sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+        "imageDigest": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+        "servicesChecked": [
+            "api",
+            "worker",
+            "dispatcher",
+            "notifier",
+            "maintenance"
+        ],
+        "startedAtUtc": "2026-12-06T18:17:41.8326089Z",
+        "durationMs": 3600941.891633,
+        "iterations": 23385,
+        "checksPassed": 51110,
+        "checksFailed": 0,
+        "httpFailureRate": 0,
+        "acceptedWrites": 1140,
+        "committedWrites": 1119,
+        "versionConflicts": 21,
+        "httpP95Ms": 85.91954559999999,
+        "commitP95Ms": 347.7999999999993,
+        "finalDatabase": {
+            "operations": 1141,
+            "committed": 1119,
+            "conflicts": 21,
+            "outstanding": 0,
+            "missing_trace": 0
+        },
+        "soakReportSha256": "20a57d0021e7a92ef963405b0b59c1fb824a9644b93b9bb57f0b6982d063da16"
+    },
+    "databaseSamples": 62,
+    "maximumSampledConnections": 6,
+    "phpstan": {
+        "version": "2.1.32",
+        "level": 5,
+        "diagnostics": 0
+    },
+    "invalidReceiptRejected": true,
+    "verifiedInstallerServices": {
+        "application": 8,
+        "database": 2,
+        "broker": 1
+    },
+    "imageTransfer": {
+        "archiveSha256": "80128c0fd88311d37307a4c704aa32f45885437f012e82dcaf716024e2ee56f6",
+        "importedManifestsVerified": 3
+    },
+    "checks": {
+        "phpunit-summary": {
+            "php": "8.6.0",
+            "phpunit": "12.5.1",
+            "exitCode": 0,
+            "tests": 55,
+            "assertions": 1749,
+            "errors": 0,
+            "failures": 0,
+            "skipped": 0
+        },
+        "current-http": {
+            "partialNulls": true,
+            "exactNumbers": true,
+            "arrayReplaced": true,
+            "noStore": true,
+            "unauthenticatedRead": 401,
+            "excessiveDepth": 400,
+            "excessiveBody": 413,
+            "duplicateMember": 400,
+            "unsupportedMediaType": 415,
+            "mediaTypeWithParameters": 200
+        },
+        "fastcgi": {
+            "ready": true,
+            "unauthenticatedRead": 401,
+            "noStore": true,
+            "registration": 202,
+            "readVersion": 1,
+            "tracedRequestToAudit": true,
+            "mountedDatabaseSecret": true,
+            "verifiedProtectedMetrics": true
+        },
+        "installer": {
+            "fastcgiReads": 2,
+            "imageDigest": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+            "missingSecretRejected": true,
+            "installs": 2,
+            "preservedSecretFiles": 7,
+            "preservedVersions": 1,
+            "verifiedServiceImages": 8
+        },
+        "ack-boundary": {
+            "beforeCommitKilled": true,
+            "afterCommitBeforeAckKilled": true,
+            "redeliveryAcked": true,
+            "version": 1,
+            "auditEvents": 1
+        },
+        "broker-outage": {
+            "outage": "rabbitmq",
+            "accepted": 1,
+            "deduplicated": 1,
+            "committedVersion": 1
+        },
+        "restart": {
+            "reissuedSecrets": 0,
+            "replayed": 1,
+            "databaseOutageHttp": 503,
+            "committedVersion": 1,
+            "acknowledged": 1
+        },
+        "restore": {
+            "status": "verified",
+            "versionsDecrypted": 9,
+            "operationsReplayed": 2,
+            "deferredOperationsVerified": 1,
+            "restoredAccessVerified": true,
+            "verificationMilliseconds": 2249
+        },
+        "s3-restore": {
+            "status": "verified",
+            "versionsDecrypted": 2,
+            "operationsReplayed": 2,
+            "deferredOperationsVerified": 1,
+            "restoredAccessVerified": true,
+            "resumedSameBackupAfterS3Outage": true,
+            "incompleteDownloadCleaned": true,
+            "verificationMilliseconds": 4026
+        },
+        "current-runtime": {
+            "runtimeFiles": 48,
+            "sha256": "a82f52e515afcf00b8cd8062a85b25ce4ce0a5c060983af6257e75bc559d3036"
+        },
+        "current-running-images": [
+            {
+                "service": "api",
+                "role": "app",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "startedUtc": "2026-12-06T18:17:40.781369804Z",
+                "restarts": 0
+            },
+            {
+                "service": "worker",
+                "role": "app",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "startedUtc": "2026-12-06T18:17:41.098506034Z",
+                "restarts": 0
+            },
+            {
+                "service": "dispatcher",
+                "role": "app",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "startedUtc": "2026-12-06T18:17:40.548074853Z",
+                "restarts": 0
+            },
+            {
+                "service": "notifier",
+                "role": "app",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "startedUtc": "2026-12-06T18:17:40.076350327Z",
+                "restarts": 0
+            },
+            {
+                "service": "maintenance",
+                "role": "app",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "startedUtc": "2026-12-06T18:17:40.312805193Z",
+                "restarts": 0
+            },
+            {
+                "service": "postgres",
+                "role": "postgres",
+                "image": "sha256:8331cc60d461af277dc465b8cabe955fc059fed4866bc8d3873102172207dce0",
+                "startedUtc": "2026-12-06T18:17:34.554992545Z",
+                "restarts": 0
+            },
+            {
+                "service": "rabbitmq",
+                "role": "rabbitmq",
+                "image": "sha256:42e14221ceee0f071e31bb1341e1b0d45259e0707a66475f64b6d12443b15582",
+                "startedUtc": "2026-12-06T18:17:34.876734595Z",
+                "restarts": 0
+            }
+        ],
+        "current-image-secrets": {
+            "app": 0,
+            "postgres": 0,
+            "rabbitmq": 0
+        },
+        "current-load": {
+            "races": {
+                "checks": 112,
+                "failed": 0,
+                "iterations": 1,
+                "ips": 0.09032662520919957,
+                "httpFailures": 0,
+                "httpP95Ms": 3010.308531,
+                "commitP95Ms": null
+            },
+            "mixed-5": {
+                "checks": 573,
+                "failed": 0,
+                "iterations": 268,
+                "ips": 22.71792908694105,
+                "httpFailures": 0,
+                "httpP95Ms": 253.66518939999997,
+                "commitP95Ms": 439.2
+            },
+            "mixed-20": {
+                "checks": 571,
+                "failed": 0,
+                "iterations": 221,
+                "ips": 16.451331245412902,
+                "httpFailures": 0,
+                "httpP95Ms": 170.19149229999996,
+                "commitP95Ms": 343.79999999999995
+            },
+            "independent-writes": {
+                "checks": 411,
+                "failed": 0,
+                "iterations": 76,
+                "ips": 6.886668390114632,
+                "httpFailures": 0,
+                "httpP95Ms": 222.27888309999753,
+                "commitP95Ms": 334.75
+            },
+            "hot-app": {
+                "checks": 453,
+                "failed": 0,
+                "iterations": 110,
+                "ips": 9.703921822237458,
+                "httpFailures": 0,
+                "httpP95Ms": 355.4964012,
+                "commitP95Ms": 665.5
+            },
+            "scale-1": {
+                "checks": 684,
+                "failed": 0,
+                "iterations": 341,
+                "ips": 30.894482014356278,
+                "httpFailures": 0,
+                "httpP95Ms": 318.22790985,
+                "commitP95Ms": null
+            },
+            "scale-2": {
+                "checks": 1152,
+                "failed": 0,
+                "iterations": 575,
+                "ips": 52.86577190224823,
+                "httpFailures": 0,
+                "httpP95Ms": 294.74891644999997,
+                "commitP95Ms": null
+            },
+            "scale-write-1": {
+                "checks": 362,
+                "failed": 0,
+                "iterations": 70,
+                "ips": 6.261274039973615,
+                "httpFailures": 0,
+                "httpP95Ms": 977.765716199999,
+                "commitP95Ms": 359.1
+            },
+            "scale-write-2": {
+                "checks": 673,
+                "failed": 0,
+                "iterations": 123,
+                "ips": 11.154958799456233,
+                "httpFailures": 0,
+                "httpP95Ms": 236.55640459999998,
+                "commitP95Ms": 363.7
+            },
+            "read-1-1024": {
+                "checks": 642,
+                "failed": 0,
+                "iterations": 320,
+                "ips": 29.787850059649692,
+                "httpFailures": 0,
+                "httpP95Ms": 35.819730899999996,
+                "commitP95Ms": null
+            },
+            "read-10-1024": {
+                "checks": 656,
+                "failed": 0,
+                "iterations": 327,
+                "ips": 29.199648481844452,
+                "httpFailures": 0,
+                "httpP95Ms": 386.4683791,
+                "commitP95Ms": null
+            },
+            "read-100-1024": {
+                "checks": 868,
+                "failed": 0,
+                "iterations": 433,
+                "ips": 31.557459688134767,
+                "httpFailures": 0,
+                "httpP95Ms": 3012.3341422500002,
+                "commitP95Ms": null
+            },
+            "read-1-10240": {
+                "checks": 622,
+                "failed": 0,
+                "iterations": 310,
+                "ips": 28.858010618107283,
+                "httpFailures": 0,
+                "httpP95Ms": 37.515989,
+                "commitP95Ms": null
+            },
+            "read-10-10240": {
+                "checks": 590,
+                "failed": 0,
+                "iterations": 294,
+                "ips": 26.41938250449047,
+                "httpFailures": 0,
+                "httpP95Ms": 596.777048,
+                "commitP95Ms": null
+            },
+            "read-100-10240": {
+                "checks": 826,
+                "failed": 0,
+                "iterations": 412,
+                "ips": 29.74145993380333,
+                "httpFailures": 0,
+                "httpP95Ms": 3351.7626225,
+                "commitP95Ms": null
+            },
+            "read-1-102400": {
+                "checks": 462,
+                "failed": 0,
+                "iterations": 230,
+                "ips": 21.08585149164331,
+                "httpFailures": 0,
+                "httpP95Ms": 54.53904619999999,
+                "commitP95Ms": null
+            },
+            "read-10-102400": {
+                "checks": 376,
+                "failed": 0,
+                "iterations": 187,
+                "ips": 16.398932678535935,
+                "httpFailures": 0,
+                "httpP95Ms": 1700.4080173999691,
+                "commitP95Ms": null
+            },
+            "read-100-102400": {
+                "checks": 776,
+                "failed": 0,
+                "iterations": 387,
+                "ips": 21.864905840577954,
+                "httpFailures": 0,
+                "httpP95Ms": 6693.8158589,
+                "commitP95Ms": null
+            },
+            "read-1-1048576": {
+                "checks": 224,
+                "failed": 0,
+                "iterations": 111,
+                "ips": 10.165048536837048,
+                "httpFailures": 0,
+                "httpP95Ms": 123.26744599999992,
+                "commitP95Ms": null
+            },
+            "read-10-1048576": {
+                "checks": 370,
+                "failed": 0,
+                "iterations": 184,
+                "ips": 15.914518061292185,
+                "httpFailures": 0,
+                "httpP95Ms": 887.6247564999994,
+                "commitP95Ms": null
+            },
+            "read-100-1048576": {
+                "checks": 556,
+                "failed": 0,
+                "iterations": 277,
+                "ips": 16.442907235842465,
+                "httpFailures": 0,
+                "httpP95Ms": 6100.6805118,
+                "commitP95Ms": null
+            }
+        },
+        "current-paired-reads": [
+            {
+                "revision": "earlier",
+                "image": "sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+                "iterations": 265,
+                "ips": 16.82926815651533,
+                "httpP95Ms": 7016.2721334,
+                "httpP99Ms": 7051.07741308,
+                "checks": 532,
+                "failed": 0
+            },
+            {
+                "revision": "current",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "iterations": 308,
+                "ips": 18.24549273161915,
+                "httpP95Ms": 6031.1174384999995,
+                "httpP99Ms": 6062.8320613000005,
+                "checks": 618,
+                "failed": 0
+            },
+            {
+                "revision": "current",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "iterations": 301,
+                "ips": 18.85960456640039,
+                "httpP95Ms": 5143.8706501,
+                "httpP99Ms": 5165.8140458,
+                "checks": 604,
+                "failed": 0
+            },
+            {
+                "revision": "earlier",
+                "image": "sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+                "iterations": 238,
+                "ips": 14.553230042978344,
+                "httpP95Ms": 8362.299278800001,
+                "httpP99Ms": 8376.66680164,
+                "checks": 478,
+                "failed": 0
+            },
+            {
+                "revision": "earlier",
+                "image": "sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee",
+                "iterations": 304,
+                "ips": 18.067351743293692,
+                "httpP95Ms": 5210.6821141,
+                "httpP99Ms": 5768.14059992,
+                "checks": 610,
+                "failed": 0
+            },
+            {
+                "revision": "current",
+                "image": "sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+                "iterations": 285,
+                "ips": 16.617349621632922,
+                "httpP95Ms": 6161.396177999999,
+                "httpP99Ms": 6299.4068951300005,
+                "checks": 572,
+                "failed": 0
+            }
+        ]
+    }
+}

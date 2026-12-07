@@ -1,0 +1,10 @@
+{
+    "backupId":  "20261205T203619Z-e980e316-7726-4f10-9e42-acaec17be630",
+    "status":  "verified",
+    "versionsDecrypted":  12,
+    "operationsReplayed":  1,
+    "deferredOperationsVerified":  1,
+    "resumedSameBackupAfterS3Outage":  true,
+    "incompleteDownloadCleaned":  true,
+    "verificationMilliseconds":  834
+}

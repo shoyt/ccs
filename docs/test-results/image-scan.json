@@ -1,0 +1,9 @@
+{
+    "artifact":  "stevenhoyt/ccs:1.0.0-beta.1",
+    "findings":  [
+
+                 ],
+    "scanner":  "Trivy 0.77.0",
+    "localImage":  "sha256:d52de4ef4ec6f21e6ca795475de6e3fcd4b8814dc24a52c7017256be68e28354",
+    "image":  "sha256:62a9bf05d7d31f29189f83a387160533c850547bd2f30832f42f3131f5e709b3"
+}

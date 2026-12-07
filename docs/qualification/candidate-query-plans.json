@@ -1,0 +1,132 @@
+{
+  "sampleUtc": "2026-12-06T22:53:09.8400129Z",
+  "tables": {
+    "operations": 5184,
+    "versions": 5120,
+    "outbox": 64,
+    "notifications": 640
+  },
+  "plans": {
+    "operationStatus": {
+      "executionMs": 0.113,
+      "sharedReadBlocks": 0,
+      "sharedHitBlocks": 5,
+      "nodes": [
+        {
+          "operation": "Index Scan",
+          "index": "operations_pkey",
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Limit",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Seq Scan",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        }
+      ]
+    },
+    "idempotency": {
+      "executionMs": 0.108,
+      "sharedReadBlocks": 0,
+      "sharedHitBlocks": 5,
+      "nodes": [
+        {
+          "operation": "Index Scan",
+          "index": "operations_idempotency_key_key",
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Limit",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Seq Scan",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        }
+      ]
+    },
+    "historicalVersion": {
+      "executionMs": 0.139,
+      "sharedReadBlocks": 0,
+      "sharedHitBlocks": 7,
+      "nodes": [
+        {
+          "operation": "Index Only Scan",
+          "index": "configuration_versions_configuration_id_version_id_key",
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Limit",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Seq Scan",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        }
+      ]
+    },
+    "dueOutbox": {
+      "executionMs": 0.104,
+      "sharedReadBlocks": 0,
+      "sharedHitBlocks": 4,
+      "nodes": [
+        {
+          "operation": "Limit",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Index Only Scan",
+          "index": "outbox_pending",
+          "rows": 1,
+          "loops": 1
+        }
+      ]
+    },
+    "dueNotification": {
+      "executionMs": 0.155,
+      "sharedReadBlocks": 0,
+      "sharedHitBlocks": 12,
+      "nodes": [
+        {
+          "operation": "Limit",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Incremental Sort",
+          "index": null,
+          "rows": 1,
+          "loops": 1
+        },
+        {
+          "operation": "Index Scan",
+          "index": "notification_pending",
+          "rows": 2,
+          "loops": 1
+        }
+      ]
+    }
+  },
+  "scope": "Measured after ANALYZE on a disposable PostgreSQL 17 fixture with 64 applications and 80 committed snapshots per application. Only synthetic records; 1 KiB base configuration payloads and no notifier. The fixture database used tmpfs on a shared Docker engine.",
+  "application": "sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c"
+}

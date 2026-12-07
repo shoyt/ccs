@@ -1,0 +1,81 @@
+# FastCGI upstream for the operator's existing HTTPS proxy.
+x-database: &database
+  CCS_DB_PASSWORD: !reset null
+  CCS_BROKER_PASSWORD: !reset null
+  CCS_DB_USER: ccs_runtime
+  CCS_RUNTIME_ROLE_REQUIRED: "1"
+  CCS_DB_PASSWORD_FILE: /run/secrets/ccs_runtime
+x-worker: &worker
+  <<: *database
+  CCS_BROKER_PASSWORD_FILE: /run/secrets/ccs_broker
+services:
+  init:
+    environment:
+      CCS_DB_PASSWORD: !reset null
+      CCS_BROKER_PASSWORD: !reset null
+      CCS_DB_PASSWORD_FILE: /run/secrets/ccs_db
+      CCS_PROVISION_ROLES: '1'
+      CCS_RUNTIME_PASSWORD_FILE: /run/secrets/ccs_runtime
+      CCS_BACKUP_PASSWORD_FILE: /run/secrets/ccs_backup
+    secrets: [ccs_db, ccs_runtime, ccs_backup]
+  api:
+    mem_limit: ${CCS_API_MEMORY:-384m}
+    pids_limit: 100
+    command: ["php-fpm","-F"]
+    environment:
+      <<: *database
+      CCS_INTERNAL_HTTP: "0"
+    secrets: [ccs_runtime]
+    ports: !override
+      - "127.0.0.1:${CCS_FPM_PORT:-9000}:9000"
+    restart: unless-stopped
+    tmpfs: [/tmp]
+  worker:
+    environment:
+      <<: *worker
+    secrets: [ccs_runtime, ccs_broker]
+    mem_limit: ${CCS_WORKER_MEMORY:-256m}
+    restart: unless-stopped
+  dispatcher:
+    environment:
+      <<: *worker
+    secrets: [ccs_runtime, ccs_broker]
+    mem_limit: 128m
+    restart: unless-stopped
+  notifier:
+    environment:
+      <<: *database
+    secrets: [ccs_runtime]
+    mem_limit: 128m
+    restart: unless-stopped
+  maintenance:
+    environment:
+      <<: *database
+    secrets: [ccs_runtime]
+    mem_limit: 256m
+    restart: unless-stopped
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: !reset null
+      POSTGRES_PASSWORD_FILE: /run/secrets/ccs_db
+    secrets: [ccs_db]
+    mem_limit: ${CCS_POSTGRES_MEMORY:-768m}
+    cap_drop: [ALL]
+    restart: unless-stopped
+  rabbitmq:
+    environment:
+      RABBITMQ_DEFAULT_PASS: !reset null
+      CCS_BROKER_PASSWORD_FILE: /run/secrets/ccs_broker
+    secrets: [ccs_broker]
+    mem_limit: ${CCS_BROKER_MEMORY:-768m}
+    cap_drop: [ALL]
+    restart: unless-stopped
+secrets:
+  ccs_runtime:
+    file: ${CCS_RUNTIME_SECRET_PATH:-./secrets/runtime-password}
+  ccs_backup:
+    file: ${CCS_BACKUP_SECRET_PATH:-./secrets/backup-password}
+  ccs_db:
+    file: ${CCS_DB_SECRET_PATH:-./secrets/postgres-password}
+  ccs_broker:
+    file: ${CCS_BROKER_SECRET_PATH:-./secrets/broker-password}

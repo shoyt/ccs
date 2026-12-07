@@ -1,0 +1,9 @@
+{
+    "artifact":  "ccs-postgres:17.12",
+    "findings":  [
+
+                 ],
+    "scanner":  "Trivy 0.77.0",
+    "localImage":  "sha256:5f518d0ec07e15f4eed33aaa133f9be23904e6f6c9dd7d5e80715744ac443436",
+    "image":  "sha256:7a5b2d9560d33b436a25ff64d644445d8f698d13c2ae58931d33f1d42310041d"
+}

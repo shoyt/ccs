@@ -1,0 +1,107 @@
+{
+    "runtime":  "ccs-rebuild-2ae550f8b3c944079697528aefc8ea71@sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a",
+    "phpstan":  "2.1.32",
+    "pharSha256":  "14a4a22c51c88d00370e0c43d0d2b4f5d31f46a1e38d692bca1f803096d1a625",
+    "scope":  "src bin public in immutable runtime",
+    "levels":  {
+                   "5":  {
+                             "exit":  0,
+                             "diagnostics":  0,
+                             "byIdentifier":  [
+
+                                              ]
+                         },
+                   "6":  {
+                             "exit":  1,
+                             "diagnostics":  74,
+                             "byIdentifier":  [
+                                                  {
+                                                      "Name":  "missingType.iterableValue",
+                                                      "Count":  66
+                                                  },
+                                                  {
+                                                      "Name":  "missingType.parameter",
+                                                      "Count":  7
+                                                  },
+                                                  {
+                                                      "Name":  "missingType.property",
+                                                      "Count":  1
+                                                  }
+                                              ]
+                         },
+                   "max":  {
+                               "exit":  1,
+                               "diagnostics":  397,
+                               "byIdentifier":  [
+                                                    {
+                                                        "Name":  "argument.type",
+                                                        "Count":  172
+                                                    },
+                                                    {
+                                                        "Name":  "missingType.iterableValue",
+                                                        "Count":  66
+                                                    },
+                                                    {
+                                                        "Name":  "offsetAccess.nonOffsetAccessible",
+                                                        "Count":  51
+                                                    },
+                                                    {
+                                                        "Name":  "encapsedStringPart.nonString",
+                                                        "Count":  21
+                                                    },
+                                                    {
+                                                        "Name":  "binaryOp.invalid",
+                                                        "Count":  20
+                                                    },
+                                                    {
+                                                        "Name":  "offsetAccess.notFound",
+                                                        "Count":  20
+                                                    },
+                                                    {
+                                                        "Name":  "property.nonObject",
+                                                        "Count":  9
+                                                    },
+                                                    {
+                                                        "Name":  "return.type",
+                                                        "Count":  9
+                                                    },
+                                                    {
+                                                        "Name":  "offsetAccess.invalidOffset",
+                                                        "Count":  8
+                                                    },
+                                                    {
+                                                        "Name":  "missingType.parameter",
+                                                        "Count":  7
+                                                    },
+                                                    {
+                                                        "Name":  "method.nonObject",
+                                                        "Count":  4
+                                                    },
+                                                    {
+                                                        "Name":  "foreach.nonIterable",
+                                                        "Count":  4
+                                                    },
+                                                    {
+                                                        "Name":  "cast.int",
+                                                        "Count":  2
+                                                    },
+                                                    {
+                                                        "Name":  "assignOp.invalid",
+                                                        "Count":  1
+                                                    },
+                                                    {
+                                                        "Name":  "argument.unpackNonIterable",
+                                                        "Count":  1
+                                                    },
+                                                    {
+                                                        "Name":  "clone.nonObject",
+                                                        "Count":  1
+                                                    },
+                                                    {
+                                                        "Name":  "missingType.property",
+                                                        "Count":  1
+                                                    }
+                                                ]
+                           }
+               }
+}

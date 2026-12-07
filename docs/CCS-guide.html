@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCS | User guide and specification</title>
+<style>
+:root{color-scheme:light;--ink:#173344;--accent:#146056;--line:#c5d8d4}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:var(--ink);font:17px/1.62 system-ui,sans-serif}main{max-width:58rem;margin:auto;background:white;padding:3rem clamp(1.2rem,5vw,4.5rem) 5rem}header{border-top:6px solid var(--accent);padding-top:1rem}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2.4rem,6vw,4rem);margin:.5em 0}h2{font-size:1.75rem;color:var(--accent);margin:1.6em 0 .65em}h3{margin:1.3em 0 .35em}section{border-bottom:1px solid var(--line);padding-bottom:1.8rem}pre{background:#edf4f2;padding:1em;overflow:auto;border-left:3px solid var(--accent);line-height:1.45}code,pre{font: .88em/1.5 ui-monospace,monospace}a{color:#075d68;text-underline-offset:.18em}nav{border-block:1px solid var(--line);padding:1rem 0}nav a{display:inline-block;margin-right:1rem}li{margin:.4em 0}@media print{body,main{background:white;padding:0;font-size:10pt}nav{display:none}section{break-before:page;border:0}pre{white-space:pre-wrap}} 
+figure{margin:1.25rem 0}figure img{display:block;width:min(100%,42rem);height:auto;margin:auto}section h2,section h3{font-variant-caps:small-caps}
+</style>
+</head>
+<body><main>
+<header><h1>CCS user guide and specification</h1>
+<p>CCS stores versioned JSON configurations and secrets for applications. An owner maintains one shared template. Each registered client retrieves its own resolved view over HTTPS. A service can keep its configuration in memory and reload it after a version-change notification.</p></header>
+<nav aria-label="Contents"><a href="#features">Features</a><a href="#structure">System map</a><a href="#install">Install</a><a href="#create">Create</a><a href="#recovery">Registration recovery</a><a href="#modify">Modify</a><a href="#admin">Administer</a><a href="#queue">Queue recovery</a><a href="#callbacks">Callbacks</a><a href="#qualification">Release qualification</a><a href="#assets">Assets</a><a href="CCS-guide.pdf">PDF edition</a></nav>
+<section id="features"><h2>Features and service contract</h2>
+<ul><li>Versioned writes with asynchronous status, request idempotency, optimistic concurrency and optional write deadlines.</li>
+<li>Full replacement, recursive partial writes, historical owner reads and revert as a new version. JSON Pointer selects a value or several paths.</li>
+<li>Per-client overlays and exclusions, one-time credential retrieval, rotation and revocation. An authenticated client sees only its own current resolved view.</li>
+<li>Optional signed callbacks for operation outcomes and independent client change subscriptions. Owners can always retrieve the outcome directly.</li>
+<li>Encrypted snapshots, pending requests and outstanding credentials. Daily encrypted backups and weekly isolated restore checks are included in the installer.</li>
+<li>Bounded write admission, protected metrics and durable replay after broker or worker interruption.</li></ul>
+<p>The API prefix is <code>/api/v1</code>. HTTP 202 means CCS persisted the operation. Retrieve its status to learn whether it completed, conflicted or failed. A successful read returns appId, version, lastUpdate, configuration and errors. The PHP namespace is CCS. The machine-readable endpoint and schema reference lives in <a href="../openapi/ccs.json">openapi/ccs.json</a>.</p></section>
+<section id="structure"><h2>System map</h2>
+<p>Follow a request down the center to PostgreSQL. A write returns HTTP 202 after its operation and outbox record are durable. The branches show how the write completes and where optional callbacks go.</p>
+<figure><img src="ccs-structure.svg" alt="Owners and clients reach the CCS API through the TLS proxy. The dispatcher sends work references from PostgreSQL through RabbitMQ to a worker, which commits versions in PostgreSQL. The notifier delivers optional HTTPS callbacks."></figure>
+<p>The worker checks the operation in PostgreSQL before committing. Pending outbox rows allow the dispatcher to recover after broker loss. The notifier retries each callback using its stable delivery ID.</p>
+<p>The API and workers use mounted key material for their roles. Maintenance handles rotation and housekeeping. The separate backup and restore services and their volumes appear in the asset inventory.</p></section>
+<section id="install"><h2>Install CCS</h2>
+<p>Release candidate 1.0.0-rc.2 is available for Linux/amd64. It passed 86 regression tests with 2,345 assertions. The <a href="qualification/rc2-results.md">assessment</a> records outstanding coverage, strict workload and independent recovery requirements.</p>
+<h3>Ubuntu staging qualification</h3>
+<p>Start a fresh evaluation project with <code>sudo -H bash scripts/ubuntu-qualification.sh prepare</code> from the tagged checkout. The installer checks all three image digests and exposes FastCGI on a dedicated loopback port.</p>
+<p>Use <code>scripts/ubuntu-soak.sh</code> to record your service objectives, run the one-minute preflight, and exercise CCS for 24 hours. The <a href="qualification/ubuntu-rc2.md">Ubuntu runbook</a> includes the shell commands and result locations.</p>
+<p>The same runbook covers signed backup capture and restoration to an isolated database. The restore checks historical reads, revoked access and a new committed write. Full disaster recovery also requires independent custody, a second host, source fencing and an external client.</p>
+<h3>Earlier Ubuntu staging kit</h3>
+<p>Ubuntu Server on x86-64 can run the Linux/amd64 evaluation images. Use Docker Engine with Compose and a host-local FastCGI proxy. This staging edition uses ML-DSA-65 tokens.</p>
+<p>Copy ccs-ubuntu-stage.zip, ccs-ubuntu-images.tar and SHA256SUMS.txt to a private directory. The ZIP includes the installer. The <a href="staging.md">Ubuntu instructions</a> give the checksums, Bash install commands, and independent client and recovery checks.</p>
+<h3>Earlier Windows evaluation kit</h3>
+<p>Use each archived kit with its matching source. For 1.0.0-rc.2, follow Installing from source below.</p>
+<p>The earlier GitHub evaluation snapshot is commit 6bd9c91. Its archived kit uses Windows, Docker in Linux-container mode and a FastCGI proxy.</p>
+<p>Verify SHA256SUMS.txt against the hash in the staging handoff, then verify both archives before extracting the source ZIP. Open PowerShell in the extracted source directory with the image TAR in its parent directory.</p>
+<pre>docker load --input ..\ccs-staging-images.tar
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Project ccs-staging -FpmPort 19000 -VerifiedBuild .\docs\test-results\hardening-build.json</pre>
+<h3>Configure the staging proxy</h3>
+<p>For strict Apache ingress, load <a href="../docker/apache-ccs-strict.conf">the CCS TLS configuration</a> in the main configuration of a dedicated proxy instance. The session cache setting applies to the entire instance.</p>
+<p>Before admitting clients, drain and stop the previous generation on every terminator and start the strict configuration. Clients must verify the hostname and chain using current revocation information. Allow for the cost of a full TLS handshake on each new connection.</p>
+<p>Point a staging DNS name at the proxy, provision its certificate and chain, and configure the site to forward FastCGI to 127.0.0.1:19000 on the same host. Keep that port private.</p>
+<p>Forward the Authorization header, method, request URI, query string, content type and length, and trusted client address. Set HTTPS to on and SCRIPT_FILENAME to /app/public/index.php. Disable caching and sensitive logging. Verify the live and ready endpoints and the negotiated X25519MLKEM768 group from an authorized client.</p>
+<p>Run the strict session retirement check in the <a href="staging.md">staging runbook</a> on each intended terminator before admitting clients.</p>
+<p>Use synthetic credentials, a staging alert recipient and a separate off-host backup destination. Run scripts/prepare-staging.ps1 to record the hostname, proxy and permitted tests. Share the non-secret staging handoff with the evaluator. The <a href="staging.md">staging instructions</a> give the checksum, connectivity and certificate commands.</p>
+<h3>Verify a signed release</h3>
+<p>Obtain the bootstrap verifier, its image digest, the release certificate and the approved checkpoint from your release custodian. Run scripts/verify-release.ps1 with those inputs and a new destination. Its default action verifies the package and checks out the signed source.</p>
+<p>Before installation, provision the separate backup writer key, verifier trust and checkpoint directory. Follow the <a href="key-custody.md">key custody procedure</a> for the exact commands and five installer settings. Add -Install only during an authorized deployment.</p>
+<h3>Installing from source</h3>
+<p>Use Windows PowerShell 5.1, a running Docker Engine supporting Linux/amd64 containers, a current Compose v2 supporting !override and --wait, and the existing HTTPS proxy with a FastCGI upstream. The first build needs access to Docker Hub and the Alpine package repositories. Reserve a loopback port for PHP-FPM.</p>
+<p>Use the installer and guide from the same revision of the <a href="https://github.com/shoyt/ccs">shoyt/ccs repository on GitHub</a>. Provision the backup signing key, verification certificate and checkpoint directory before running the installer.</p>
+<pre>git clone --branch 1.0.0-rc.2 --depth 1 https://github.com/shoyt/ccs.git
+cd ccs
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -BuildFromSource</pre>
+<p>This execution policy applies to the installer process. Follow your organization's script-signing policy when using a downloaded checkout.</p>
+<p>This source revision builds the CCS, PostgreSQL and RabbitMQ images locally, creates five protected password files and a recovery key pair, applies migrations and starts the API, workers, database, broker, backup writer and isolated verifier.</p>
+<p>The installer reports the loopback FastCGI address. Use -FpmPort 9100 if 9000 is already allocated. Rerun with the same project and port to reuse the existing volumes and secrets.</p>
+<p>Make an offline copy of the recovery private key and keep an encrypted backup off-host.</p>
+<p>Compose and the Dockerfiles pin upstream bases by digest. Docker fetches <a href="https://hub.docker.com/_/php">docker.io/library/php</a>, <a href="https://hub.docker.com/_/postgres">docker.io/library/postgres</a> and <a href="https://hub.docker.com/_/rabbitmq">docker.io/library/rabbitmq</a> during the build.</p>
+<p>The CCS image repository is <a href="https://hub.docker.com/r/stevenhoyt/ccs">https://hub.docker.com/r/stevenhoyt/ccs</a>. Use the release candidate tag and digest below to retrieve the application image. The checkout supplies the PostgreSQL and RabbitMQ definitions.</p>
+<p>Sign in to Docker Hub with an account that can pull from stevenhoyt/ccs. On Windows, run <code>docker login</code>. If you use sudo for Docker on Ubuntu, run <code>sudo -H docker login</code> in PuTTY and use <code>sudo -H docker pull</code> for the command below. Open the displayed activation URL on your workstation and enter the code there.</p>
+<pre>docker pull stevenhoyt/ccs:1.0.0-rc.2@sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7</pre>
+<h3>Upgrade an existing beta installation</h3>
+<p>For a beta upgrade, fence external replicas. Retain the original secret directory, project name and port. Use -UpgradeDatabaseRoles and -UpgradeTokenSigning on the signed installer. For an already migrated database with ML-DSA tokens and an older wrapping ring, use -UpgradeWrappingKeys.</p>
+<p>Keep the original backup writer, verifier and database running until the installer completes its recovery preflight.</p>
+<p>The installer pauses writes, verifies a fresh encrypted backup, provisions runtime and backup logins and rotates the administrator password. Installations already using separate database roles need only -UpgradeTokenSigning. Resume an interrupted upgrade with the same flags and secret directory.</p>
+<p>Callers exchange their existing long-lived credentials for fresh tokens after the cutover. See the <a href="decisions/003-database-role-upgrade.md">upgrade and rollback procedure</a>.</p>
+<h3>Verify the backend</h3>
+<p>From the cloned directory in PowerShell, check the default installation before setting up HTTPS. This opens a FastCGI connection to the API and checks database and key-store readiness. It creates no configuration.</p>
+<p>A successful check prints "CCS FastCGI ready." For a custom project, replace ccs-api-1 and ccs_default with its API container and network names.</p>
+<pre>$image = docker inspect --format '{{.Config.Image}}' ccs-api-1
+docker run --rm --network ccs_default -v "${PWD}/tests:/app/tests:ro" $image php tests/System/fastcgi-smoke.php ready</pre>
+<h3>Connect and verify the proxy</h3>
+<p>Forward to the reported FastCGI socket with SCRIPT_FILENAME=/app/public/index.php and HTTPS=on. Forward Authorization, request URI, method, content type, length and the trusted remote address. Restrict upstream access, disable body logging and caching, and configure hybrid X25519MLKEM768 key agreement. Verify the certificate and negotiated group on the deployed hostname.</p>
+<pre>$base = 'https://ccs.example.test'
+Invoke-RestMethod "$base/health/ready"</pre>
+<p>Replace the example hostname with your TLS endpoint. Readiness checks PostgreSQL and the key store. Confirm that the dispatcher and consumer can complete a write using the next section.</p></section>
+<section id="create"><h2>Create a configuration</h2>
+<p>Send each POST with Content-Type application/json. Media type names are case-insensitive and may include parameters. A missing or unsupported media type yields HTTP 415.</p>
+<p>JSON object names must be unique within each object, including names spelled with equivalent escapes. Ambiguous input yields HTTP 400. Names can repeat in separate objects. An explicit null still sets a value in a partial update.</p>
+<p>For authenticated calls, send the Authorization header with Bearer, one space and the token exactly as issued. CCS accepts any casing of the word Bearer.</p>
+<p>Run these examples in one PowerShell session. Keep credentials and response bodies out of shell transcripts. Generate an idempotency key before sending each logical write. Save the key and request in your protected caller state if the request must survive a process restart.</p>
+<pre>$api = "$base/api/v1"
+function sendCcs($path, $body, $headers = @{}) {
+    $request = @{
+        Method = 'Post'; Uri = "$api/$path"; Headers = $headers
+        ContentType = 'application/json'; TimeoutSec = 15
+        Body = ($body | ConvertTo-Json -Depth 32 -Compress)
+    }
+    Invoke-RestMethod @request
+}
+$create = @{
+    idempotencyKey = [guid]::NewGuid().ToString()
+    configuration = @{
+        database = @{host = 'db.internal'; port = 5432}
+        regions = @('east', 'west')
+        clientIds = @{reports = @{database = @{host = 'replica.internal'}}}
+    }
+}
+$accepted = sendCcs 'put' $create
+$identity = @{
+    appId = $accepted.appId; ownerId = $accepted.ownerId
+    credential = $accepted.ownerCredential
+}</pre>
+<p>Save the owner identity immediately in protected storage. Repeating an identical request returns its original operation ID. CCS exposes the bootstrap secret only on the first response. Recovery from a lost response requires enrolling before the first request. Reusing a key with a changed request returns HTTP 409.</p>
+<pre>function waitCcs($poll) {
+    $until = [DateTime]::UtcNow.AddMinutes(2)
+    do {
+        $s = &amp; $poll
+        if ($s.status -eq 'completed') { return $s }
+        if ($s.status -in 'failed','conflict') { throw $s.errors[0].code }
+        Start-Sleep -Seconds 1
+    } while ([DateTime]::UtcNow -lt $until)
+    throw 'Still pending. Keep the operation ID and poll again.'
+}
+$id = $accepted.operationId
+$status = waitCcs { sendCcs "operations/$id/lookup" $identity }
+$login = sendCcs 'auth/token' $identity
+$auth = @{Authorization = "Bearer $($login.accessToken)"}
+$app = $identity.appId</pre>
+<p>The lookup works before token issuance. Later, GET operations/{operationId} with the owner Bearer token. Refresh the token by exchanging the credential again when needed.</p></section>
+<section id="recovery"><h2>Recover a lost registration response</h2>
+<p>Enrollment is optional. Before the initial put, save its idempotency key, exact request and a fresh random 32-byte proof in protected caller storage. The following PHP expressions generate the hexadecimal proof and the commitment to add to the top-level registration request.</p>
+<pre>$bytes = random_bytes(32);
+$proof = bin2hex($bytes);
+$create['recoveryCommitment'] = hash('sha256', $bytes);</pre>
+<p>If the response is lost, resend the identical put and use its appId, ownerId and operationId. POST appId, ownerId and recoveryProof to operations/{operationId}/recovery/status over HTTPS.</p>
+<p>POST those fields plus a fresh UUID requestId and the returned integer expectedGeneration to operations/{operationId}/recovery/replace. Save the new ownerCredential immediately. The prior credential is revoked in the same transaction.</p>
+<p>Replaying a replacement returns its generation. If its credential was lost, read the current generation and submit a new requestId.</p>
+<p>First successful owner authentication, including pending lookup, closes recovery. The proof expires 24 hours after the original acceptance. The deadline survives replacements. The server stores credential hashes and a recovery commitment. Keep proofs out of URLs, transcripts and logs.</p></section>
+<section id="modify"><h2>Read and modify a configuration</h2>
+<p>This read supplies the expected version for the next write. Use partial mode to preserve omitted keys. Objects merge recursively. Explicit null sets an existing property or creates it. An incoming array replaces the entire array.</p>
+<pre>$view = sendCcs 'get' @{appId=$app; mode='base'} $auth
+$change = @{
+    appId = $app; expectedVersion = $view.version; writeMode = 'partial'
+    idempotencyKey = [guid]::NewGuid().ToString()
+    expiresAt = [DateTime]::UtcNow.AddMinutes(5).ToString('yyyy-MM-ddTHH:mm:ssZ')
+    configuration = @{
+        database = @{host=$null; standby=$null}
+        regions = @('central')
+    }
+}
+$write = sendCcs 'put' $change $auth
+$id = $write.operationId
+$status = waitCcs { Invoke-RestMethod "$api/operations/$id" -Headers $auth }
+$view = sendCcs 'get' @{appId=$app; mode='base'} $auth</pre>
+<p>The new base has database.host and database.standby set to null, database.port equal to 5432 and regions equal to ["central"]. The reports client still sees replica.internal. Use path='/database/port' for one value or paths=@('/database/port','/regions') for a map keyed by pointer.</p>
+<p>For a full write, read mode='template' as the owner so the client registry is included. Send the complete intended template and latest expectedVersion. Full is the default. A client omitted from a full template loses access. A partial write that omits clientIds preserves the registry.</p>
+<p>Read the current version and reconsider your intended change after VERSION_CONFLICT. Choose a fresh idempotency key for a revised write.</p>
+<h3>Read as the reports client</h3>
+<p>The completed registration status contains a resultId for each newly provisioned client. Use the original registration operation ID and an owner token. A result can be consumed once. Deliver the resulting credential through a protected channel.</p>
+<pre>$reg = Invoke-RestMethod "$api/operations/$($accepted.operationId)" -Headers $auth
+$result = $reg.credentialResults | Where-Object clientId -eq 'reports'
+$secret = Invoke-RestMethod "$api/credential-results/$($result.resultId)" -Headers $auth
+$client = sendCcs 'auth/token' @{
+    appId=$app; clientId='reports'; credential=$secret.credential
+}
+$mine = sendCcs 'get' @{appId=$app} @{Authorization="Bearer $($client.accessToken)"}</pre></section>
+<section id="admin"><h2>Administer an installation</h2>
+<h3>Revert a configuration</h3>
+<p>Read the current version first. Reverting to version 1 creates another version and reconciles client access to the restored template. Poll the operation before relying on the result. Use action='revoke' or action='reinstate' in place of revertToVersion to change application access.</p>
+<pre>$current = sendCcs 'get' @{appId=$app} $auth
+$job = sendCcs 'put' @{
+    appId=$app; expectedVersion=$current.version; revertToVersion=1
+    idempotencyKey=[guid]::NewGuid().ToString()
+} $auth
+$id = $job.operationId
+$status = waitCcs { Invoke-RestMethod "$api/operations/$id" -Headers $auth }</pre>
+<h3>Rotate a client credential</h3>
+<pre>$rotated = sendCcs 'credentials/rotate' @{appId=$app; clientId='reports'} $auth
+$secret = Invoke-RestMethod "$api/credential-results/$($rotated.resultId)" -Headers $auth</pre>
+<p>Store the returned credential securely. The default overlap is zero. Plan the handoff before rotating. To revoke all current credentials for the client, POST the same appId and clientId to credentials/revoke.</p>
+<h3>Manage backup trust</h3>
+<p>The backup writer signs the encrypted database, key ring and recipient capsule. On a separately protected host, the recovery custodian verifies each selected backup and advances its checkpoint. Mount that checkpoint and the trusted certificate read-only for the verifier.</p>
+<p>Store the ML-KEM recipient private key offline. Fence old writers before promotion. The verifier retires restored wrapping keys before replay, preserving old keys for reads. Each active wrapping key permits at most 1,048,576 encryption attempts.</p>
+<h3>Inspect services and keys</h3>
+<pre>$files = @('-f','compose.yaml','-f','compose.production.yaml',
+           '-f','compose.backup.yaml','-f','compose.backup.production.yaml')
+docker compose -p ccs @files --profile backup ps
+docker compose -p ccs @files exec api php bin/ccs.php keys:rotate
+docker compose -p ccs @files exec api php bin/ccs.php keys:rewrap</pre>
+<p>These commands assume the default installation. Configure a mounted metrics token and restrict /metrics at the proxy. Alert on oldest pending work, missing worker heartbeats, terminal callback failures and overdue backup or verification checkpoints.</p>
+<p>Use the recovery runbook for S3 storage, retention and restoring into an isolated database. Verify the backup before promoting a restored system. See <a href="operations.md">operations.md</a> and <a href="backup-restore.md">backup-restore.md</a>.</p></section>
+<section id="queue"><h2>Queue recovery and stale writes</h2>
+<p>PostgreSQL records the operation, encrypted request and outbox row in one transaction before CCS returns 202. The dispatcher publishes only the operation UUID and waits for a RabbitMQ receipt. The row remains until the worker records a terminal result.</p>
+<ul><li>Broker unavailable or receipt lost. The dispatcher claims the oldest due row for 60 seconds, releases the database lock and publishes. If it dies before sending or misses the receipt, another dispatcher can claim the row after that interval. Actual delay depends on load.</li>
+<li>Consumers offline. Each work reference has a 60-second queue lifetime. PostgreSQL retains the operation and can reissue a fresh reference while the work remains pending.</li>
+<li>Worker dies before commit. PostgreSQL rolls back the transaction. Another consumer can apply the operation.</li>
+<li>Worker dies after commit and before ACK. Redelivery sees a terminal operation. The worker acknowledges it without creating another version, credential or audit outcome.</li>
+<li>Late or simultaneous edits. After locking the configuration, the worker checks expectedVersion. A mismatch ends in conflict. Arrival order does not establish which competing write succeeds.</li>
+<li>Time-sensitive edits. Optionally send expiresAt as a UTC timestamp in whole seconds. PostgreSQL checks its clock when advancing the version. An expired, otherwise valid write fails with OPERATION_EXPIRED. Staged changes roll back. Omitting the deadline allows work to finish after an extended outage.</li></ul>
+<p>An expired write requires a fresh decision and a new request key to extend the deadline. An identical retry preserves the original result.</p>
+<p>During an outage, poll the operation ID and check readiness, worker heartbeats, oldest pending age, broker health and free database space. Keep the existing volumes. Never purge the outbox to clear an alert.</p>
+<p>Recovery from a historical backup has a different boundary. Fence the old primary and its senders before promotion. Account for changes after the backup, reconcile receiver caches against restored reads and coordinate a new version baseline before enabling callbacks. A restored system can reuse version numbers from the lost interval.</p></section>
+<section id="callbacks"><h2>Receive optional callbacks</h2>
+<p>The authenticated operation status lists each delivery with its attempts and lastHttpStatus. A missing HTTP response leaves the code null.</p>
+<p>deliveredAt records a successful acknowledgment. terminalAt records either successful delivery or the decision to stop retrying. Both are UTC timestamps. An expired delivery keeps the result of its last attempt. Older records can have null values for fields introduced after delivery.</p>
+<p>Save the X-Correlation-Id response header when submitting a write or changing a credential. An administrator can search audit_events.correlation_id for that UUID. An idempotent resubmission has its own HTTP header, while the committed write retains the ID from the request that first created the operation.</p>
+<p>Omit callbackUri on any put to use status polling alone. Set callbackUri for an operationFinished event. A client overlay can independently include $callbackUri for versionChanged events. Neither event contains the configuration.</p>
+<p>Retrieve signing material with POST callback-keys and verify the signature against the raw request bytes. The verification example lives in <a href="../examples/verify-callback.php">examples/verify-callback.php</a>.</p>
+<p>An HTTP receiver can commit an event and lose its response. CCS may send the same deliveryId again.</p>
+<p>Validate the signed timestamp and HMAC, then claim the deliveryId using a unique constraint within the same transaction as the receiver's durable work. Return a successful response for a delivery already committed. For a slow external action, enqueue it locally in that transaction.</p>
+<p>For versionChanged, fetch the current authorized view. Atomically replace the cached view only if the returned version exceeds the stored version for that app and client. This prevents a slow fetch from overwriting a newer result. A receiver using PostgreSQL can apply this conditional update inside its transaction:</p>
+<pre>INSERT INTO client_cache (app_id, client_id, version, document)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (app_id, client_id) DO UPDATE
+SET version = EXCLUDED.version, document = EXCLUDED.document
+WHERE client_cache.version &lt; EXCLUDED.version;</pre>
+<p>Protect the cache as secret storage. If a current read reports revoked access, invalidate the local cache according to your access policy. Track operationFinished by operationId. Failed and conflicted operations can have no result version.</p>
+<p>Network and transient HTTP failures retry within CCS_CALLBACK_WINDOW, which defaults to 86400 seconds. In the release candidate, a notifier claims a delivery for 30 seconds before contacting the recipient. A replacement notifier can resend the same delivery ID after that lease expires.</p>
+<p>The attempts field counts outcomes CCS recorded. Check the owner operation status and fetch the latest authorized view to reconcile missed notifications.</p></section>
+<section id="qualification"><h2>Release qualification</h2>
+<p>The v1 mandate requires post-quantum token signatures, authenticated transport across the supported boundaries, verified archive and release origin, a 24-hour soak, off-host recovery and independent assessment.</p>
+<p>The published evaluation image issues and accepts ML-DSA-65 tokens. When upgrading from the earlier Ed25519 beta, exchange your existing credential for a fresh token.</p>
+<p>An ordinary owner Authorization value measured 4,905 bytes. Check the proxy header limits with realistic client identifiers.</p>
+<p>The isolated provider fixture verified hybrid key exchange and ML-DSA peer signatures. See the <a href="qualification/v1.md">v1 qualification record</a> for the scope and unresolved gates.</p>
+<h3>Earlier signing candidate</h3>
+<p>The earlier signing candidate passed 70 tests and 1,899 assertions. A signed installation served an authenticated configuration read. A separate restore recovered two versions, replayed two operations and preserved one deferred operation after an interrupted object-store transfer.</p>
+<p>The <a href="qualification/custody-verification.json">qualification receipt</a> identifies the image and test limits. Final release requires independently held real keys, off-host recovery and the strict 24-hour deployment soak.</p>
+<h3>Stable release evidence</h3>
+<p>The subsequent hardening candidate passed 78 regression tests and maximum-level static analysis. The <a href="qualification/hardening-matrix.md">release register</a> identifies the measured coverage shortfall and the deployment checks still open.</p>
+<p>Before publishing test reports, run <code>php tests/Security/report-containment.php</code>. It checks the JSON stored in Git's staging area and the publishable files in the working tree. Correct any finding and stage the corrected file before rerunning the check.</p>
+<p>Stable signing checks the source revision and all three image digests against the release qualification reports. The signing custodian reviews the underlying evidence. Missing reports, failed coverage thresholds or an incomplete 24-hour workload prevent signing.</p>
+<p>To evaluate a checkout, follow the <a href="qualification/reproduce-hardening.md">qualification instructions</a>. The coverage report lists uncovered lines and branches for the public API, command-line programs and application classes. The test image includes Xdebug.</p>
+<h3>Restore an approved historical backup</h3>
+<p>The recovery custodian supplies the current checkpoint, the separately retained checkpoint for the selected signed archive and the independently trusted certificate for its signer. Use an empty, isolated target. Supply the historical checkpoint through <code>CCS_HISTORICAL_CHECKPOINT_FILE</code> and run <code>php bin/backup.php verify BACKUP_ID --historical-signed</code>.</p>
+<p>CCS records the selection and verifies the archive before restoring. The current checkpoint continues to identify the latest approved backup. A successful restore adds a historical recovery event to the recovered audit log.</p>
+<h3>Ubuntu staging checks</h3>
+<p>The Ubuntu staging installer accepts the digest-pinned CCS image from Docker Hub or from the verified staging kit. Load the kit's PostgreSQL and RabbitMQ images as well. The installer checks all three platform digests before creating staging credentials.</p>
+<p>The staging operator verified the archives and started CCS on Ubuntu 26.04.1 LTS. The operator verified the existing Apache site's hostname and hybrid TLS 1.3 key exchange locally. Its ECDSA peer signature leaves the strict post-quantum authentication gate open. A separate workstation verified the public website accepts classical-only X25519 as well as hybrid key exchange.</p>
+<p>A temporary loopback Apache listener forwarded a readiness request to CCS and returned HTTP 200 with Cache-Control: no-store.</p>
+<p>On an isolated listener the operator verified hybrid key exchange, ML-DSA-65 peer authentication and CCS readiness using a disposable trust root. The test rejected a classical-only group, a classical-only signature and a wrong hostname.</p>
+<p>A separate workstation verified the pinned disposable certificate and retrieved CCS readiness over strict TLS through a PuTTY tunnel. Through the same private route, the workstation registered one synthetic configuration, exchanged its owner credential for a token and read the exact version 1 value. The read without a token returned HTTP 401. The staging runbook includes the commands.</p>
+<p>The operator completed the <a href="staging.md">certificate lifecycle drill</a> on Ubuntu. After Apache rotated to a new certificate and key, a client using the updated revocation list rejected the retired certificate and retrieved CCS readiness with its replacement.</p>
+<p>With session resumption enabled, an existing TLS ticket remained usable after the staging client updated its revocation list. On December 6, 2026 the operator verified the fix on a dedicated Ubuntu Apache instance. The strict profile disables stateless tickets and the server session cache.</p>
+<p>Offering an old or newly issued ticket required a full handshake. Once the client loaded the updated revocation list, it rejected the retired certificate without an Apache reload. CCS returned HTTP 200 through the proxy with the replacement certificate.</p>
+<h3>Published evaluation image</h3>
+<p>The previous ML-DSA-65 evaluation image passed 64 regression tests with 1,827 assertions. The tests include access attempts by a second application with the same client name.</p>
+<p>That previous image completed a one-hour mixed workload over internal HTTP. All 50,743 checks passed. Of 1,130 accepted writes, 1,107 committed and 23 returned expected version conflicts. The outbox drained. The final signed deployment still requires its own 24-hour strict-TLS test. See the <a href="qualification/evaluation-soak.json">one-hour results</a>.</p>
+<p>Interrupting the broker and terminating workers produced one committed version. An isolated restore decrypted six versions, replayed two pending operations and verified restored access. The restore ran on the same Docker host.</p>
+<p>Twenty short load profiles completed without HTTP failures. At 100 callers reading 1 MiB configurations, the 95th percentile response took 5.09 seconds on the shared test host. The final 24-hour workload and off-host recovery exercise are still required. See the <a href="qualification/evaluation-checks.json">evaluation results</a>.</p>
+<h3>Local backup fix</h3>
+<p>A subsequent local fix checks all three backup files before sending the first file to S3. Missing or empty components stop the upload. The updated suite exposed this failure in the Docker Hub image.</p>
+<p>The cleanly rebuilt candidate passed all 67 tests with 1,842 assertions and restored encrypted data through local MinIO. Two builds produced the same application digest. See the <a href="qualification/candidate-verification.json">candidate verification record</a>.</p>
+<p>The beta upgrade drill preserved the existing configuration through an interrupted database password change. After the upgrade, the original owner credential obtained a new token and read the original version. The retired database password and classical token were rejected.</p>
+<p>The isolated restore database and verification completed in 5.25 seconds with the archive and recovery key already on the same host. Production recovery time still requires a drill that includes retrieving the archive and keys on another host.</p>
+<p>The updated Compose files wait for PostgreSQL to accept TCP connections on first startup. During initialization, both the primary database and the restore database may accept local socket connections before CCS can connect.</p>
+<h3>Earlier staging results</h3>
+<p>The later local hardening revision accepts the JWT header fields CCS issues, verifies the configured maximum lifetime, and ties scoped tokens to one credential result. Lowering the configured token lifetime can require a fresh credential exchange.</p>
+<p>Client callback DNS checks run before the configuration write lock. Concurrent changes still use expectedVersion, and delivery rechecks the destination on each attempt.</p>
+<pre>sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a</pre>
+<p>On December 6, 2026, this CCS image passed 55 regression tests with 1,749 assertions. Four clean builds per service produced matching Linux/amd64 manifests on one Docker host.</p>
+<p>Over one hour the mixed workload completed 23,385 iterations and passed all 51,110 checks with zero HTTP failures. PostgreSQL accounted for all 1,140 accepted updates, including 1,119 commits and 21 expected version conflicts. The outbox drained.</p>
+<p>HTTP p95 was 86 ms and time from submission to observed commit at p95 was 348 ms. The staging kit contains the images used for this run. See the <a href="test-results/hardening-verification.json">verification record</a> for the exact workload and image identities.</p>
+<h3>GitHub evaluation snapshot</h3>
+<p>On December 6, 2026, the local CCS hardening candidate passed a one-hour mixed workload. All five application services ran the image identified below. The original Docker Hub beta image has its own <a href="test-results/release-verification.json">verification report</a>.</p>
+<pre>sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee</pre>
+<p>Two simulated callers used 10 KiB configurations with a 5% target write share. All 53,801 checks passed, with zero HTTP failures.</p>
+<p>PostgreSQL accounted for all 1,198 accepted updates. It committed 1,178 and returned 20 expected version conflicts. The outbox drained and all five application services remained up.</p>
+<p>HTTP response time at the 95th percentile was 72 ms. Time from submission to observed commit at that percentile was 284 ms.</p>
+<p>The regression suite passed 51 tests and 1,703 assertions. Separate exercises verified FastCGI authentication, interrupted database-role upgrades and restored owner and client access. A notifier interrupted after its receiver recorded an event retried with the same delivery ID. Use the receiver deduplication procedure in this guide.</p>
+<p>The <a href="release-qualification.md">evaluation snapshot report</a> records the original workload and review findings. The <a href="validation-verification.md">hardening report</a> tracks the later fixes and their tests. Production sign-off awaits staging checks of the HTTPS proxy and certificate, hybrid TLS, alert delivery and off-host recovery, along with human security review and agreed operating targets.</p></section>
+<section id="assets"><h2>Asset inventory</h2>
+<p>Ubuntu qualification uses scripts/ubuntu-qualification.sh for image checks, capture, fencing and isolated restore. The workload wrapper, scripts/ubuntu-soak.sh, records the policy before starting the private Apache listener. The operator retains receipts and synthetic custody material outside the checkout.</p>
+<p>The signing candidate includes bin/artifact.php, scripts/verify-release.ps1 and migration 010_wrap_usage.sql. These implement signed manifests, independent checkpoints and durable wrapping-key counters. These assets are included in 1.0.0-rc.2.</p>
+<p>The local qualification files include the three CycloneDX image inventories, cryptographic inventory, findings register and Ubuntu staging installer. The qualification record identifies their scope and the signing and verification work still required.</p>
+<p>The staging kit contains ccs-staging-source.zip and ccs-staging-images.tar. The source includes docs/staging.md, docker/qualification-packages.json, scripts/verify-build.ps1 and docs/test-results/hardening-build.json. The image archive contains CCS, PostgreSQL and RabbitMQ. Verify the two archive checksums before installing.</p>
+<ul><li><strong>Architecture map.</strong> <a href="ccs-structure.svg">ccs-structure.svg</a> supplies the diagram in both guide editions.</li><li><strong>Application.</strong> src/, public/index.php, bootstrap.php and bin/ implement the API, credential service, workers, key maintenance and scheduled recovery. docker/Dockerfile builds the PHP-FPM and CLI runtime.</li>
+<li><strong>Deployment.</strong> install.ps1 and the base, production and backup Compose files define the stack. database/runtime-grants.sql lists service permissions. Migration 009 creates the recovery verifier and receipt tables. compose.release.yaml pins the release candidate application image. docker/service.Dockerfile builds the PostgreSQL and RabbitMQ service images. The TLS proxy and certificate belong to the operator.</li>
+<li><strong>Persistent PostgreSQL volume.</strong> postgres holds encrypted snapshots and requests, version and access metadata, operation status, audit, outbox and callback records. database/migrations/ contains schema history.</li>
+<li><strong>Broker volume.</strong> rabbitmq holds broker state and work references. The dispatcher, consumer, notifier and maintenance worker can restart using persistent service state.</li>
+<li><strong>Cryptographic assets.</strong> The keys volume holds the root and key ring. The installer places postgres-password, runtime-password, backup-password, broker-password, restore-password and the recipient directory under secrets/ for the selected project. The backup writer receives the public ML-KEM-768 key. The isolated verifier receives the private key. Keep independent, protected offline recovery material.</li>
+<li><strong>Recovery volumes.</strong> backups holds encrypted archives; backup-state and verify-state hold scheduling checkpoints. restore-db uses temporary database storage on an internal recovery network. An optional S3 destination holds encrypted archive copies.</li>
+<li><strong>Interface and evidence.</strong> openapi/ccs.json specifies endpoints. examples/ contains callers and callback verification. tests/load/report.js exports aggregate k6 measurements. Run php tests/Security/report-containment.php in the checkout before sharing reports. Earlier Git revisions contain synthetic owner credentials. See docs/requirements.md for the report verification instructions.</li>
+<li><strong>Design and release.</strong> PROJECT_CCS_AGENT_SPEC.md and AGENTS.md record the contract and amendments. docs/decisions/, docs/threat-model.md and docs/requirements.md track decisions, security review and verification. docs/release-qualification.md and docs/test-results/candidate-qualification.json identify the candidate and its evidence. This HTML is the source for CCS-guide.pdf. Regenerate with php scripts/build-guide.php.</li></ul>
+<p>CCS encrypts stored payloads using AES-256-GCM. For backups, it derives the archive encryption key from the ML-KEM-768 shared secret and backup identity.</p>
+<p>The rebuilt candidate recovered matching archive keys when OpenSSL encapsulated for CCS and when CCS encapsulated for OpenSSL. Changing the capsule produced a different key. The signature provider also verified the published ML-DSA-65 example in RFC 9964.</p>
+<p>Review key custody, authorization, external TLS policy, backup recovery and monitoring before placing production secrets in the system. Read the <a href="threat-model.md">threat model</a> and <a href="requirements.md">verification record</a> for the review boundaries.</p>
+</section>
+</main></body></html>

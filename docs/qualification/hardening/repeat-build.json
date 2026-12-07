@@ -1,0 +1,48 @@
+{
+    "platform":  "linux/amd64",
+    "sourceDateEpoch":  0,
+    "startedUtc":  "2026-12-07T01:40:11.6515895Z",
+    "images":  {
+                   "app":  {
+                               "manifests":  [
+                                                 "sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7",
+                                                 "sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7"
+                                             ],
+                               "matched":  true,
+                               "packageSet":  {
+                                                  "packages":  45,
+                                                  "sha256":  "c78a1f4c7b9bda21904b34e0899e58a4a2a4e7db5d962d9b008fc2b135ae2599"
+                                              },
+                               "localImage":  "ccs-rebuild-3d33f6e5d89a4ed4963e2ee9a77acbfb:app-b",
+                               "compilerPackages":  {
+                                                        "packages":  93,
+                                                        "sha256":  "a836c9cf9e6256014edc53e8aae55dc7a1def99b20803a58b1465d536efe9e38"
+                                                    }
+                           },
+                   "postgres":  {
+                                    "manifests":  [
+                                                      "sha256:79221a63d986f1c4196eea09393523d439b2107ea0fcc38abee363abf1c25787",
+                                                      "sha256:79221a63d986f1c4196eea09393523d439b2107ea0fcc38abee363abf1c25787"
+                                                  ],
+                                    "matched":  true,
+                                    "packageSet":  {
+                                                       "packages":  45,
+                                                       "sha256":  "09d7bb93ed7b20acabb647937b77efc7ce1c0ea851354bcba70778c098ed95c6"
+                                                   },
+                                    "localImage":  "ccs-rebuild-3d33f6e5d89a4ed4963e2ee9a77acbfb:postgres-b"
+                                },
+                   "rabbitmq":  {
+                                    "manifests":  [
+                                                      "sha256:6205e3f40086f2e3774311f57f3289702547731f24816505ca7c59a9615af1da",
+                                                      "sha256:6205e3f40086f2e3774311f57f3289702547731f24816505ca7c59a9615af1da"
+                                                  ],
+                                    "matched":  true,
+                                    "packageSet":  {
+                                                       "packages":  30,
+                                                       "sha256":  "c660c24eeefcae06ea92b4b7dff6b90e45aca39892be2a376c21b39918788588"
+                                                   },
+                                    "localImage":  "ccs-rebuild-3d33f6e5d89a4ed4963e2ee9a77acbfb:rabbitmq-b"
+                                }
+               },
+    "finishedUtc":  "2026-12-07T01:50:27.1847137Z"
+}

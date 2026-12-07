@@ -1,0 +1,21 @@
+{
+  "platform": "linux/amd64",
+  "packages": {
+    "compiler": {
+      "packages": 93,
+      "sha256": "a836c9cf9e6256014edc53e8aae55dc7a1def99b20803a58b1465d536efe9e38"
+    },
+    "app": {
+      "packages": 45,
+      "sha256": "c78a1f4c7b9bda21904b34e0899e58a4a2a4e7db5d962d9b008fc2b135ae2599"
+    },
+    "postgres": {
+      "packages": 45,
+      "sha256": "09d7bb93ed7b20acabb647937b77efc7ce1c0ea851354bcba70778c098ed95c6"
+    },
+    "rabbitmq": {
+      "packages": 30,
+      "sha256": "c660c24eeefcae06ea92b4b7dff6b90e45aca39892be2a376c21b39918788588"
+    }
+  }
+}

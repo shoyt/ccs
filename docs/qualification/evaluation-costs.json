@@ -1,0 +1,65 @@
+{
+  "application": "stevenhoyt/ccs@sha256:d6ce53766b13ea1f4d5e529a63370a64b9c76ea30eb7217bac3064d8fa536afe",
+  "scope": "Shared evaluation Docker host. Admission covers the packaged SQL path and four concurrent PHP clients. Envelope timings are in-memory, excluding SQL, HTTP, TLS and filesystem I/O. These samples overlapped other qualification activity.",
+  "admission": {
+    "sharedAddress": {
+      "workers": 4,
+      "admitted": 1000,
+      "requestsPerSecond": 4537.7,
+      "p50Us": 654,
+      "p95Us": 1548,
+      "p99Us": 2987,
+      "addedRows": 1,
+      "observations": 53,
+      "observationsWithLockWait": 6
+    },
+    "separateAddresses": {
+      "workers": 4,
+      "admitted": 1000,
+      "requestsPerSecond": 4972.5,
+      "p50Us": 485,
+      "p95Us": 1576,
+      "p99Us": 3034,
+      "addedRows": 4,
+      "observations": 36,
+      "observationsWithLockWait": 0
+    }
+  },
+  "envelope": {
+    "value": [
+      {
+        "bytes": 1024,
+        "samples": 50,
+        "sealMedianMs": 0.0106,
+        "sealP95Ms": 0.0405,
+        "openMedianMs": 0.011,
+        "openP95Ms": 0.050501
+      },
+      {
+        "bytes": 10240,
+        "samples": 50,
+        "sealMedianMs": 0.036,
+        "sealP95Ms": 0.0687,
+        "openMedianMs": 0.063101,
+        "openP95Ms": 0.087501
+      },
+      {
+        "bytes": 102400,
+        "samples": 50,
+        "sealMedianMs": 0.283201,
+        "sealP95Ms": 0.917904,
+        "openMedianMs": 0.574803,
+        "openP95Ms": 2.747014
+      },
+      {
+        "bytes": 1048576,
+        "samples": 50,
+        "sealMedianMs": 5.273126,
+        "sealP95Ms": 8.419742,
+        "openMedianMs": 8.613542,
+        "openP95Ms": 13.141665
+      }
+    ],
+    "Count": 4
+  }
+}

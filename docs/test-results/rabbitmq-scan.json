@@ -1,0 +1,9 @@
+{
+    "artifact":  "ccs-rabbitmq:4.4.1",
+    "findings":  [
+
+                 ],
+    "scanner":  "Trivy 0.77.0",
+    "localImage":  "sha256:bacf9c48353e2e662ea05bdd01eef6aaae2eb9c23ba7d587df5813b514ad4f1f",
+    "image":  "sha256:5801950c6d4de89ba843290e25a4cdd30b3d3a45665b7ac40f3bc889a94452ec"
+}

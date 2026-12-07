@@ -1,0 +1,220 @@
+<?php
+
+declare(strict_types=1);
+
+namespace CCS\Tests\System;
+
+use CCS\Api\Input;
+use CCS\Api\Service;
+use CCS\Notifications\Delivery;
+use CCS\Runtime;
+use PHPUnit\Framework\TestCase;
+
+use function CCS\Tests\phpCliBinary;
+
+require_once dirname(__DIR__).'/php-cli.php';
+
+final class CallbackDeliveryTest extends TestCase
+{
+    public function testIndependentEventsSignaturesAndDeliveryFailures(): void
+    {
+        $api = Runtime::service();
+        self::assertSame('ccs_test', $api->db->row('SELECT current_database() AS n')['n']);
+        $ip = gethostbyname(gethostname());
+        $dir = sys_get_temp_dir().'/ccs-callback-'.Input::uuid();
+        mkdir($dir,0700);
+        $config = "[req]\ndistinguished_name=dn\n[dn]\n[leaf]\nsubjectAltName=IP:$ip\nbasicConstraints=CA:TRUE\n";
+        file_put_contents("$dir/tls.cnf",$config);
+        $key = openssl_pkey_new(['private_key_bits'=>2048]);
+        $options = ['config'=>"$dir/tls.cnf",'digest_alg'=>'sha256'];
+        $csr = openssl_csr_new(['commonName'=>$ip],$key,$options);
+        $cert = openssl_csr_sign($csr,null,$key,1,$options+['x509_extensions'=>'leaf']);
+        openssl_x509_export_to_file($cert,"$dir/cert.pem");
+        openssl_pkey_export_to_file($key,"$dir/key.pem");
+        $proc = proc_open([phpCliBinary(),dirname(__DIR__).'/Integration/callback-server.php',$ip,$dir],
+            [0=>['file','/dev/null','r'],1=>STDOUT,2=>STDERR],$pipes);
+        try {
+            for ($n=0;$n<100 && !is_file("$dir/port");++$n) {
+                usleep(20000);
+            }
+            self::assertFileExists("$dir/port");
+            $authority = $ip.':'.file_get_contents("$dir/port");
+            $base = 'https://'.$authority;
+            putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST='.json_encode([$authority=>[$ip]]));
+            putenv("CCS_CALLBACK_CA_FILE=$dir/cert.pem");
+            $registry = (object)['qa'=>(object)['$callbackUri'=>"$base/change"]];
+            $body = (object)['configuration'=>(object)['clientIds'=>$registry]];
+            $initial = $api->ops->accept($body,null);
+            $api->ops->process($initial['operationId']);
+            $identity = (object)['ownerId'=>$initial['ownerId'],'appId'=>$initial['appId'],'credential'=>$initial['ownerCredential']];
+            $token = $api->auth->exchange($identity)['accessToken'];
+            [, $keyResult] = $api->handle('POST','/api/v1/callback-keys',(object)['appId'=>$initial['appId'],'callbackUri'=>"$base/change",'clientId'=>'qa'],$token);
+            $root = Runtime::keys()->load()[2];
+            $metadata = static function (string $id) use ($api,$token): array {
+                [, $status] = $api->handle('GET','/api/v1/operations/'.$id,(object)[],$token);
+                return $status['deliveries'][0];
+            };
+            $pending = $metadata($initial['operationId']);
+            foreach (['lastHttpStatus','deliveredAt','terminalAt'] as $field) {
+                self::assertNull($pending[$field]);
+            }
+            self::assertTrue(Delivery::once($api->db,$root));
+            $success = $metadata($initial['operationId']);
+            self::assertSame(200,$success['lastHttpStatus']);
+            self::assertMatchesRegularExpression('/Z$/',$success['deliveredAt']);
+            self::assertSame($success['terminalAt'],$success['deliveredAt']);
+            $event = json_decode(trim(file_get_contents("$dir/events")),true,flags:JSON_THROW_ON_ERROR);
+            self::assertSame('/change',$event['path']);
+            $headers = $event['headers'];
+            self::assertSame(Delivery::signature(base64_decode($keyResult['signingKey']), (int)$headers['x-ccs-timestamp'],$headers['x-ccs-delivery-id'],$event['body']), $headers['x-ccs-signature']);
+            self::assertSame('versionChanged',json_decode($event['body'])->eventType);
+            $actor = $api->auth->principal($token);
+            foreach (['redirect'=>'undelivered','gone'=>'undelivered','fail'=>'pending','timeout'=>'pending'] as $path=>$expected) {
+                $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/$path"],$actor);
+                $api->ops->process($op['operationId']);
+                self::assertTrue(Delivery::once($api->db,$root));
+                $status = $api->db->row('SELECT status,event FROM notification_deliveries WHERE operation_id=?',[$op['operationId']]);
+                self::assertSame($expected,$status['status']);
+                $delivery = $metadata($op['operationId']);
+                self::assertSame(['redirect'=>302,'gone'=>410,'fail'=>503,'timeout'=>null][$path],$delivery['lastHttpStatus']);
+                self::assertSame($expected === 'pending', $delivery['terminalAt'] === null);
+                self::assertNull($delivery['deliveredAt']);
+                self::assertSame('conflict',json_decode($status['event'])->status);
+                // Exhaust the configured window deterministically on the synthetic delivery.
+                if ($expected === 'pending') {
+                    $before = file_get_contents("$dir/events");
+                    $api->db->query("UPDATE notification_deliveries SET created_at=now()-interval '2 days',next_attempt_at=now() WHERE operation_id=?",[$op['operationId']]);
+                    self::assertTrue(Delivery::once($api->db,$root));
+                    self::assertSame('undelivered',$api->db->row('SELECT status FROM notification_deliveries WHERE operation_id=?',[$op['operationId']])['status']);
+                    self::assertSame($before,file_get_contents("$dir/events"));
+                    $expired = $metadata($op['operationId']);
+                    self::assertSame($delivery['lastHttpStatus'],$expired['lastHttpStatus']);
+                    self::assertNotNull($expired['terminalAt']);
+                    self::assertNull($expired['deliveredAt']);
+                    self::assertSame(1,$api->db->row('SELECT attempts FROM notification_deliveries WHERE operation_id=?',[$op['operationId']])['attempts']);
+                }
+            }
+            self::assertStringNotContainsString('/redirect-target',file_get_contents("$dir/events"));
+            foreach (['completed'=>null,'failed'=>(object)['clientIds'=>null]] as $expected=>$template) {
+                $op = $api->ops->accept((object)[
+                    'appId'=>$initial['appId'],'expectedVersion'=>$expected === 'completed' ? 1 : 2,
+                    'configuration'=>$template,'callbackUri'=>"$base/outcome",
+                ],$actor);
+                $api->ops->process($op['operationId']);
+                self::assertTrue(Delivery::once($api->db,$root));
+                $delivery = $api->db->row('SELECT status,event FROM notification_deliveries WHERE operation_id=?',[$op['operationId']]);
+                self::assertSame('delivered',$delivery['status']);
+                $event = json_decode($delivery['event']);
+                self::assertSame($expected,$event->status);
+                self::assertFalse(property_exists($event,'configuration'));
+                if ($expected === 'completed') {
+                    self::assertSame(2,$event->version);
+                    self::assertNotEmpty($event->lastUpdate);
+                }
+            }
+            $subscribers = new \stdClass();
+            for ($i=0;$i<8;++$i) {
+                $subscribers->{'fixture-'.$i} = (object)['$callbackUri'=>"$base/change"];
+            }
+            $fanout = $api->ops->accept((object)['appId'=>$initial['appId'],'expectedVersion'=>2,
+                'configuration'=>(object)['clientIds'=>$subscribers],'callbackUri'=>"$base/outcome"],$actor);
+            $api->ops->process($fanout['operationId']);
+            for ($i=0;$i<9;++$i) {
+                self::assertTrue(Delivery::once($api->db,$root));
+            }
+            $timing = $api->db->row("SELECT count(*) AS delivered,
+                round((percentile_cont(0.50) WITHIN GROUP (ORDER BY extract(epoch FROM last_update-created_at)*1000))::numeric,2) AS median,
+                round((percentile_cont(0.95) WITHIN GROUP (ORDER BY extract(epoch FROM last_update-created_at)*1000))::numeric,2) AS p95
+                FROM notification_deliveries WHERE operation_id=? AND status='delivered'",[$fanout['operationId']]);
+            self::assertSame(9,$timing['delivered']);
+            file_put_contents(dirname(__DIR__,2).'/docs/test-results/callback-latency.json',
+                json_encode(['clientSubscriptions'=>8,'operationCallbacks'=>1,'delivered'=>$timing['delivered'],
+                    'medianMs'=>(float)$timing['median'],'p95Ms'=>(float)$timing['p95']],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR).PHP_EOL);
+            $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/lease"],$actor);
+            $api->ops->process($op['operationId']);
+            self::assertTrue(Delivery::once($api->db,$root));
+            self::assertFileExists("$dir/abandoned");
+            self::assertSame('pending',$metadata($op['operationId'])['status']);
+            self::assertTrue(Delivery::once($api->db,$root));
+            self::assertSame('delivered',$metadata($op['operationId'])['status']);
+            $events = array_map(static fn($line) => json_decode($line,true,flags:JSON_THROW_ON_ERROR),file("$dir/events"));
+            $replayed = array_values(array_filter($events,static fn($e) => $e['path'] === '/lease'));
+            self::assertCount(2,$replayed);
+            self::assertSame($replayed[0]['body'],$replayed[1]['body']);
+            self::assertSame($replayed[0]['headers']['x-ccs-delivery-id'],$replayed[1]['headers']['x-ccs-delivery-id']);
+            $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/fenced"],$actor);
+            $api->ops->process($op['operationId']);
+            self::assertTrue(Delivery::once($api->db,$root));
+            self::assertFileExists("$dir/superseded");
+            $claimed = $metadata($op['operationId']);
+            self::assertSame('pending',$claimed['status']);
+            self::assertSame(0,$claimed['attempts']);
+            self::assertFalse(Delivery::once($api->db,$root));
+            $api->db->query('UPDATE notification_deliveries SET next_attempt_at=clock_timestamp() WHERE operation_id=?',[$op['operationId']]);
+            self::assertTrue(Delivery::once($api->db,$root));
+            self::assertSame('delivered',$metadata($op['operationId'])['status']);
+            foreach (['worker-stop','database-disconnect'] as $fault) {
+                $interrupted = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/$fault"],$actor);
+                $api->ops->process($interrupted['operationId']);
+                $this->verifyInterruptedDelivery($api,$dir,$fault,$interrupted['operationId'],$root);
+            }
+        } finally {
+            proc_terminate($proc);
+            proc_close($proc);
+            putenv('CCS_CALLBACK_CA_FILE');
+            putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST');
+            foreach (['tls.cnf','port','cert.pem','key.pem','events','abandoned','superseded',
+                'worker-stop.accepted','worker-stop.release','database-disconnect.accepted','database-disconnect.release'] as $name) {
+                if (is_file("$dir/$name")) {
+                    unlink("$dir/$name");
+                }
+            }
+            rmdir($dir);
+        }
+    }
+
+    private function verifyInterruptedDelivery(Service $api, string $dir, string $fault, string $operation, string $root): void
+    {
+        $proc = proc_open([phpCliBinary(),__DIR__.'/callback-attempt.php'],[STDIN,1=>['pipe','w'],STDERR],$pipes);
+        $marker = "$dir/$fault";
+        try {
+            stream_set_timeout($pipes[1],5);
+            $pid = (int)fgets($pipes[1]);
+            self::assertGreaterThan(0,$pid);
+            $deadline = hrtime(true) + 5_000_000_000;
+            while (!is_file("$marker.accepted") && hrtime(true) < $deadline) {
+                usleep(10000);
+            }
+            self::assertFileExists("$marker.accepted");
+            $session = $api->db->row("SELECT xact_start IS NULL AS outside_transaction FROM pg_stat_activity
+                WHERE pid=? AND datname=current_database()",[$pid]);
+            self::assertTrue($session['outside_transaction']);
+            if ($fault === 'worker-stop') {
+                self::assertTrue(proc_terminate($proc,9));
+            } else {
+                self::assertTrue($api->db->row('SELECT pg_terminate_backend(pid) AS stopped FROM pg_stat_activity
+                    WHERE pid=? AND datname=current_database()',[$pid])['stopped']);
+            }
+            touch("$marker.release");
+            fclose($pipes[1]);
+            $exit = proc_close($proc);
+            self::assertSame($fault === 'worker-stop' ? 9 : 2,$exit);
+        } finally {
+            touch("$marker.release");
+            if (is_resource($proc)) {
+                proc_terminate($proc,9);
+                proc_close($proc);
+            }
+        }
+        $pending = $api->db->row('SELECT status,attempts,claim_token IS NOT NULL AS leased FROM notification_deliveries WHERE operation_id=?',[$operation]);
+        self::assertSame(['status'=>'pending','attempts'=>0,'leased'=>true],$pending);
+        $api->db->query('UPDATE notification_deliveries SET next_attempt_at=clock_timestamp() WHERE operation_id=?',[$operation]);
+        self::assertTrue(Delivery::once($api->db,$root));
+        self::assertSame('delivered',$api->db->row('SELECT status FROM notification_deliveries WHERE operation_id=?',[$operation])['status']);
+        $events = array_map(static fn ($line) => json_decode($line,true,flags:JSON_THROW_ON_ERROR), file("$dir/events"));
+        $seen = array_values(array_filter($events,static fn ($e) => $e['path'] === '/'.$fault));
+        self::assertCount(2,$seen);
+        self::assertSame($seen[0]['body'],$seen[1]['body']);
+        self::assertSame($seen[0]['headers']['x-ccs-delivery-id'],$seen[1]['headers']['x-ccs-delivery-id']);
+    }
+}

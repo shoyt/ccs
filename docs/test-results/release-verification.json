@@ -1,0 +1,30 @@
+{
+    "releaseImage":  "stevenhoyt/ccs:1.0.0-beta.1",
+    "imageDigest":  "sha256:d52de4ef4ec6f21e6ca795475de6e3fcd4b8814dc24a52c7017256be68e28354",
+    "servicesChecked":  [
+                            "api",
+                            "worker",
+                            "dispatcher",
+                            "notifier",
+                            "maintenance"
+                        ],
+    "startedAtUtc":  "2026-12-05T20:31:51.5054165Z",
+    "durationMs":  3600969.531869,
+    "iterations":  24720,
+    "checksPassed":  54389,
+    "checksFailed":  0,
+    "httpFailureRate":  0,
+    "acceptedWrites":  1203,
+    "committedWrites":  1174,
+    "versionConflicts":  29,
+    "httpP95Ms":  61.8208955,
+    "commitP95Ms":  273,
+    "finalDatabase":  {
+                          "operations":  1204,
+                          "committed":  1174,
+                          "conflicts":  29,
+                          "outstanding":  0,
+                          "missing_trace":  0
+                      },
+    "soakReportSha256":  "29a37637d18ba31da76c5a5adde514a8ae1dde26bd234c83afe952ac75c552a9"
+}

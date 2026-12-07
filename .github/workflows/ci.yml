@@ -1,0 +1,85 @@
+name: CCS verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CCS_DB_PASSWORD: disposable-ci-db
+      CCS_TEST_PASSWORD: disposable-ci-test-db
+      CCS_BROKER_PASSWORD: disposable-ci-broker
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify private paths and the Git index
+        shell: pwsh
+        run: ./tests/Security/gitignore.ps1
+      - name: Verify publishable reports and both k6 summary exporters
+        run: |
+          php tests/Security/report-containment.php
+          sh tests/Security/report-index.sh
+          docker run --rm --network none -v "$PWD/tests/load:/scripts:ro" grafana/k6:1.2.3 run --quiet /scripts/report-test.js
+      - name: Build
+        run: |
+          mkdir -p docs/test-results
+          chmod a+rwX docs/test-results
+          chmod a+rw docs/test-results/*.json
+          docker compose build api postgres rabbitmq
+      - name: Verify first-start database readiness
+        shell: pwsh
+        run: ./tests/System/postgres-readiness.ps1
+      - name: Test PHP and PostgreSQL
+        env:
+          CCS_RELEASE_IMAGE: ccs-local:dev
+        run: docker compose -p ccs-test-ci -f compose.test.yaml -f compose.release-test.yaml run --rm tests sh -ec 'php tests/run.php && sh tests/Unit/configuration-mutations.sh && php tests/Security/critical-mutations.php /tmp/ccs-mutation-evidence'
+      - name: Verify soak duration gates
+        shell: pwsh
+        run: ./tests/load/soak-duration.ps1
+      - name: Check PHP syntax, formatting and restricted primitives
+        run: docker run --rm --network none -v "$PWD:/app:ro" ccs-local:dev php scripts/check-source.php
+      - name: Require zero maximum-level PHPStan diagnostics
+        run: |
+          phar="$RUNNER_TEMP/ccs-phpstan-2.1.32.phar"
+          curl --fail --silent --show-error --location https://github.com/phpstan/phpstan/releases/download/2.1.32/phpstan.phar --output "$phar"
+          printf '%s  %s\n' 14a4a22c51c88d00370e0c43d0d2b4f5d31f46a1e38d692bca1f803096d1a625 "$phar" | sha256sum -c -
+          docker run --pull never --rm --read-only --network none --tmpfs /tmp -v "$phar:/phpstan.phar:ro" ccs-local:dev php /phpstan.phar analyse --level=max --no-progress --memory-limit=512M bootstrap.php src bin public
+          php tests/System/analysis-gate.php
+      - name: Verify the HTML guide and matching PDF
+        run: docker run --rm --network none -v "$PWD:/app:ro" ccs-local:dev php scripts/build-guide.php --check
+      - name: Verify signed release artifacts and independent checkpoints
+        run: docker run --pull never --rm --network none --read-only --tmpfs /tmp -v "$PWD/tests/Security:/checks:ro" ccs-local:dev sh /checks/signed-bundles.sh
+      - name: Verify baseline image inventories and candidate provider capabilities
+        run: |
+          php scripts/verify-image-inventory.php
+          php scripts/verify-image-inventory.php docs/qualification/candidate-inventory docs/qualification/candidate-build.json
+          php scripts/verify-invariants.php
+          bash tests/System/ubuntu-stage.sh
+          for probe in pq-tls-provider pq-signature-provider; do
+            docker run --pull never --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev -v "$PWD/tests/Security:/checks:ro" ccs-local:dev sh "/checks/$probe.sh"
+          done
+          docker run --pull never --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,nodev -v "$PWD/tests/Recovery/provider-interop.sh:/checks/kem.sh:ro" ccs-local:dev sh /checks/kem.sh
+          rfc="$RUNNER_TEMP/rfc9964.txt"
+          curl --fail --silent --show-error --proto '=https' https://www.rfc-editor.org/rfc/rfc9964.txt --output "$rfc"
+          docker run --pull never --rm --network none --read-only -v "$PWD/tests:/app/tests:ro" -v "$rfc:/tmp/rfc9964.txt:ro" ccs-local:dev php tests/Security/rfc9964-vector.php /tmp/rfc9964.txt
+      - name: Start application services
+        run: docker compose -p ccs-system-ci up -d --no-build --wait --wait-timeout 180
+      - name: Verify transaction boundaries and live broker lease replay
+        shell: pwsh
+        run: ./tests/Recovery/ack-boundary.ps1 -Project ccs-system-ci
+      - name: Run HTTP smoke workload
+        run: docker compose -p ccs-system-ci -f compose.yaml -f compose.load.yaml run --rm k6
+      - name: Verify generated smoke report
+        run: php tests/Security/report-containment.php docs/test-results/smoke.json
+      - name: Verify HTTP document round trips and limits
+        run: docker run --rm --network ccs-system-ci_default -v "$PWD/tests:/app/tests:ro" ccs-local:dev php tests/System/http-contract.php
+      - name: Broker outage recovery
+        shell: pwsh
+        run: ./tests/Recovery/broker-outage.ps1 -Project ccs-system-ci
+      - name: Remove disposable CI stacks
+        if: always()
+        run: |
+          docker compose -p ccs-system-ci down --volumes
+          docker compose -p ccs-test-ci -f compose.test.yaml down --volumes

@@ -1,0 +1,177 @@
+{
+  "scope": "Local qualification of the rebuilt backup fix and updated Compose readiness checks. Linux/amd64 shared Docker host. Windows installer uses locally loaded images.",
+  "build": "candidate-build.json",
+  "softwareBillOfMaterials": "candidate-inventory/index.json",
+  "platformManifest": "sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c",
+  "basePublishedSource": "1531076e30821c5db68ce501665ce2e9e5911dfe",
+  "runtimeSourceComparison": "49 runtime files compared to the published checkout after line-ending normalization. Only src/Recovery/ObjectStore.php differed.",
+  "buildsPerService": 2,
+  "platformDigestsMatched": true,
+  "packageLocksVerified": true,
+  "pinnedPhpunit": {
+    "tests": 67,
+    "assertions": 1842,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "phpstan": {
+    "level5": 0,
+    "level6": 72,
+    "maximum": 395,
+    "diagnosticRegister": "candidate-phpstan.csv"
+  },
+  "cleanApplicationScan": {
+    "scanner": "Trivy 0.77.0",
+    "osFindings": 0,
+    "secretMatches": 0
+  },
+  "freshWindowsInstallerTrials": 2,
+  "installerPerTrial": {
+    "fastcgiReads": 2,
+    "imageDigest": "sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c",
+    "missingSecretRejected": true,
+    "installs": 2,
+    "preservedSecretFiles": 7,
+    "preservedVersions": 1,
+    "verifiedServiceImages": 8
+  },
+  "productionProfile": {
+    "ready": true,
+    "unauthenticatedRead": 401,
+    "noStore": true,
+    "registration": 202,
+    "readVersion": 1,
+    "tracedRequestToAudit": true,
+    "mountedDatabaseSecret": true,
+    "verifiedProtectedMetrics": true
+  },
+  "isolatedMinioRestore": {
+    "status": "verified",
+    "versionsDecrypted": 6,
+    "operationsReplayed": 2,
+    "deferredOperationsVerified": 1,
+    "legacySigningMigrated": false,
+    "restoreToFirstAuthorizedReadMilliseconds": 601.365,
+    "restoredAccessVerified": true,
+    "resumedSameBackupAfterS3Outage": true,
+    "incompleteDownloadCleaned": true,
+    "verificationMilliseconds": 1480,
+    "provisionAndVerifyMilliseconds": 5250,
+    "databaseManifest": "sha256:8331cc60d461af277dc465b8cabe955fc059fed4866bc8d3873102172207dce0"
+  },
+  "databaseReadiness": "During image initialization the former socket probe reported ready. The three updated TCP probes all reject the temporary server and accept the final server.",
+  "sourceInputs": [
+    {
+      "file": "src/Recovery/ObjectStore.php",
+      "sha256": "40131fd31277c0677b4a238f0575af42da704ad65323f77dbf317d05ac7b170d"
+    },
+    {
+      "file": "tests/Recovery/ObjectStoreTest.php",
+      "sha256": "e5d86d0d8e304b15abecf5b2227d6b72eb38e6ee6aec2030800bf722253d30fb"
+    },
+    {
+      "file": "tests/Unit/configuration-coverage.php",
+      "sha256": "602316ca26b6a5080efbdacf02a9dd627b8fbcf6432799d964a955e5027a4e80"
+    },
+    {
+      "file": "tests/php-cli.php",
+      "sha256": "54ad0da9f487b2ee399be8c7e4c8930d5c016d4119b9ce477d6c186522f8d03c"
+    },
+    {
+      "file": "tests/Concurrency/WritersTest.php",
+      "sha256": "414c367d8b37b5b1a469e5f7f06d9544ad6c7f5024669fd7618d3faf9135668d"
+    },
+    {
+      "file": "tests/Concurrency/RevocationTest.php",
+      "sha256": "dfbd6252bc61c4b2d61d25b13ded1bb579ed63c1ffd436ee163493ea27320348"
+    },
+    {
+      "file": "tests/System/CallbackDeliveryTest.php",
+      "sha256": "b1a916a19fa2622db8a8c6ad3f8fa4b1cf5f6db2e12b5177aad7c300d44c6afe"
+    },
+    {
+      "file": "tests/System/postgres-readiness.ps1",
+      "sha256": "9316a68832d809fdccd7eb16e147aad3e0237d4ff32e7790f5493056f1cdfcb0"
+    },
+    {
+      "file": "compose.yaml",
+      "sha256": "ff15bd132cf40ae13ff9657cc81b886a9d826028fb54500e2944cf0def35aa0a"
+    },
+    {
+      "file": "compose.test.yaml",
+      "sha256": "58a6b83d70dda7ef2295502aadcc23b0cff6e805bf45f0f4d45c152afd7f272f"
+    },
+    {
+      "file": "compose.backup.yaml",
+      "sha256": "eeac9bb530134aba418e1cae0ef36d1cd4b624881f43965649c2d46983db3162"
+    },
+    {
+      "file": "scripts/stage-ubuntu.sh",
+      "sha256": "689a10b1c74feb8e3dbac0252a514cc0f1d0235e5a3cf90ffbfdb88fd0fb8d52"
+    },
+    {
+      "file": "tests/Recovery/RecipientTest.php",
+      "sha256": "92b4cb51e79923fef6fff9b714263cc9534f6e64b816aa5a46c8d9e0060684be"
+    },
+    {
+      "file": "tests/Security/EncryptionTest.php",
+      "sha256": "6df33216dd22ae53f9326c7abc017ef20d67106533ef0f71655ef99922c8a5d7"
+    },
+    {
+      "file": "tests/Recovery/restored-access.php",
+      "sha256": "372b14ae74937a235a1975ac7eda12c5c7f10ec7cabd19039783d1f70e92e463"
+    },
+    {
+      "file": "tests/Recovery/verify-backup.ps1",
+      "sha256": "cf340218f31aa0c0219cdd02fe97337d53169c59572a6eb8951265d98064580c"
+    },
+    {
+      "file": "tests/load/storage-history.php",
+      "sha256": "05a34297d79c272f95eabf4964a18765b37e0a11b41b028d43c3aa541d27d471"
+    },
+    {
+      "file": "tests/load/query-plans.ps1",
+      "sha256": "ffc8c17f2db464e0609fd92ac15cd242c2fdb1fc23427f594cf23bfc64790989"
+    },
+    {
+      "file": "tests/System/analysis-gate.php",
+      "sha256": "5fd7fdf125e438bf1565ccc24fcbd6c5942eeb4ce74504483234bba5a705a99f"
+    },
+    {
+      "file": "scripts/verify-analysis.php",
+      "sha256": "6876863325ffac93a0aedc06d3f50f63b67fa6ed1865c0bf3bbc811039e8f353"
+    }
+  ],
+  "limitations": "The build repeats share one host and package availability at one point in time. Production TLS, signed artifacts, independent host recovery and the final signed-image workload remain open.",
+  "publishedImageWithSameTests": {
+    "tests": 67,
+    "assertions": 1841,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failure": "CCS-015"
+  },
+  "runtimeFilesMatchingImage": 49,
+  "lineCoverage": "candidate-line-coverage.json",
+  "queryPlans": "candidate-query-plans.json",
+  "upgradeDrill": {
+    "scope": "Full installation and resumed upgrade from the original beta to the current source build.",
+    "script": "tests/System/database-upgrade.ps1",
+    "scriptSha256": "b602131fbba972f602ec8bf5887e1bc9da4f60b90ece677902e9ffdd6d080582",
+    "accessProbeSha256": "30689ecea93b34a1d23f3f5bcf841c44fa5ca79d9635d2dffd1164d491da4bcd",
+    "retiredPasswordRejected": true,
+    "oldTokenHttpStatus": 401,
+    "freshTokenAlgorithm": "ML-DSA-65",
+    "originalOwnerReadVersion": 1,
+    "interruptedPasswordPromotionRecovered": true
+  },
+  "providerChecks": {
+    "rfcVector": "https://www.rfc-editor.org/rfc/rfc9964.txt",
+    "referenceSha256": "8c42035b948301b197d431de8b3f40019bdaa3bb40150dc523306923948f34cf",
+    "signatureProbeSha256": "71b35ece721ce5cffdd87ecf9b3278afc12ffa2aa82d2415f4b5a052e2827217",
+    "signature": "Accepted published ML-DSA-65 JWS in Appendix A.1. Rejected changed input and changed signature.",
+    "kemProbeSha256": "5688af5324a399a75183252518556042f184c1178531afe2a85b52b74d5122a9",
+    "backupKem": "OpenSSL and the CCS sodium recipient recovered matching archive keys in both directions. A changed capsule did not recover the archive key."
+  }
+}
