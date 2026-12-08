@@ -1,0 +1,24 @@
+{
+    "backupId":  "20261207T234136Z-e7a46d0f-b6ce-4be7-afc1-3f8b21aa532d",
+    "status":  "verified",
+    "versionsDecrypted":  2,
+    "operationsReplayed":  2,
+    "deferredOperationsVerified":  1,
+    "legacySigningMigrated":  false,
+    "restoreToFirstAuthorizedReadMilliseconds":  839.512,
+    "verifiedRestoredWrites":  1,
+    "restoredAccessVerified":  true,
+    "migration":  {
+                      "sourceVersion":  170012,
+                      "targetVersion":  180007,
+                      "validatedRoleGrants":  true,
+                      "sourceStopThroughRestoredWriteMs":  10534,
+                      "scope":  "Isolated data compatibility drill. Strict network authentication is a separate gate.",
+                      "rehearsalTargetStoppedBeforeSourceWrite":  true
+                  },
+    "verificationMilliseconds":  1754,
+    "provisionAndVerifyMilliseconds":  7881,
+    "historicalSymmetricRestoreVerified":  true,
+    "fencedHistoricalInventoryVerified":  true,
+    "oldWrapBudgetsRetired":  true
+}

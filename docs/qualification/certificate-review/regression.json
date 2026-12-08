@@ -1,0 +1,39 @@
+{
+    "date":  "2026-12-07",
+    "scope":  "local Linux/amd64 test stacks; working tree",
+    "gitBase":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "imageManifests":  {
+                           "ccs-transport-review:local":  "sha256:5b3eff52224ec87481cadb2de50bc9351ea087d1d12fc74062f7959d6e22f9a9",
+                           "ccs-coverage-transport:no-cache":  "sha256:9e4b59f32cf208127310a0f2ad5c089a7ca10f9ae334c3117d6acee12826e0ec"
+                       },
+    "sha256":  {
+                   "tests/Recovery/BundleValidationTest.php":  "f6b2a7e624809f57042dcedb62217d1f3f834e140e5b7fdd7528354291199e3c",
+                   "tests/Security/signed-bundles.sh":  "aa67044bba1da302fe3273a883b68d9d9b0f4bb7f60acdc3c161c07bf2c6d6e8",
+                   "src/Recovery/SignedBundle.php":  "dbfc581f92acb3ca0da5bdd01cad3a08baf51834b4f3445eab62756364daeec8",
+                   "bin/artifact.php":  "66deaacfc60ee5534538b4863b6123d39f8c53119a4157999131482196fa5a81",
+                   "tests/coverage/run.sh":  "e24e400e2fa7df2582c718990cc23f0665c8b5e8b7f212fa7b9ff1d1f65e42e5",
+                   "tests/coverage/system.ps1":  "92c63735f219e29b8b8c5b6630f582e5bd8c4bf7baf068a8280937bd7465ef03"
+               },
+    "ordinaryPg18":  {
+                         "php":  "8.6.0",
+                         "phpunit":  "12.5.1",
+                         "exitCode":  0,
+                         "tests":  124,
+                         "assertions":  2657,
+                         "errors":  0,
+                         "failures":  0,
+                         "skipped":  0
+                     },
+    "instrumentedPg17":  {
+                             "php":  "8.6.0",
+                             "phpunit":  "12.5.1",
+                             "exitCode":  0,
+                             "tests":  124,
+                             "assertions":  2657,
+                             "errors":  0,
+                             "failures":  0,
+                             "skipped":  0
+                         },
+    "signedArtifactCLI":  "passed on both application and coverage images",
+    "authenticationChange":  "proposal only"
+}

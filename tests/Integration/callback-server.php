@@ -2,11 +2,8 @@
 
 declare(strict_types=1);
 
-// Disposable TLS receiver for the integration suite. Its private key and port file live in /tmp.
+// Report readiness only after binding the disposable TLS receiver.
 [$script,$ip,$dir] = $argv;
-// A normal receiver shutdown flushes PHP's registered handlers, including test coverage.
-pcntl_async_signals(true);
-pcntl_signal(SIGTERM, static function (): never { exit(0); });
 $context = stream_context_create(['ssl'=>[
     'local_cert'=>"$dir/cert.pem",'local_pk'=>"$dir/key.pem",'verify_peer'=>false,
 ]]);
@@ -14,8 +11,16 @@ $server = stream_socket_server("tls://$ip:0", $errno, $error, STREAM_SERVER_BIND
 if (!$server) {
     exit(1);
 }
-file_put_contents("$dir/port", explode(':',stream_socket_get_name($server,false))[1]);
-while ($conn = stream_socket_accept($server, 30)) {
+echo explode(':',stream_socket_get_name($server,false))[1], "\n";
+fflush(STDOUT);
+while (true) {
+    // EOF on the parent's control pipe ends the receiver between requests.
+    $ready = [$server, STDIN];
+    $write = $except = null;
+    if (stream_select($ready,$write,$except,null) === false) {exit(2);}
+    if (in_array(STDIN,$ready,true)) {break;}
+    $conn = stream_socket_accept($server,5);
+    if ($conn === false) {exit(3);}
     $line = fgets($conn);
     $route = explode(' ', $line)[1];
     $headers = [];

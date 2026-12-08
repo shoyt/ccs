@@ -1,0 +1,4 @@
+local   all all scram-sha-256
+hostssl postgres,ccs_restore_upgrade ccs samenet cert map=ccs_service
+hostssl ccs ccs,ccs_runtime,ccs_backup samenet cert map=ccs_service
+host    all all all reject

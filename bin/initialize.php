@@ -9,6 +9,9 @@ require dirname(__DIR__) . '/bootstrap.php';
 umask(0077);
 Runtime::validateSettings();
 $rotating = in_array('--rotate-admin',$argv ?? [],true);
+if ($rotating && Runtime::certificateDatabaseLogin()) {
+    throw new RuntimeException('Password rotation requires the password database profile.');
+}
 try {
     $db = Runtime::db();
 } catch (PDOException $failure) {

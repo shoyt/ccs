@@ -6,6 +6,7 @@ namespace CCS\Crypto;
 
 use CCS\Api\Input;
 use CCS\Auth\Tokens;
+use CCS\Persistence\Database;
 use RuntimeException;
 
 final class KeyStore
@@ -107,9 +108,9 @@ final class KeyStore
     }
 
     /** @return array{Envelope,Tokens,string,string,int} */
-    public function load(bool $force = false): array
+    public function load(bool $force = false, ?Database $budgetReader = null): array
     {
-        return $this->readKeys($force, false);
+        return $this->readKeys($force, false, budgetReader: $budgetReader);
     }
 
     public function upgradeSigning(): void
@@ -156,7 +157,7 @@ final class KeyStore
     }
 
     /** @return array{Envelope,Tokens,string,string,int} */
-    private function readKeys(bool $force, bool $allowUpgrade, bool $restored = false): array
+    private function readKeys(bool $force, bool $allowUpgrade, bool $restored = false, ?Database $budgetReader = null): array
     {
         if (!is_file("$this->dir/ring") || !is_file("$this->dir/root")) {
             throw new RuntimeException('Key store unavailable.');
@@ -211,7 +212,7 @@ final class KeyStore
             }
             $budget = new WrapBudget();
             $rotate = $cutover || $force || $active === null || time() >= $created + $rotation ||
-                $budget->nearLimit(hash('sha256',self::decode($ring['wrap'][$active])));
+                $budget->nearLimit(hash('sha256',self::decode($ring['wrap'][$active])), $budgetReader);
             if ($rotate) {
                 if (is_string($active) && isset($ring['wrap'][$active])) {
                     $budget->retire(hash('sha256',self::decode($ring['wrap'][$active])));

@@ -1,0 +1,3 @@
+local   all all scram-sha-256
+hostssl postgres,/^ccs_restore_[a-z0-9_]+$ verify samenet cert map=ccs_recovery
+host    all all all reject

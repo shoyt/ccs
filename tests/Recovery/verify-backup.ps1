@@ -5,9 +5,17 @@ param(
     [string]$CoverageDirectory,
     [string]$ReportFile,
     [switch]$ExerciseReplay,
+    [switch]$Pg18Migration,
+    [switch]$WindowsInstaller,
+    [string]$BrokerImage='ccs-broker-install:local',
     [string]$DatabaseImage = 'ccs-postgres:17.12'
 )
 $ErrorActionPreference = 'Stop'
+if ($WindowsInstaller -and !$Pg18Migration) {throw 'The installer migration test requires the disposable major upgrade fixture.'}
+if ($Pg18Migration) {
+    if (!$ExerciseReplay -or $Project -notmatch '^ccs-test-pg18-[0-9a-f]{32}$') {throw 'Use the disposable PostgreSQL 18 migration runner.'}
+    $DatabaseImage = 'sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f'
+}
 if ($ReportFile -and (Test-Path -LiteralPath $ReportFile)) {throw 'Choose a new recovery report path.'}
 . (Join-Path $PSScriptRoot '../System/custody-fixture.ps1')
 # Coverage mounts are used only with an explicitly selected test derivative.
@@ -40,15 +48,29 @@ $pauseRequested = $false
 try {
     newCustodyFixture $recipientDir.FullName $Image
     if ($ExerciseReplay) {
-        $address = (runDocker compose -p $Project port api 8080).Trim()
-        if (!$address.StartsWith('127.0.0.1:')) {throw 'The replay fixture requires a disposable loopback API.'}
         $pauseRequested = $true
         runDocker compose -p $Project stop worker dispatcher notifier | Out-Null
         $sealed = runDocker compose -p $Project run --rm -T --no-deps -e CCS_FAULT_FIXTURE=disposable -v "${PWD}/tests:/app/tests:ro" api php tests/Recovery/restored-access.php seed
-        $put = 'http://'+$address+'/api/v1/put'
-        $readyId = [guid](Invoke-RestMethod -Uri $put -Method Post -ContentType 'application/json' -Body '{"configuration":null}').operationId
-        $deferredId = [guid](Invoke-RestMethod -Uri $put -Method Post -ContentType 'application/json' -Body '{"configuration":null}').operationId
+        if ($Pg18Migration) {
+            # Keep the migration source on an internal network. Queue work inside its API container.
+            $pending = runDocker compose -p $Project run --rm -T --no-deps -e CCS_FAULT_FIXTURE=disposable -v "${PWD}/tests:/app/tests:ro" api php tests/Recovery/restored-access.php pending
+            if ($pending.Count -ne 2) {throw 'Expected two pending migration operations.'}
+            $readyId = [guid]$pending[0]
+            $deferredId = [guid]$pending[1]
+        } else {
+            $address = (runDocker compose -p $Project port api 8080).Trim()
+            if (!$address.StartsWith('127.0.0.1:')) {throw 'The replay fixture requires a disposable loopback API.'}
+            $put = 'http://'+$address+'/api/v1/put'
+            $readyId = [guid](Invoke-RestMethod -Uri $put -Method Post -ContentType 'application/json' -Body '{"configuration":null}').operationId
+            $deferredId = [guid](Invoke-RestMethod -Uri $put -Method Post -ContentType 'application/json' -Body '{"configuration":null}').operationId
+        }
         runDocker compose -p $Project exec -T postgres psql -U ccs -d ccs -v ON_ERROR_STOP=1 -c "UPDATE ccs.operations SET retry_after=now()+interval '1 hour' WHERE id='$deferredId'" | Out-Null
+    }
+    if ($Pg18Migration) {
+        $sourceVersion = runDocker compose -p $Project exec -T postgres psql -XAt -U ccs -d ccs -c 'SHOW server_version_num'
+        if ($sourceVersion -notmatch '^17[0-9]{4}$') {throw 'Expected a PostgreSQL 17 source.'}
+        $outage = [Diagnostics.Stopwatch]::StartNew()
+        runDocker compose -p $Project stop api maintenance | Out-Null
     }
     runDocker run --rm --network none -v "$($recipientDir.FullName):/fixture" $Image php bin/backup.php recipient:init /fixture/recipient
     $pub = Join-Path $recipientDir.FullName 'recipient/public'
@@ -57,6 +79,14 @@ try {
         '-e','CCS_BACKUP_SCOPE','-e','CCS_BACKUP_CERT_FILE=/cert','-e','CCS_BACKUP_SIGNER_FILE=/signer')
     $backup = runDocker run --rm --network ($Project + '_default') @signArgs -v "$($backupDir.FullName):/backups" -v "$($keys):/run/ccs:ro" -v "${pub}:/recipient:ro" -e CCS_BACKUP_PUBLIC_FILE=/recipient -e PGPASSWORD -e PGHOST=postgres -e PGUSER=ccs -e PGDATABASE=ccs $Image php bin/backup.php create | ConvertFrom-Json
     enrollTestBackup $Image $backupDir.FullName $backup.backupId
+    if ($WindowsInstaller) {
+        runDocker compose -p $Project stop | Out-Null
+        $selectedArchive = Join-Path $backupDir.FullName $backup.backupId
+        & powershell -NoProfile -ExecutionPolicy RemoteSigned -File "$PSScriptRoot/../System/certificate-compose.ps1" -Image $Image -WindowsInstaller -SourceProject $Project -Archive $selectedArchive -RecoveryRecipient $priv -BrokerImage $BrokerImage
+        if ($LASTEXITCODE) {throw 'Production installer migration failed.'}
+        # Target teardown completes before the source is usable again.
+        runDocker compose -p $Project up -d --no-build --wait postgres | Out-Null
+    }
     $verifyDir = $backupDir.FullName
     if ($MinioBinary) {
         if ((Get-FileHash -LiteralPath $MinioBinary).Hash -ne '7c5bd8512c6e966455b1d198209358b2d191c77a83ab377c4073281065fb855f') {throw 'Unexpected MinIO digest.'}
@@ -66,7 +96,8 @@ try {
     }
     $provisioningTimer = [Diagnostics.Stopwatch]::StartNew()
     runDocker network create --internal $run | Out-Null
-    runDocker run -d --pull never --name $run --network $run --network-alias restore-db --tmpfs '/var/lib/postgresql/data:uid=70,gid=70,mode=0700' -e "POSTGRES_DB=$target" -e POSTGRES_USER=ccs -e "POSTGRES_PASSWORD=$env:PGPASSWORD" $DatabaseImage | Out-Null
+    $dataMount = if ($Pg18Migration) {'/var/lib/postgresql:uid=70,gid=70,mode=0700'} else {'/var/lib/postgresql/data:uid=70,gid=70,mode=0700'}
+    runDocker run -d --pull never --user postgres --name $run --network $run --network-alias restore-db --tmpfs $dataMount -e "POSTGRES_DB=$target" -e POSTGRES_USER=ccs -e "POSTGRES_PASSWORD=$env:PGPASSWORD" $DatabaseImage | Out-Null
     $ready = $false
     for ($i = 0; $i -lt 60; $i++) {
         & docker exec $run pg_isready -h 127.0.0.1 -U ccs -d $target *> $null
@@ -92,6 +123,16 @@ try {
         $result = runDocker @restoreArgs $Image php bin/backup.php verify $backup.backupId | ConvertFrom-Json
     }
     $timer.Stop()
+    if ($Pg18Migration) {
+        $outage.Stop()
+        $targetVersion = runDocker exec $run psql -XAt -U ccs -d $target -c 'SHOW server_version_num'
+        if ($targetVersion -notmatch '^18[0-9]{4}$') {throw 'Expected a PostgreSQL 18 destination.'}
+        runDocker exec $run createdb -U ccs -T $target ccs
+        runDocker run --rm --network $run -v "${PWD}/tests:/app/tests:ro" -e CCS_DB_USER=ccs -e CCS_DB_PASSWORD -e 'CCS_DSN=pgsql:host=restore-db;dbname=ccs' $Image php tests/System/pg18-roles.php
+        . "$PSScriptRoot/certificate-target.ps1"
+        verifyCertificateTarget $Project $Image $verifyDir $priv $backup.backupId $sealed
+        $result | Add-Member -NotePropertyName migration -NotePropertyValue ([ordered]@{sourceVersion=[int]$sourceVersion;targetVersion=[int]$targetVersion;validatedRoleGrants=$true;sourceStopThroughRestoredWriteMs=$outage.ElapsedMilliseconds;certificateOnlyRestoreVerified=$true;scope='Disposable data compatibility target and separate certificate-only restore target. Both fenced before source fallback.'})
+    }
     if ($ExerciseReplay) {
         if ($result.verifiedRestoredWrites -ne 1) {throw 'Restored configuration write was not verified.'}
         $schedulerArgs = @($restoreArgs) + @('--tmpfs','/schedule:uid=10001,gid=10001,mode=0700')
@@ -199,6 +240,13 @@ if (file_put_contents('/history/escrow',base64_encode($key)) === false) {exit(1)
             [IO.Directory]::Delete($history)
         }
     }
+    if ($Pg18Migration) {
+        runDocker stop $run | Out-Null
+        $sealed | & docker compose -p $Project run --rm -T --no-deps -e CCS_FAULT_FIXTURE=disposable -v "${PWD}/tests:/app/tests:ro" api php tests/Recovery/restored-access.php fallback
+        if ($LASTEXITCODE) {throw 'Fenced return to the original version 17 database failed.'}
+        $result.migration['rehearsalTargetStoppedBeforeSourceWrite'] = $true
+        if ($WindowsInstaller) {$result.migration['installerPromotionAndRepeatVerified'] = $true}
+    }
     $report = if ($MinioBinary) {'s3-restore'} else {'restore'}
     if ($ReportFile -or $CoverageDirectory) {
         $reportPath = if ($ReportFile) {$ReportFile} else {Join-Path (Split-Path -Parent $CoverageDirectory) ($report+'.json')}
@@ -208,7 +256,9 @@ if (file_put_contents('/history/escrow',base64_encode($key)) === false) {exit(1)
     }
     $result
 } finally {
-    if ($pauseRequested) {
+    # The standalone migration wrapper always tears down its disposable source.
+    # Only its explicit, target-fenced fallback above may resume source writes.
+    if ($pauseRequested -and !$Pg18Migration) {
         if ($deferredId) {
             runDocker compose -p $Project exec -T postgres psql -U ccs -d ccs -v ON_ERROR_STOP=1 -c "UPDATE ccs.operations SET retry_after=NULL WHERE id='$deferredId'" | Out-Null
         }

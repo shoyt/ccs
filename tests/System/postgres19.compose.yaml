@@ -1,0 +1,16 @@
+# Disposable server for the strict SQL login test. Keep the production data volume separate.
+services:
+  postgres:
+    image: postgres@sha256:8e81a484097154610d0b72f2fd1b70e1f8c31fd6b743b6d0da8b2a8c1ab2ea1d
+    user: postgres
+    command: [postgres, -c, ssl=on, -c, "listen_addresses=*", -c, ssl_min_protocol_version=TLSv1.3,
+              -c, ssl_max_protocol_version=TLSv1.3, -c, ssl_groups=X25519MLKEM768,
+              -c, ssl_cert_file=/run/ccs-tls/leaf.crt, -c, ssl_key_file=/run/ccs-tls/leaf.key,
+              -c, ssl_ca_file=/run/ccs-tls/ca.crt, -c, ssl_crl_file=/run/ccs-tls/ca.crl,
+              -c, hba_file=/etc/ccs-transport/pg_hba.conf]
+    volumes: !override
+      - pg19-test:/var/lib/postgresql
+      - ./docker/transport:/etc/ccs-transport:ro
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: postgres}}
+volumes:
+  pg19-test:

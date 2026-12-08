@@ -32,13 +32,12 @@ final class CallbackDeliveryTest extends TestCase
         openssl_x509_export_to_file($cert,"$dir/cert.pem");
         openssl_pkey_export_to_file($key,"$dir/key.pem");
         $proc = proc_open([phpCliBinary(),dirname(__DIR__).'/Integration/callback-server.php',$ip,$dir],
-            [0=>['file','/dev/null','r'],1=>STDOUT,2=>STDERR],$pipes);
+            [0=>['pipe','r'],1=>['pipe','w'],2=>STDERR],$pipes);
         try {
-            for ($n=0;$n<100 && !is_file("$dir/port");++$n) {
-                usleep(20000);
-            }
-            self::assertFileExists("$dir/port");
-            $authority = $ip.':'.file_get_contents("$dir/port");
+            stream_set_timeout($pipes[1], 15);
+            $port = trim((string)fgets($pipes[1]));
+            self::assertTrue(ctype_digit($port) && (int)$port > 0 && (int)$port <= 65535, 'Callback receiver did not report a listening port.');
+            $authority = $ip.':'.$port;
             $base = 'https://'.$authority;
             putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST='.json_encode([$authority=>[$ip]]));
             putenv("CCS_CALLBACK_CA_FILE=$dir/cert.pem");
@@ -49,6 +48,18 @@ final class CallbackDeliveryTest extends TestCase
             $identity = (object)['ownerId'=>$initial['ownerId'],'appId'=>$initial['appId'],'credential'=>$initial['ownerCredential']];
             $token = $api->auth->exchange($identity)['accessToken'];
             [, $keyResult] = $api->handle('POST','/api/v1/callback-keys',(object)['appId'=>$initial['appId'],'callbackUri'=>"$base/change",'clientId'=>'qa'],$token);
+            $request = ['appId'=>$initial['appId'],'callbackUri'=>"$base/change",'clientId'=>'qa'];
+            foreach ([[$request,409,'KEY_ALREADY_RETRIEVED'],
+                [array_replace($request,['clientId'=>'absent']),404,'NOT_FOUND'],
+                [array_replace($request,['clientId'=>[]]),403,'FORBIDDEN'],
+                [array_replace($request,['rotate'=>'yes']),400,'INVALID_CALLBACK_KEY_REQUEST']] as [$body,$statusCode,$code]) {
+                try {
+                    $api->handle('POST','/api/v1/callback-keys',(object)$body,$token);
+                    self::fail('Issued a callback key to an ineligible request.');
+                } catch (\CCS\Api\Problem $problem) {
+                    self::assertSame([$statusCode,$code],[$problem->status,$problem->errors[0]['code']]);
+                }
+            }
             $root = Runtime::keys()->load()[2];
             $metadata = static function (string $id) use ($api,$token): array {
                 [, $status] = $api->handle('GET','/api/v1/operations/'.$id,(object)[],$token);
@@ -159,8 +170,9 @@ final class CallbackDeliveryTest extends TestCase
                 $this->verifyInterruptedDelivery($api,$dir,$fault,$interrupted['operationId'],$root);
             }
         } finally {
-            proc_terminate($proc);
-            proc_close($proc);
+            fclose($pipes[0]);
+            fclose($pipes[1]);
+            $receiverExit = proc_close($proc);
             putenv('CCS_CALLBACK_CA_FILE');
             putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST');
             foreach (['tls.cnf','port','cert.pem','key.pem','events','abandoned','superseded',
@@ -171,6 +183,7 @@ final class CallbackDeliveryTest extends TestCase
             }
             rmdir($dir);
         }
+        self::assertSame(0,$receiverExit,'Callback receiver failed during the fixture run.');
     }
 
     private function verifyInterruptedDelivery(Service $api, string $dir, string $fault, string $operation, string $root): void

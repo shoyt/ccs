@@ -72,13 +72,178 @@ final class BundleValidationTest extends TestCase
         self::assertFileDoesNotExist("$this->payload/manifest.cms");
     }
 
-    public function testPinnedSignerAndSignedContentsAreBothRequired(): void
+    private function generateSigner(): void
     {
         $null = ['file','/dev/null','w'];
         $proc = proc_open(['/usr/bin/openssl','req','-x509','-newkey','ML-DSA-65','-noenc','-days','1','-subj',
             '/CN=Disposable-Backup','-addext','keyUsage=critical,digitalSignature','-keyout',"$this->dir/key",'-out',"$this->dir/cert"],
             [0=>['file','/dev/null','r'],1=>$null,2=>$null],$pipes);
         self::assertSame(0,proc_close($proc));
+    }
+
+    public function testSigningRequiresFreshPathsAndLeavesExistingFilesIntact(): void
+    {
+        $sign = fn(string $scope, int $sequence)=>SignedBundle::sign($this->payload,'backup',$scope,$sequence,
+            $this->info,"$this->dir/cert","$this->dir/key");
+        $reason = 'Use a fresh bundle and a valid signing scope and sequence.';
+        foreach ([['fixture',0],['',1],[str_repeat('a',65),1]] as [$scope,$sequence]) {
+            $this->refuse(fn()=>$sign($scope,$sequence),$reason);
+            self::assertFileDoesNotExist("$this->payload/manifest.json");
+        }
+        file_put_contents("$this->payload/manifest.cms",'existing evidence');
+        $this->refuse(fn()=>$sign('fixture',1),$reason);
+        self::assertSame('existing evidence',file_get_contents("$this->payload/manifest.cms"));
+        self::assertFileDoesNotExist("$this->payload/manifest.json");
+    }
+
+    public function testCopyAndSigningRejectIndirectSourcesAndPreserveTheDestination(): void
+    {
+        $this->generateSigner();
+        $cert = "$this->dir/cert";
+        $key = "$this->dir/key";
+        $dest = "$this->dir/staged";
+        $alias = "$this->dir/alias";
+        $copy = fn(string $source)=>SignedBundle::copy($source,$dest,'backup',$cert);
+        symlink($this->payload,$alias);
+        try {
+            $this->refuse(fn()=>$copy($alias),'Unexpected artifact or unavailable private destination.');
+            $this->refuse(fn()=>SignedBundle::sign($alias,'backup','fixture',1,$this->info,$cert,$key),'Invalid bundle directory.');
+            $this->refuse(fn()=>$copy("$this->dir/absent"),'Unexpected artifact or unavailable private destination.');
+            self::assertDirectoryDoesNotExist($dest);
+        } finally {
+            unlink($alias);
+        }
+        $this->sign('backup',$this->info);
+        rename("$this->payload/database","$this->dir/original");
+        symlink("$this->dir/original","$this->payload/database");
+        try {
+            $this->refuse(fn()=>$copy($this->payload),'Artifact copy failed.');
+            $this->refuse(fn()=>SignedBundle::inspect($this->payload,'backup','fixture',$cert),'Invalid bundle component.');
+            self::assertDirectoryDoesNotExist($dest);
+            self::assertSame('synthetic database',file_get_contents("$this->dir/original"));
+        } finally {
+            unlink("$this->payload/database");
+            rename("$this->dir/original","$this->payload/database");
+        }
+        mkdir($dest,0700);
+        try {
+            file_put_contents("$dest/marker",'owned');
+            $this->refuse(fn()=>@$copy($this->payload),'Unexpected artifact or unavailable private destination.');
+            self::assertSame(['.','..','marker'],scandir($dest));
+            self::assertSame('owned',file_get_contents("$dest/marker"));
+        } finally {
+            unlink("$dest/marker");
+            rmdir($dest);
+        }
+    }
+
+    public function testIncompleteSourcesCannotBeSignedOrReplaceAnExistingBundle(): void
+    {
+        $this->generateSigner();
+        $file = "$this->payload/keys";
+        $original = file_get_contents($file);
+        file_put_contents($file,'');
+        $this->refuse(fn()=>$this->sign('backup',$this->info),'Invalid bundle component.');
+        self::assertFileDoesNotExist("$this->payload/manifest.json");
+        self::assertFileDoesNotExist("$this->payload/manifest.cms");
+        file_put_contents($file,$original);
+        clearstatcache(true,$file);
+        $this->sign('backup',$this->info);
+        $manifest = file_get_contents("$this->payload/manifest.json");
+        $signature = file_get_contents("$this->payload/manifest.cms");
+        $this->refuse(fn()=>$this->sign('backup',$this->info),'Use a fresh bundle and a valid signing scope and sequence.');
+        self::assertSame($manifest,file_get_contents("$this->payload/manifest.json"));
+        self::assertSame($signature,file_get_contents("$this->payload/manifest.cms"));
+        self::assertSame($this->info['backupId'],SignedBundle::inspect($this->payload,'backup','fixture',"$this->dir/cert")['artifact']);
+    }
+
+    public function testCopyRequiresPinnedTrustAndAUsableSignedInventory(): void
+    {
+        $this->generateSigner();
+        $this->sign('backup',$this->info);
+        $dest = "$this->dir/checked";
+        $cert = "$this->dir/cert";
+        $copy = fn(?string $trust)=>SignedBundle::copy($this->payload,$dest,'backup',$trust);
+        $this->refuse(fn()=>$copy(null),'Missing signing trust.');
+        self::assertDirectoryDoesNotExist($dest);
+        $manifest = "$this->payload/manifest.json";
+        $original = json_decode(file_get_contents($manifest),true,flags:JSON_THROW_ON_ERROR);
+        foreach ([
+            [null,'Invalid manifest.'],
+            [array_replace($original,['files'=>false]),'Missing signed file inventory.'],
+            [array_replace($original,['files'=>[]]),'Artifact copy failed.'],
+            [array_replace($original,['files'=>['database'=>['bytes'=>'1']]]),'Artifact copy failed.'],
+            [array_replace($original,['files'=>['database'=>['bytes'=>0]]]),'Artifact copy failed.'],
+        ] as [$invalid,$reason]) {
+            file_put_contents($manifest,json_encode($invalid,JSON_THROW_ON_ERROR));
+            ManifestSignature::sign($manifest,$cert,"$this->dir/key","$this->payload/manifest.cms");
+            $this->refuse(fn()=>$copy($cert),$reason);
+            self::assertDirectoryDoesNotExist($dest);
+            self::assertSame('synthetic database',file_get_contents("$this->payload/database"));
+        }
+    }
+
+    public function testUnreadablePayloadAndTrustCanBeRetriedAfterPermissionsAreRestored(): void
+    {
+        $this->generateSigner();
+        $this->sign('backup',$this->info);
+        $cert = "$this->dir/cert";
+        $dest = "$this->dir/verified";
+        $copy = fn()=>SignedBundle::copy($this->payload,$dest,'backup',$cert);
+        foreach (["$this->payload/database"=>'Artifact unavailable.', $cert=>'Cannot read pinned certificate.'] as $path=>$reason) {
+            chmod($path,0000);
+            try {
+                $this->refuse(fn()=>@$copy(),$reason);
+                self::assertDirectoryDoesNotExist($dest);
+            } finally {
+                chmod($path,0600);
+            }
+        }
+        $copy();
+        try {
+            self::assertSame($this->info['backupId'],SignedBundle::inspect($dest,'backup','fixture',$cert)['artifact']);
+        } finally {
+            SignedBundle::discard($dest);
+        }
+    }
+
+    public function testVerificationRequiresBoundedRegularFilesAndOnePinnedCertificate(): void
+    {
+        $this->generateSigner();
+        $this->sign('backup',$this->info);
+        $manifest = "$this->payload/manifest.json";
+        $signature = "$this->payload/manifest.cms";
+        $cert = "$this->dir/cert";
+        $verify = fn()=>ManifestSignature::verify($manifest,$signature,$cert);
+        foreach ([$manifest=>65536,$signature=>16384,$cert=>32768] as $path=>$limit) {
+            $original = file_get_contents($path);
+            foreach (['',str_repeat('x',$limit+1)] as $invalid) {
+                file_put_contents($path,$invalid);
+                clearstatcache(true,$path);
+                $this->refuse($verify,'Missing or oversized signed artifact.');
+            }
+            unlink($path);
+            $this->refuse($verify,'Missing or oversized signed artifact.');
+            file_put_contents("$this->dir/indirect",$original);
+            symlink("$this->dir/indirect",$path);
+            $this->refuse($verify,'Missing or oversized signed artifact.');
+            unlink($path);
+            rename("$this->dir/indirect",$path);
+        }
+        $pinned = file_get_contents($cert);
+        file_put_contents($cert,$pinned.$pinned);
+        $this->refuse($verify,'Invalid pinned ML-DSA-65 certificate.');
+        file_put_contents($cert,$pinned);
+        $der = file_get_contents($signature);
+        file_put_contents($signature,$der."\0");
+        $this->refuse($verify,'Noncanonical CMS encoding.');
+        file_put_contents($signature,$der);
+        self::assertSame($this->info['backupId'],SignedBundle::inspect($this->payload,'backup','fixture',$cert)['artifact']);
+    }
+
+    public function testPinnedSignerAndSignedContentsAreBothRequired(): void
+    {
+        $this->generateSigner();
         $this->sign('backup',$this->info);
         $manifest = "$this->payload/manifest.json";
         $cms = "$this->payload/manifest.cms";

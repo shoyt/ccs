@@ -62,6 +62,30 @@ final class DocumentJsonTest extends TestCase
         DocumentJson::decode('[92233720368547758081,1e]');
     }
 
+    public function testExactNumbersRetainTheirSpellingInMixedApiResponseArrays(): void
+    {
+        $value = DocumentJson::decode('1.23000000000000001');
+        $response = ['configuration'=>[0=>$value,2=>null],'errors'=>[]];
+        self::assertSame('{"configuration":{"0":1.23000000000000001,"2":null},"errors":[]}',DocumentJson::encode($response));
+        $decoded = DocumentJson::decode(DocumentJson::encode($response),uniqueMembers:true);
+        self::assertSame('1.23000000000000001',DocumentJson::encode(Pointer::read($decoded,'/configuration/0')));
+        self::assertNull(Pointer::read($decoded,'/configuration/2'));
+    }
+
+    public function testDepthLimitIsEnforcedBeforeProtectingControlCharacterKeys(): void
+    {
+        $wire = '{"\u0001root":{"nested":1}}';
+        try {
+            DocumentJson::decode($wire,2,uniqueMembers:true);
+            self::fail('Nested object exceeded its depth limit.');
+        } catch (JsonException $error) {
+            self::assertSame(JSON_ERROR_DEPTH,$error->getCode());
+        }
+        self::assertSame($wire,DocumentJson::encode(DocumentJson::decode($wire,3,uniqueMembers:true)));
+        $this->expectException(\ValueError::class);
+        DocumentJson::decode('null',0);
+    }
+
     public function testControlCharacterKeysRemainDistinctThroughMergeAndPointers(): void
     {
         $json = '{"\u0000id":1,"\u0001id":2,"s":"\u0000text","quote":"\"\\\u0001","nested":{"\u0001\u0000":92233720368547758081}}';

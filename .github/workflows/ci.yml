@@ -82,4 +82,6 @@ jobs:
         if: always()
         run: |
           docker compose -p ccs-system-ci down --volumes
-          docker compose -p ccs-test-ci -f compose.test.yaml down --volumes
+          docker compose -p ccs-test-ci --profile tests -f compose.test.yaml down --volumes
+          docker volume ls -q --filter label=com.docker.compose.project=ccs-test-ci > "$RUNNER_TEMP/ccs-test-volumes"
+          test ! -s "$RUNNER_TEMP/ccs-test-volumes"

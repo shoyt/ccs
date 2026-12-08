@@ -1,0 +1,75 @@
+{
+    "platform":  "linux/amd64",
+    "gitParent":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "cleanTree":  false,
+    "runtimeDigest":  "sha256:979cdd825177db00fd8c5e07c5043366f426b73c0704acbad67531e1364e9480",
+    "coverageImageId":  "sha256:16b67f2e55ce76a52a605b7c94c79dec9e6c94e3ab3bd80c95ceb026a50deae2",
+    "xdebug":  "3.6.0alpha1",
+    "phpstan":  {
+                    "diagnostics":  0,
+                    "level":  "max",
+                    "version":  "2.1.32",
+                    "entryPoints":  [
+                                        "bootstrap.php",
+                                        "src",
+                                        "bin",
+                                        "public"
+                                    ]
+                },
+    "baseline":  {
+                     "regression":  {
+                                        "php":  "8.6.0",
+                                        "phpunit":  "12.5.1",
+                                        "exitCode":  0,
+                                        "tests":  92,
+                                        "assertions":  2429,
+                                        "errors":  0,
+                                        "failures":  0,
+                                        "skipped":  0
+                                    },
+                     "coverage":  {
+                                      "lines":  {
+                                                    "covered":  2215,
+                                                    "applicable":  2437
+                                                },
+                                      "branches":  {
+                                                       "covered":  2785,
+                                                       "applicable":  3198
+                                                   },
+                                      "decisionEdges":  {
+                                                            "covered":  2068,
+                                                            "applicable":  2779
+                                                        }
+                                  },
+                     "interruptedReceipts":  1
+                 },
+    "revised":  {
+                    "regression":  {
+                                       "php":  "8.6.0",
+                                       "phpunit":  "12.5.1",
+                                       "exitCode":  0,
+                                       "tests":  115,
+                                       "assertions":  2586,
+                                       "errors":  0,
+                                       "failures":  0,
+                                       "skipped":  0
+                                   },
+                    "coverage":  {
+                                     "lines":  {
+                                                   "covered":  2261,
+                                                   "applicable":  2439
+                                               },
+                                     "branches":  {
+                                                      "covered":  2839,
+                                                      "applicable":  3198
+                                                  },
+                                     "decisionEdges":  {
+                                                           "covered":  2137,
+                                                           "applicable":  2779
+                                                       }
+                                 },
+                    "interruptedReceipts":  1
+                },
+    "productionPhpFiles":  43,
+    "coverageGate":  "failed"
+}

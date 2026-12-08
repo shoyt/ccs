@@ -47,6 +47,8 @@ try {
                 '--build-arg','SOURCE_DATE_EPOCH=0','--output',"type=docker,name=$tag,rewrite-timestamp=true")
             if ($role -eq 'app') {
                 & docker @options -f docker/Dockerfile .
+            } elseif ($role -eq 'postgres') {
+                & "$PSScriptRoot/build-postgres18.ps1" -Tag $tag
             } else {
                 $base = $model.services.$role.build.args.SERVICE_BASE
                 if ($base -notmatch '@sha256:[0-9a-f]{64}$') { throw "Unpinned base for $role." }
@@ -58,7 +60,8 @@ try {
             if ($LASTEXITCODE -or $descriptor.mediaType -notin 'application/vnd.oci.image.manifest.v1+json','application/vnd.docker.distribution.manifest.v2+json' -or
                 $digest -notmatch '^sha256:[0-9a-f]{64}$') { throw 'Missing single-platform image manifest. Use the Docker containerd image store.' }
             $result.manifests += $digest
-            $result.packageSet = checkPackages $role $tag
+            $packageRole = if ($role -eq 'postgres') {'postgres18'} else {$role}
+            $result.packageSet = checkPackages $packageRole $tag
             $result.localImage = $tag
             if ($role -eq 'app') {
                 # Inspect the cached compiler stage used by the preceding clean build.

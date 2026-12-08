@@ -1,0 +1,64 @@
+{
+    "date":  "2026-12-07",
+    "platform":  "linux/amd64, local disposable Docker projects",
+    "gitBase":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "sourceState":  "working tree",
+    "images":  {
+                   "ccs-transport-review:local":  "sha256:5b3eff52224ec87481cadb2de50bc9351ea087d1d12fc74062f7959d6e22f9a9",
+                   "ccs-matrix:libpq19":  "sha256:3c9711439c693ad0aea6e8cb4f0420d29ab16124c08ae1ab250d5eb66aaa6fae",
+                   "ccs-coverage-transport:no-cache":  "sha256:9e4b59f32cf208127310a0f2ad5c089a7ca10f9ae334c3117d6acee12826e0ec",
+                   "postgres:18-alpine":  "sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba",
+                   "postgres:19-alpine":  "sha256:8e81a484097154610d0b72f2fd1b70e1f8c31fd6b743b6d0da8b2a8c1ab2ea1d"
+               },
+    "fileSha256":  {
+                       "compose.transport.yaml":  "dc552a735679f34529d45d8da0794bc68f04474d47ccabfb3d6b575164a20b9d",
+                       "docker/transport/pg_hba.conf":  "30a7e14ec52f407d56cf53462ed1ad62ea7f971044f74eaf861b713ebb5d00cd",
+                       "tests/System/postgres18.compose.yaml":  "5569b4d93a2ee34c5c35b4b7a2beabe825fb839c7ad8a6406b08eac22156c76a",
+                       "tests/System/postgres19.compose.yaml":  "4b8c3bd334e3f31f2dcd8115e7076f8aebaaa8fa25a16db4a241d52477f9083f",
+                       "tests/System/libpq19.Dockerfile":  "a4cb1eef1105ea058ee1f552d587827a06fe655742f2f75ee587d7daca5c5183",
+                       "tests/System/service-transport.ps1":  "3eb6f1b3f43657170472996efd84641562273e66ab3060b08a0d31ed64d9b90b",
+                       "tests/System/service-transport.php":  "9f3710fef2e448f10cdd176421e04d97df4530a3bf29f1b4e8150e7cada8c940",
+                       "tests/System/service-tls.sh":  "efd12f540cd087dea19ec568a1babdd229b6a6bfc66487b95aa676c3785c1ce6",
+                       "tests/System/service-pki.sh":  "e1776fe64c91b9f7da81f33cb2a3fa62849f7723afda4a9d888645fb37894ed5",
+                       "tests/Recovery/KeyStoreIntegrityTest.php":  "5b37c1414bb24bd21e5e85cb6826d07a7d760a46fc4bbf3086df21cae32425d8"
+                   },
+    "channelBinding":  "require",
+    "matrix":  [
+                   {
+                       "clientMajor":  18,
+                       "serverMajor":  18,
+                       "strictTls":  "passed",
+                       "certificateRotation":  "passed",
+                       "authenticatedQuery":  "failed",
+                       "sqlState":  "08006",
+                       "diagnostic":  "could not find digest for NID UNDEF"
+                   },
+                   {
+                       "clientMajor":  18,
+                       "serverMajor":  19,
+                       "strictTls":  "passed",
+                       "certificateRotation":  "passed",
+                       "authenticatedQuery":  "failed",
+                       "sqlState":  "08006",
+                       "diagnostic":  "could not find digest for NID UNDEF"
+                   },
+                   {
+                       "clientMajor":  19,
+                       "serverMajor":  18,
+                       "strictTls":  "passed",
+                       "certificateRotation":  "passed",
+                       "authenticatedQuery":  "failed",
+                       "sqlState":  "08006",
+                       "diagnostic":  "could not find digest for NID UNDEF"
+                   },
+                   {
+                       "clientMajor":  19,
+                       "serverMajor":  19,
+                       "strictTls":  "passed",
+                       "certificateRotation":  "passed",
+                       "authenticatedQuery":  "failed",
+                       "sqlState":  "08006",
+                       "diagnostic":  "could not find digest for NID UNDEF"
+                   }
+               ]
+}

@@ -14,7 +14,9 @@ final class CallbackTest extends TestCase
 {
     public static function invalid(): iterable
     {
-        foreach (['http://example.com','https://127.0.0.1','https://[::1]','https://169.254.169.254','https://10.0.0.1','https://user@example.com'] as $uri) {
+        foreach (['http://example.com','https://127.0.0.1','https://[::1]','https://169.254.169.254','https://10.0.0.1','https://user@example.com',
+            'https://host','https://bad_label.test','https://example.test/a b','https://example.test/a?query',
+            'https://example.test/#fragment','https://example.test/'.str_repeat('a',2048)] as $uri) {
             yield [$uri];
         }
     }
@@ -34,6 +36,27 @@ final class CallbackTest extends TestCase
         $sig = Delivery::signature($key, 123, 'id', '{}');
         foreach ([[124,'id','{}'],[123,'other','{}'],[123,'id','{ }']] as [$time,$id,$body]) {
             self::assertNotSame($sig, Delivery::signature($key, $time, $id, $body));
+        }
+    }
+
+    public function testPrivateSubscriptionApprovalIncludesBothAddressAndPort(): void
+    {
+        $previous = getenv('CCS_CALLBACK_PRIVATE_ALLOWLIST');
+        $approved = ['10.10.0.1','172.16.0.1','172.31.255.254','192.168.1.2','fd00::1'];
+        try {
+            foreach ($approved as $ip) {
+                $authority = str_contains($ip,':') ? "[$ip]" : $ip;
+                putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST='.json_encode(["$ip:9443"=>[$ip]],JSON_THROW_ON_ERROR));
+                self::assertSame([$ip,9443,$ip],Destination::resolve("https://$authority:9443/callback"));
+                try {
+                    Destination::resolve("https://$authority/callback");
+                    self::fail('Private address accepted on a different port.');
+                } catch (Problem $error) {
+                    self::assertSame('INVALID_CALLBACK',$error->errors[0]['code']);
+                }
+            }
+        } finally {
+            putenv($previous === false ? 'CCS_CALLBACK_PRIVATE_ALLOWLIST' : 'CCS_CALLBACK_PRIVATE_ALLOWLIST='.$previous);
         }
     }
 }

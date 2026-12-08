@@ -123,7 +123,39 @@ function verifyAccess(string $backupId): void
     echo json_encode($report,JSON_THROW_ON_ERROR).PHP_EOL;
 }
 
+function seedPending(): void
+{
+    $service = Runtime::service();
+    verifyCondition(getenv('CCS_FAULT_FIXTURE') === 'disposable' &&
+        $service->db->row('SELECT current_database() AS db')['db'] === 'ccs', 'Use the disposable migration source.');
+    for ($n = 0; $n < 2; ++$n) {
+        echo $service->ops->accept((object)['configuration'=>null],null)['operationId'], PHP_EOL;
+    }
+}
+
+function verifyMigrationFallback(): void
+{
+    $s = Runtime::service();
+    verifyCondition(getenv('CCS_FAULT_FIXTURE') === 'disposable' &&
+        $s->db->row("SELECT current_database() AS db,current_setting('server_version_num')::int / 10000 AS major")
+            === ['db'=>'ccs','major'=>17], 'Expected the original disposable PostgreSQL 17 source.');
+    [$crypto] = Runtime::keys()->load();
+    $sealed = json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR);
+    $f = $crypto->open($sealed,'ccs:test:restored-access');
+    $owner = $s->auth->exchange($f->identity)['accessToken'];
+    $request = (object)['appId'=>$f->identity->appId,'mode'=>'base'];
+    [, $view] = $s->handle('POST','/api/v1/get',$request,$owner);
+    verifyCondition($view['version'] === 2 && $view['configuration']->marker === 2, 'Source snapshot changed during rehearsal.');
+    $write = $s->ops->accept((object)['appId'=>$request->appId,'expectedVersion'=>2,'writeMode'=>'partial',
+        'configuration'=>(object)['marker'=>17]],$s->auth->principal($owner));
+    $s->ops->process($write['operationId']);
+    [, $view] = $s->handle('POST','/api/v1/get',$request,$owner);
+    verifyCondition($view['version'] === 3 && $view['configuration']->marker === 17, 'Original writer could not resume.');
+}
+
 match ($argv[1] ?? '') {
+    'pending' => seedPending(),
+    'fallback' => verifyMigrationFallback(),
     'seed' => seedAccess(),
     'verify' => verifyAccess($argv[2]),
     default => throw new RuntimeException('Specify a restore fixture action.'),

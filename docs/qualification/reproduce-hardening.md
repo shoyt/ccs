@@ -14,7 +14,7 @@ $project = 'ccs-test-' + [guid]::NewGuid().ToString('N')
 $output = [IO.Directory]::CreateDirectory((Join-Path $PWD ('.local/' + $project))).FullName
 $env:CCS_RELEASE_IMAGE = 'ccs-coverage-q:review'
 $env:CCS_TEST_PASSWORD = [guid]::NewGuid().ToString('N')
-$stack = @('compose','-p',$project,'-f','compose.test.yaml','-f','compose.release-test.yaml')
+$stack = @('compose','-p',$project,'--profile','tests','-f','compose.test.yaml','-f','compose.release-test.yaml')
 try {
     docker @stack run --rm -T -v ("${output}:/app/docs/test-results") tests sh tests/coverage/run.sh /app/docs/test-results/measurement --collect
     if ($LASTEXITCODE) { throw 'Coverage collection failed.' }
@@ -27,7 +27,9 @@ try {
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/coverage/system.ps1 -Image ccs-coverage-q:review -Measurement (Join-Path $output 'measurement')
 ```
 
-The collector compiles each production PHP file without executing its entry point. Instrumented callers and subprocesses record which executable lines and Xdebug basic blocks ran. A separate decision-edge count records which exits were taken at branches with multiple destinations. Source hashes must match when combining receipts.
+The collector compiles each production PHP file without executing its entry point. Instrumented callers and subprocesses record which executable lines and Xdebug basic blocks ran. A separate decision-edge count records which exits were taken at branches with multiple destinations.
+
+Format 2 identifies a block by its position among the blocks of its function. PHP can assign different opcode offsets to the same block in different processes. Before combining hits, the reporter compares both the source hash and a fingerprint of the complete graph against the inventory. The fingerprint includes source lines, ordered exits, exit slots and their destinations. An incompatible receipt fails collection. A format 2 comparison requires a fresh inventory and fresh measurements for both test suites.
 
 The bootstrap, API front controller, administrative commands and all PHP classes participate in the security boundary. The critical scope therefore includes all production PHP. The gate enforces 95% lines and 90% branches. Process termination can leave a partial measurement. The report identifies those receipts and returns a failure. Open `measurement/system-report/index.html` or inspect the per-file uncovered lines and branches in `coverage.json`.
 

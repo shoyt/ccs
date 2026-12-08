@@ -1,5 +1,7 @@
 # CCS implementation and verification record
 
+The supported installer uses patched PostgreSQL 18.7, TLS 1.3 and certificate-only network logins with exact role maps. The owner also requires the independent PostgreSQL 17 and 18 SCRAM probes to pass. Both release gates are open. [Installer and migration evidence](qualification/postgres18-install/README.md) · [SCRAM matrix](qualification/postgres-matrix.md)
+
 The [current hardening register](qualification/hardening-matrix.md) records the local candidate, failed gates and remaining external exercises. Earlier receipts below retain their original scope.
 
 The report containment check reads staged Git objects as well as working and untracked publishable reports. A sanitized working copy cannot mask an earlier staged credential. The regression fixture exercises that case in a disposable Git repository.

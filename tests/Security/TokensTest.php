@@ -12,6 +12,32 @@ use PHPUnit\Framework\TestCase;
 
 final class TokensTest extends TestCase
 {
+    public function testIssuerRequiresMatchingActiveKeyAndPositiveLifetime(): void
+    {
+        [$private,$public] = MlDsa65::generate();
+        [, $other] = MlDsa65::generate();
+        foreach ([[0,['a'=>$public]], [10,[]], [10,['a'=>$other]]] as [$ttl,$ring]) {
+            try {
+                new Tokens('a',$private,$ring,$ttl);
+                self::fail('Invalid issuer configuration accepted.');
+            } catch (\RuntimeException $error) {
+                self::assertSame('Invalid JWT configuration.',$error->getMessage());
+            }
+        }
+        foreach (['invalid', "-----BEGIN PRIVATE KEY-----\ninvalid\n-----END PRIVATE KEY-----\n"] as $pem) {
+            try {
+                new Tokens('a',$pem,['a'=>$public]);
+                self::fail('Invalid signing material accepted.');
+            } catch (\RuntimeException $error) {
+                self::assertSame('Invalid signing key.',$error->getMessage());
+            }
+        }
+        $classical = openssl_pkey_new(['private_key_type'=>OPENSSL_KEYTYPE_EC,'curve_name'=>'prime256v1']);
+        self::assertInstanceOf(\OpenSSLAsymmetricKey::class,$classical);
+        $this->expectExceptionMessage('Incorrect signing key algorithm.');
+        MlDsa65::publicPem($classical);
+    }
+
     public function testExpirySignatureAndRotation(): void
     {
         [$first,$oldPublic] = MlDsa65::generate();

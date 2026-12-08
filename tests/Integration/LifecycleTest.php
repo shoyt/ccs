@@ -44,6 +44,173 @@ final class LifecycleTest extends TestCase
         }
     }
 
+    public function testWorkerRefusesBorrowedTransactionAndOperationRemainsProcessable(): void
+    {
+        $registration = $this->call('put',['configuration'=>(object)['example'=>1]]);
+        $id = $registration['operationId'];
+        $state = fn()=>$this->api->db->row('SELECT status,terminal_at FROM operations WHERE id=?',[$id]);
+        $before = $state();
+        self::assertNotNull($before);
+        $pdo = $this->api->db->pdo;
+        $pdo->beginTransaction();
+        try {
+            try {
+                $this->api->ops->process($id);
+                self::fail('Worker joined the caller transaction.');
+            } catch (\LogicException $failure) {
+                self::assertSame('Operation processing requires an independent transaction.', $failure->getMessage());
+            }
+            self::assertTrue($pdo->inTransaction());
+            self::assertSame($before, $state());
+        } finally {
+            $pdo->rollBack();
+        }
+        $this->api->ops->process($id);
+        $completed = $state();
+        self::assertSame('completed', $completed['status']);
+        self::assertNotNull($completed['terminal_at']);
+        $this->api->ops->process($id);
+        self::assertSame($completed, $state());
+    }
+
+    public function testRejectedMergeAndMissingRevertPreserveThePriorSnapshot(): void
+    {
+        $registration = $this->apply(['configuration'=>(object)['a'=>str_repeat('a',32)]]);
+        $app = ['appId'=>$registration['appId']];
+        $owner = $this->call('auth/token',$app+['ownerId'=>$registration['ownerId'],'credential'=>$registration['ownerCredential']])['accessToken'];
+        $original = $this->call('get',$app,$owner);
+        $previousLimit = getenv('CCS_MAX_DOCUMENT');
+        try {
+            putenv('CCS_MAX_DOCUMENT=50');
+            foreach ([
+                [['configuration'=>(object)['b'=>str_repeat('b',32)],'writeMode'=>'partial'],'DOCUMENT_TOO_LARGE'],
+                [['revertToVersion'=>8],'VERSION_NOT_FOUND'],
+            ] as [$body,$code]) {
+                $operation = $this->apply($app+['expectedVersion'=>1]+$body,$owner);
+                $status = $this->call('operations/'.$operation['operationId'],[],$owner,'GET');
+                self::assertSame('failed',$status['status']);
+                self::assertSame($code,$status['errors'][0]['code']);
+                self::assertNull($status['version']);
+                self::assertEquals($original,$this->call('get',$app,$owner));
+            }
+        } finally {
+            putenv($previousLimit === false ? 'CCS_MAX_DOCUMENT' : 'CCS_MAX_DOCUMENT='.$previousLimit);
+        }
+    }
+
+    public function testDatabaseFailureDuringRegistryReplacementLeavesReplayableWork(): void
+    {
+        $registration = $this->apply(['configuration'=>(object)['clientIds'=>(object)['first'=>(object)[]]]]);
+        $app = ['appId'=>$registration['appId']];
+        $owner = $this->call('auth/token',$app+['ownerId'=>$registration['ownerId'],'credential'=>$registration['ownerCredential']])['accessToken'];
+        $change = $this->call('put',$app+['expectedVersion'=>1,'configuration'=>(object)['clientIds'=>(object)['next'=>(object)[]]]],$owner);
+        $id = $change['operationId'];
+        $db = $this->api->db;
+        $configuration = $db->row('SELECT configuration_id FROM operations WHERE id=?',[$id])['configuration_id'];
+        $locker = Runtime::db();
+        $locker->pdo->beginTransaction();
+        try {
+            $locker->row('SELECT id FROM clients WHERE configuration_id=? AND client_id=? FOR UPDATE',[$configuration,'first']);
+            $db->query("SET lock_timeout='100ms'");
+            try {
+                $this->api->ops->process($id);
+                self::fail('Expected a retryable database lock failure.');
+            } catch (\PDOException $error) {
+                self::assertSame('55P03',$error->getCode());
+            }
+            self::assertSame(1,$db->row('SELECT version FROM configurations WHERE id=?',[$configuration])['version']);
+            self::assertNull($db->row('SELECT id FROM clients WHERE configuration_id=? AND client_id=?',[$configuration,'next']));
+            self::assertSame('accepted',$this->call('operations/'.$id,[],$owner,'GET')['status']);
+            self::assertSame($id,$db->row('SELECT operation_id FROM outbox_events WHERE operation_id=?',[$id])['operation_id']);
+        } finally {
+            $locker->pdo->rollBack();
+            $db->query('RESET lock_timeout');
+        }
+        $this->api->ops->process($id);
+        $this->api->ops->process($id);
+        $status = $this->call('operations/'.$id,[],$owner,'GET');
+        self::assertSame('completed',$status['status']);
+        self::assertSame(2,$status['version']);
+        self::assertCount(1,$status['credentialResults']);
+        self::assertSame(2,$db->row('SELECT count(*) AS n FROM configuration_versions WHERE configuration_id=?',[$configuration])['n']);
+    }
+
+    public function testRejectedWritesDoNotAdmitWorkOrChangeTheCurrentSnapshot(): void
+    {
+        $op = $this->apply(['configuration'=>(object)['marker'=>1]]);
+        $app = ['appId'=>$op['appId']];
+        $token = $this->call('auth/token',$app+['ownerId'=>$op['ownerId'],'credential'=>$op['ownerCredential']])['accessToken'];
+        $current = $app+['expectedVersion'=>1];
+        $view = $this->call('get',$app,$token);
+        $state = fn () => $this->api->db->row('SELECT (SELECT count(*) FROM operations) AS ops,
+            (SELECT count(*) FROM outbox_events) AS events,(SELECT count(*) FROM configurations) AS configs,
+            (SELECT count(*) FROM configuration_versions) AS versions');
+        $before = $state();
+        foreach ([
+            [[],null,400,'INVALID_OPERATION'],
+            [['configuration'=>null,'typo'=>true],null,400,'INVALID_OPERATION'],
+            [['action'=>'revoke'],null,400,'INVALID_OPERATION'],
+            [['configuration'=>null,'writeMode'=>'partial'],null,400,'INVALID_WRITE_MODE'],
+            [['configuration'=>null,'expectedVersion'=>1],null,403,'FORBIDDEN'],
+            [['configuration'=>null],$token,403,'FORBIDDEN'],
+            [$current+['configuration'=>null],null,401,'UNAUTHORIZED'],
+            [$app+['configuration'=>null],$token,400,'INVALID_VERSION'],
+            [$app+['configuration'=>null,'expectedVersion'=>'1'],$token,400,'INVALID_VERSION'],
+            [$app+['configuration'=>null,'expectedVersion'=>0],$token,400,'INVALID_VERSION'],
+            [$current+['configuration'=>null,'action'=>'revoke'],$token,400,'INVALID_OPERATION'],
+            [$current+['action'=>'reinstate','writeMode'=>'full'],$token,400,'INVALID_OPERATION'],
+            [$current+['configuration'=>null,'writeMode'=>null],$token,400,'INVALID_WRITE_MODE'],
+            [$current+['revertToVersion'=>0],$token,400,'INVALID_OPERATION'],
+            [$current+['action'=>'other'],$token,400,'INVALID_OPERATION'],
+            [$current+['configuration'=>null,'expiresAt'=>null],$token,400,'INVALID_EXPIRY'],
+            [$current+['configuration'=>null,'expiresAt'=>'2030-02-30T00:00:00Z'],$token,400,'INVALID_EXPIRY'],
+            [$current+['configuration'=>null,'expiresAt'=>'2030-12-01T00:00:00+00:00'],$token,400,'INVALID_EXPIRY'],
+            [$current+['configuration'=>null,'recoveryCommitment'=>str_repeat('a',64)],$token,400,'INVALID_OPERATION'],
+            [['configuration'=>null,'recoveryCommitment'=>str_repeat('a',64)],null,400,'INVALID_OPERATION'],
+            [['configuration'=>null,'idempotencyKey'=>Input::uuid(),'recoveryCommitment'=>false],null,400,'INVALID_OPERATION'],
+            [['configuration'=>null,'idempotencyKey'=>Input::uuid(),'recoveryCommitment'=>'short'],null,400,'INVALID_OPERATION'],
+        ] as [$body,$actor,$status,$code]) {
+            try {
+                $this->call('put',$body,$actor);
+                self::fail('Invalid write was accepted.');
+            } catch (Problem $error) {
+                self::assertSame($status,$error->status);
+                self::assertSame($code,$error->errors[0]['code']);
+            }
+            self::assertSame($before,$state());
+        }
+        self::assertEquals($view,$this->call('get',$app,$token));
+    }
+
+    public function testReadValidationAndPointerErrorsIdentifyTheRequestedVersion(): void
+    {
+        $op = $this->apply(['configuration'=>(object)['marker'=>1]]);
+        $app = ['appId'=>$op['appId']];
+        $token = $this->call('auth/token',$app+['ownerId'=>$op['ownerId'],'credential'=>$op['ownerCredential']])['accessToken'];
+        $original = $this->call('get',$app,$token);
+        $this->apply($app+['expectedVersion'=>1,'configuration'=>(object)['marker'=>2]],$token);
+        foreach ([['mode',false,'INVALID_MODE'],['clientId',1,'INVALID_MODE'],['version','2','INVALID_VERSION'],
+            ['version',0,'INVALID_VERSION']] as [$field,$value,$code]) {
+            try {
+                $this->call('get',$app+[$field=>$value],$token);
+                self::fail('Invalid view was accepted.');
+            } catch (Problem $error) {
+                self::assertSame(400,$error->status);
+                self::assertSame($code,$error->errors[0]['code']);
+            }
+        }
+        try {
+            $this->call('get',$app+['version'=>1,'paths'=>['/marker','/absent']],$token);
+            self::fail('Expected an error for the missing path.');
+        } catch (Problem $error) {
+            self::assertSame(404,$error->status);
+            self::assertSame('PATH_NOT_FOUND',$error->errors[0]['code']);
+            self::assertSame('/absent',$error->errors[0]['path']);
+            self::assertSame($app+['version'=>1,'lastUpdate'=>$original['lastUpdate']],$error->metadata);
+        }
+        self::assertSame(2,$this->call('get',$app+['path'=>'/marker'],$token)['configuration']);
+    }
+
     public function testValidPrincipalsCannotAccessAnotherRegisteredApplication(): void
     {
         $registrations = [];

@@ -17,3 +17,4 @@ At each completed design or feature change, update affected Markdown, OpenAPI an
 
 Use small caps for section and subsection headings in both guide editions. When production qualification passes, update both editions with the qualified version, image digest, verified installation steps and release evidence.
 - The owner approved separate externally pinned ML-DSA-65/SHA-512 CMS signing roles, independent checkpoints, and a committed reservation before each wrap, capped at 1,048,576 per key. Provision fresh wrapping keys before restored replay.
+- The supported production database profile is PostgreSQL 18.7 with certificate-only network logins and exact service-to-role mapping. Exercise installation, signed 17-to-18 migration, interruption and rollback on disposable projects. Production deployment requires separate authorization.

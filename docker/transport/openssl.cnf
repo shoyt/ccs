@@ -1,0 +1,16 @@
+openssl_conf = ccs_init
+postgresql_conf = ccs_init
+config_diagnostics = 1
+
+[ccs_init]
+ssl_conf = ccs_ssl
+
+[ccs_ssl]
+system_default = ccs_policy
+
+[ccs_policy]
+MinProtocol = TLSv1.3
+MaxProtocol = TLSv1.3
+Groups = X25519MLKEM768
+SignatureAlgorithms = mldsa65
+Options = -SessionTicket

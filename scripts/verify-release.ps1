@@ -12,6 +12,9 @@ param(
     [switch]$UpgradeDatabaseRoles,
     [switch]$UpgradeTokenSigning,
     [switch]$UpgradeWrappingKeys,
+    [string]$MigrationArchive,
+    [string]$MigrationRecipient,
+    [string]$FencedSourceProject,
     [switch]$Install
 )
 $ErrorActionPreference='Stop'
@@ -45,5 +48,9 @@ Write-Output ("Verified release "+$m.metadata.version+" at "+$m.metadata.sourceC
 if ($Install) {
     & docker load --input (Join-Path $verified 'images.tar')
     requireExit 'Loading verified images'
-    & $installer -Project $Project -FpmPort $FpmPort -UpgradeDatabaseRoles:$UpgradeDatabaseRoles -UpgradeTokenSigning:$UpgradeTokenSigning -UpgradeWrappingKeys:$UpgradeWrappingKeys -ReleaseImages @{app=$m.metadata.images.application;postgres=$m.metadata.images.postgres;rabbitmq=$m.metadata.images.rabbitmq}
+    $migration = @{}
+    if ($MigrationArchive -or $MigrationRecipient -or $FencedSourceProject) {
+        $migration = @{MigrationArchive=$MigrationArchive;MigrationRecipient=$MigrationRecipient;FencedSourceProject=$FencedSourceProject}
+    }
+    & $installer -Project $Project -FpmPort $FpmPort @migration -UpgradeDatabaseRoles:$UpgradeDatabaseRoles -UpgradeTokenSigning:$UpgradeTokenSigning -UpgradeWrappingKeys:$UpgradeWrappingKeys -ReleaseImages @{app=$m.metadata.images.application;postgres=$m.metadata.images.postgres;rabbitmq=$m.metadata.images.rabbitmq}
 }

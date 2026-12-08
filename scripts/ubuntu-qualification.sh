@@ -126,7 +126,7 @@ if [[ $1 == fence ]]; then
 fi
 [[ ! -e $snapshot && ! -e $trust && ! -e $escrow && ! -e $state/fenced ]] || fail 'Capture requires a fresh fixture. Preserve existing evidence.'
 api=$("${stack[@]}" ps -q api)
-[[ -n $api && $(docker inspect -f '{{.ImageManifestDescriptor.Digest}}' "$api") == "$digest" ]] || fail 'Wrong source image.'
+[[ -n $api && $(docker inspect -f '{{.ImageManifestDescriptor.digest}}' "$api") == "$digest" ]] || fail 'Wrong source image.'
 mkdir -m 700 "$snapshot" "$trust"
 # The image runs as uid 10001. The root-only parent protects synthetic recovery files from other host users.
 chown 10001:10001 "$snapshot" "$trust"

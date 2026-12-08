@@ -2,6 +2,8 @@
 
 The [rc.2 verification increment](rc2-results.md) updates test counts, coverage and recovery results for the same runtime images. The measurements below identify the previous evaluation baseline.
 
+The earlier branch measurements in this assessment used raw Xdebug opcode offsets. The same function can compile with different offsets in separate PHP processes. The current coverage comparison uses a fresh baseline with source locations and graph structure checked across processes. [Notifier candidate comparison](notifier-coverage/README.md)
+
 **Release decision — hold.** Two clean builds on the same Linux/amd64 builder produced identical manifests for the application, PostgreSQL and RabbitMQ. A disposable signed installation using these three platform images served an authenticated configuration read. The installer rejected a Docker index in place of a signed platform manifest. The local signing exercise used synthetic custody and provenance. [Build comparison](hardening/repeat-build.json) · [Evidence index](hardening/evidence.json)
 
 | Measure | Earlier custody candidate | Current result | Release criterion |

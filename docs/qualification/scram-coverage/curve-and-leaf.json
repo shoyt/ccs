@@ -1,0 +1,34 @@
+{
+    "gitBase":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "sourceState":  "local working tree",
+    "platform":  "linux/amd64",
+    "app":  "sha256:3ed1a64da990cdb5cdde347279ad04db982aee9db59cea4f2ca7bbb979227d8a",
+    "inputs":  {
+                   "tests/System/service-transport.ps1":  "ace37866566a21cb1b5eb74a7b1a3ace6b167d5d64728a8dc2bd12583339e7c7",
+                   "tests/System/pg-served-leaf.sh":  "1c7f40721f29913f5c2037d83e42f6039c669582cfc2b92549733524ccd887ba",
+                   "tests/System/service-tls.sh":  "efd12f540cd087dea19ec568a1babdd229b6a6bfc66487b95aa676c3785c1ce6",
+                   "tests/System/service-pki.sh":  "77f58f1304517ff9077ce783a632c3501048b51c3a08b8038da6eea8f8b700e4",
+                   "tests/System/service-transport.php":  "9f3710fef2e448f10cdd176421e04d97df4530a3bf29f1b4e8150e7cada8c940",
+                   "docker/transport/postgres.conf":  "ac9ee8d74de1c204ca8cc211562e92634c63a5d584034f05ee97e53c16c20f4e",
+                   "docker/transport/postgres18.conf":  "5886d79e031311e025b261539815494d64399530236352a28033218f81b75233"
+               },
+    "postgres17":  {
+                       "exitCode":  1,
+                       "curveSetting":  "X25519:prime256v1:secp384r1",
+                       "observedUtc":  "2026-12-08T02:34:35.5154013Z",
+                       "result":  "failed at startup: unrecognized curve name",
+                       "image":  "sha256:e1e9140e5239b11262455d2ead736d5210d63331c79525a033197e3720c17e12"
+                   },
+    "postgres18":  {
+                       "image":  "sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f",
+                       "connectionResult":  "SQLSTATE 08006: could not find digest for NID UNDEF",
+                       "certificateSignature":  "ML-DSA-65",
+                       "libpq":  "18.7",
+                       "server":  "18.7",
+                       "loadedPath":  "/usr/lib/libpq.so.5.18",
+                       "firstPeerCertificate":  "configured server leaf",
+                       "authenticatedQueryReturned":  false,
+                       "observedUtc":  "2026-12-08T02:34:57.1064984Z",
+                       "exitCode":  1
+                   }
+}

@@ -1,0 +1,43 @@
+{
+    "scope":  "Disposable local Docker projects, Linux/amd64",
+    "gitParent":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "dirtyWorkingTree":  true,
+    "postgres18":  "sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba",
+    "postgres17":  "sha256:e1e9140e5239b11262455d2ead736d5210d63331c79525a033197e3720c17e12",
+    "ccs":  "sha256:5b3eff52224ec87481cadb2de50bc9351ea087d1d12fc74062f7959d6e22f9a9",
+    "clientLibpq":  "18.7",
+    "strictSql":  "failed",
+    "error":  "SQLSTATE 08006: could not find digest for NID UNDEF",
+    "tlsChecks":  [
+                      "PASS postgres strict handshake",
+                      "PASS postgres rejects classical-only group, classical-only signature, wrong name and TLS 1.2",
+                      "PASS postgres produced no reusable session in the probe",
+                      "PASS rejected postgres connection (revoked)",
+                      "PASS rejected postgres connection (revoked-servers)",
+                      "PASS rejected postgres connection (missing-crl)",
+                      "PASS rejected postgres connection (missing-client)",
+                      "PASS postgres strict handshake",
+                      "PASS postgres rejects classical-only group, classical-only signature, wrong name and TLS 1.2",
+                      "PASS postgres produced no reusable session in the probe",
+                      "PASS rejected postgres connection (revoked)",
+                      "PASS replacement PostgreSQL certificate and revocation of the retired worker"
+                  ],
+    "sha256":  {
+                   "compose.transport.yaml":  "0e5b3594309de7fd61bbcf881290d7b1d92ba68ad78aebb26973e1a0e215405c",
+                   "docker/transport/openssl.cnf":  "151716295f84ea13f3c93f38611768bf7ca5039dce1a093a5703d2aeb316c27f",
+                   "docker/transport/pg_hba.conf":  "30a7e14ec52f407d56cf53462ed1ad62ea7f971044f74eaf861b713ebb5d00cd",
+                   "docker/transport/postgres18.conf":  "e2c7f99bd41265f7614dcf581615126035ba8704d629ef38811aafa3f4b34c18",
+                   "tests/Recovery/verify-backup.ps1":  "829beb89d8ef319e8ad7f9137f443f11c5784693d5b37d592885418dd471fee0",
+                   "tests/Recovery/restored-access.php":  "12c80e6f1286bfa3690d3f9460fc3e81b9c8d046da2f27775844e2ecdb649d75",
+                   "tests/System/service-pki.sh":  "e1776fe64c91b9f7da81f33cb2a3fa62849f7723afda4a9d888645fb37894ed5",
+                   "tests/System/service-tls.sh":  "efd12f540cd087dea19ec568a1babdd229b6a6bfc66487b95aa676c3785c1ce6",
+                   "tests/System/service-transport.ps1":  "1628c1b8ab6a87a7e063c12a145c7ccf48bad75493877b9f74bc58b7eaafea04",
+                   "tests/System/service-transport.php":  "eb69e7acef507d5ba999e5f8a915013b308fc0adea933952b5f40b99bfdc14dd",
+                   "tests/System/postgres18.compose.yaml":  "5569b4d93a2ee34c5c35b4b7a2beabe825fb839c7ad8a6406b08eac22156c76a",
+                   "tests/System/pg18-migration.ps1":  "6086fee45443fb002330d9123b57ad8199447fdfe920fd90ff5476fc2f8f0587",
+                   "tests/System/pg18-roles.php":  "bfdf050286072e4c212c2bb047a3d4a67ca22cecae92d78b822886b90af73920",
+                   "tests/System/pg18-tests.compose.yaml":  "c952b6f4b8e1334a1773cf10961477005eb9a019975ab52d9ee28f8694b4a6bf",
+                   "docs/qualification/postgres18/regression.json":  "f5d57784de6d777a7c7d30ecfd36eaf061437f3b764949105c26ddf7ecc144c6",
+                   "docs/qualification/postgres18/migration.json":  "d2734085ecfa62bec063c73a1ee0de45515ef7142bc015de6737624061a24d51"
+               }
+}

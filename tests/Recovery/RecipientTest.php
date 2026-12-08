@@ -9,6 +9,25 @@ use PHPUnit\Framework\TestCase;
 
 final class RecipientTest extends TestCase
 {
+    public function testRepeatProvisioningPreservesOriginalRecoveryPair(): void
+    {
+        $dir = sys_get_temp_dir().'/ccs-recipient-'.bin2hex(random_bytes(12));
+        Recipient::generate($dir);
+        try {
+            $original = [hash_file('sha256',"$dir/public"),hash_file('sha256',"$dir/private")];
+            try {
+                @Recipient::generate($dir);
+                self::fail('Repeat provisioning replaced a recovery recipient.');
+            } catch (\RuntimeException $failure) {
+                self::assertSame('Use a new recovery key directory.',$failure->getMessage());
+            }
+            self::assertSame($original,[hash_file('sha256',"$dir/public"),hash_file('sha256',"$dir/private")]);
+        } finally {
+            unlink("$dir/private");
+            unlink("$dir/public");
+            rmdir($dir);
+        }
+    }
     public function testMalformedRecipientMaterialIsRejectedBeforeKeyAgreement(): void
     {
         foreach (['!',base64_encode('short')] as $invalid) {

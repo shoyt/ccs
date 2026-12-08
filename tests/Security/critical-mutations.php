@@ -18,8 +18,13 @@ $work = sys_get_temp_dir().'/ccs-mutants-'.bin2hex(random_bytes(12));
 mkdir($work,0700);
 $root = dirname(__DIR__,2);
 $catalog = [
+    'AUTH-01'=>['Auth/Credentials.php','SET secret_hash=? WHERE id=? AND secret_hash=?',
+        'SET secret_hash=? WHERE id=? AND false AND secret_hash=?','Integration/CredentialRotationTest.php'],
+    'MQ-01'=>['Messaging/Broker.php','$process($id);', "\$process(\$id); \$headers['ack'] = 'unrelated';",
+        'Integration/BrokerProtocolTest.php'],
     'JWT-01'=>['Auth/Tokens.php','$issued > $now','$issued >= $now','Security/CriticalBoundariesTest.php'],
     'JWT-02'=>['Auth/Tokens.php','$expires <= $now','$expires <= $now + 1','Security/CriticalBoundariesTest.php'],
+    'JWT-03'=>['Crypto/KeyStore.php','$deadline <= time()','$deadline < 0','Recovery/KeyStoreIntegrityTest.php'],
     'KEK-01'=>['Crypto/Envelope.php','($this->reserveWrap)();','($this->reserveWrap)(); ($this->reserveWrap)();','Security/CriticalBoundariesTest.php'],
     'REC-01'=>['Auth/RegistrationRecovery.php','$generation = $expected + 1;','$generation = $expected + 2;','Integration/RegistrationRecoveryTest.php'],
     'IDEM-01'=>['Operations/Operations.php',"'operationId'=>\$existing['id']","'operationId'=>\$key",'Integration/LifecycleTest.php'],

@@ -50,3 +50,7 @@ The API and workers can decrypt configurations. Protect the key volume, recovery
 ## Signing candidate custody
 
 Provision the backup and release certificates independently, escrow the recovery key, and monitor the age of the externally accepted checkpoint. Migration 010 records charged wraps. Inspect `spent`, `ceiling` and `retired` in `ccs.wrap_usage` when diagnosing rejected encrypted writes. An exhausted or missing budget requires fenced recovery. Never reset its counter. [Custody runbook](key-custody.md)
+
+## Supported database profile
+
+Follow the [certificate installation and cutover runbook](postgres18-install.md) for PostgreSQL 18.7. Keep the source fenced until the signed restore, authenticated read and queue checks are complete. Admit target traffic only after the release decision.

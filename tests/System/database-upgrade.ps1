@@ -56,7 +56,7 @@ try {
         $path = Join-Path $fixture $file
         [IO.File]::WriteAllText($path,[IO.File]::ReadAllText($path).Replace('ccs-local:dev',($Project+':candidate')))
     }
-    & .\install.ps1 -BuildFromSource -Project $Project -FpmPort 0 -UpgradeDatabaseRoles -UpgradeTokenSigning | Out-Null
+    & .\install.ps1 -BuildFromSource -LegacyPasswordProfile -Project $Project -FpmPort 0 -UpgradeDatabaseRoles -UpgradeTokenSigning | Out-Null
     # Reconstruct the durable state after the DB accepted the new password and before file promotion.
     $verifier = $Project+'-verifier-1'
     $schedule = '/tmp/ccs-upgrade-resume-check'
@@ -69,7 +69,7 @@ try {
     [IO.File]::WriteAllText($checkpoint,$verified.backupId)
     Copy-Item -LiteralPath $password -Destination ($password+'.next')
     Copy-Item -LiteralPath ($password+'.test-original') -Destination $password -Force
-    & .\install.ps1 -BuildFromSource -Project $Project -FpmPort 0 -UpgradeDatabaseRoles | Out-Null
+    & .\install.ps1 -BuildFromSource -LegacyPasswordProfile -Project $Project -FpmPort 0 -UpgradeDatabaseRoles | Out-Null
     foreach ($file in $checkpoint,($password+'.next'),($password+'.retired')) {
         if (Test-Path -LiteralPath $file) { throw 'The resumed cutover left an intermediate host file.' }
     }

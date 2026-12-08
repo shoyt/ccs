@@ -21,6 +21,15 @@ done
 digest=sha256:$(printf 1 | sha256sum | cut -d' ' -f1)
 printf '{"version":"1.0.0-beta.1","sourceCommit":"%040d","platform":"linux/amd64","images":{"application":"%s","postgres":"%s","rabbitmq":"%s"}}' 1 "$digest" "$digest" "$digest" >meta
 sed 's/1.0.0-beta.1/1.0.0/' meta >stable-meta
+printf 'null' >invalid-meta
+for seq in 0 invalid; do
+    reject run sign-release release evaluation one release.crt "$seq" meta release.key
+    test ! -e one/manifest.cms
+    test ! -e one/manifest.json
+done
+reject run sign-release release evaluation one release.crt 1 invalid-meta release.key
+test ! -e one/manifest.cms
+test ! -e one/manifest.json
 reject run sign-release release evaluation one release.crt 1 stable-meta release.key
 test ! -e one/manifest.cms && test ! -e one/manifest.json
 openssl rand -hex 32 >unlock
@@ -33,6 +42,13 @@ reject run enroll release another one release.crt checkpoint
 run enroll release evaluation one release.crt checkpoint
 run verify release evaluation one release.crt checkpoint installed
 cmp one/source.bundle installed/source.bundle
+cp checkpoint enrolled
+printf 'operator-owned\n' >installed/keep
+reject run verify release evaluation one release.crt checkpoint installed
+cmp enrolled checkpoint
+cmp one/source.bundle installed/source.bundle
+test "$(cat installed/keep)" = operator-owned
+test -z "$(find . -maxdepth 1 -name '.ccs-artifact-*' -print)"
 run advance release evaluation two release.crt checkpoint
 run advance release evaluation two release.crt checkpoint
 reject run advance release evaluation one release.crt checkpoint

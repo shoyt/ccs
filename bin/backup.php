@@ -57,7 +57,8 @@ try {
         exit(0);
     }
     $base = getenv('CCS_BACKUP_DIR') ?: '/backups';
-    if (getenv('PGPASSWORD_FILE')) {
+    $certificateLogin = Runtime::certificateDatabaseLogin();
+    if (!$certificateLogin && getenv('PGPASSWORD_FILE')) {
         putenv('PGPASSWORD='.Runtime::secret('PGPASSWORD'));
     }
     $dir = getenv('CCS_KEY_DIR') ?: '/run/ccs/keys';
@@ -65,7 +66,8 @@ try {
         $scope = Runtime::secret('CCS_BACKUP_SCOPE');
         $cert = getenv('CCS_BACKUP_CERT_FILE') ?: throw new RuntimeException('Backup verification certificate required.');
         $signer = getenv('CCS_BACKUP_SIGNER_FILE') ?: throw new RuntimeException('Backup signer required.');
-        $source = new PDO('pgsql:host='.getenv('PGHOST').';dbname='.getenv('PGDATABASE'),getenv('PGUSER') ?: null,Runtime::secret('PGPASSWORD'));
+        $source = new PDO('pgsql:host='.getenv('PGHOST').';dbname='.getenv('PGDATABASE'),getenv('PGUSER') ?: null,
+            $certificateLogin ? null : Runtime::secret('PGPASSWORD'));
         // Allocate in snapshot order. Automatically release the session lock on writer death.
         $source->query('SELECT pg_advisory_lock(9941803)');
         $statement = $source->query("SELECT nextval('ccs.backup_manifest_sequence')");

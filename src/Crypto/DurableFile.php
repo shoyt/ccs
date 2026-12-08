@@ -10,12 +10,19 @@ final class DurableFile
 {
     public static function write(string $path, #[\SensitiveParameter] string $bytes): void
     {
-        $dir = dirname($path);
-        $tmp = tempnam($dir, '.ccs-');
-        if (!$tmp || dirname($tmp) !== realpath($dir)) {
+        $dir = realpath(dirname($path));
+        if ($dir === false || !is_dir($dir) || !is_writable($dir)) {
+            throw new RuntimeException('Protected directory unavailable.');
+        }
+        $tmp = @tempnam($dir, '.ccs-');
+        if ($tmp === false) {
             throw new RuntimeException('Protected directory unavailable.');
         }
         try {
+            // tempnam may fall back to the system temp directory if the parent disappears.
+            if (dirname($tmp) !== $dir) {
+                throw new RuntimeException('Protected directory unavailable.');
+            }
             $file = fopen($tmp, 'wb');
             if (!$file) {
                 throw new RuntimeException('Protected file unavailable.');
@@ -27,7 +34,7 @@ final class DurableFile
             } finally {
                 fclose($file);
             }
-            if (!rename($tmp,$path)) {
+            if (!@rename($tmp,$path)) {
                 throw new RuntimeException('Protected file publication failed.');
             }
             self::syncDirectory($dir);

@@ -6,6 +6,7 @@ declare(strict_types=1);
 $collectCoverage = static function (): void {
     $output = getenv('CCS_COVERAGE_DIR');
     if (!$output) { return; }
+    require_once __DIR__.'/BranchGraph.php';
     if (!extension_loaded('xdebug') || !in_array('coverage',xdebug_info('mode'),true) || !is_dir($output)) {
         throw new RuntimeException('Test coverage driver or output directory unavailable.');
     }
@@ -27,22 +28,12 @@ $collectCoverage = static function (): void {
                 continue;
             }
             $name = substr($path,strlen($root)+1);
-            $lines = $branches = $edges = [];
+            $lines = [];
             foreach ($data['lines'] as $line=>$hits) {
                 if ($hits !== -2) { $lines[$line] = $hits > 0; }
             }
-            foreach ($data['functions'] as $function=>$graph) {
-                foreach ($graph['branches'] as $index=>$branch) {
-                    $id = "$function@$index";
-                    $branches[$id] = $branch['hit'] > 0;
-                    if (count($branch['out']) > 1) {
-                        foreach ($branch['out'] as $slot=>$target) {
-                            $edges["$id>$slot:$target"] = ($branch['out_hit'][$slot] ?? 0) > 0;
-                        }
-                    }
-                }
-            }
-            $result[$name] = ['sha256'=>hash_file('sha256',$path),'lines'=>$lines,'branches'=>$branches,'decisionEdges'=>$edges];
+            $result[$name] = ['sha256'=>hash_file('sha256',$path),'lines'=>$lines]
+                + \CCS\Tests\Coverage\BranchGraph::measure($data['functions']);
         }
         $file = "$output/$runId-".getmypid().'.json';
         if (file_put_contents($file,json_encode($result,JSON_THROW_ON_ERROR)) === false) {

@@ -1,0 +1,84 @@
+# Include after both base/production files and both backup files.
+x-policy: &policy ./docker/transport:/etc/ccs-transport:ro
+x-client: &client
+  OPENSSL_CONF: /etc/ccs-transport/openssl.cnf
+  CCS_SERVICE_TRANSPORT: strict
+  PGSSLMODE: verify-full
+  PGCHANNELBINDING: require
+  PGGSSENCMODE: disable
+  PGSSLMINPROTOCOLVERSION: TLSv1.3
+  PGSSLMAXPROTOCOLVERSION: TLSv1.3
+  PGSSLROOTCERT: /run/ccs-tls/ca.crt
+  # libpq silently ignores a CRL file it cannot load. A hash-dir lookup
+  # enables chain revocation checks and looks up the issuer CRL at verification.
+  PGSSLCRLDIR: /run/ccs-tls/crls
+  PGSSLCERT: /run/ccs-tls/leaf.crt
+  PGSSLKEY: /run/ccs-tls/leaf.key
+services:
+  init:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: init}}
+  api:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: api}}
+  worker:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: worker}}
+  dispatcher:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: dispatcher}}
+  notifier:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: notifier}}
+  maintenance:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: maintenance}}
+  backup:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: backup}}
+  verifier:
+    environment: *client
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: verifier}}
+  postgres:
+    environment:
+      OPENSSL_CONF: /etc/ccs-transport/openssl.cnf
+    command: [postgres, -c, config_file=/etc/ccs-transport/postgres.conf]
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: postgres}}
+  restore-db:
+    environment:
+      OPENSSL_CONF: /etc/ccs-transport/openssl.cnf
+    command: [postgres, -c, config_file=/etc/ccs-transport/postgres.conf]
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: restore-db}}
+  rabbitmq:
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","check_port_listener","61614"]
+    environment:
+      RABBITMQ_CONFIG_FILE: /etc/ccs-transport/rabbitmq.conf
+      RABBITMQ_ADVANCED_CONFIG_FILE: /etc/ccs-transport/advanced.config
+    volumes:
+      - *policy
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: rabbitmq}}
+volumes:
+  service-pki:
+    external: true
+    name: ${CCS_SERVICE_PKI_VOLUME:?Set the provisioned service TLS volume name}

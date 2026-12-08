@@ -9,6 +9,33 @@ use PHPUnit\Framework\TestCase;
 
 final class ArchiveTest extends TestCase
 {
+    public function testInvalidFormatOrFrameSizePublishesNoPlaintext(): void
+    {
+        $key = random_bytes(32);
+        [, $header] = sodium_crypto_secretstream_xchacha20poly1305_init_push($key);
+        foreach ([
+            ['badmagic','Unknown backup format.'],
+            ["CCSBK01\n".$header.pack('N',16),'Invalid backup frame.'],
+            ["CCSBK01\n".$header.pack('N',1048576+18),'Invalid backup frame.'],
+            ["CCSBK01\n".$header.pack('N',17).'short','Backup truncated.'],
+        ] as [$bytes,$reason]) {
+            $in = fopen('php://memory','w+b');
+            $out = fopen('php://memory','w+b');
+            try {
+                fwrite($in,$bytes);
+                rewind($in);
+                Archive::open($in,$out,$key,'fixture');
+                self::fail('Invalid archive accepted.');
+            } catch (\RuntimeException $error) {
+                self::assertSame($reason,$error->getMessage());
+                self::assertSame(0,ftell($out));
+            } finally {
+                fclose($out);
+                fclose($in);
+            }
+        }
+    }
+
     public function testWriteFailureCannotPublishACompleteArchive(): void
     {
         $source = fopen('php://memory','w+b');

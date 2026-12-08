@@ -39,6 +39,15 @@ final class RegistrationRecoveryTest extends TestCase
         }
         self::assertSame(0,$call('status',$body)['generation']);
         $replace = ['requestId'=>Input::uuid(),'expectedGeneration'=>0]+$body;
+        foreach ([-1, null, '0', false] as $generation) {
+            $this->rejected(400,fn() => $call('replace',['expectedGeneration'=>$generation]+$replace));
+        }
+        $this->rejected(400,fn() => $call('status',['requestId'=>Input::uuid()]+$body));
+        foreach ([null, false, str_repeat('G',64), str_repeat('a',63)] as $proofValue) {
+            $this->rejected(401,fn() => $call('replace',['recoveryProof'=>$proofValue]+$replace));
+        }
+        self::assertSame(0,$call('status',$body)['generation']);
+        self::assertSame(0,$s->db->row('SELECT count(*) AS n FROM recovery_receipts WHERE operation_id=?',[$id])['n']);
         $one = $call('replace',$replace);
         self::assertSame(1,$one['generation']);
         self::assertArrayNotHasKey('ownerCredential',$call('replace',$replace));

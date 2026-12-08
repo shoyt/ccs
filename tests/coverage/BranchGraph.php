@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace CCS\Tests\Coverage;
+
+use RuntimeException;
+
+final class BranchGraph
+{
+    public static function measure(array $functions): array
+    {
+        $blocks = $edges = $shape = [];
+        foreach ($functions as $name=>$function) {
+            $branches = $function['branches'];
+            ksort($branches,SORT_NUMERIC);
+            $ordinals = array_flip(array_keys($branches));
+            foreach ($branches as $offset=>$branch) {
+                $id = "$name@".$ordinals[$offset];
+                $blocks[$id] = $branch['hit'] > 0;
+                $targets = [];
+                foreach ($branch['out'] as $slot=>$target) {
+                    // A target outside the function (such as Xdebug's exit sentinel) retains its own identity.
+                    $targets[$slot] = $ordinals[$target] ?? "external:$target";
+                    if (count($branch['out']) > 1) {
+                        $edges["$id>$slot:".$targets[$slot]] = $branch['out_hit'][$slot] > 0;
+                    }
+                }
+                $shape[$id] = [$branch['line_start'],$branch['line_end'],$targets];
+            }
+        }
+        ksort($shape,SORT_STRING);
+        return ['graphSha256'=>hash('sha256',json_encode($shape,JSON_THROW_ON_ERROR)),
+            'branches'=>$blocks,'decisionEdges'=>$edges];
+    }
+
+    public static function check(string $file, mixed $inventory, mixed $observed): void
+    {
+        if (!is_string($observed) || !preg_match('/^[a-f0-9]{64}$/D',$observed) || $inventory !== $observed) {
+            throw new RuntimeException("Coverage control-flow graph mismatch for $file.");
+        }
+    }
+}

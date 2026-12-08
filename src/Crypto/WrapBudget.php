@@ -24,9 +24,13 @@ final class WrapBudget
         $this->db()->query('INSERT INTO wrap_usage (id,ceiling) VALUES (?,?)',[$fingerprint,$limit]);
     }
 
-    public function nearLimit(string $fingerprint): bool
+    public function nearLimit(string $fingerprint, ?Database $reader = null): bool
     {
-        $row = $this->db()->row('SELECT retired OR spent >= ceiling-(ceiling/10) AS rotate FROM wrap_usage WHERE id=?',[$fingerprint]);
+        // Rotation must observe committed usage, even if a caller supplies a transaction snapshot.
+        if ($reader === null || $reader->pdo->inTransaction()) {
+            $reader = Runtime::db();
+        }
+        $row = $reader->row('SELECT retired OR spent >= ceiling-(ceiling/10) AS rotate FROM wrap_usage WHERE id=?',[$fingerprint]);
         if ($row === null) {
             throw new RuntimeException('Wrapping-key usage record missing.');
         }

@@ -7,6 +7,10 @@ param(
     [switch]$UpgradeDatabaseRoles,
     [switch]$UpgradeTokenSigning,
     [switch]$UpgradeWrappingKeys,
+    [switch]$LegacyPasswordProfile,
+    [string]$MigrationArchive,
+    [string]$MigrationRecipient,
+    [ValidatePattern('^[a-z0-9][a-z0-9_-]*$')][string]$FencedSourceProject,
     [string]$VerifiedBuild,
     [hashtable]$ReleaseImages
 )
@@ -54,6 +58,12 @@ foreach ($name in $environmentNames) { $previous[$name] = [Environment]::GetEnvi
 $lock = $null
 $imageOverride = $null
 try {
+    $certificate = !$LegacyPasswordProfile
+    $migration = [bool]($MigrationArchive -or $MigrationRecipient -or $FencedSourceProject)
+    if ($migration -and (!$certificate -or !$MigrationArchive -or !$MigrationRecipient -or !$FencedSourceProject -or $FencedSourceProject -eq $Project)) {
+        throw 'Migration requires a distinct fenced source project, signed archive directory and recovery recipient private key.'
+    }
+    if ($certificate -and $UpgradeDatabaseRoles) {throw 'Use a fenced migration to a new project for the major database upgrade.'}
     if ($ReleaseImages -and ($BuildFromSource -or $VerifiedBuild)) {throw 'Choose one verified image source.'}
     foreach ($name in 'CCS_BACKUP_SIGNER_PATH','CCS_BACKUP_CERT_PATH','CCS_BACKUP_TRUST_PATH') {
         $value=[Environment]::GetEnvironmentVariable($name)
@@ -64,6 +74,14 @@ try {
         throw 'Provision the backup scope and independent checkpoint directory. See docs/key-custody.md.'
     }
     dockerStep compose version
+    if ($certificate) {
+        $pki = @($env:CCS_DB_PKI_VOLUME,$env:CCS_RESTORE_PKI_VOLUME,$env:CCS_BROKER_PKI_VOLUME)
+        if (@($pki | Sort-Object -Unique).Count -ne 3) {throw 'Use independent main, restore and broker PKI volumes.'}
+        foreach ($volume in $pki) {
+            if (!$volume -or $volume -cnotmatch '^[a-zA-Z0-9][a-zA-Z0-9_.-]*$') {throw 'Provision the required PKI volumes before installation.'}
+            dockerStep volume inspect --format '{{.Name}}' $volume | Out-Null
+        }
+    }
     $dir = Join-Path $PSScriptRoot 'secrets'
     newPrivateDirectory $dir
     if ($Project -ne 'ccs') {
@@ -81,6 +99,28 @@ try {
     $secrets = @($env:CCS_DB_SECRET_PATH,$env:CCS_BROKER_SECRET_PATH,$env:CCS_RESTORE_SECRET_PATH)
     $pair = @((Join-Path $env:CCS_RECIPIENT_DIR 'public'),(Join-Path $env:CCS_RECIPIENT_DIR 'private'))
     $volumes = @(dockerStep volume ls -q --filter "label=com.docker.compose.project=$Project")
+    $profile = Join-Path $dir '.postgres18-certificate'
+    $pending = Join-Path $dir '.postgres18-migration'
+    if (!$certificate -and !$volumes.Count -and $Project -notmatch '^ccs-test-') {throw 'New installations require the PostgreSQL 18 certificate profile.'}
+    if ($certificate -and !$volumes.Count -and [IO.File]::Exists($profile)) {throw 'Recorded installation volumes are missing. Recover into a new project before starting services.'}
+    if (!$certificate -and ([IO.File]::Exists($profile) -or $volumes -contains "${Project}_postgres18")) {throw 'Certificate installations require the certificate profile.'}
+    if ($certificate -and $volumes.Count -and ![IO.File]::Exists($profile)) {throw 'Fence the existing installation and restore its signed backup into a fresh project.'}
+    if (!$migration -and [IO.File]::Exists($pending)) {throw 'An unfinished migration requires the original source, archive and recovery recipient.'}
+    if ($migration) {
+        . "$PSScriptRoot/scripts/database-cutover.ps1"
+        $archivePath = (Get-Item -LiteralPath $MigrationArchive).FullName
+        $archiveId = Split-Path -Leaf $archivePath
+        $recipientPath = (Get-Item -LiteralPath $MigrationRecipient).FullName
+        if ($archiveId -cnotmatch '^\d{8}T\d{6}Z-[a-f0-9-]{36}$' -or ![IO.Directory]::Exists($archivePath) -or ![IO.File]::Exists($recipientPath)) {throw 'Invalid signed archive or recovery recipient.'}
+        assertSourceFenced $FencedSourceProject
+        if ([IO.File]::Exists($pending)) {
+            if ([IO.File]::ReadAllText($pending) -cne "$FencedSourceProject/$archiveId") {throw 'Resume with the original source and archive.'}
+            $filter = "label=com.docker.compose.project=$Project"
+            $active = @(dockerStep ps -q --filter $filter)
+            $database = dockerStep ps -q --filter $filter --filter label=com.docker.compose.service=postgres
+            if (@($active | Where-Object {$_ -ne $database}).Count) {throw 'Fence all target services before resuming the interrupted migration.'}
+        } elseif ($volumes.Count -or [IO.File]::Exists($profile)) {throw 'Use a fresh target project for migration.'}
+    }
     $checkpoint = Join-Path $dir '.role-upgrade'
     $signingCheckpoint = Join-Path $dir '.signing-upgrade'
     $signingResume = [IO.File]::Exists($signingCheckpoint)
@@ -90,12 +130,15 @@ try {
     $retired = Join-Path $dir 'postgres-password.retired'
     $resuming = [IO.File]::Exists($checkpoint)
     $roleSecrets = @($env:CCS_RUNTIME_SECRET_PATH,$env:CCS_BACKUP_SECRET_PATH)
+    if ($certificate) {$roleSecrets = @()}
     $legacy = $volumes.Count -and ![IO.File]::Exists($installed) -and !$resuming
     if (($legacy -or $resuming) -and !$UpgradeDatabaseRoles) {
         throw 'Existing beta database or paused cutover. Fence other replicas and rerun with -UpgradeDatabaseRoles.'
     }
     if ($volumes.Count) {
-        foreach ($name in 'postgres','keys') {
+        $databaseVolume = if ($certificate) {'postgres18'} else {'postgres'}
+        foreach ($name in $databaseVolume,'keys') {
+            if ($migration -and $name -eq 'keys' -and [IO.File]::Exists($pending)) {continue}
             if ($volumes -notcontains ($Project + '_' + $name)) {
                 throw "Missing volume $name in existing project $Project. Check the Docker context and recover the deployment before reinstalling."
             }
@@ -112,6 +155,7 @@ try {
     if ((Test-Path -LiteralPath $env:CCS_RECIPIENT_DIR) -and
         (!(Test-Path -LiteralPath $pair[0]) -or !(Test-Path -LiteralPath $pair[1]))) {throw 'Recovery key pair is incomplete.'}
     $compose = @('compose','-p',$Project,'-f','compose.yaml','-f','compose.production.yaml','-f','compose.backup.yaml','-f','compose.backup.production.yaml')
+    if ($certificate) {$compose += @('-f','compose.certificate.yaml')}
     if ($VerifiedBuild -or $ReleaseImages) {
         if ($BuildFromSource) {throw 'Choose source build or a verified image receipt.'}
         if ($VerifiedBuild) {$receipt = Get-Content -LiteralPath $VerifiedBuild -Raw | ConvertFrom-Json}
@@ -138,6 +182,7 @@ try {
                 'postgres' {'postgres','restore-db'}
                 'rabbitmq' {'rabbitmq'}
             }
+            if ($certificate -and $role -eq 'postgres' -and $digest -cne 'sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f') {throw 'The package must contain the supported patched PostgreSQL 18.7 platform image.'}
             foreach ($target in $targets) {$services[$target]=@{image=$name;pull_policy='never'}}
         }
         $imageOverride = Join-Path $dir '.verified-images.json'
@@ -148,7 +193,12 @@ try {
     $model = (dockerStep @compose config --format json) -join [Environment]::NewLine | ConvertFrom-Json
     $appImage = $model.services.api.image
     # The published beta predates separate database roles. Build this revision as a unit.
-    if (!$VerifiedBuild -and !$ReleaseImages) {dockerStep @compose build api postgres rabbitmq}
+    if (!$VerifiedBuild -and !$ReleaseImages) {
+        if ($certificate) {
+            & "$PSScriptRoot/scripts/build-postgres18.ps1"
+            dockerStep @compose build api rabbitmq
+        } else {dockerStep @compose build api postgres rabbitmq}
+    }
     $upgradeSigning = ($UpgradeTokenSigning -or $UpgradeWrappingKeys) -and $volumes.Count -gt 0
     if (($legacy -or $upgradeSigning) -and !$resuming -and !$signingResume) {
         # Stop writers before capturing the archive. Use the running beta backup and verifier
@@ -188,7 +238,15 @@ try {
     # Record a fresh installation before its first volume is created so an interrupted
     # first startup can be retried. A legacy database always requires the verified cutover.
     if (!$volumes.Count) { [IO.File]::WriteAllText($installed,'1') }
+    if ($certificate) {
+        if ($migration -and ![IO.File]::Exists($pending)) {[IO.File]::WriteAllText($pending,"$FencedSourceProject/$archiveId")}
+        [IO.File]::WriteAllText($profile,'18.7')
+        if ($migration) {
+            restoreCertificateDatabase $compose $dir $archivePath $recipientPath $archiveId $FencedSourceProject
+        }
+    }
     dockerStep @compose up -d --no-build --wait --wait-timeout 180
+    if ($migration) {[IO.File]::Delete($pending)}
     [IO.File]::WriteAllText($installed,'1')
     if ($resuming) { [IO.File]::Delete($checkpoint) }
     if ($upgradeSigning) { [IO.File]::Delete($signingCheckpoint) }

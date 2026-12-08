@@ -32,27 +32,42 @@ final class DatabaseRoles
             AND (SELECT nspowner FROM pg_namespace WHERE nspname='ccs')=datdba")) {
             throw new RuntimeException('Unexpected CCS database ownership.');
         }
-        $logins = ['ccs_runtime'=>Runtime::secret('CCS_RUNTIME_PASSWORD'),'ccs_backup'=>Runtime::secret('CCS_BACKUP_PASSWORD')];
+        $certificate = Runtime::certificateDatabaseLogin();
+        $logins = ['ccs_runtime'=>$certificate ? null : Runtime::secret('CCS_RUNTIME_PASSWORD'),
+                   'ccs_backup'=>$certificate ? null : Runtime::secret('CCS_BACKUP_PASSWORD')];
         $db->atomic(static function () use ($db,$logins) {
             foreach ($logins as $role=>$password) {
                 if ($db->row('SELECT 1 FROM pg_roles WHERE rolname=?', [$role])) {
-                    // Only resume roles from an earlier CCS provision with the same protected password.
-                    $known = $db->row("SELECT 1 FROM pg_roles WHERE rolname=?
-                        AND shobj_description(oid,'pg_authid')='CCS service role v1'", [$role]);
+                    // Resume only a role created under the same provisioning policy.
+                    $marker = $password === null ? 'CCS certificate role v1' : 'CCS service role v1';
+                    $catalog = $password === null ? 'pg_authid' : 'pg_roles';
+                    $condition = $password === null ? ' AND rolpassword IS NULL' : '';
+                    $known = $db->row("SELECT 1 FROM $catalog WHERE rolname=? AND shobj_description(oid,'pg_authid')=?".$condition, [$role,$marker]);
                     if (!$known) {
                         throw new RuntimeException('Unexpected existing PostgreSQL service role.');
                     }
-                    self::connect($role,$password);
+                    if ($password !== null) {self::connect($role,$password);}
                 } else {
                     $db->pdo->exec("CREATE ROLE $role LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS");
-                    self::password($db,$role,$password);
-                    $db->pdo->exec("COMMENT ON ROLE $role IS 'CCS service role v1'");
+                    if ($password === null) {
+                        $db->pdo->exec("COMMENT ON ROLE $role IS 'CCS certificate role v1'");
+                    } else {
+                        self::password($db,$role,$password);
+                        $db->pdo->exec("COMMENT ON ROLE $role IS 'CCS service role v1'");
+                    }
                 }
             }
             $db->executeSqlFile(dirname(__DIR__,2).'/database/runtime-grants.sql');
+            foreach ($logins as $role=>$password) {
+                if ($password === null) {
+                    $db->pdo->exec("SET LOCAL ROLE $role");
+                    self::check($db,$role);
+                    $db->pdo->exec('RESET ROLE');
+                }
+            }
         });
         foreach ($logins as $role=>$password) {
-            self::check(self::connect($role,$password),$role);
+            if ($password !== null) {self::check(self::connect($role,$password),$role);}
         }
     }
 

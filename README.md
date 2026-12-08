@@ -4,27 +4,29 @@ CCS is a self-hosted configuration and secrets service for applications that sha
 
 PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll an operation or subscribe to optional signed HTTPS callbacks. CCS supports credential rotation and revocation, ML-DSA-65 tokens, and encrypted backups with independently verifiable signatures and recovery checkpoints.
 
-## Evaluate 1.0.0-rc.2
+## Evaluate 1.0.0-rc.3
 
-This Linux/amd64 release candidate passed 86 regression tests with 2,345 assertions. Two clean builds produced identical application, PostgreSQL and RabbitMQ manifests. Production qualification remains open for coverage, the strict 24-hour workload, independent recovery and security review. [Current measurements](docs/qualification/rc2-results.md) · [Ubuntu staging commands](docs/qualification/ubuntu-rc2.md)
+The Linux/amd64 candidate passed 155 regression tests and 2,875 assertions on the packaged application. Both strict PostgreSQL SCRAM probes remain mandatory and blocked. Decision-edge coverage, the strict 24-hour workload on the release image, independent recovery and external review remain open. [Candidate evidence](docs/qualification/rc3/README.md)
+
+The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
 
 Retrieve the matching source and application image:
 
 ```sh
-git clone --branch 1.0.0-rc.2 --depth 1 https://github.com/shoyt/ccs.git
+git clone --branch 1.0.0-rc.3 --depth 1 https://github.com/shoyt/ccs.git
 cd ccs
-docker pull stevenhoyt/ccs:1.0.0-rc.2@sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7
+docker pull stevenhoyt/ccs:1.0.0-rc.3@sha256:3ed1a64da990cdb5cdde347279ad04db982aee9db59cea4f2ca7bbb979227d8a
 ```
 
 Use a Docker Hub account with pull access. The application image contains the PHP API and workers. The checkout includes the PostgreSQL and RabbitMQ service definitions. For a disposable evaluation, follow **Run locally for development** below. [Docker Hub](https://hub.docker.com/r/stevenhoyt/ccs)
 
-For the Windows installer, provision the backup signer, verifier trust and protected checkpoint directory first. From the matching checkout, run `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -BuildFromSource`. Existing installations require the upgrade steps for their database roles, signing keys and wrapping keys. [Key custody](docs/key-custody.md) · [HTML guide](docs/CCS-guide.html) · [PDF guide](docs/CCS-guide.pdf)
+For a reviewed checkout containing the certificate profile, provision the service PKI, backup signer, verifier trust and independent checkpoint before running the Windows installer. Use a new project when migrating PostgreSQL 17 data. [Installation and cutover](docs/postgres18-install.md) · [HTML guide](docs/CCS-guide.html) · [PDF guide](docs/CCS-guide.pdf)
 
 ## Run locally for development
 
 Copy `.env.example` to `.env` and set disposable credentials. Start the stack with `docker compose up --build -d`. The local HTTP listener binds to 127.0.0.1 on port 8080 by default. The initialization container creates the external key volume on first boot and applies PostgreSQL migrations. A missing key volume beside an existing database stops startup.
 
-Production uses the existing TLS proxy, PHP-FPM, and mounted database and broker password files. For strict Apache ingress, use the [dedicated TLS profile](docker/apache-ccs-strict.conf) and qualify each endpoint with the [session retirement check](docs/staging.md#strict-session-retirement). The [system map](docs/ccs-structure.svg) shows the request, write and callback paths. The production and backup runbooks describe how to provision those mounts. [Operations](docs/operations.md) · [Recovery](docs/backup-restore.md)
+The production profile uses the existing TLS proxy, PHP-FPM, service certificates for network database logins, and separate broker credentials. Qualify each endpoint on its intended host. [Dedicated Apache profile](docker/apache-ccs-strict.conf) · [Session retirement check](docs/staging.md#strict-session-retirement) · [System map](docs/ccs-structure.svg) · [Operations](docs/operations.md) · [Recovery](docs/backup-restore.md)
 
 ## Write and read
 

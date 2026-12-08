@@ -18,12 +18,7 @@ final class Broker
 
     public function __construct()
     {
-        $endpoint = getenv('CCS_BROKER') ?: 'tcp://rabbitmq:61613';
-        $socket = stream_socket_client($endpoint, $errno, $message, 3);
-        if ($socket === false) {
-            throw new RuntimeException('Broker unavailable.');
-        }
-        $this->socket = $socket;
+        $this->socket = BrokerTransport::connect();
         stream_set_timeout($this->socket, 5);
         $this->send('STOMP', [
             'accept-version'=>'1.2', 'host'=>'/', 'login'=>getenv('CCS_BROKER_USER') ?: 'ccs',

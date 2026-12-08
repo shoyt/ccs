@@ -37,11 +37,48 @@ final class Runtime
         if (!$dsn || !str_starts_with($dsn, 'pgsql:')) {
             throw new RuntimeException('PostgreSQL connection is required.');
         }
-        $db = new Database(new PDO($dsn, getenv('CCS_DB_USER') ?: null, self::secret('CCS_DB_PASSWORD')));
+        $certificate = self::certificateDatabaseLogin();
+        if ($certificate && !preg_match('/^pgsql:host=[a-z0-9.-]+;dbname=[a-z0-9_]+$/D',$dsn)) {
+            throw new RuntimeException('Expected a certificate-profile host and database.');
+        }
+        $password = $certificate ? null : self::secret('CCS_DB_PASSWORD');
+        $db = new Database(new PDO($dsn, getenv('CCS_DB_USER') ?: null, $password));
         if (getenv('CCS_RUNTIME_ROLE_REQUIRED') === '1') {
             \CCS\Persistence\DatabaseRoles::check($db,'ccs_runtime');
         }
         return $db;
+    }
+
+    public static function certificateDatabaseLogin(): bool
+    {
+        $mode = getenv('CCS_DB_AUTH');
+        if ($mode === false || $mode === 'password') {
+            return false;
+        }
+        if ($mode !== 'certificate') {
+            throw new RuntimeException('Unknown database authentication mode.');
+        }
+        foreach (['PGSSLMODE'=>'verify-full','PGREQUIREAUTH'=>'none','PGSSLCERTMODE'=>'require',
+                  'PGGSSENCMODE'=>'disable','PGSSLMINPROTOCOLVERSION'=>'TLSv1.3','PGSSLMAXPROTOCOLVERSION'=>'TLSv1.3',
+                  'OPENSSL_CONF'=>'/etc/ccs-transport/openssl.cnf'] as $name=>$required) {
+            if (getenv($name) !== $required) {
+                throw new RuntimeException('Incomplete certificate database profile.');
+            }
+        }
+        foreach (['PGSSLROOTCERT','PGSSLCERT','PGSSLKEY'] as $name) {
+            $path = getenv($name);
+            if (!$path || !is_file($path) || !is_readable($path)) {
+                throw new RuntimeException('Database TLS material unavailable.');
+            }
+        }
+        if (!is_readable('/etc/ccs-transport/openssl.cnf') || getenv('PGSERVICE')) {
+            throw new RuntimeException('Invalid database transport configuration.');
+        }
+        $crls = getenv('PGSSLCRLDIR');
+        if (!$crls || !is_dir($crls) || !glob($crls.'/*.r0')) {
+            throw new RuntimeException('Database revocation information unavailable.');
+        }
+        return true;
     }
 
     public static function secret(string $name): string
@@ -68,8 +105,8 @@ final class Runtime
 
     public static function service(): Service
     {
-        [$crypto,$tokens,$callbackRoot] = self::keys()->load();
         $db = self::db();
+        [$crypto,$tokens,$callbackRoot] = self::keys()->load(budgetReader: $db);
         $auth = new Credentials($db, $tokens, $crypto);
         $digestKey = hash_hkdf('sha256', $callbackRoot, 32, 'ccs:request-digest:v1');
         return new Service($db, $auth, new Operations($db, $crypto, $auth, $digestKey), $callbackRoot);

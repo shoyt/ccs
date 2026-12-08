@@ -1,0 +1,11 @@
+# Build the supported non-root database service and verify the exact platform manifest.
+param([ValidatePattern('^[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*$')][string]$Tag='ccs-postgres:18.7')
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path "$PSScriptRoot/..").Path
+$base = 'postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba'
+$expected = 'sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f'
+& docker buildx build --no-cache --platform linux/amd64 --provenance=false --build-arg SOURCE_DATE_EPOCH=0 `
+    --output "type=docker,name=$Tag,rewrite-timestamp=true" --build-arg "SERVICE_BASE=$base" --target postgres -f "$root/docker/service.Dockerfile" "$root/docker"
+if ($LASTEXITCODE) {throw 'PostgreSQL service build failed.'}
+$actual = & docker image inspect --format '{{.Descriptor.digest}}' $Tag
+if ($LASTEXITCODE -or $actual -cne $expected) {throw 'PostgreSQL service inputs changed. Review the inventory and scan the new build before accepting its digest.'}

@@ -33,8 +33,9 @@ try {
         $images[$pair[0]]=$descriptor.digest
     }
     newCustodyFixture $root $Application
+    newTransportFixture $project $Application $repository
     # Only the installer and its public templates are needed for this end-to-end fixture.
-    foreach ($file in 'install.ps1','compose.yaml','compose.production.yaml','compose.backup.yaml','compose.backup.production.yaml','docker') {
+    foreach ($file in 'install.ps1','compose.yaml','compose.production.yaml','compose.backup.yaml','compose.backup.production.yaml','compose.certificate.yaml','docker') {
         Copy-Item -LiteralPath (Join-Path $repository $file) -Destination $src -Recurse
     }
     & git -C $src init -q -b main
@@ -76,9 +77,13 @@ try {
     if (Test-Path -LiteralPath (Join-Path $source 'compose.yaml')) {
         Push-Location $source
         try {
-            & docker compose -p $project -f compose.yaml -f compose.production.yaml -f compose.backup.yaml -f compose.backup.production.yaml --profile backup down --volumes
+            & docker compose -p $project -f compose.yaml -f compose.production.yaml -f compose.backup.yaml -f compose.backup.production.yaml -f compose.certificate.yaml --profile backup down --volumes
             checkStep 'disposable teardown'
         } finally {Pop-Location}
+    }
+    foreach ($name in 'db','broker','restore') {
+        $volume = "$project-$name"
+        if (& docker volume ls -q --filter "name=^$volume$") {& docker volume rm $volume | Out-Null; checkStep 'fixture PKI cleanup'}
     }
     $resolved=(Resolve-Path -LiteralPath $root).Path
     if ([IO.Path]::GetDirectoryName($resolved) -ne $parent -or [IO.Path]::GetFileName($resolved) -ne $project) {throw 'Unexpected fixture cleanup path.'}

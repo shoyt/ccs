@@ -11,6 +11,50 @@ use PHPUnit\Framework\TestCase;
 
 final class WrapBudgetTest extends TestCase
 {
+    public function testMissingUsageStateRequiresExplicitEnrollment(): void
+    {
+        $budget = new WrapBudget();
+        $id = hash('sha256',random_bytes(32));
+        try {
+            $budget->nearLimit($id);
+            self::fail('An unknown wrapping key appeared to have available capacity.');
+        } catch (\RuntimeException $failure) {
+            self::assertSame('Wrapping-key usage record missing.',$failure->getMessage());
+        }
+        self::assertNull(Runtime::db()->row('SELECT spent FROM wrap_usage WHERE id=?',[$id]));
+        $budget->enroll($id,1);
+        self::assertFalse($budget->nearLimit($id));
+        $budget->reserve($id);
+        self::assertTrue($budget->nearLimit($id));
+    }
+    public function testRotationCheckUsesOpenConnectionAndObservesCommittedUsage(): void
+    {
+        $id = hash('sha256',random_bytes(32));
+        $budget = new WrapBudget();
+        $budget->enroll($id, 1);
+        $db = Runtime::db();
+        $dsn = getenv('CCS_DSN');
+        self::assertIsString($dsn);
+        try {
+            // An unnecessary second connection would now fail immediately.
+            putenv('CCS_DSN=unavailable');
+            self::assertFalse($budget->nearLimit($id, $db));
+        } finally {
+            putenv('CCS_DSN='.$dsn);
+        }
+        $db->pdo->beginTransaction();
+        try {
+            $db->query('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ');
+            self::assertSame(0, $db->row('SELECT spent FROM wrap_usage WHERE id=?', [$id])['spent']);
+            $budget->reserve($id);
+            self::assertTrue($budget->nearLimit($id, $db));
+            self::assertSame(0, $db->row('SELECT spent FROM wrap_usage WHERE id=?', [$id])['spent']);
+        } finally {
+            $db->pdo->rollBack();
+        }
+        self::assertTrue($budget->nearLimit($id, $db));
+    }
+
     public function testRootLimitAndInterruptedRingPublication(): void
     {
         $dir = sys_get_temp_dir().'/ccs-root-limit-'.bin2hex(random_bytes(12));

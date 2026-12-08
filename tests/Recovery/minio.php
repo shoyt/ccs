@@ -35,12 +35,13 @@ putenv('CCS_S3_ACCESS_KEY=localtest');
 putenv('CCS_S3_ENDPOINT=https://127.0.0.1:9000');
 putenv('CCS_S3_BUCKET=ccs-test');
 putenv('CCS_S3_CA_FILE=/tmp/tls/public.crt');
-function signedRequest(string $method, string $path, string $secret): int
+function signedRequest(string $method, string $path, string $secret, string $body = ''): int
 {
     $handle = curl_init('https://127.0.0.1:9000/ccs-test'.$path);
     curl_setopt_array($handle, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_CUSTOMREQUEST=>$method,
         CURLOPT_AWS_SIGV4=>'aws:amz:us-east-1:s3', CURLOPT_USERPWD=>'localtest:'.$secret,
-        CURLOPT_CAINFO=>'/tmp/tls/public.crt', CURLOPT_TIMEOUT=>2, CURLOPT_HTTPHEADER=>['Content-Length: 0']]);
+        CURLOPT_CAINFO=>'/tmp/tls/public.crt', CURLOPT_TIMEOUT=>2, CURLOPT_HTTPHEADER=>['Content-Length: '.strlen($body)]]);
+    if ($body !== '') {curl_setopt($handle,CURLOPT_POSTFIELDS,$body);}
     curl_exec($handle);
     return curl_getinfo($handle, CURLINFO_HTTP_CODE);
 }
@@ -89,7 +90,29 @@ try {
         }
     }
     $store->upload('/source', $id);
+    foreach ([null,[],['backupId'=>'wrong','format'=>2],['backupId'=>$id],['backupId'=>$id,'format'=>'2']] as $invalid) {
+        if (signedRequest('PUT',"/ccs/$id/complete.json",$secret,json_encode($invalid,JSON_THROW_ON_ERROR)) !== 200) {
+            throw new RuntimeException('Could not prepare synthetic completion record.');
+        }
+        try {
+            $store->fetch('/download',$id);
+            throw new LogicException('Invalid completion record accepted.');
+        } catch (RuntimeException $error) {
+            if ($error->getMessage() !== 'Invalid S3 manifest.' || glob('/download/.download-*') || is_dir("/download/$id")) {
+                throw new RuntimeException('Invalid completion record changed local state.', previous:$error);
+            }
+        }
+    }
+    $store->upload('/source',$id);
     $store->fetch('/download',$id);
+    try {
+        @$store->fetch('/download',$id);
+        throw new LogicException('A duplicate download replaced the completed local archive.');
+    } catch (RuntimeException $error) {
+        if ($error->getMessage() !== 'Could not publish downloaded backup.' || glob('/download/.download-*')) {
+            throw new RuntimeException('Duplicate download left staged data.', previous:$error);
+        }
+    }
     foreach (['database','keys','recipient','manifest.json','manifest.cms'] as $file) {
         if (!hash_equals(hash_file('sha256',"/source/$id/$file"),hash_file('sha256',"/download/$id/$file"))) {
             throw new RuntimeException('S3 archive mismatch.');

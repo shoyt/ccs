@@ -12,6 +12,25 @@ use PHPUnit\Framework\TestCase;
 
 final class MigrationsTest extends TestCase
 {
+    public function testMigrationRefusalPreservesTheCallersTransaction(): void
+    {
+        $db = Runtime::db();
+        $db->pdo->beginTransaction();
+        try {
+            $db->query('CREATE TEMP TABLE migration_boundary_probe (id integer)');
+            try {
+                Migrations::apply($db);
+                self::fail('Migrations ran inside an existing transaction.');
+            } catch (\RuntimeException $failure) {
+                self::assertSame('Schema migrations require their own transaction boundary.',$failure->getMessage());
+            }
+            self::assertTrue($db->pdo->inTransaction());
+        } finally {
+            $db->pdo->rollBack();
+        }
+        self::assertNull($db->row("SELECT to_regclass('pg_temp.migration_boundary_probe') AS relation")['relation']);
+    }
+
     public function testFreshDatabaseUpDownAndUp(): void
     {
         $admin = Runtime::db();

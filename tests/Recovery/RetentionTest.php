@@ -10,6 +10,29 @@ use PHPUnit\Framework\TestCase;
 
 final class RetentionTest extends TestCase
 {
+    public function testInvalidPolicyCannotSelectBackupsForDeletion(): void
+    {
+        foreach ([[0,1,1],[1,-1,1],[1,1,0]] as $policy) {
+            try {
+                Retention::expired([], new DateTimeImmutable('2026-12-05Z'), ...$policy);
+                self::fail('Accepted a nonpositive retention interval.');
+            } catch (\InvalidArgumentException $failure) {
+                self::assertSame('Backup retention intervals must be positive.', $failure->getMessage());
+            }
+        }
+    }
+
+    public function testClockRollbackAndLastAvailableArchiveArePreserved(): void
+    {
+        $suffix = '-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+        $now = new DateTimeImmutable('2026-12-05T04:00:00Z');
+        $future = '20261206T030000Z'.$suffix;
+        $old = '20240101T030000Z'.$suffix;
+        self::assertSame([], Retention::expired([$future], $now));
+        self::assertSame([], Retention::expired([$old], $now));
+        self::assertSame([], Retention::expired([], $now));
+    }
+
     public function testKeepDailyWeeklyMonthlyAndNewest(): void
     {
         $suffix = '-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';

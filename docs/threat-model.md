@@ -59,3 +59,14 @@ The signing candidate pins separate release and backup certificates. A verifier 
 The offline release custodian reviews the protected builder's source, image digests and evidence. A stable release binds report and supporting artifact hashes to its signed manifest. Someone who can both fabricate evidence and control the signing custodian can still misrepresent a build. Separate the protected builder, independent reviewer and release-signing authority.
 
 Signed historical backup recovery requires independently supplied current and historical checkpoints. The verifier enforces deployment scope and sequence ordering and records the exceptional restore. Custodians must fence old writable deployments and protect checkpoint history independently of backup storage. [Reproduction and external review](qualification/reproduce-hardening.md)
+
+## Service TLS qualification
+
+The isolated certificate-only database login makes theft of a database client private key sufficient to impersonate its mapped role while its certificate is valid. The review calls for dedicated issuance, individual keys, least-privilege mappings and termination of affected live sessions during emergency revocation. The default profile still requires SCRAM. The isolated certificate profile passed role separation and recovery. [Qualification](qualification/pg-cert-login/README.md) · [Authentication decision](decisions/009-postgresql-service-authentication.md)
+
+The local strict STOMP profile authenticates both peers and checks revocation before application work. A compromised service private key or a stale trust volume requires operator intervention. Drain established connections during emergency revocation. PostgreSQL 17.12 cannot start with the required group. With PostgreSQL 18.7, the TLS handshake succeeds but SCRAM channel binding fails. The 18.7/19.0 client and server matrix confirmed the failure across all four pairs. Strict SQL authentication remains a release gate. [Database matrix](qualification/postgres-matrix.md) [Service transport](qualification/service-transport.md) · [PostgreSQL 18 evidence](qualification/postgres18.md)
+## PostgreSQL service authentication and migration
+
+The main and recovery clusters have distinct issuers, role maps, and revocation information. Compromise of a service key permits use of its mapped SQL role. Restrict issuer access and mount each service key only in its intended container. Emergency revocation also requires terminating affected established sessions.
+
+The cutover trusts the operator to fence every source writer, keep recovery checkpoints independent of backup storage, and protect the installer directory. On its Docker context the installer checks that the source is stopped. It binds promotion to the verified database OID and checkpoint hash, refuses an unverified partial target, and leaves the source volume intact. [Profile, rollback and limitations](postgres18-install.md)

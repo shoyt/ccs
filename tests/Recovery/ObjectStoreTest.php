@@ -9,6 +9,28 @@ use PHPUnit\Framework\TestCase;
 
 final class ObjectStoreTest extends TestCase
 {
+    public function testInvalidStorageConfigurationFailsAtConstruction(): void
+    {
+        $endpoint = getenv('CCS_S3_ENDPOINT');
+        $bucket = getenv('CCS_S3_BUCKET');
+        try {
+            foreach ([['','valid-bucket'],['http://storage.test','valid-bucket'],['https://storage.test',''],
+                ['https://storage.test','INVALID'],['https://storage.test','a']] as [$url,$name]) {
+                putenv('CCS_S3_ENDPOINT='.$url);
+                putenv('CCS_S3_BUCKET='.$name);
+                try {
+                    new ObjectStore();
+                    self::fail('Invalid backup storage accepted.');
+                } catch (\RuntimeException $failure) {
+                    self::assertSame('An HTTPS S3 endpoint and bucket are required.',$failure->getMessage());
+                }
+            }
+        } finally {
+            putenv($endpoint === false ? 'CCS_S3_ENDPOINT' : 'CCS_S3_ENDPOINT='.$endpoint);
+            putenv($bucket === false ? 'CCS_S3_BUCKET' : 'CCS_S3_BUCKET='.$bucket);
+        }
+    }
+
     public function testIncompleteLocalBackupFailsBeforeAnUploadRequest(): void
     {
         $previous = [];

@@ -5,12 +5,32 @@ declare(strict_types=1);
 namespace CCS\Tests\Recovery;
 
 use CCS\Recovery\ReleaseQualification;
+use CCS\Recovery\SignedBundle;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 
 final class ReleaseQualificationTest extends TestCase
 {
     private string $dir;
+
+    public function testMissingOversizedAndScalarQualificationDocumentsAreRejected(): void
+    {
+        $path = "$this->dir/qualification.json";
+        foreach ([
+            [null,'Qualification evidence missing or oversized.'],
+            [str_repeat(' ',1048576).'0','Qualification evidence missing or oversized.'],
+            ['true','Invalid qualification document.'],
+            ['{}','Qualification subject or mandatory gate set mismatch.'],
+        ] as [$content,$reason]) {
+            if ($content !== null) {file_put_contents($path,$content);}
+            try {
+                ReleaseQualification::verify($path,[]);
+                self::fail('Incomplete qualification evidence accepted.');
+            } catch (RuntimeException $error) {
+                self::assertSame($reason,$error->getMessage());
+            }
+        }
+    }
 
     protected function setUp(): void
     {
@@ -35,7 +55,7 @@ final class ReleaseQualificationTest extends TestCase
         rmdir($this->dir);
     }
 
-    public function testGateBindsEvidenceAndEnforcesAcceptanceThresholds(): void
+    private function writeQualificationFixture(): array
     {
         $subject = ['sourceCommit'=>str_repeat('a',40),'images'=>array_fill_keys(['application','postgres','rabbitmq'],'sha256:'.str_repeat('b',64))];
         $coverage = ['overallLines'=>90,'overallBranches'=>85,'criticalLines'=>95,'criticalBranches'=>90];
@@ -67,7 +87,149 @@ final class ReleaseQualificationTest extends TestCase
         }
         $path = "$this->dir/qualification.json";
         file_put_contents($path,json_encode($manifest,JSON_THROW_ON_ERROR));
+        return $manifest;
+    }
+
+    public function testReleaseReviewRequiresEveryGateAndNamedEvidence(): void
+    {
+        $manifest = $this->writeQualificationFixture();
+        $subject = ['sourceCommit'=>$manifest['sourceCommit'], 'images'=>$manifest['images']];
+        $path = "$this->dir/qualification.json";
+        foreach ([['format'=>2],['sourceCommit'=>null],['sourceCommit'=>'invalid'],
+            ['sourceCommit'=>str_repeat('d',40)],['images'=>[]],['gates'=>null],['gates'=>[]]] as $change) {
+            file_put_contents($path,json_encode(array_replace($manifest,$change),JSON_THROW_ON_ERROR));
+            try {
+                ReleaseQualification::verify($path,$subject,$this->dir);
+                self::fail('Qualified mismatched build or gate inventory.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Qualification subject or mandatory gate set mismatch.',$error->getMessage());
+            }
+        }
+        $transport = $manifest['gates']['transport'];
+        foreach ([null, [], array_replace($transport,['status'=>'failed']),
+            array_replace($transport,['sha512'=>str_repeat('z',128)])] as $invalid) {
+            $changed = $manifest;
+            $changed['gates']['transport'] = $invalid;
+            file_put_contents($path,json_encode($changed,JSON_THROW_ON_ERROR));
+            try {
+                ReleaseQualification::verify($path,$subject,$this->dir);
+                self::fail('Accepted missing or failed transport evidence.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Missing passing evidence for transport.',$error->getMessage());
+            }
+        }
+        $reportFile = "$this->dir/transport.json";
+        $original = json_decode(file_get_contents($reportFile),true,flags:JSON_THROW_ON_ERROR);
+        $digest = $original['evidence']['receipt.txt'];
+        foreach ([[0=>$digest],['../receipt.txt'=>$digest],['receipt.txt'=>null],['receipt.txt'=>'abc']] as $invalid) {
+            $report = json_encode(array_replace($original,['evidence'=>$invalid]),JSON_THROW_ON_ERROR);
+            file_put_contents($reportFile,$report);
+            $manifest['gates']['transport']['sha512'] = hash('sha512',$report);
+            file_put_contents($path,json_encode($manifest,JSON_THROW_ON_ERROR));
+            try {
+                ReleaseQualification::verify($path,$subject,$this->dir);
+                self::fail('Accepted invalid supporting evidence.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Invalid supporting artifact for transport.',$error->getMessage());
+            }
+        }
+        unset($manifest['gates']['transport']['metrics']);
+        file_put_contents($path,json_encode($manifest,JSON_THROW_ON_ERROR));
+        $this->expectExceptionMessage('Missing metrics for transport.');
+        ReleaseQualification::verify($path,$subject);
+    }
+
+    public function testStableSignerRequiresReviewedReportsAndBindsThemToTheRelease(): void
+    {
+        $manifest = $this->writeQualificationFixture();
+        $metadata = ['version'=>'1.0.0','sourceCommit'=>$manifest['sourceCommit'],'platform'=>'linux/amd64','images'=>$manifest['images']];
+        $bundle = "$this->dir/bundle";
+        $cert = "$this->dir/cert";
+        $key = "$this->dir/key";
+        $previous = getenv('CCS_QUALIFICATION_REPORTS');
+        mkdir($bundle,0700);
+        try {
+            foreach (SignedBundle::RELEASE as $name) {
+                if ($name === 'qualification.json') {
+                    copy("$this->dir/$name","$bundle/$name");
+                } else {
+                    file_put_contents("$bundle/$name","synthetic $name");
+                }
+            }
+            $sign = static fn() => SignedBundle::sign($bundle,'release','test',1,$metadata,$cert,$key);
+            putenv('CCS_QUALIFICATION_REPORTS');
+            try {
+                $sign();
+                self::fail('Signed stable release without its reports.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Stable signing requires the reviewed qualification reports.',$error->getMessage());
+                self::assertFileDoesNotExist("$bundle/manifest.json");
+            }
+            putenv('CCS_QUALIFICATION_REPORTS='.$this->dir);
+            $process = proc_open(['openssl','req','-x509','-newkey','ML-DSA-65','-noenc','-days','1',
+                '-subj','/CN=Disposable-Release','-addext','keyUsage=critical,digitalSignature','-keyout',$key,'-out',$cert],
+                [0=>['file','/dev/null','r'],1=>['file','/dev/null','w'],2=>['file','/dev/null','w']],$pipes);
+            self::assertSame(0,proc_close($process));
+            $sign();
+            $identity = SignedBundle::inspect($bundle,'release','test',$cert);
+            self::assertSame('1.0.0',$identity['artifact']);
+            self::assertSame(hash_file('sha512',"$bundle/manifest.json"),$identity['manifestSha512']);
+            file_put_contents("$bundle/qualification.json","\n",FILE_APPEND);
+            $this->expectExceptionMessage('Signed payload size or hash mismatch.');
+            SignedBundle::inspect($bundle,'release','test',$cert);
+        } finally {
+            putenv($previous === false ? 'CCS_QUALIFICATION_REPORTS' : 'CCS_QUALIFICATION_REPORTS='.$previous);
+            SignedBundle::discard($bundle);
+            foreach ([$cert,$key] as $file) {
+                if (is_file($file)) {unlink($file);}
+            }
+        }
+    }
+
+    public function testEvidenceMustRemainAtItsReviewedRegularFilePath(): void
+    {
+        $manifest = $this->writeQualificationFixture();
+        $subject = ['sourceCommit'=>$manifest['sourceCommit'],'images'=>$manifest['images']];
+        $qualification = "$this->dir/qualification.json";
+        foreach ([
+            ["$this->dir/transport",'Missing supporting artifacts for transport.'],
+            ["$this->dir/transport/receipt.txt",'Supporting artifact digest mismatch for transport.'],
+            ["$this->dir/transport.json",'Qualification evidence missing or oversized.'],
+        ] as [$path,$reason]) {
+            rename($path,$path.'.saved');
+            symlink($path.'.saved',$path);
+            try {
+                ReleaseQualification::verify($qualification,$subject,$this->dir);
+                self::fail('Qualified an indirect evidence path.');
+            } catch (RuntimeException $error) {
+                self::assertSame($reason,$error->getMessage());
+            } finally {
+                unlink($path);
+                rename($path.'.saved',$path);
+            }
+        }
+        ReleaseQualification::verify($qualification,$subject,$this->dir);
+        self::assertSame($manifest,json_decode(file_get_contents($qualification),true,flags:JSON_THROW_ON_ERROR));
+    }
+
+    public function testGateBindsEvidenceAndEnforcesAcceptanceThresholds(): void
+    {
+        $manifest = $this->writeQualificationFixture();
+        $subject = ['sourceCommit'=>$manifest['sourceCommit'],'images'=>$manifest['images']];
+        $metrics = array_map(static fn(array $entry): array => $entry['metrics'],$manifest['gates']);
+        $row = static fn(int $hits): array => ['covered'=>$hits,'applicable'=>100];
+        $path = "$this->dir/qualification.json";
         ReleaseQualification::verify($path,$subject,$this->dir);
+        $original = file_get_contents("$this->dir/source.json");
+        file_put_contents("$this->dir/source.json",$original."\n");
+        try {
+            ReleaseQualification::verify($path,$subject,$this->dir);
+            self::fail('Changed report accepted with its old digest.');
+        } catch (RuntimeException $error) {
+            self::assertSame('Qualification report digest mismatch.',$error->getMessage());
+        } finally {
+            file_put_contents("$this->dir/source.json",$original);
+        }
         foreach ($metrics as $gate=>$values) {
             foreach ($values as $field=>$value) {
                 $invalid = is_array($value)

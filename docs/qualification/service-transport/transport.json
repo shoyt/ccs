@@ -1,0 +1,36 @@
+{
+  "scope": "Disposable Docker, Linux/amd64",
+  "date": "2026-12-07",
+  "gitParent": "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+  "workingTree": "modified",
+  "images": {
+    "application": "sha256:5b3eff52224ec87481cadb2de50bc9351ea087d1d12fc74062f7959d6e22f9a9",
+    "rabbitmq": "sha256:f823491104d9556444a8bece0b25ce380a89e0273279e2bad50f6ca9eed00069",
+    "postgres": "sha256:e1e9140e5239b11262455d2ead736d5210d63331c79525a033197e3720c17e12",
+    "coverage": "sha256:9e4b59f32cf208127310a0f2ad5c089a7ca10f9ae334c3117d6acee12826e0ec"
+  },
+  "rabbitmq": {
+    "result": "passed",
+    "checks": [
+      "TLS 1.3 / X25519MLKEM768 / ML-DSA-65",
+      "Classical-only offers, TLS 1.2, missing client certificate and incorrect hostname rejected",
+      "No reusable session observed",
+      "Plaintext STOMP and AMQP ports closed",
+      "Confirmed STOMP publish and delivery",
+      "Revoked worker and revoked broker rejected",
+      "Missing client material or CRL rejected",
+      "Both identities rotated, replacement delivery succeeded, superseded worker rejected"
+    ]
+  },
+  "postgres": {
+    "result": "failed",
+    "version": "17.12",
+    "startupError": "ECDH: unrecognized curve name: X25519MLKEM768"
+  },
+  "phpstan": {
+    "version": "2.1.32",
+    "level": "max",
+    "errors": 0
+  },
+  "release": "held"
+}

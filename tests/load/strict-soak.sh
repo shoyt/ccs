@@ -33,12 +33,12 @@ receipt="$repo/docs/qualification/hardening/repeat-build.json"
 for role in api worker dispatcher notifier maintenance postgres rabbitmq; do
     id=$(oneService "$role")
     case $role in postgres|rabbitmq) imageRole=$role;; *) imageRole=app;; esac
-    actual=$(docker inspect -f '{{.ImageManifestDescriptor.Digest}}' "$id")
-    expected=$(docker run --rm --pull never --network none --read-only -v "$receipt:/expected:ro" "$image" php -r '
-        $entry=json_decode(file_get_contents("/expected"),true,flags:JSON_THROW_ON_ERROR)["images"][$argv[1]];
+    actual=$(docker inspect -f '{{.ImageManifestDescriptor.digest}}' "$id")
+    expected=$(docker run --rm -i --pull never --network none --read-only "$image" php -r '
+        $entry=json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR)["images"][$argv[1]];
         if (!$entry["matched"] || $entry["manifests"][0] !== $entry["manifests"][1]) {exit(1);}
         echo $entry["manifests"][0];
-    ' -- "$imageRole")
+    ' -- "$imageRole" <"$receipt")
     [[ $actual == "$expected" ]] || { echo "Wrong candidate image on $role." >&2; exit 1; }
 done
 mkdir -m 700 "$out"
@@ -48,16 +48,16 @@ callerGid=${SUDO_GID:-$(id -g)}
 for f in ca.crt current.crl leaf-public.pem; do cp -- "$trust/$f" "$out/trust/$f"; done
 cp -- "$policy" "$out/policy.json"
 chown "$callerUid:$callerGid" "$out/workload" "$out/policy.json" "$out/trust" "$out/trust/"*
-digest=$(docker inspect -f '{{.ImageManifestDescriptor.Digest}}' "$api")
-docker run --rm --pull never --network none --read-only -v "$out/policy.json:/policy:ro" "$image" php -r '
-    $p=json_decode(file_get_contents("/policy"),true,flags:JSON_THROW_ON_ERROR);
+digest=$(docker inspect -f '{{.ImageManifestDescriptor.digest}}' "$api")
+docker run --rm -i --pull never --network none --read-only "$image" php -r '
+    $p=json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR);
     exit(preg_match("/^sha256:[0-9a-f]{64}$/D",$argv[1]) && ($p["image"] ?? null) === $argv[1] ? 0 : 1);
-' -- "$digest"
+' -- "$digest" <"$out/policy.json"
 docker inspect --format '{{.Name}} {{.Image}} {{.State.StartedAt}}' "${ids[@]}" >"$out/services.txt"
 uname -sm >"$out/platform.txt"
 docker info --format 'daemon={{.ServerVersion}} os={{.OSType}} arch={{.Architecture}} cpus={{.NCPU}} memoryBytes={{.MemTotal}} storageDriver={{.Driver}}' >>"$out/platform.txt"
 docker compose version >>"$out/platform.txt"
-docker inspect --format '{{.Name}} {{.ImageManifestDescriptor.Digest}} memoryBytes={{.HostConfig.Memory}} nanoCpus={{.HostConfig.NanoCpus}} cpuQuota={{.HostConfig.CpuQuota}} cpuPeriod={{.HostConfig.CpuPeriod}}' "${ids[@]}" >"$out/limits.txt"
+docker inspect --format '{{.Name}} {{.ImageManifestDescriptor.digest}} memoryBytes={{.HostConfig.Memory}} nanoCpus={{.HostConfig.NanoCpus}} cpuQuota={{.HostConfig.CpuQuota}} cpuPeriod={{.HostConfig.CpuPeriod}}' "${ids[@]}" >"$out/limits.txt"
 sha256sum "$repo/tests/load/strict-soak.php" "$repo/tests/load/strict-soak.sh" "$repo/tests/System/apache-strict-staging.sh" "$out/policy.json" >"$out/inputs.sha256"
 dbSample() {
     docker exec "$db" psql -XAt -v ON_ERROR_STOP=1 -U ccs -d ccs -c "

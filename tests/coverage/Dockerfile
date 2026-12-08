@@ -9,6 +9,8 @@ RUN tar -xzf source.tgz && cd xdebug-3.6.0alpha1 && phpize && ./configure --enab
 FROM ${CANDIDATE}
 COPY --from=instrument /tmp/instrument/xdebug.so /opt/ccs-test/xdebug.so
 COPY collect.php /opt/ccs-test/collect.php
+COPY BranchGraph.php /opt/ccs-test/BranchGraph.php
 USER root
-RUN printf '%s\n' 'zend_extension=/opt/ccs-test/xdebug.so' 'xdebug.mode=coverage' 'auto_prepend_file=/opt/ccs-test/collect.php' 'memory_limit=512M' 'opcache.enable_cli=1' 'opcache.optimization_level=0' > /usr/local/etc/php/conf.d/zz-test-coverage.ini && php --ri xdebug
+# Each HTTP request needs its own Xdebug branch graph, including on a warm server.
+RUN printf '%s\n' 'zend_extension=/opt/ccs-test/xdebug.so' 'xdebug.mode=coverage' 'auto_prepend_file=/opt/ccs-test/collect.php' 'memory_limit=512M' 'opcache.enable=0' 'opcache.enable_cli=0' > /usr/local/etc/php/conf.d/zz-test-coverage.ini && php --ri xdebug
 USER ccs

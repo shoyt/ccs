@@ -1,0 +1,2149 @@
+{
+    "format": 2,
+    "driver": "Xdebug",
+    "criticalScope": "all production PHP",
+    "interruptedReceipts": [
+        "952610ddc9d307e3936bd268.pending"
+    ],
+    "totals": {
+        "lines": {
+            "covered": 2303,
+            "applicable": 2476
+        },
+        "branches": {
+            "covered": 2885,
+            "applicable": 3239
+        },
+        "decisionEdges": {
+            "covered": 2179,
+            "applicable": 2815
+        }
+    },
+    "files": {
+        "bin\/artifact.php": {
+            "lines": {
+                "covered": 28,
+                "applicable": 33,
+                "uncovered": [
+                    15,
+                    20,
+                    30,
+                    34,
+                    42
+                ]
+            },
+            "branches": {
+                "covered": 37,
+                "applicable": 43,
+                "uncovered": [
+                    "{main}@8",
+                    "{main}@10",
+                    "{main}@13",
+                    "{main}@27",
+                    "{main}@31",
+                    "{main}@38"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 26,
+                "applicable": 36,
+                "uncovered": [
+                    "{main}@5>1:7",
+                    "{main}@7>0:8",
+                    "{main}@9>0:10",
+                    "{main}@12>0:13",
+                    "{main}@15>1:20",
+                    "{main}@20>1:38",
+                    "{main}@26>0:27",
+                    "{main}@30>0:31",
+                    "{main}@32>1:33",
+                    "{main}@40>1:external:2147483645"
+                ]
+            },
+            "sha256": "66deaacfc60ee5534538b4863b6123d39f8c53119a4157999131482196fa5a81",
+            "graphSha256": "0a02298f90e9820985ce74b866133a8688d5ac45ff7bbd7a8a596983d1978676"
+        },
+        "bin\/backup.php": {
+            "lines": {
+                "covered": 205,
+                "applicable": 220,
+                "uncovered": [
+                    23,
+                    38,
+                    42,
+                    50,
+                    61,
+                    148,
+                    152,
+                    156,
+                    178,
+                    209,
+                    215,
+                    234,
+                    241,
+                    246,
+                    293
+                ]
+            },
+            "branches": {
+                "covered": 166,
+                "applicable": 188,
+                "uncovered": [
+                    "pg@7",
+                    "pg@9",
+                    "pg@16",
+                    "{closure:\/app\/bin\/backup.php:171-171}@0",
+                    "{main}@3",
+                    "{main}@14",
+                    "{main}@20",
+                    "{main}@23",
+                    "{main}@50",
+                    "{main}@67",
+                    "{main}@76",
+                    "{main}@86",
+                    "{main}@95",
+                    "{main}@97",
+                    "{main}@99",
+                    "{main}@112",
+                    "{main}@114",
+                    "{main}@131",
+                    "{main}@133",
+                    "{main}@137",
+                    "{main}@143",
+                    "backupStream@1"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 120,
+                "applicable": 176,
+                "uncovered": [
+                    "pg@6>0:7",
+                    "pg@8>0:9",
+                    "pg@10>1:11",
+                    "pg@12>1:14",
+                    "pg@15>0:16",
+                    "{main}@2>0:3",
+                    "{main}@6>1:8",
+                    "{main}@11>1:25",
+                    "{main}@13>0:14",
+                    "{main}@15>1:22",
+                    "{main}@17>1:19",
+                    "{main}@19>0:20",
+                    "{main}@22>0:23",
+                    "{main}@26>1:143",
+                    "{main}@27>1:29",
+                    "{main}@43>1:45",
+                    "{main}@45>1:47",
+                    "{main}@47>1:49",
+                    "{main}@49>0:50",
+                    "{main}@51>1:60",
+                    "{main}@53>1:55",
+                    "{main}@55>1:57",
+                    "{main}@62>1:64",
+                    "{main}@64>1:66",
+                    "{main}@66>0:67",
+                    "{main}@73>1:75",
+                    "{main}@75>0:76",
+                    "{main}@77>1:78",
+                    "{main}@80>1:81",
+                    "{main}@83>1:85",
+                    "{main}@85>0:86",
+                    "{main}@87>1:88",
+                    "{main}@90>1:92",
+                    "{main}@92>1:94",
+                    "{main}@94>0:95",
+                    "{main}@96>0:97",
+                    "{main}@98>0:99",
+                    "{main}@101>1:116",
+                    "{main}@103>1:105",
+                    "{main}@105>1:107",
+                    "{main}@107>1:109",
+                    "{main}@109>1:111",
+                    "{main}@111>0:112",
+                    "{main}@113>0:114",
+                    "{main}@118>1:139",
+                    "{main}@120>1:122",
+                    "{main}@122>1:124",
+                    "{main}@124>1:126",
+                    "{main}@126>1:128",
+                    "{main}@128>1:130",
+                    "{main}@130>0:131",
+                    "{main}@132>0:133",
+                    "{main}@136>0:137",
+                    "{main}@145>1:external:2147483645",
+                    "{main}@151>1:156",
+                    "backupStream@0>0:1"
+                ]
+            },
+            "sha256": "74f1979fcc26056e98808e961e85de8a3a8337f4efeaefc39300bbab881f79dc",
+            "graphSha256": "876d83d31c81823e14df967a51e146c546784a043d5bc7c62b193b25a2ae947f"
+        },
+        "bin\/ccs.php": {
+            "lines": {
+                "covered": 25,
+                "applicable": 29,
+                "uncovered": [
+                    33,
+                    36,
+                    37,
+                    38
+                ]
+            },
+            "branches": {
+                "covered": 16,
+                "applicable": 20,
+                "uncovered": [
+                    "{main}@7",
+                    "{main}@15",
+                    "{main}@17",
+                    "{main}@18"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 13,
+                "applicable": 24,
+                "uncovered": [
+                    "{main}@0>0:8",
+                    "{main}@0>1:9",
+                    "{main}@0>2:10",
+                    "{main}@0>3:10",
+                    "{main}@0>4:11",
+                    "{main}@0>5:12",
+                    "{main}@0>6:15",
+                    "{main}@4>1:10",
+                    "{main}@6>0:7",
+                    "{main}@17>0:18",
+                    "{main}@17>1:external:2147483645"
+                ]
+            },
+            "sha256": "e01d5029403dceb4fa0e0b9ae21c572817319f0bb3182364f33293ba585f50af",
+            "graphSha256": "fd959a9f8f0d88f2dade63ab7cc29a06cb058fd2187c2fa5e1c547f68d8dbffa"
+        },
+        "bin\/initialize.php": {
+            "lines": {
+                "covered": 19,
+                "applicable": 31,
+                "uncovered": [
+                    14,
+                    15,
+                    16,
+                    18,
+                    20,
+                    21,
+                    22,
+                    38,
+                    39,
+                    41,
+                    42,
+                    43
+                ]
+            },
+            "branches": {
+                "covered": 9,
+                "applicable": 21,
+                "uncovered": [
+                    "{closure:\/app\/bin\/initialize.php:42-42}@0",
+                    "{main}@1",
+                    "{main}@2",
+                    "{main}@3",
+                    "{main}@4",
+                    "{main}@5",
+                    "{main}@6",
+                    "{main}@7",
+                    "{main}@9",
+                    "{main}@16",
+                    "{main}@17",
+                    "{main}@18"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 8,
+                "applicable": 20,
+                "uncovered": [
+                    "{main}@1>0:2",
+                    "{main}@1>1:external:2147483645",
+                    "{main}@2>0:3",
+                    "{main}@2>1:4",
+                    "{main}@4>0:5",
+                    "{main}@4>1:6",
+                    "{main}@6>0:7",
+                    "{main}@6>1:8",
+                    "{main}@8>0:9",
+                    "{main}@15>0:16",
+                    "{main}@16>0:17",
+                    "{main}@16>1:18"
+                ]
+            },
+            "sha256": "4af9d28d9a979912f05ff20bddf799f222e1fed32e2c25f7e3c23f1bda550209",
+            "graphSha256": "68be4a7b50198b4250a32b44fb58772f22ae7264a11c0581d115c6cf54d14372"
+        },
+        "bin\/schedule-backup.php": {
+            "lines": {
+                "covered": 76,
+                "applicable": 81,
+                "uncovered": [
+                    8,
+                    97,
+                    98,
+                    99,
+                    123
+                ]
+            },
+            "branches": {
+                "covered": 70,
+                "applicable": 80,
+                "uncovered": [
+                    "runBackup@1",
+                    "runBackup@5",
+                    "runBackup@10",
+                    "{main}@1",
+                    "{main}@19",
+                    "{main}@32",
+                    "{main}@33",
+                    "{main}@34",
+                    "{main}@37",
+                    "{main}@46"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 53,
+                "applicable": 72,
+                "uncovered": [
+                    "runBackup@0>0:1",
+                    "runBackup@4>0:5",
+                    "runBackup@9>0:10",
+                    "verifyLatest@8>1:9",
+                    "verifyLatest@10>1:15",
+                    "verifyLatest@12>1:14",
+                    "verifyLatest@15>1:17",
+                    "{main}@0>0:1",
+                    "{main}@9>1:11",
+                    "{main}@17>1:19",
+                    "{main}@30>1:32",
+                    "{main}@32>0:33",
+                    "{main}@32>1:34",
+                    "{main}@35>1:39",
+                    "{main}@36>0:37",
+                    "{main}@42>1:external:2147483645",
+                    "{main}@43>1:45",
+                    "{main}@45>0:46",
+                    "{main}@47>1:14"
+                ]
+            },
+            "sha256": "6212eec8d8ccaf6a3e99b0138420be1f6732fcd0ded5b411b9e8227373960c0b",
+            "graphSha256": "27b83bdac14b23bc07c9cb84ccf06ff2739cc1eeba2046743c1a810591fbce97"
+        },
+        "bin\/worker.php": {
+            "lines": {
+                "covered": 47,
+                "applicable": 48,
+                "uncovered": [
+                    14
+                ]
+            },
+            "branches": {
+                "covered": 31,
+                "applicable": 34,
+                "uncovered": [
+                    "{main}@1",
+                    "{main}@7",
+                    "{main}@22"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 25,
+                "applicable": 30,
+                "uncovered": [
+                    "{main}@0>0:1",
+                    "{main}@2>1:4",
+                    "{main}@6>0:7",
+                    "{main}@21>0:22",
+                    "{main}@29>1:external:2147483645"
+                ]
+            },
+            "sha256": "47d3ef50c5af413315956e017f44c0791b5b7d08c09e5a3fef8e13274e8fdf30",
+            "graphSha256": "f6f9ce61a3fc8f712e931ea58bd42f28b6b6dae899dcc58bf2a7acb5c2327c6d"
+        },
+        "bootstrap.php": {
+            "lines": {
+                "covered": 7,
+                "applicable": 7,
+                "uncovered": []
+            },
+            "branches": {
+                "covered": 5,
+                "applicable": 5,
+                "uncovered": []
+            },
+            "decisionEdges": {
+                "covered": 3,
+                "applicable": 4,
+                "uncovered": [
+                    "{closure:\/app\/bootstrap.php:5-12}@1>1:3"
+                ]
+            },
+            "sha256": "2f2b77c5afb34642fa1f83e78d61e73e0890f8feffa3d5d9b550752e7518d9df",
+            "graphSha256": "e943a4fc45f69646aa37bd582f9a53537a0e29b3cc19986e218f1b5ad1c32105"
+        },
+        "public\/index.php": {
+            "lines": {
+                "covered": 86,
+                "applicable": 91,
+                "uncovered": [
+                    32,
+                    35,
+                    64,
+                    108,
+                    122
+                ]
+            },
+            "branches": {
+                "covered": 95,
+                "applicable": 113,
+                "uncovered": [
+                    "{main}@7",
+                    "{main}@9",
+                    "{main}@25",
+                    "{main}@28",
+                    "{main}@34",
+                    "{main}@38",
+                    "{main}@49",
+                    "{main}@55",
+                    "{main}@59",
+                    "{main}@63",
+                    "{main}@65",
+                    "{main}@80",
+                    "{main}@82",
+                    "{main}@89",
+                    "{main}@96",
+                    "{main}@99",
+                    "{main}@108",
+                    "{closure:\/app\/public\/index.php:18-22}@1"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 68,
+                "applicable": 100,
+                "uncovered": [
+                    "{main}@4>1:6",
+                    "{main}@6>0:7",
+                    "{main}@8>0:9",
+                    "{main}@21>1:23",
+                    "{main}@23>1:25",
+                    "{main}@26>1:28",
+                    "{main}@29>1:31",
+                    "{main}@33>0:34",
+                    "{main}@35>1:40",
+                    "{main}@37>0:38",
+                    "{main}@40>1:51",
+                    "{main}@42>1:44",
+                    "{main}@44>1:46",
+                    "{main}@46>1:48",
+                    "{main}@48>0:49",
+                    "{main}@51>1:69",
+                    "{main}@53>1:68",
+                    "{main}@54>0:55",
+                    "{main}@57>1:59",
+                    "{main}@60>1:62",
+                    "{main}@62>0:63",
+                    "{main}@64>0:65",
+                    "{main}@77>1:79",
+                    "{main}@79>0:80",
+                    "{main}@81>0:82",
+                    "{main}@86>1:external:2147483645",
+                    "{main}@88>0:89",
+                    "{main}@93>1:external:2147483645",
+                    "{main}@94>1:96",
+                    "{main}@97>1:99",
+                    "{main}@106>1:108",
+                    "{closure:\/app\/public\/index.php:18-22}@0>0:1"
+                ]
+            },
+            "sha256": "ae7fe232d0173fb0790be789adcb83015b686ee8563807766e986846a005818e",
+            "graphSha256": "db79392323fa0e1ca3bf77ad5212b62ead40f5dbbe75515a5f144a1694a1007f"
+        },
+        "src\/Api\/Admission.php": {
+            "lines": {
+                "covered": 14,
+                "applicable": 15,
+                "uncovered": [
+                    9
+                ]
+            },
+            "branches": {
+                "covered": 19,
+                "applicable": 21,
+                "uncovered": [
+                    "CCS\\Api\\Admission->check@4",
+                    "CCS\\Api\\Admission->check@11"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 11,
+                "applicable": 14,
+                "uncovered": [
+                    "CCS\\Api\\Admission->check@3>0:4",
+                    "CCS\\Api\\Admission->check@10>0:11",
+                    "CCS\\Api\\Admission->check@17>0:18"
+                ]
+            },
+            "sha256": "91cb0cf34ebbf8e167ca74d9d8431f6ede3a9910fbc11bd2861a9fe8dc0fee8b",
+            "graphSha256": "2ff9d9d46801736649e04cbb76e9948ae66780ed6bcbfd8294d4c74666f4ef1f"
+        },
+        "src\/Api\/Input.php": {
+            "lines": {
+                "covered": 13,
+                "applicable": 14,
+                "uncovered": [
+                    9
+                ]
+            },
+            "branches": {
+                "covered": 15,
+                "applicable": 22,
+                "uncovered": [
+                    "CCS\\Api\\Input->canonical@2",
+                    "CCS\\Api\\Input->canonical@3",
+                    "CCS\\Api\\Input->canonical@4",
+                    "CCS\\Api\\Input->canonical@5",
+                    "CCS\\Api\\Input->identifier@2",
+                    "CCS\\Api\\Input->identifier@7",
+                    "CCS\\Api\\Input->identifier@11"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 7,
+                "applicable": 14,
+                "uncovered": [
+                    "CCS\\Api\\Input->canonical@0>1:2",
+                    "CCS\\Api\\Input->canonical@2>0:3",
+                    "CCS\\Api\\Input->canonical@2>1:4",
+                    "CCS\\Api\\Input->identifier@0>1:5",
+                    "CCS\\Api\\Input->identifier@1>0:2",
+                    "CCS\\Api\\Input->identifier@6>0:7",
+                    "CCS\\Api\\Input->identifier@10>0:11"
+                ]
+            },
+            "sha256": "bb63ffd4bf31573c484f7c37f859511a2098feee1198e5b9d1df3e08b0c2f37f",
+            "graphSha256": "ba8938f8b9a5742e7e52bf4de0e8a19d3b6051cd89c65ceba0253bc197fad3d8"
+        },
+        "src\/Api\/Problem.php": {
+            "lines": {
+                "covered": 5,
+                "applicable": 6,
+                "uncovered": [
+                    9
+                ]
+            },
+            "branches": {
+                "covered": 2,
+                "applicable": 2,
+                "uncovered": []
+            },
+            "decisionEdges": {
+                "covered": 0,
+                "applicable": 0,
+                "uncovered": []
+            },
+            "sha256": "07bb0fb524808d05f8b608ea78f0e6547f503d1ec4da922c85d303a82decb62b",
+            "graphSha256": "d33df28826e68f1fcbd09344b2c84b27c94eba8d522ec3b6456062019fd10055"
+        },
+        "src\/Api\/Service.php": {
+            "lines": {
+                "covered": 95,
+                "applicable": 99,
+                "uncovered": [
+                    16,
+                    75,
+                    125,
+                    150
+                ]
+            },
+            "branches": {
+                "covered": 107,
+                "applicable": 112,
+                "uncovered": [
+                    "CCS\\Api\\Service->read@13",
+                    "CCS\\Api\\Service->operation@5",
+                    "{closure:\/app\/src\/Api\/Service.php:146-168}@1",
+                    "{closure:\/app\/src\/Api\/Service.php:146-168}@6",
+                    "CCS\\Api\\Service->handle@39"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 87,
+                "applicable": 96,
+                "uncovered": [
+                    "CCS\\Api\\Service->read@9>1:11",
+                    "CCS\\Api\\Service->read@12>0:13",
+                    "CCS\\Api\\Service->manage@4>1:6",
+                    "CCS\\Api\\Service->operation@4>0:5",
+                    "{closure:\/app\/src\/Api\/Service.php:97-112}@5>1:external:2147483645",
+                    "{closure:\/app\/src\/Api\/Service.php:146-168}@0>0:1",
+                    "{closure:\/app\/src\/Api\/Service.php:146-168}@5>0:6",
+                    "CCS\\Api\\Service->handle@35>1:37",
+                    "CCS\\Api\\Service->handle@37>1:39"
+                ]
+            },
+            "sha256": "c53486a10b5109d208caf052b4a476e463c0454dd77a09f9d78ccbfa9d40bb8a",
+            "graphSha256": "070ec2db87f5873742b0d097abdfbbf479bfc7089ed89c0a6fcfcd8b0bd9db68"
+        },
+        "src\/Auth\/Credentials.php": {
+            "lines": {
+                "covered": 91,
+                "applicable": 96,
+                "uncovered": [
+                    16,
+                    28,
+                    133,
+                    143,
+                    160
+                ]
+            },
+            "branches": {
+                "covered": 124,
+                "applicable": 132,
+                "uncovered": [
+                    "CCS\\Auth\\Credentials->principal@9",
+                    "CCS\\Auth\\Credentials->principal@15",
+                    "CCS\\Auth\\Credentials->create@3",
+                    "CCS\\Auth\\Credentials->identity@26",
+                    "CCS\\Auth\\Credentials->resultToken@1",
+                    "CCS\\Auth\\Credentials->authenticate@1",
+                    "CCS\\Auth\\Credentials->authenticate@4",
+                    "CCS\\Auth\\Credentials->lockAccess@6"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 97,
+                "applicable": 111,
+                "uncovered": [
+                    "CCS\\Auth\\Credentials->principal@1>1:3",
+                    "CCS\\Auth\\Credentials->principal@8>0:9",
+                    "CCS\\Auth\\Credentials->principal@10>1:12",
+                    "CCS\\Auth\\Credentials->principal@12>1:14",
+                    "CCS\\Auth\\Credentials->principal@14>0:15",
+                    "CCS\\Auth\\Credentials->create@0>2:3",
+                    "CCS\\Auth\\Credentials->identity@25>0:26",
+                    "CCS\\Auth\\Credentials->identity@37>1:39",
+                    "CCS\\Auth\\Credentials->resultToken@0>0:1",
+                    "CCS\\Auth\\Credentials->authenticate@0>0:1",
+                    "CCS\\Auth\\Credentials->authenticate@3>0:4",
+                    "CCS\\Auth\\Credentials->authenticate@13>1:external:2147483645",
+                    "CCS\\Auth\\Credentials->lockAccess@3>1:5",
+                    "CCS\\Auth\\Credentials->lockAccess@5>0:6"
+                ]
+            },
+            "sha256": "10d128c779f7d6b74604985ad15968002f85d4ccc5a4a764a0abd15662a093f4",
+            "graphSha256": "e571050632482e741f463c5acfe69fac54bf204e4f686d509828cead4acab8bd"
+        },
+        "src\/Auth\/RegistrationRecovery.php": {
+            "lines": {
+                "covered": 45,
+                "applicable": 47,
+                "uncovered": [
+                    12,
+                    54
+                ]
+            },
+            "branches": {
+                "covered": 49,
+                "applicable": 52,
+                "uncovered": [
+                    "CCS\\Auth\\RegistrationRecovery->handle@6",
+                    "CCS\\Auth\\RegistrationRecovery->handle@12",
+                    "{closure:\/app\/src\/Auth\/RegistrationRecovery.php:49-71}@5"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 41,
+                "applicable": 46,
+                "uncovered": [
+                    "CCS\\Auth\\RegistrationRecovery->handle@5>0:6",
+                    "CCS\\Auth\\RegistrationRecovery->handle@11>0:12",
+                    "{closure:\/app\/src\/Auth\/RegistrationRecovery.php:49-71}@0>1:2",
+                    "{closure:\/app\/src\/Auth\/RegistrationRecovery.php:49-71}@2>1:4",
+                    "{closure:\/app\/src\/Auth\/RegistrationRecovery.php:49-71}@4>0:5"
+                ]
+            },
+            "sha256": "76e15429becaded77ba0127c2932ec9fb595de671200b9992b879e5cea003202",
+            "graphSha256": "656baa71bd99ec7f5de5fd59f9cb0bde1a8b23110264862ed7005ca260ecd40b"
+        },
+        "src\/Auth\/Tokens.php": {
+            "lines": {
+                "covered": 53,
+                "applicable": 55,
+                "uncovered": [
+                    13,
+                    26
+                ]
+            },
+            "branches": {
+                "covered": 82,
+                "applicable": 84,
+                "uncovered": [
+                    "CCS\\Auth\\Tokens->__construct@3",
+                    "CCS\\Auth\\Tokens->verify@52"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 73,
+                "applicable": 78,
+                "uncovered": [
+                    "CCS\\Auth\\Tokens->__construct@0>1:2",
+                    "CCS\\Auth\\Tokens->__construct@2>0:3",
+                    "CCS\\Auth\\Tokens->verify@51>0:52",
+                    "CCS\\Auth\\Tokens->verify@57>1:60",
+                    "CCS\\Auth\\Tokens->verify@73>1:external:2147483645"
+                ]
+            },
+            "sha256": "ab8047c56374d5231970754329c1642b2feecc2df28c9765d6aaa14d69b26ea7",
+            "graphSha256": "f123ad757c2b06cdf1c242ac7688269601c60a863a9bf191217f26c28743c03f"
+        },
+        "src\/Configuration\/ConfigurationWrite.php": {
+            "lines": {
+                "covered": 8,
+                "applicable": 8,
+                "uncovered": []
+            },
+            "branches": {
+                "covered": 11,
+                "applicable": 11,
+                "uncovered": []
+            },
+            "decisionEdges": {
+                "covered": 9,
+                "applicable": 10,
+                "uncovered": [
+                    "CCS\\Configuration\\ConfigurationWrite->apply@6>1:9"
+                ]
+            },
+            "sha256": "0148154a00dd1700081dbdb802856af25cb401d819e5650ba0d3ed57ba30d9d8",
+            "graphSha256": "02cd1bf968bfa12bb7ef6a66d5e61864b0d314af0459031b9c3b7bc27c1a138e"
+        },
+        "src\/Configuration\/DocumentJson.php": {
+            "lines": {
+                "covered": 110,
+                "applicable": 112,
+                "uncovered": [
+                    9,
+                    79
+                ]
+            },
+            "branches": {
+                "covered": 171,
+                "applicable": 194,
+                "uncovered": [
+                    "CCS\\Configuration\\DocumentJson->encodeExact@19",
+                    "CCS\\Configuration\\DocumentJson->encodeExact@23",
+                    "CCS\\Configuration\\DocumentJson->endOfString@5",
+                    "{closure:\/app\/src\/Configuration\/DocumentJson.php:34-34}@2",
+                    "CCS\\Configuration\\DocumentJson->checkMemberNames@9",
+                    "CCS\\Configuration\\DocumentJson->checkMemberNames@14",
+                    "CCS\\Configuration\\DocumentJson->wireName@1",
+                    "CCS\\Configuration\\DocumentJson->wireName@5",
+                    "CCS\\Configuration\\DocumentJson->decode@1",
+                    "CCS\\Configuration\\DocumentJson->decode@3",
+                    "CCS\\Configuration\\DocumentJson->decode@7",
+                    "CCS\\Configuration\\DocumentJson->decode@26",
+                    "CCS\\Configuration\\DocumentJson->decode@34",
+                    "CCS\\Configuration\\DocumentJson->decode@42",
+                    "CCS\\Configuration\\DocumentJson->decode@45",
+                    "CCS\\Configuration\\DocumentJson->protectNames@2",
+                    "CCS\\Configuration\\DocumentJson->protectNames@10",
+                    "CCS\\Configuration\\DocumentJson->protectNames@14",
+                    "CCS\\Configuration\\DocumentJson->protectNames@18",
+                    "CCS\\Configuration\\DocumentJson->protectNames@21",
+                    "CCS\\Configuration\\DocumentJson->contains@13",
+                    "CCS\\Configuration\\DocumentJson->propertyName@1",
+                    "CCS\\Configuration\\DocumentJson->propertyName@5"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 129,
+                "applicable": 158,
+                "uncovered": [
+                    "CCS\\Configuration\\DocumentJson->encodeExact@8>1:17",
+                    "CCS\\Configuration\\DocumentJson->encodeExact@18>0:19",
+                    "CCS\\Configuration\\DocumentJson->encodeExact@22>0:23",
+                    "CCS\\Configuration\\DocumentJson->endOfString@4>0:5",
+                    "{closure:\/app\/src\/Configuration\/DocumentJson.php:34-34}@1>0:2",
+                    "CCS\\Configuration\\DocumentJson->checkMemberNames@8>0:9",
+                    "CCS\\Configuration\\DocumentJson->checkMemberNames@11>1:13",
+                    "CCS\\Configuration\\DocumentJson->checkMemberNames@13>0:14",
+                    "CCS\\Configuration\\DocumentJson->wireName@0>0:1",
+                    "CCS\\Configuration\\DocumentJson->wireName@4>0:5",
+                    "CCS\\Configuration\\DocumentJson->decode@0>0:1",
+                    "CCS\\Configuration\\DocumentJson->decode@2>0:3",
+                    "CCS\\Configuration\\DocumentJson->decode@6>0:7",
+                    "CCS\\Configuration\\DocumentJson->decode@19>1:19",
+                    "CCS\\Configuration\\DocumentJson->decode@25>0:26",
+                    "CCS\\Configuration\\DocumentJson->decode@33>0:34",
+                    "CCS\\Configuration\\DocumentJson->decode@41>0:42",
+                    "CCS\\Configuration\\DocumentJson->decode@44>0:45",
+                    "CCS\\Configuration\\DocumentJson->protectNames@1>0:2",
+                    "CCS\\Configuration\\DocumentJson->protectNames@9>0:10",
+                    "CCS\\Configuration\\DocumentJson->protectNames@13>0:14",
+                    "CCS\\Configuration\\DocumentJson->protectNames@17>0:18",
+                    "CCS\\Configuration\\DocumentJson->protectNames@20>0:21",
+                    "CCS\\Configuration\\DocumentJson->contains@5>1:21",
+                    "CCS\\Configuration\\DocumentJson->contains@12>0:13",
+                    "CCS\\Configuration\\DocumentJson->propertyName@0>0:1",
+                    "CCS\\Configuration\\DocumentJson->propertyName@4>0:5",
+                    "CCS\\Configuration\\DocumentJson->restore@3>1:6",
+                    "CCS\\Configuration\\DocumentJson->restore@8>1:11"
+                ]
+            },
+            "sha256": "4bec8875f5e46431e150db930a6f2d8299ff085b5c5b9e437da21daf929f07c5",
+            "graphSha256": "743e7ca0b6384dbc463d806b144bea93bcd4123cd1e37532954d7293915cafa5"
+        },
+        "src\/Configuration\/JsonNumber.php": {
+            "lines": {
+                "covered": 5,
+                "applicable": 6,
+                "uncovered": [
+                    10
+                ]
+            },
+            "branches": {
+                "covered": 6,
+                "applicable": 7,
+                "uncovered": [
+                    "CCS\\Configuration\\JsonNumber->__construct@1"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 3,
+                "applicable": 4,
+                "uncovered": [
+                    "CCS\\Configuration\\JsonNumber->__construct@0>0:1"
+                ]
+            },
+            "sha256": "971806846e14492f6c267c4224c862be989cd82619f7a115a828560090bd583c",
+            "graphSha256": "db7b5e8f66e4efd7203bcf51dd3f24f7c8a5852687ee64d61ca139511fac3ba5"
+        },
+        "src\/Configuration\/Pointer.php": {
+            "lines": {
+                "covered": 56,
+                "applicable": 57,
+                "uncovered": [
+                    10
+                ]
+            },
+            "branches": {
+                "covered": 88,
+                "applicable": 97,
+                "uncovered": [
+                    "{closure:\/app\/src\/Configuration\/Pointer.php:21-21}@1",
+                    "CCS\\Configuration\\Pointer->select@1",
+                    "CCS\\Configuration\\Pointer->select@4",
+                    "CCS\\Configuration\\Pointer->select@28",
+                    "CCS\\Configuration\\Pointer->select@31",
+                    "CCS\\Configuration\\Pointer->contains@2",
+                    "CCS\\Configuration\\Pointer->contains@7",
+                    "CCS\\Configuration\\Pointer->tokens@4",
+                    "CCS\\Configuration\\Pointer->tokens@10"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 64,
+                "applicable": 78,
+                "uncovered": [
+                    "{closure:\/app\/src\/Configuration\/Pointer.php:21-21}@0>0:1",
+                    "CCS\\Configuration\\Pointer->read@0>1:10",
+                    "CCS\\Configuration\\Pointer->select@0>0:1",
+                    "CCS\\Configuration\\Pointer->select@3>0:4",
+                    "CCS\\Configuration\\Pointer->select@21>1:34",
+                    "CCS\\Configuration\\Pointer->select@26>1:external:2147483645",
+                    "CCS\\Configuration\\Pointer->select@27>0:28",
+                    "CCS\\Configuration\\Pointer->select@30>0:31",
+                    "CCS\\Configuration\\Pointer->contains@1>0:2",
+                    "CCS\\Configuration\\Pointer->contains@5>1:10",
+                    "CCS\\Configuration\\Pointer->contains@6>0:7",
+                    "CCS\\Configuration\\Pointer->tokens@2>1:7",
+                    "CCS\\Configuration\\Pointer->tokens@3>0:4",
+                    "CCS\\Configuration\\Pointer->tokens@9>0:10"
+                ]
+            },
+            "sha256": "3b6f536696d48310f759a3236763d267382f83c5549c68f9823072be286a488a",
+            "graphSha256": "117e639a96290af47f456b279ccb752fea89460671752e23e9103f9f86c33e59"
+        },
+        "src\/Configuration\/Template.php": {
+            "lines": {
+                "covered": 46,
+                "applicable": 47,
+                "uncovered": [
+                    10
+                ]
+            },
+            "branches": {
+                "covered": 54,
+                "applicable": 61,
+                "uncovered": [
+                    "CCS\\Configuration\\Template->normalize@2",
+                    "CCS\\Configuration\\Template->normalize@16",
+                    "CCS\\Configuration\\Template->normalize@21",
+                    "CCS\\Configuration\\Template->view@12",
+                    "CCS\\Configuration\\Template->view@15",
+                    "CCS\\Configuration\\Template->view@19",
+                    "CCS\\Configuration\\Template->view@23"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 45,
+                "applicable": 56,
+                "uncovered": [
+                    "CCS\\Configuration\\Template->normalize@1>0:2",
+                    "CCS\\Configuration\\Template->normalize@11>1:33",
+                    "CCS\\Configuration\\Template->normalize@15>0:16",
+                    "CCS\\Configuration\\Template->normalize@20>0:21",
+                    "CCS\\Configuration\\Template->normalize@26>1:31",
+                    "CCS\\Configuration\\Template->view@6>1:8",
+                    "CCS\\Configuration\\Template->view@10>1:12",
+                    "CCS\\Configuration\\Template->view@13>1:15",
+                    "CCS\\Configuration\\Template->view@18>0:19",
+                    "CCS\\Configuration\\Template->view@20>1:25",
+                    "CCS\\Configuration\\Template->view@22>0:23"
+                ]
+            },
+            "sha256": "0f7174dd2cb245de32e9916a738be16076a13cd6ef93f04c8b5a399b4c61640f",
+            "graphSha256": "52ce7b65e9cdec7b6243cac058ec0543cb4b8a5a424d89ff31332d9db9ab67df"
+        },
+        "src\/Crypto\/DurableFile.php": {
+            "lines": {
+                "covered": 21,
+                "applicable": 28,
+                "uncovered": [
+                    9,
+                    16,
+                    21,
+                    25,
+                    31,
+                    45,
+                    49
+                ]
+            },
+            "branches": {
+                "covered": 29,
+                "applicable": 38,
+                "uncovered": [
+                    "CCS\\Crypto\\DurableFile->write@1",
+                    "CCS\\Crypto\\DurableFile->write@5",
+                    "CCS\\Crypto\\DurableFile->write@9",
+                    "CCS\\Crypto\\DurableFile->write@11",
+                    "CCS\\Crypto\\DurableFile->write@17",
+                    "CCS\\Crypto\\DurableFile->write@22",
+                    "CCS\\Crypto\\DurableFile->write@26",
+                    "CCS\\Crypto\\DurableFile->syncDirectory@1",
+                    "CCS\\Crypto\\DurableFile->syncDirectory@3"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 15,
+                "applicable": 30,
+                "uncovered": [
+                    "CCS\\Crypto\\DurableFile->write@0>0:1",
+                    "CCS\\Crypto\\DurableFile->write@3>1:8",
+                    "CCS\\Crypto\\DurableFile->write@4>0:5",
+                    "CCS\\Crypto\\DurableFile->write@8>0:9",
+                    "CCS\\Crypto\\DurableFile->write@10>0:11",
+                    "CCS\\Crypto\\DurableFile->write@12>1:14",
+                    "CCS\\Crypto\\DurableFile->write@14>1:16",
+                    "CCS\\Crypto\\DurableFile->write@16>0:17",
+                    "CCS\\Crypto\\DurableFile->write@18>1:19",
+                    "CCS\\Crypto\\DurableFile->write@21>0:22",
+                    "CCS\\Crypto\\DurableFile->write@23>1:24",
+                    "CCS\\Crypto\\DurableFile->write@25>0:26",
+                    "CCS\\Crypto\\DurableFile->syncDirectory@0>0:1",
+                    "CCS\\Crypto\\DurableFile->syncDirectory@2>0:3",
+                    "CCS\\Crypto\\DurableFile->syncDirectory@4>1:5"
+                ]
+            },
+            "sha256": "e103b3a0c8e0a4b06d296d2d81797ab73202abaa2dfe30ea6cdeffba1a2626ee",
+            "graphSha256": "e76cc8ae52b5fbffd55c1077a96a64bda2d06e1718046893e377e15ff47197e9"
+        },
+        "src\/Crypto\/Envelope.php": {
+            "lines": {
+                "covered": 46,
+                "applicable": 51,
+                "uncovered": [
+                    11,
+                    46,
+                    66,
+                    94,
+                    104
+                ]
+            },
+            "branches": {
+                "covered": 51,
+                "applicable": 59,
+                "uncovered": [
+                    "CCS\\Crypto\\Envelope->fromJson@2",
+                    "CCS\\Crypto\\Envelope->fromJson@4",
+                    "CCS\\Crypto\\Envelope->unwrap@13",
+                    "CCS\\Crypto\\Envelope->encrypt@1",
+                    "CCS\\Crypto\\Envelope->decrypt@5",
+                    "CCS\\Crypto\\Envelope->decrypt@8",
+                    "CCS\\Crypto\\Envelope->decrypt@11",
+                    "CCS\\Crypto\\Envelope->rewrap@1"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 37,
+                "applicable": 46,
+                "uncovered": [
+                    "CCS\\Crypto\\Envelope->fromJson@0>1:2",
+                    "CCS\\Crypto\\Envelope->fromJson@3>0:4",
+                    "CCS\\Crypto\\Envelope->unwrap@12>0:13",
+                    "CCS\\Crypto\\Envelope->encrypt@0>0:1",
+                    "CCS\\Crypto\\Envelope->__construct@2>1:9",
+                    "CCS\\Crypto\\Envelope->decrypt@4>0:5",
+                    "CCS\\Crypto\\Envelope->decrypt@7>0:8",
+                    "CCS\\Crypto\\Envelope->decrypt@10>0:11",
+                    "CCS\\Crypto\\Envelope->rewrap@0>0:1"
+                ]
+            },
+            "sha256": "fdcab3f90cf1b7409b8813979f3392488d06080806cb96ae2c5c947bd9f6e3f0",
+            "graphSha256": "7b2e54d0ba752a86125d15fed7f719fc838c18459334248210b02e802b8eb593"
+        },
+        "src\/Crypto\/KeyStore.php": {
+            "lines": {
+                "covered": 156,
+                "applicable": 162,
+                "uncovered": [
+                    12,
+                    47,
+                    99,
+                    167,
+                    208,
+                    248
+                ]
+            },
+            "branches": {
+                "covered": 208,
+                "applicable": 219,
+                "uncovered": [
+                    "CCS\\Crypto\\KeyStore->rootState@1",
+                    "CCS\\Crypto\\KeyStore->rootState@3",
+                    "CCS\\Crypto\\KeyStore->writeRing@5",
+                    "CCS\\Crypto\\KeyStore->writeRing@10",
+                    "CCS\\Crypto\\KeyStore->readKeys@7",
+                    "CCS\\Crypto\\KeyStore->readKeys@9",
+                    "CCS\\Crypto\\KeyStore->readKeys@62",
+                    "CCS\\Crypto\\KeyStore->readKeys@87",
+                    "CCS\\Crypto\\KeyStore->readKeys@107",
+                    "CCS\\Crypto\\KeyStore->openRing@1",
+                    "CCS\\Crypto\\KeyStore->prepareRestoredKeys@4"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 170,
+                "applicable": 198,
+                "uncovered": [
+                    "CCS\\Crypto\\KeyStore->rootState@0>0:1",
+                    "CCS\\Crypto\\KeyStore->rootState@2>0:3",
+                    "CCS\\Crypto\\KeyStore->rootState@7>1:9",
+                    "CCS\\Crypto\\KeyStore->writeRing@4>0:5",
+                    "CCS\\Crypto\\KeyStore->writeRing@7>1:9",
+                    "CCS\\Crypto\\KeyStore->writeRing@9>0:10",
+                    "CCS\\Crypto\\KeyStore->readKeys@0>1:2",
+                    "CCS\\Crypto\\KeyStore->readKeys@4>1:6",
+                    "CCS\\Crypto\\KeyStore->readKeys@6>0:7",
+                    "CCS\\Crypto\\KeyStore->readKeys@8>0:9",
+                    "CCS\\Crypto\\KeyStore->readKeys@41>1:48",
+                    "CCS\\Crypto\\KeyStore->readKeys@53>1:55",
+                    "CCS\\Crypto\\KeyStore->readKeys@55>1:57",
+                    "CCS\\Crypto\\KeyStore->readKeys@57>1:59",
+                    "CCS\\Crypto\\KeyStore->readKeys@59>1:61",
+                    "CCS\\Crypto\\KeyStore->readKeys@61>0:62",
+                    "CCS\\Crypto\\KeyStore->readKeys@86>0:87",
+                    "CCS\\Crypto\\KeyStore->readKeys@93>1:98",
+                    "CCS\\Crypto\\KeyStore->readKeys@98>1:100",
+                    "CCS\\Crypto\\KeyStore->readKeys@100>1:102",
+                    "CCS\\Crypto\\KeyStore->readKeys@102>1:104",
+                    "CCS\\Crypto\\KeyStore->readKeys@104>1:106",
+                    "CCS\\Crypto\\KeyStore->readKeys@106>0:107",
+                    "CCS\\Crypto\\KeyStore->readKeys@110>1:111",
+                    "CCS\\Crypto\\KeyStore->openRing@0>0:1",
+                    "CCS\\Crypto\\KeyStore->openRing@5>1:22",
+                    "CCS\\Crypto\\KeyStore->keyMap@4>1:11",
+                    "CCS\\Crypto\\KeyStore->prepareRestoredKeys@3>0:4"
+                ]
+            },
+            "sha256": "5f57559d41532bd86ff1eb0fce693d0404eda9e513d3521fb35549e76eb738d5",
+            "graphSha256": "c7a66312647dc36146ecd7cf7df6006e3572d5898303a46c4279a7a101af9738"
+        },
+        "src\/Crypto\/ManifestSignature.php": {
+            "lines": {
+                "covered": 40,
+                "applicable": 45,
+                "uncovered": [
+                    9,
+                    17,
+                    41,
+                    46,
+                    53
+                ]
+            },
+            "branches": {
+                "covered": 50,
+                "applicable": 58,
+                "uncovered": [
+                    "CCS\\Crypto\\ManifestSignature->verify@9",
+                    "CCS\\Crypto\\ManifestSignature->verify@12",
+                    "CCS\\Crypto\\ManifestSignature->verify@15",
+                    "CCS\\Crypto\\ManifestSignature->verify@18",
+                    "CCS\\Crypto\\ManifestSignature->verify@24",
+                    "CCS\\Crypto\\ManifestSignature->verify@33",
+                    "CCS\\Crypto\\ManifestSignature->verify@38",
+                    "CCS\\Crypto\\ManifestSignature->cms@1"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 36,
+                "applicable": 50,
+                "uncovered": [
+                    "CCS\\Crypto\\ManifestSignature->verify@0>1:11",
+                    "CCS\\Crypto\\ManifestSignature->verify@2>1:4",
+                    "CCS\\Crypto\\ManifestSignature->verify@4>1:6",
+                    "CCS\\Crypto\\ManifestSignature->verify@6>1:8",
+                    "CCS\\Crypto\\ManifestSignature->verify@8>0:9",
+                    "CCS\\Crypto\\ManifestSignature->verify@11>0:12",
+                    "CCS\\Crypto\\ManifestSignature->verify@13>1:15",
+                    "CCS\\Crypto\\ManifestSignature->verify@16>1:18",
+                    "CCS\\Crypto\\ManifestSignature->verify@19>1:21",
+                    "CCS\\Crypto\\ManifestSignature->verify@21>1:23",
+                    "CCS\\Crypto\\ManifestSignature->verify@23>0:24",
+                    "CCS\\Crypto\\ManifestSignature->verify@32>0:33",
+                    "CCS\\Crypto\\ManifestSignature->verify@37>0:38",
+                    "CCS\\Crypto\\ManifestSignature->cms@0>0:1"
+                ]
+            },
+            "sha256": "e1da6d07b133a46ce252233def556c35b800d8adbf64d43db80265dca9551b90",
+            "graphSha256": "92c6197bb7f0dd20d0ab9cfb362837fb3a127b7cdb0616811d671bb7e0039b11"
+        },
+        "src\/Crypto\/MlDsa65.php": {
+            "lines": {
+                "covered": 24,
+                "applicable": 30,
+                "uncovered": [
+                    11,
+                    23,
+                    32,
+                    41,
+                    59,
+                    71
+                ]
+            },
+            "branches": {
+                "covered": 34,
+                "applicable": 42,
+                "uncovered": [
+                    "CCS\\Crypto\\MlDsa65->sign@5",
+                    "CCS\\Crypto\\MlDsa65->privateKey@1",
+                    "CCS\\Crypto\\MlDsa65->privateKey@5",
+                    "CCS\\Crypto\\MlDsa65->privateKey@7",
+                    "CCS\\Crypto\\MlDsa65->validPublicKey@1",
+                    "CCS\\Crypto\\MlDsa65->validPublicKey@6",
+                    "CCS\\Crypto\\MlDsa65->generate@1",
+                    "CCS\\Crypto\\MlDsa65->generate@8"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 18,
+                "applicable": 32,
+                "uncovered": [
+                    "CCS\\Crypto\\MlDsa65->sign@0>1:2",
+                    "CCS\\Crypto\\MlDsa65->sign@2>1:4",
+                    "CCS\\Crypto\\MlDsa65->sign@4>0:5",
+                    "CCS\\Crypto\\MlDsa65->privateKey@0>0:1",
+                    "CCS\\Crypto\\MlDsa65->privateKey@3>1:5",
+                    "CCS\\Crypto\\MlDsa65->privateKey@6>0:7",
+                    "CCS\\Crypto\\MlDsa65->publicPem@0>1:2",
+                    "CCS\\Crypto\\MlDsa65->validPublicKey@0>0:1",
+                    "CCS\\Crypto\\MlDsa65->validPublicKey@2>1:4",
+                    "CCS\\Crypto\\MlDsa65->validPublicKey@5>0:6",
+                    "CCS\\Crypto\\MlDsa65->generate@0>0:1",
+                    "CCS\\Crypto\\MlDsa65->generate@2>1:3",
+                    "CCS\\Crypto\\MlDsa65->generate@5>1:7",
+                    "CCS\\Crypto\\MlDsa65->generate@7>0:8"
+                ]
+            },
+            "sha256": "adf10901cb78f1aa7e8e8233950681d6c7f38c9cfaf4f8fa5ed347c356b901f1",
+            "graphSha256": "12a167c3be28daf4a0734efc81343c58947ebca5fe3870e0023fca7bb241bd73"
+        },
+        "src\/Crypto\/WrapBudget.php": {
+            "lines": {
+                "covered": 16,
+                "applicable": 18,
+                "uncovered": [
+                    11,
+                    35
+                ]
+            },
+            "branches": {
+                "covered": 13,
+                "applicable": 14,
+                "uncovered": [
+                    "CCS\\Crypto\\WrapBudget->nearLimit@5"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 7,
+                "applicable": 8,
+                "uncovered": [
+                    "CCS\\Crypto\\WrapBudget->nearLimit@4>0:5"
+                ]
+            },
+            "sha256": "3e3ffe1ea611e001d7adf77c5cc3f72f1ea1acde7be7a5264540ad84ab85ed34",
+            "graphSha256": "7360925cc84848e96acd63061df688ebfe53ca9668f69ecb8f0f8378e8b3064a"
+        },
+        "src\/Messaging\/Broker.php": {
+            "lines": {
+                "covered": 61,
+                "applicable": 64,
+                "uncovered": [
+                    12,
+                    36,
+                    44
+                ]
+            },
+            "branches": {
+                "covered": 58,
+                "applicable": 65,
+                "uncovered": [
+                    "CCS\\Messaging\\Broker->receive@4",
+                    "CCS\\Messaging\\Broker->receive@13",
+                    "CCS\\Messaging\\Broker->receive@18",
+                    "CCS\\Messaging\\Broker->send@4",
+                    "CCS\\Messaging\\Broker->send@8",
+                    "CCS\\Messaging\\Broker->send@12",
+                    "CCS\\Messaging\\Broker->send@14"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 39,
+                "applicable": 50,
+                "uncovered": [
+                    "CCS\\Messaging\\Broker->receive@3>0:4",
+                    "CCS\\Messaging\\Broker->receive@12>0:13",
+                    "CCS\\Messaging\\Broker->receive@17>0:18",
+                    "CCS\\Messaging\\Broker->receive@26>1:28",
+                    "CCS\\Messaging\\Broker->next@5>1:external:2147483645",
+                    "CCS\\Messaging\\Broker->send@0>1:10",
+                    "CCS\\Messaging\\Broker->send@2>1:7",
+                    "CCS\\Messaging\\Broker->send@3>0:4",
+                    "CCS\\Messaging\\Broker->send@7>0:8",
+                    "CCS\\Messaging\\Broker->send@11>0:12",
+                    "CCS\\Messaging\\Broker->send@13>0:14"
+                ]
+            },
+            "sha256": "413672a45c2783623e96950e89b7921f98acf02801f1ebb492830b08347431f2",
+            "graphSha256": "434548789f52a07a333c780ed69454485ba92e8250a92ae19d6eac0c3cf9b6e9"
+        },
+        "src\/Messaging\/BrokerTransport.php": {
+            "lines": {
+                "covered": 39,
+                "applicable": 42,
+                "uncovered": [
+                    10,
+                    62,
+                    68
+                ]
+            },
+            "branches": {
+                "covered": 40,
+                "applicable": 43,
+                "uncovered": [
+                    "CCS\\Messaging\\BrokerTransport->connect@17",
+                    "CCS\\Messaging\\BrokerTransport->validPeer@3",
+                    "CCS\\Messaging\\BrokerTransport->validPeer@5"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 28,
+                "applicable": 38,
+                "uncovered": [
+                    "CCS\\Messaging\\BrokerTransport->connect@9>1:14",
+                    "CCS\\Messaging\\BrokerTransport->connect@14>1:25",
+                    "CCS\\Messaging\\BrokerTransport->connect@15>1:17",
+                    "CCS\\Messaging\\BrokerTransport->connect@18>1:20",
+                    "CCS\\Messaging\\BrokerTransport->connect@23>1:external:2147483645",
+                    "CCS\\Messaging\\BrokerTransport->validPeer@0>1:2",
+                    "CCS\\Messaging\\BrokerTransport->validPeer@2>0:3",
+                    "CCS\\Messaging\\BrokerTransport->validPeer@4>0:5",
+                    "CCS\\Messaging\\BrokerTransport->validPeer@6>1:7",
+                    "CCS\\Messaging\\BrokerTransport->validPeer@9>1:11"
+                ]
+            },
+            "sha256": "98757dfe5391d405505860bf201a20e01bd413f136d734cedf4e99742854b86e",
+            "graphSha256": "f5a5df5d48eace8d713b50ef57e14e79a0780a60c3af7cbcb3f2ca651fecdd09"
+        },
+        "src\/Notifications\/CallbackKeys.php": {
+            "lines": {
+                "covered": 25,
+                "applicable": 29,
+                "uncovered": [
+                    13,
+                    38,
+                    42,
+                    53
+                ]
+            },
+            "branches": {
+                "covered": 27,
+                "applicable": 37,
+                "uncovered": [
+                    "CCS\\Notifications\\CallbackKeys->generation@1",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@1",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@4",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@8",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@11",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@13",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@16",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@19",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@22",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@24"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 18,
+                "applicable": 30,
+                "uncovered": [
+                    "CCS\\Notifications\\CallbackKeys->generation@0>0:1",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@0>0:1",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@3>0:4",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@5>1:15",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@6>1:10",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@7>0:8",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@10>0:11",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@12>0:13",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@15>0:16",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@18>0:19",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@21>0:22",
+                    "{closure:\/app\/src\/Notifications\/CallbackKeys.php:32-58}@23>0:24"
+                ]
+            },
+            "sha256": "4d741f8011b64f596ac7fc621fd05bfaf0a03618cceb3bc9eed88ff545a4844c",
+            "graphSha256": "5b896de3820212feaf0e73f28bb2562b3b50f6da0863bf1a7fcd9398ff09c105"
+        },
+        "src\/Notifications\/Delivery.php": {
+            "lines": {
+                "covered": 48,
+                "applicable": 52,
+                "uncovered": [
+                    11,
+                    26,
+                    47,
+                    56
+                ]
+            },
+            "branches": {
+                "covered": 62,
+                "applicable": 70,
+                "uncovered": [
+                    "CCS\\Notifications\\Delivery->once@1",
+                    "CCS\\Notifications\\Delivery->once@23",
+                    "CCS\\Notifications\\Delivery->once@25",
+                    "CCS\\Notifications\\Delivery->once@27",
+                    "CCS\\Notifications\\Delivery->once@30",
+                    "{closure:\/app\/src\/Notifications\/Delivery.php:69-69}@0",
+                    "{closure:\/app\/src\/Notifications\/Delivery.php:82-98}@4",
+                    "{closure:\/app\/src\/Notifications\/Delivery.php:82-98}@20"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 40,
+                "applicable": 58,
+                "uncovered": [
+                    "CCS\\Notifications\\Delivery->once@0>0:1",
+                    "CCS\\Notifications\\Delivery->once@6>1:8",
+                    "CCS\\Notifications\\Delivery->once@8>1:10",
+                    "CCS\\Notifications\\Delivery->once@10>1:12",
+                    "CCS\\Notifications\\Delivery->once@12>1:14",
+                    "CCS\\Notifications\\Delivery->once@14>1:16",
+                    "CCS\\Notifications\\Delivery->once@16>1:18",
+                    "CCS\\Notifications\\Delivery->once@18>1:22",
+                    "CCS\\Notifications\\Delivery->once@22>0:23",
+                    "CCS\\Notifications\\Delivery->once@24>0:25",
+                    "CCS\\Notifications\\Delivery->once@26>0:27",
+                    "CCS\\Notifications\\Delivery->once@29>0:30",
+                    "CCS\\Notifications\\Delivery->once@32>1:36",
+                    "CCS\\Notifications\\Delivery->once@33>1:35",
+                    "CCS\\Notifications\\Delivery->once@36>1:38",
+                    "CCS\\Notifications\\Delivery->once@41>1:external:2147483645",
+                    "{closure:\/app\/src\/Notifications\/Delivery.php:82-98}@3>0:4",
+                    "{closure:\/app\/src\/Notifications\/Delivery.php:82-98}@19>0:20"
+                ]
+            },
+            "sha256": "04aeab628609d6788c97fcf8f97ab24be90170875552e00cb72eaa6bb1917612",
+            "graphSha256": "418ae899d41d8ef8569fcd1cf315cbf48ef31c8203d662be977e81d96cfc0c77"
+        },
+        "src\/Notifications\/Destination.php": {
+            "lines": {
+                "covered": 34,
+                "applicable": 41,
+                "uncovered": [
+                    9,
+                    16,
+                    27,
+                    28,
+                    30,
+                    31,
+                    34
+                ]
+            },
+            "branches": {
+                "covered": 73,
+                "applicable": 95,
+                "uncovered": [
+                    "CCS\\Notifications\\Destination->privateAllowed@1",
+                    "CCS\\Notifications\\Destination->privateAllowed@9",
+                    "CCS\\Notifications\\Destination->privateAllowed@17",
+                    "CCS\\Notifications\\Destination->privateAllowed@20",
+                    "CCS\\Notifications\\Destination->privateAllowed@23",
+                    "CCS\\Notifications\\Destination->resolve@4",
+                    "CCS\\Notifications\\Destination->resolve@8",
+                    "CCS\\Notifications\\Destination->resolve@24",
+                    "CCS\\Notifications\\Destination->resolve@28",
+                    "CCS\\Notifications\\Destination->resolve@29",
+                    "CCS\\Notifications\\Destination->resolve@30",
+                    "CCS\\Notifications\\Destination->resolve@31",
+                    "CCS\\Notifications\\Destination->resolve@32",
+                    "CCS\\Notifications\\Destination->resolve@33",
+                    "CCS\\Notifications\\Destination->resolve@34",
+                    "CCS\\Notifications\\Destination->resolve@35",
+                    "CCS\\Notifications\\Destination->resolve@37",
+                    "CCS\\Notifications\\Destination->resolve@41",
+                    "CCS\\Notifications\\Destination->resolve@48",
+                    "CCS\\Notifications\\Destination->resolve@53",
+                    "CCS\\Notifications\\Destination->resolve@58",
+                    "CCS\\Notifications\\Destination->resolve@65"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 56,
+                "applicable": 82,
+                "uncovered": [
+                    "CCS\\Notifications\\Destination->privateAllowed@0>0:1",
+                    "CCS\\Notifications\\Destination->privateAllowed@8>0:9",
+                    "CCS\\Notifications\\Destination->privateAllowed@15>1:20",
+                    "CCS\\Notifications\\Destination->privateAllowed@16>0:17",
+                    "CCS\\Notifications\\Destination->privateAllowed@22>0:23",
+                    "CCS\\Notifications\\Destination->resolve@0>1:2",
+                    "CCS\\Notifications\\Destination->resolve@2>1:7",
+                    "CCS\\Notifications\\Destination->resolve@3>0:4",
+                    "CCS\\Notifications\\Destination->resolve@7>0:8",
+                    "CCS\\Notifications\\Destination->resolve@9>1:11",
+                    "CCS\\Notifications\\Destination->resolve@23>0:24",
+                    "CCS\\Notifications\\Destination->resolve@26>1:28",
+                    "CCS\\Notifications\\Destination->resolve@28>0:29",
+                    "CCS\\Notifications\\Destination->resolve@28>1:33",
+                    "CCS\\Notifications\\Destination->resolve@29>0:30",
+                    "CCS\\Notifications\\Destination->resolve@29>1:31",
+                    "CCS\\Notifications\\Destination->resolve@33>0:34",
+                    "CCS\\Notifications\\Destination->resolve@33>1:35",
+                    "CCS\\Notifications\\Destination->resolve@36>0:37",
+                    "CCS\\Notifications\\Destination->resolve@38>1:64",
+                    "CCS\\Notifications\\Destination->resolve@40>0:41",
+                    "CCS\\Notifications\\Destination->resolve@42>1:44",
+                    "CCS\\Notifications\\Destination->resolve@47>0:48",
+                    "CCS\\Notifications\\Destination->resolve@52>0:53",
+                    "CCS\\Notifications\\Destination->resolve@57>0:58",
+                    "CCS\\Notifications\\Destination->resolve@64>0:65"
+                ]
+            },
+            "sha256": "baa6e12bf1931e48eeddf48b1584c298dbb25dfe2b944475e0a586dc57bff495",
+            "graphSha256": "f9f92c637ccfb64ea40e9f64f304e0a28e24927f9ccfc67461e211e884c4fc37"
+        },
+        "src\/Operations\/Operations.php": {
+            "lines": {
+                "covered": 221,
+                "applicable": 229,
+                "uncovered": [
+                    23,
+                    161,
+                    180,
+                    189,
+                    238,
+                    286,
+                    301,
+                    308
+                ]
+            },
+            "branches": {
+                "covered": 324,
+                "applicable": 364,
+                "uncovered": [
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@4",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@6",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@10",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@20",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@22",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@26",
+                    "CCS\\Operations\\Operations->commit@7",
+                    "CCS\\Operations\\Operations->commit@14",
+                    "CCS\\Operations\\Operations->commit@28",
+                    "CCS\\Operations\\Operations->snapshot@3",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@9",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@15",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@19",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@32",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@39",
+                    "CCS\\Operations\\Operations->prepare@1",
+                    "CCS\\Operations\\Operations->prepare@16",
+                    "CCS\\Operations\\Operations->prepare@18",
+                    "CCS\\Operations\\Operations->prepare@27",
+                    "CCS\\Operations\\Operations->accept@1",
+                    "CCS\\Operations\\Operations->accept@4",
+                    "CCS\\Operations\\Operations->accept@13",
+                    "CCS\\Operations\\Operations->accept@21",
+                    "CCS\\Operations\\Operations->accept@25",
+                    "CCS\\Operations\\Operations->accept@41",
+                    "CCS\\Operations\\Operations->accept@62",
+                    "CCS\\Operations\\Operations->accept@69",
+                    "CCS\\Operations\\Operations->accept@73",
+                    "CCS\\Operations\\Operations->accept@79",
+                    "CCS\\Operations\\Operations->accept@96",
+                    "CCS\\Operations\\Operations->accept@101",
+                    "CCS\\Operations\\Operations->accept@106",
+                    "CCS\\Operations\\Operations->accept@111",
+                    "CCS\\Operations\\Operations->accept@122",
+                    "CCS\\Operations\\Operations->syncClients@15",
+                    "CCS\\Operations\\Operations->syncClients@20",
+                    "CCS\\Operations\\Operations->syncClients@23",
+                    "CCS\\Operations\\Operations->syncClients@25",
+                    "CCS\\Operations\\Operations->syncClients@28",
+                    "CCS\\Operations\\Operations->process@31"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 253,
+                "applicable": 323,
+                "uncovered": [
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@3>0:4",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@5>0:6",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@8>1:10",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@19>0:20",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@21>0:22",
+                    "{closure:\/app\/src\/Operations\/Operations.php:89-131}@25>0:26",
+                    "CCS\\Operations\\Operations->commit@6>0:7",
+                    "CCS\\Operations\\Operations->commit@13>0:14",
+                    "CCS\\Operations\\Operations->commit@23>1:25",
+                    "CCS\\Operations\\Operations->commit@25>1:27",
+                    "CCS\\Operations\\Operations->commit@27>0:28",
+                    "CCS\\Operations\\Operations->snapshot@2>0:3",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@2>1:4",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@4>1:6",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@6>1:8",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@8>0:9",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@14>0:15",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@18>0:19",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@28>1:external:2147483645",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@31>0:32",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@35>1:37",
+                    "{closure:\/app\/src\/Operations\/Operations.php:172-222}@38>0:39",
+                    "CCS\\Operations\\Operations->prepare@0>0:1",
+                    "CCS\\Operations\\Operations->prepare@7>1:11",
+                    "CCS\\Operations\\Operations->prepare@11>1:15",
+                    "CCS\\Operations\\Operations->prepare@15>0:16",
+                    "CCS\\Operations\\Operations->prepare@17>0:18",
+                    "CCS\\Operations\\Operations->prepare@26>0:27",
+                    "CCS\\Operations\\Operations->accept@0>0:1",
+                    "CCS\\Operations\\Operations->accept@3>0:4",
+                    "CCS\\Operations\\Operations->accept@7>1:9",
+                    "CCS\\Operations\\Operations->accept@12>0:13",
+                    "CCS\\Operations\\Operations->accept@20>0:21",
+                    "CCS\\Operations\\Operations->accept@24>0:25",
+                    "CCS\\Operations\\Operations->accept@40>0:41",
+                    "CCS\\Operations\\Operations->accept@61>0:62",
+                    "CCS\\Operations\\Operations->accept@68>0:69",
+                    "CCS\\Operations\\Operations->accept@72>0:73",
+                    "CCS\\Operations\\Operations->accept@78>0:79",
+                    "CCS\\Operations\\Operations->accept@95>0:96",
+                    "CCS\\Operations\\Operations->accept@100>0:101",
+                    "CCS\\Operations\\Operations->accept@105>0:106",
+                    "CCS\\Operations\\Operations->accept@110>0:111",
+                    "CCS\\Operations\\Operations->accept@121>0:122",
+                    "CCS\\Operations\\Operations->syncClients@0>1:17",
+                    "CCS\\Operations\\Operations->syncClients@2>1:4",
+                    "CCS\\Operations\\Operations->syncClients@4>1:6",
+                    "CCS\\Operations\\Operations->syncClients@6>1:8",
+                    "CCS\\Operations\\Operations->syncClients@8>1:10",
+                    "CCS\\Operations\\Operations->syncClients@10>1:14",
+                    "CCS\\Operations\\Operations->syncClients@14>0:15",
+                    "CCS\\Operations\\Operations->syncClients@17>1:37",
+                    "CCS\\Operations\\Operations->syncClients@19>0:20",
+                    "CCS\\Operations\\Operations->syncClients@22>0:23",
+                    "CCS\\Operations\\Operations->syncClients@24>0:25",
+                    "CCS\\Operations\\Operations->syncClients@27>0:28",
+                    "CCS\\Operations\\Operations->syncClients@37>1:42",
+                    "CCS\\Operations\\Operations->process@4>1:6",
+                    "CCS\\Operations\\Operations->process@6>1:8",
+                    "CCS\\Operations\\Operations->process@8>1:10",
+                    "CCS\\Operations\\Operations->process@10>1:12",
+                    "CCS\\Operations\\Operations->process@12>1:14",
+                    "CCS\\Operations\\Operations->process@14>1:16",
+                    "CCS\\Operations\\Operations->process@16>1:20",
+                    "CCS\\Operations\\Operations->process@20>1:22",
+                    "CCS\\Operations\\Operations->process@22>1:26",
+                    "CCS\\Operations\\Operations->process@23>1:25",
+                    "CCS\\Operations\\Operations->process@26>1:30",
+                    "CCS\\Operations\\Operations->process@30>0:31",
+                    "CCS\\Operations\\Operations->process@36>1:external:2147483645"
+                ]
+            },
+            "sha256": "1fab1415021ddba9c8ef11d5cf83e019437339e1905188083740ac451d4ad682",
+            "graphSha256": "9daf5e77d4b2700910894612f66e38d324121393592952ffccf421c7c899c10c"
+        },
+        "src\/Persistence\/Database.php": {
+            "lines": {
+                "covered": 25,
+                "applicable": 27,
+                "uncovered": [
+                    10,
+                    34
+                ]
+            },
+            "branches": {
+                "covered": 18,
+                "applicable": 20,
+                "uncovered": [
+                    "CCS\\Persistence\\Database->executeSqlFile@2",
+                    "CCS\\Persistence\\Database->executeSqlFile@6"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 7,
+                "applicable": 12,
+                "uncovered": [
+                    "CCS\\Persistence\\Database->executeSqlFile@0>1:5",
+                    "CCS\\Persistence\\Database->executeSqlFile@1>0:2",
+                    "CCS\\Persistence\\Database->executeSqlFile@5>0:6",
+                    "CCS\\Persistence\\Database->atomic@1>1:external:2147483645",
+                    "CCS\\Persistence\\Database->atomic@2>1:4"
+                ]
+            },
+            "sha256": "50ac1ce6fbbcaaadae819b6756c2781ccaa68eca246bc55a6bc70affc714b9e5",
+            "graphSha256": "70bf92f8e333cc97861d9c53f09432712a0ae1f750db8b81e3e2fc04826e9977"
+        },
+        "src\/Persistence\/DatabaseRoles.php": {
+            "lines": {
+                "covered": 33,
+                "applicable": 35,
+                "uncovered": [
+                    11,
+                    43
+                ]
+            },
+            "branches": {
+                "covered": 34,
+                "applicable": 38,
+                "uncovered": [
+                    "CCS\\Persistence\\DatabaseRoles->connect@2",
+                    "{closure:\/app\/src\/Persistence\/DatabaseRoles.php:36-53}@4",
+                    "{closure:\/app\/src\/Persistence\/DatabaseRoles.php:36-53}@9",
+                    "CCS\\Persistence\\DatabaseRoles->password@2"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 23,
+                "applicable": 30,
+                "uncovered": [
+                    "CCS\\Persistence\\DatabaseRoles->connect@0>1:5",
+                    "CCS\\Persistence\\DatabaseRoles->connect@1>0:2",
+                    "CCS\\Persistence\\DatabaseRoles->provision@2>1:5",
+                    "{closure:\/app\/src\/Persistence\/DatabaseRoles.php:36-53}@0>1:8",
+                    "{closure:\/app\/src\/Persistence\/DatabaseRoles.php:36-53}@3>0:4",
+                    "{closure:\/app\/src\/Persistence\/DatabaseRoles.php:36-53}@8>0:9",
+                    "CCS\\Persistence\\DatabaseRoles->password@1>0:2"
+                ]
+            },
+            "sha256": "f41edf2e3d8ffc08b23bb9bf65441800ed373500c0766db935b92530d2da2643",
+            "graphSha256": "1318dda2bfaba32af1db4e965f34c15ebf51e28294693181931ee1de16fef232"
+        },
+        "src\/Persistence\/Migrations.php": {
+            "lines": {
+                "covered": 24,
+                "applicable": 26,
+                "uncovered": [
+                    7,
+                    12
+                ]
+            },
+            "branches": {
+                "covered": 39,
+                "applicable": 47,
+                "uncovered": [
+                    "CCS\\Persistence\\Migrations->apply@1",
+                    "CCS\\Persistence\\Migrations->apply@6",
+                    "CCS\\Persistence\\Migrations->apply@12",
+                    "CCS\\Persistence\\Migrations->apply@17",
+                    "CCS\\Persistence\\Migrations->apply@22",
+                    "CCS\\Persistence\\Migrations->apply@27",
+                    "CCS\\Persistence\\Migrations->apply@32",
+                    "CCS\\Persistence\\Migrations->apply@37"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 28,
+                "applicable": 38,
+                "uncovered": [
+                    "CCS\\Persistence\\Migrations->apply@0>0:1",
+                    "CCS\\Persistence\\Migrations->apply@2>1:10",
+                    "CCS\\Persistence\\Migrations->apply@5>0:6",
+                    "CCS\\Persistence\\Migrations->apply@11>0:12",
+                    "CCS\\Persistence\\Migrations->apply@16>0:17",
+                    "CCS\\Persistence\\Migrations->apply@21>0:22",
+                    "CCS\\Persistence\\Migrations->apply@26>0:27",
+                    "CCS\\Persistence\\Migrations->apply@31>0:32",
+                    "CCS\\Persistence\\Migrations->apply@36>0:37",
+                    "CCS\\Persistence\\Migrations->apply@40>1:41"
+                ]
+            },
+            "sha256": "d75eae15ac0a645147aa66cc826f57568b6413fc60fff9844d2da93648951d84",
+            "graphSha256": "a77cf04ccd8037464a2d5fc3b70123adf5ade27bfd54a81e41b67f2df087ddf9"
+        },
+        "src\/Recovery\/Archive.php": {
+            "lines": {
+                "covered": 42,
+                "applicable": 45,
+                "uncovered": [
+                    10,
+                    47,
+                    84
+                ]
+            },
+            "branches": {
+                "covered": 49,
+                "applicable": 52,
+                "uncovered": [
+                    "CCS\\Recovery\\Archive->open@14",
+                    "CCS\\Recovery\\Archive->write@2",
+                    "CCS\\Recovery\\Archive->seal@3"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 36,
+                "applicable": 44,
+                "uncovered": [
+                    "CCS\\Recovery\\Archive->open@3>1:5",
+                    "CCS\\Recovery\\Archive->open@11>1:13",
+                    "CCS\\Recovery\\Archive->open@13>0:14",
+                    "CCS\\Recovery\\Archive->read@1>1:3",
+                    "CCS\\Recovery\\Archive->write@1>0:2",
+                    "CCS\\Recovery\\Archive->seal@0>1:2",
+                    "CCS\\Recovery\\Archive->seal@2>0:3",
+                    "CCS\\Recovery\\Archive->seal@5>1:9"
+                ]
+            },
+            "sha256": "b728218ebd7a06ab029b313350fb9a4e5c2b9e31d9f54c3f9a16ca492a566afa",
+            "graphSha256": "4e7b20bbd470453311ae66367fe84376930151464067ce58b62e13908f8da3d6"
+        },
+        "src\/Recovery\/ObjectStore.php": {
+            "lines": {
+                "covered": 80,
+                "applicable": 90,
+                "uncovered": [
+                    10,
+                    20,
+                    45,
+                    50,
+                    84,
+                    89,
+                    106,
+                    110,
+                    120,
+                    129
+                ]
+            },
+            "branches": {
+                "covered": 98,
+                "applicable": 112,
+                "uncovered": [
+                    "CCS\\Recovery\\ObjectStore->fetch@4",
+                    "CCS\\Recovery\\ObjectStore->fetch@8",
+                    "CCS\\Recovery\\ObjectStore->fetch@10",
+                    "CCS\\Recovery\\ObjectStore->fetch@16",
+                    "CCS\\Recovery\\ObjectStore->fetch@22",
+                    "CCS\\Recovery\\ObjectStore->checkId@1",
+                    "CCS\\Recovery\\ObjectStore->request@4",
+                    "CCS\\Recovery\\ObjectStore->request@10",
+                    "CCS\\Recovery\\ObjectStore->__construct@1",
+                    "CCS\\Recovery\\ObjectStore->__construct@4",
+                    "CCS\\Recovery\\ObjectStore->__construct@8",
+                    "CCS\\Recovery\\ObjectStore->__construct@12",
+                    "CCS\\Recovery\\ObjectStore->upload@12",
+                    "CCS\\Recovery\\ObjectStore->upload@16"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 69,
+                "applicable": 102,
+                "uncovered": [
+                    "CCS\\Recovery\\ObjectStore->fetch@0>1:2",
+                    "CCS\\Recovery\\ObjectStore->fetch@2>1:7",
+                    "CCS\\Recovery\\ObjectStore->fetch@3>0:4",
+                    "CCS\\Recovery\\ObjectStore->fetch@7>0:8",
+                    "CCS\\Recovery\\ObjectStore->fetch@9>0:10",
+                    "CCS\\Recovery\\ObjectStore->fetch@11>1:13",
+                    "CCS\\Recovery\\ObjectStore->fetch@13>1:21",
+                    "CCS\\Recovery\\ObjectStore->fetch@15>0:16",
+                    "CCS\\Recovery\\ObjectStore->fetch@17>1:18",
+                    "CCS\\Recovery\\ObjectStore->fetch@21>0:22",
+                    "CCS\\Recovery\\ObjectStore->fetch@23>1:24",
+                    "CCS\\Recovery\\ObjectStore->fetch@26>1:31",
+                    "CCS\\Recovery\\ObjectStore->checkId@0>0:1",
+                    "CCS\\Recovery\\ObjectStore->request@0>1:2",
+                    "CCS\\Recovery\\ObjectStore->request@3>0:4",
+                    "CCS\\Recovery\\ObjectStore->request@5>1:7",
+                    "CCS\\Recovery\\ObjectStore->request@7>1:9",
+                    "CCS\\Recovery\\ObjectStore->request@9>0:10",
+                    "CCS\\Recovery\\ObjectStore->remove@0>1:3",
+                    "CCS\\Recovery\\ObjectStore->__construct@0>0:1",
+                    "CCS\\Recovery\\ObjectStore->__construct@3>0:4",
+                    "CCS\\Recovery\\ObjectStore->__construct@6>1:11",
+                    "CCS\\Recovery\\ObjectStore->__construct@7>0:8",
+                    "CCS\\Recovery\\ObjectStore->__construct@11>0:12",
+                    "CCS\\Recovery\\ObjectStore->upload@0>1:11",
+                    "CCS\\Recovery\\ObjectStore->upload@4>1:6",
+                    "CCS\\Recovery\\ObjectStore->upload@6>1:8",
+                    "CCS\\Recovery\\ObjectStore->upload@11>0:12",
+                    "CCS\\Recovery\\ObjectStore->upload@13>1:15",
+                    "CCS\\Recovery\\ObjectStore->upload@15>0:16",
+                    "CCS\\Recovery\\ObjectStore->upload@17>1:20",
+                    "CCS\\Recovery\\ObjectStore->upload@20>1:21",
+                    "CCS\\Recovery\\ObjectStore->upload@22>1:25"
+                ]
+            },
+            "sha256": "981498d9e5807eced10538291e16d5d64dcff8231691acd471eb30f28bba2376",
+            "graphSha256": "0ecb5f3543fdcc2d5f0cc3c8d2bdd422d2abb9ee8092e55aac97546d4b8aaffe"
+        },
+        "src\/Recovery\/Recipient.php": {
+            "lines": {
+                "covered": 16,
+                "applicable": 20,
+                "uncovered": [
+                    10,
+                    15,
+                    20,
+                    39
+                ]
+            },
+            "branches": {
+                "covered": 19,
+                "applicable": 23,
+                "uncovered": [
+                    "CCS\\Recovery\\Recipient->decode@1",
+                    "CCS\\Recovery\\Recipient->encapsulate@3",
+                    "CCS\\Recovery\\Recipient->generate@1",
+                    "CCS\\Recovery\\Recipient->generate@5"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 12,
+                "applicable": 18,
+                "uncovered": [
+                    "CCS\\Recovery\\Recipient->decode@0>0:1",
+                    "CCS\\Recovery\\Recipient->encapsulate@0>1:2",
+                    "CCS\\Recovery\\Recipient->encapsulate@2>0:3",
+                    "CCS\\Recovery\\Recipient->generate@0>0:1",
+                    "CCS\\Recovery\\Recipient->generate@2>1:7",
+                    "CCS\\Recovery\\Recipient->generate@4>0:5"
+                ]
+            },
+            "sha256": "05219ce44fbb6a399317d61ca6d52e6aea480330fd68c89012b6cde08c509b1e",
+            "graphSha256": "6fd509df210aec3c0fc61460fc0e202c10468f76506b12cd1710909e70fcc1b5"
+        },
+        "src\/Recovery\/ReleaseQualification.php": {
+            "lines": {
+                "covered": 90,
+                "applicable": 95,
+                "uncovered": [
+                    11,
+                    52,
+                    64,
+                    80,
+                    140
+                ]
+            },
+            "branches": {
+                "covered": 150,
+                "applicable": 159,
+                "uncovered": [
+                    "{main}@0",
+                    "CCS\\Recovery\\ReleaseQualification->metrics@59",
+                    "CCS\\Recovery\\ReleaseQualification->verify@4",
+                    "CCS\\Recovery\\ReleaseQualification->verify@27",
+                    "CCS\\Recovery\\ReleaseQualification->verify@31",
+                    "CCS\\Recovery\\ReleaseQualification->verify@43",
+                    "CCS\\Recovery\\ReleaseQualification->verify@50",
+                    "CCS\\Recovery\\ReleaseQualification->verify@54",
+                    "CCS\\Recovery\\ReleaseQualification->verify@73"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 129,
+                "applicable": 153,
+                "uncovered": [
+                    "CCS\\Recovery\\ReleaseQualification->metrics@7>1:12",
+                    "CCS\\Recovery\\ReleaseQualification->metrics@17>1:24",
+                    "CCS\\Recovery\\ReleaseQualification->metrics@28>1:45",
+                    "CCS\\Recovery\\ReleaseQualification->metrics@45>13:59",
+                    "CCS\\Recovery\\ReleaseQualification->metrics@60>1:65",
+                    "CCS\\Recovery\\ReleaseQualification->verify@3>0:4",
+                    "CCS\\Recovery\\ReleaseQualification->verify@19>1:75",
+                    "CCS\\Recovery\\ReleaseQualification->verify@21>1:23",
+                    "CCS\\Recovery\\ReleaseQualification->verify@23>1:25",
+                    "CCS\\Recovery\\ReleaseQualification->verify@25>1:30",
+                    "CCS\\Recovery\\ReleaseQualification->verify@26>0:27",
+                    "CCS\\Recovery\\ReleaseQualification->verify@30>0:31",
+                    "CCS\\Recovery\\ReleaseQualification->verify@33>1:35",
+                    "CCS\\Recovery\\ReleaseQualification->verify@39>1:62",
+                    "CCS\\Recovery\\ReleaseQualification->verify@41>1:46",
+                    "CCS\\Recovery\\ReleaseQualification->verify@42>0:43",
+                    "CCS\\Recovery\\ReleaseQualification->verify@46>1:48",
+                    "CCS\\Recovery\\ReleaseQualification->verify@48>1:53",
+                    "CCS\\Recovery\\ReleaseQualification->verify@49>0:50",
+                    "CCS\\Recovery\\ReleaseQualification->verify@53>0:54",
+                    "CCS\\Recovery\\ReleaseQualification->verify@55>1:57",
+                    "CCS\\Recovery\\ReleaseQualification->verify@57>1:59",
+                    "CCS\\Recovery\\ReleaseQualification->verify@72>0:73",
+                    "CCS\\Recovery\\ReleaseQualification->document@0>1:2"
+                ]
+            },
+            "sha256": "d5f2ee440d4b199245dad5cb2ee3fe7f6ccddea203596f107bdd4698d3cf6bfa",
+            "graphSha256": "3fd293f8718e182cae85f64e2ce7331c91d35504700369491f81fb3846e221d8"
+        },
+        "src\/Recovery\/Retention.php": {
+            "lines": {
+                "covered": 22,
+                "applicable": 23,
+                "uncovered": [
+                    10
+                ]
+            },
+            "branches": {
+                "covered": 24,
+                "applicable": 25,
+                "uncovered": [
+                    "CCS\\Recovery\\Retention->expired@5"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 20,
+                "applicable": 24,
+                "uncovered": [
+                    "CCS\\Recovery\\Retention->expired@2>1:23",
+                    "CCS\\Recovery\\Retention->expired@4>0:5",
+                    "CCS\\Recovery\\Retention->expired@7>1:9",
+                    "CCS\\Recovery\\Retention->expired@11>1:18"
+                ]
+            },
+            "sha256": "2c3dd9cfe4a263ae46d09393ff3bc9d9e491456099705a337b13dd7f9be10fde",
+            "graphSha256": "cc98d76c59dad03b79fd318141056f7fad63a36ff9f651569d17109f4d79260d"
+        },
+        "src\/Recovery\/SignedBundle.php": {
+            "lines": {
+                "covered": 148,
+                "applicable": 158,
+                "uncovered": [
+                    12,
+                    48,
+                    53,
+                    95,
+                    107,
+                    150,
+                    171,
+                    176,
+                    201,
+                    218
+                ]
+            },
+            "branches": {
+                "covered": 265,
+                "applicable": 287,
+                "uncovered": [
+                    "CCS\\Recovery\\SignedBundle->copy@3",
+                    "CCS\\Recovery\\SignedBundle->copy@29",
+                    "CCS\\Recovery\\SignedBundle->copy@45",
+                    "CCS\\Recovery\\SignedBundle->copy@47",
+                    "CCS\\Recovery\\SignedBundle->files@3",
+                    "CCS\\Recovery\\SignedBundle->files@7",
+                    "CCS\\Recovery\\SignedBundle->files@23",
+                    "CCS\\Recovery\\SignedBundle->sign@2",
+                    "CCS\\Recovery\\SignedBundle->sign@10",
+                    "CCS\\Recovery\\SignedBundle->sign@15",
+                    "CCS\\Recovery\\SignedBundle->inspect@18",
+                    "CCS\\Recovery\\SignedBundle->inspect@27",
+                    "CCS\\Recovery\\SignedBundle->inspect@33",
+                    "CCS\\Recovery\\SignedBundle->metadata@11",
+                    "CCS\\Recovery\\SignedBundle->metadata@28",
+                    "CCS\\Recovery\\SignedBundle->metadata@33",
+                    "CCS\\Recovery\\SignedBundle->metadata@44",
+                    "CCS\\Recovery\\SignedBundle->checkpoint@7",
+                    "CCS\\Recovery\\SignedBundle->readCheckpoint@7",
+                    "CCS\\Recovery\\SignedBundle->readCheckpoint@19",
+                    "CCS\\Recovery\\SignedBundle->readManifest@1",
+                    "CCS\\Recovery\\SignedBundle->readManifest@3"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 212,
+                "applicable": 263,
+                "uncovered": [
+                    "CCS\\Recovery\\SignedBundle->copy@0>2:3",
+                    "CCS\\Recovery\\SignedBundle->copy@12>1:14",
+                    "CCS\\Recovery\\SignedBundle->copy@14>1:16",
+                    "CCS\\Recovery\\SignedBundle->copy@20>1:65",
+                    "CCS\\Recovery\\SignedBundle->copy@27>1:29",
+                    "CCS\\Recovery\\SignedBundle->copy@32>1:34",
+                    "CCS\\Recovery\\SignedBundle->copy@34>1:36",
+                    "CCS\\Recovery\\SignedBundle->copy@36>1:38",
+                    "CCS\\Recovery\\SignedBundle->copy@38>1:40",
+                    "CCS\\Recovery\\SignedBundle->copy@44>0:45",
+                    "CCS\\Recovery\\SignedBundle->copy@46>0:47",
+                    "CCS\\Recovery\\SignedBundle->copy@48>1:50",
+                    "CCS\\Recovery\\SignedBundle->copy@50>1:54",
+                    "CCS\\Recovery\\SignedBundle->copy@56>1:57",
+                    "CCS\\Recovery\\SignedBundle->copy@59>1:60",
+                    "CCS\\Recovery\\SignedBundle->copy@66>1:external:2147483645",
+                    "CCS\\Recovery\\SignedBundle->files@0>1:2",
+                    "CCS\\Recovery\\SignedBundle->files@2>0:3",
+                    "CCS\\Recovery\\SignedBundle->files@4>2:7",
+                    "CCS\\Recovery\\SignedBundle->files@8>1:10",
+                    "CCS\\Recovery\\SignedBundle->files@12>1:25",
+                    "CCS\\Recovery\\SignedBundle->files@14>1:16",
+                    "CCS\\Recovery\\SignedBundle->files@16>1:18",
+                    "CCS\\Recovery\\SignedBundle->files@18>1:20",
+                    "CCS\\Recovery\\SignedBundle->files@20>1:22",
+                    "CCS\\Recovery\\SignedBundle->files@22>0:23",
+                    "CCS\\Recovery\\SignedBundle->sign@0>1:5",
+                    "CCS\\Recovery\\SignedBundle->sign@1>0:2",
+                    "CCS\\Recovery\\SignedBundle->sign@5>1:7",
+                    "CCS\\Recovery\\SignedBundle->sign@7>1:9",
+                    "CCS\\Recovery\\SignedBundle->sign@9>0:10",
+                    "CCS\\Recovery\\SignedBundle->sign@14>0:15",
+                    "CCS\\Recovery\\SignedBundle->inspect@17>0:18",
+                    "CCS\\Recovery\\SignedBundle->inspect@26>0:27",
+                    "CCS\\Recovery\\SignedBundle->inspect@32>0:33",
+                    "CCS\\Recovery\\SignedBundle->discard@0>1:5",
+                    "CCS\\Recovery\\SignedBundle->metadata@10>0:11",
+                    "CCS\\Recovery\\SignedBundle->metadata@18>1:20",
+                    "CCS\\Recovery\\SignedBundle->metadata@27>0:28",
+                    "CCS\\Recovery\\SignedBundle->metadata@32>0:33",
+                    "CCS\\Recovery\\SignedBundle->metadata@40>1:50",
+                    "CCS\\Recovery\\SignedBundle->metadata@43>0:44",
+                    "CCS\\Recovery\\SignedBundle->checkpoint@4>1:6",
+                    "CCS\\Recovery\\SignedBundle->checkpoint@6>0:7",
+                    "CCS\\Recovery\\SignedBundle->checkpoint@13>1:14",
+                    "CCS\\Recovery\\SignedBundle->checkpoint@18>1:19",
+                    "CCS\\Recovery\\SignedBundle->checkpoint@28>1:29",
+                    "CCS\\Recovery\\SignedBundle->readCheckpoint@6>0:7",
+                    "CCS\\Recovery\\SignedBundle->readCheckpoint@18>0:19",
+                    "CCS\\Recovery\\SignedBundle->readManifest@0>0:1",
+                    "CCS\\Recovery\\SignedBundle->readManifest@2>0:3"
+                ]
+            },
+            "sha256": "dbfc581f92acb3ca0da5bdd01cad3a08baf51834b4f3445eab62756364daeec8",
+            "graphSha256": "ca33c5b61b2607af95364592f070dbb8347b852734285a41e1e697a42d797e56"
+        },
+        "src\/Runtime.php": {
+            "lines": {
+                "covered": 32,
+                "applicable": 34,
+                "uncovered": [
+                    15,
+                    42
+                ]
+            },
+            "branches": {
+                "covered": 42,
+                "applicable": 50,
+                "uncovered": [
+                    "CCS\\Runtime->secret@6",
+                    "CCS\\Runtime->secret@12",
+                    "CCS\\Runtime->db@2",
+                    "CCS\\Runtime->db@8",
+                    "CCS\\Runtime->validateSettings@7",
+                    "CCS\\Runtime->validateSettings@9",
+                    "CCS\\Runtime->validateSettings@12",
+                    "CCS\\Runtime->validateSettings@15"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 30,
+                "applicable": 39,
+                "uncovered": [
+                    "CCS\\Runtime->secret@5>0:6",
+                    "CCS\\Runtime->secret@11>0:12",
+                    "CCS\\Runtime->db@1>0:2",
+                    "CCS\\Runtime->db@7>0:8",
+                    "CCS\\Runtime->validateSettings@0>1:16",
+                    "CCS\\Runtime->validateSettings@6>0:7",
+                    "CCS\\Runtime->validateSettings@6>2:9",
+                    "CCS\\Runtime->validateSettings@10>1:12",
+                    "CCS\\Runtime->validateSettings@13>1:15"
+                ]
+            },
+            "sha256": "c0f5b1b84ec328c28edbc25b9340838a2d1328a23f4163ed825d0cdbab7dfce2",
+            "graphSha256": "66f1b35000b1c98659292fe006385756f4348f92ee2e779bef9959e65217fd68"
+        },
+        "src\/Workers\/Dispatcher.php": {
+            "lines": {
+                "covered": 8,
+                "applicable": 10,
+                "uncovered": [
+                    10,
+                    25
+                ]
+            },
+            "branches": {
+                "covered": 5,
+                "applicable": 6,
+                "uncovered": [
+                    "CCS\\Workers\\Dispatcher->once@3"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 3,
+                "applicable": 4,
+                "uncovered": [
+                    "CCS\\Workers\\Dispatcher->once@2>0:3"
+                ]
+            },
+            "sha256": "dd4b45907a83661034fd6f752113c87d5b803756b8f45b0d722643321fd2b047",
+            "graphSha256": "d3931fb505e9221a8290e36311d5ff4e5ac803a78c02c124b12c9124ff8be3db"
+        },
+        "src\/Workers\/Maintenance.php": {
+            "lines": {
+                "covered": 18,
+                "applicable": 20,
+                "uncovered": [
+                    10,
+                    26
+                ]
+            },
+            "branches": {
+                "covered": 16,
+                "applicable": 17,
+                "uncovered": [
+                    "{closure:\/app\/src\/Workers\/Maintenance.php:21-33}@9"
+                ]
+            },
+            "decisionEdges": {
+                "covered": 11,
+                "applicable": 16,
+                "uncovered": [
+                    "{closure:\/app\/src\/Workers\/Maintenance.php:21-33}@0>1:11",
+                    "{closure:\/app\/src\/Workers\/Maintenance.php:21-33}@2>1:4",
+                    "{closure:\/app\/src\/Workers\/Maintenance.php:21-33}@4>1:8",
+                    "{closure:\/app\/src\/Workers\/Maintenance.php:21-33}@8>0:9",
+                    "CCS\\Workers\\Maintenance->rewrap@0>1:3"
+                ]
+            },
+            "sha256": "a26f573f5dbb5992dd5127d9e3c81ba529d5904d4293912a23b58dcd3e20072a",
+            "graphSha256": "4b9c7f33dc9c4b5316693eb2a8e380e88dcc37cdf162e158e7ffbbc4ddb0f855"
+        }
+    }
+}

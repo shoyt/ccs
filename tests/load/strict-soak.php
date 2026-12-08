@@ -26,6 +26,18 @@ function exchange(string $route, ?array $body, ?string $token, string $metric): 
     $response = curl_exec($curl);
     if (!is_string($response)) {throw new RuntimeException("TLS or network failure on $metric (".curl_errno($curl).').');}
     observe($hist,$metric,$start);
+    if ($metric === 'read') {
+        // Differences use timestamps from the same transfer, in microseconds.
+        $connected = curl_getinfo($curl, CURLINFO_CONNECT_TIME_T);
+        $tlsReady = curl_getinfo($curl, CURLINFO_APPCONNECT_TIME_T);
+        $firstByte = curl_getinfo($curl, CURLINFO_STARTTRANSFER_TIME_T);
+        $finished = curl_getinfo($curl, CURLINFO_TOTAL_TIME_T);
+        $phases = ['readConnect'=>$connected, 'readTls'=>$tlsReady-$connected,
+            'readTlsToFirstByte'=>$firstByte-$tlsReady, 'readBody'=>$finished-$firstByte];
+        foreach ($phases as $phase => $microseconds) {
+            recordDuration($hist, $phase, $microseconds * 1000);
+        }
+    }
     $status = curl_getinfo($curl,CURLINFO_RESPONSE_CODE);
     $decoded = json_decode($response,true,flags:JSON_THROW_ON_ERROR);
     if (!is_array($decoded)) {throw new RuntimeException("Invalid JSON response on $metric.");}
@@ -34,8 +46,13 @@ function exchange(string $route, ?array $body, ?string $token, string $metric): 
 
 function observe(array &$hist, string $metric, int $start): void
 {
+    recordDuration($hist, $metric, hrtime(true)-$start);
+}
+
+function recordDuration(array &$hist, string $metric, int $nanoseconds): void
+{
     // Fixed two-millisecond bins. The last bucket records the bounded poll timeout.
-    $bucket = min(30001,(int)ceil((hrtime(true)-$start)/2000000));
+    $bucket = min(30001,(int)ceil($nanoseconds/2000000));
     $hist[$metric][$bucket] = ($hist[$metric][$bucket] ?? 0)+1;
 }
 
@@ -51,6 +68,7 @@ function client(int $slot, string $out): void
     global $hist,$policy;
     $hist = [];
     $accepted = $committed = $reads = 0;
+    $slowestWrite = null;
     $begin = hrtime(true);
     try {
         $claim = requireHttp(exchange('put',['configuration'=>['n'=>1,'fixture'=>str_repeat('s',$policy['bytes']),
@@ -87,7 +105,10 @@ function client(int $slot, string $out): void
                 $op = requireHttp(exchange('put',['appId'=>$claim['appId'],'expectedVersion'=>$version,
                     'writeMode'=>'partial','configuration'=>['n'=>$version+1]],$login['accessToken'],'accept'),202);
                 ++$accepted;
+                $acceptDone = hrtime(true);
+                $polls = 0;
                 do {
+                    ++$polls;
                     $state = requireHttp(exchange('operations/'.$op['operationId'],null,$login['accessToken'],'status'),200);
                     if ($state['status'] === 'completed') {break;}
                     if (!in_array($state['status'],['accepted','queued','processing'],true) || hrtime(true)-$writeStart >= 60000000000) {
@@ -96,8 +117,23 @@ function client(int $slot, string $out): void
                     usleep(100000);
                 } while (true);
                 ++$version;
-                if ($state['version'] !== $version) {throw new RuntimeException('Version did not advance once.');}
-                observe($hist,'completion',$writeStart);
+                if ($state['operationId'] !== $op['operationId'] || $state['version'] !== $version) {
+                    throw new RuntimeException('Unexpected completed operation or version.');
+                }
+                $done = hrtime(true);
+                $elapsed = $done - $writeStart;
+                recordDuration($hist,'completion',$elapsed);
+                if ($slowestWrite === null || $elapsed > $slowestWrite['totalNs']) {
+                    $startTime = new DateTimeImmutable($state['acceptedAt']);
+                    $terminalTime = new DateTimeImmutable($state['terminalAt']);
+                    $slowestWrite = [
+                        'totalNs'=>$elapsed,
+                        'submitMs'=>round(($acceptDone-$writeStart)/1e6, 2),
+                        'observeAfterSubmitMs'=>round(($done-$acceptDone)/1e6, 2),
+                        'statusRequests'=>$polls,
+                        'databaseMs'=>round(((float)$terminalTime->format('U.u')-(float)$startTime->format('U.u'))*1000, 2),
+                    ];
+                }
                 ++$committed;
             }
             ++$iteration;
@@ -115,7 +151,7 @@ function client(int $slot, string $out): void
         $passed = false;
     }
     $data = ['passed'=>$passed,'durationMs'=>(int)((hrtime(true)-$begin)/1000000),'reads'=>$reads,
-        'accepted'=>$accepted,'committed'=>$committed,'histograms'=>$hist];
+        'accepted'=>$accepted,'committed'=>$committed,'histograms'=>$hist,'slowestWrite'=>$slowestWrite];
     if (file_put_contents("$out/client-$slot.json",json_encode($data,JSON_THROW_ON_ERROR)) === false || !$passed) {exit(1);}
 }
 
@@ -149,10 +185,15 @@ try {
     $elapsed = (hrtime(true)-$start)/1000000000;
     $hist = [];
     $counts = ['reads'=>0,'accepted'=>0,'committed'=>0];
+    $slowestWrite = null;
     foreach (array_keys($children) as $i) {
         $data = json_decode(file_get_contents("$out/client-$i.json"),true,flags:JSON_THROW_ON_ERROR);
         $ok = $ok && $data['passed'] === true && $data['durationMs'] >= $policy['seconds']*1000;
         foreach ($counts as $key=>$unused) {$counts[$key] += $data[$key];}
+        $candidate = $data['slowestWrite'];
+        if ($candidate !== null && ($slowestWrite === null || $candidate['totalNs'] > $slowestWrite['totalNs'])) {
+            $slowestWrite = $candidate;
+        }
         foreach ($data['histograms'] as $key=>$groups) {
             foreach ($groups as $bin=>$n) {$hist[$key][$bin] = ($hist[$key][$bin] ?? 0)+$n;}
         }
@@ -176,6 +217,11 @@ try {
     $summary = ['passedWorkload'=>$ok,'kind'=>$policy['seconds'] === 86400 ? '24-hour-workload':'preflight',
         'policySha256'=>hash_file('sha256',$argv[1]),'elapsedSeconds'=>$elapsed,'readsPerSecond'=>$throughput,
         'counts'=>$counts,'latencyUpperBoundMs'=>$percentiles];
+    if ($slowestWrite !== null) {
+        $slowestWrite['totalMs'] = round($slowestWrite['totalNs']/1e6, 2);
+        unset($slowestWrite['totalNs']);
+        $summary['slowestWrite'] = $slowestWrite;
+    }
     file_put_contents("$out/summary.json",json_encode($summary,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR));
     echo json_encode($summary,JSON_THROW_ON_ERROR).PHP_EOL;
     exit($ok ? 0 : 1);

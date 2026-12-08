@@ -1,4 +1,15 @@
 # Disposable test keys only. The caller supplies a fresh test scratch directory.
+function newTransportFixture([string]$Project,[string]$Image,[string]$Repo) {
+    if ($Project -notmatch '^ccs-(system|test)-[a-z0-9-]+-[0-9a-f]{32}$') {throw 'Expected a unique disposable project.'}
+    foreach ($name in 'DB','BROKER','RESTORE') {
+        $volume = "$Project-$($name.ToLowerInvariant())"
+        & docker volume create $volume | Out-Null
+        if ($LASTEXITCODE) {throw 'Could not allocate fixture PKI.'}
+        [Environment]::SetEnvironmentVariable("CCS_${name}_PKI_VOLUME",$volume)
+        & docker run --rm --network none --pull never --user 0 --tmpfs /tmp -v "${volume}:/fixture" -v "${Repo}/tests:/app/tests:ro" $Image sh tests/System/service-pki.sh database
+        if ($LASTEXITCODE) {throw 'Could not provision fixture PKI.'}
+    }
+}
 function newCustodyFixture([string]$Parent,[string]$Image) {
     $dir = Join-Path $Parent 'synthetic-custody'
     if (Test-Path -LiteralPath $dir) {throw 'A fresh custody fixture is required.'}

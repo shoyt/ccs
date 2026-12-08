@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use CCS\Tests\Coverage\BranchGraph;
+
+require_once __DIR__.'/BranchGraph.php';
+
 try {
     if (count($argv) !== 4) {throw new RuntimeException('Expected inventory directory, run directory and new report directory.');}
     [, $inventory,$runs,$output] = $argv;
@@ -15,6 +19,7 @@ try {
         }
     }
     $map = [];
+    $graphs = [];
     $interrupted = [];
     foreach ([[$inventory,false],[$runs,true]] as [$dir,$executed]) {
         foreach (glob("$dir/*.pending") ?: [] as $marker) {
@@ -29,6 +34,8 @@ try {
                 if (!isset($scope[$name]) || hash_file('sha256',"$root/$name") !== $data['sha256']) {
                     throw new RuntimeException('Coverage source mismatch.');
                 }
+                if (!$executed) {$graphs[$name] ??= $data['graphSha256'] ?? null;}
+                BranchGraph::check($name,$graphs[$name] ?? null,$data['graphSha256'] ?? null);
                 foreach (['lines','branches','decisionEdges'] as $kind) {
                     $map[$name][$kind] ??= [];
                     foreach ($data[$kind] as $id=>$hit) {
@@ -57,10 +64,11 @@ try {
             $html .= "<td>$hits / $total</td>";
         }
         $perFile[$name]['sha256'] = hash_file('sha256',"$root/$name");
+        $perFile[$name]['graphSha256'] = $graphs[$name];
         $html .= '</tr>';
     }
     if (!mkdir($output,0700)) {throw new RuntimeException('Choose a new coverage report directory.');}
-    $summary = ['format'=>1,'driver'=>'Xdebug','criticalScope'=>'all production PHP','interruptedReceipts'=>$interrupted,'totals'=>$totals,'files'=>$perFile];
+    $summary = ['format'=>2,'driver'=>'Xdebug','criticalScope'=>'all production PHP','interruptedReceipts'=>$interrupted,'totals'=>$totals,'files'=>$perFile];
     $json = json_encode($summary,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR).PHP_EOL;
     if (file_put_contents("$output/coverage.json",$json) !== strlen($json) ||
         file_put_contents("$output/index.html",$html.'</tbody></table>') === false) {throw new RuntimeException('Could not write coverage report.');}

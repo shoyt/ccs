@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/bootstrap.php';
 umask(0077);
-if (getenv('PGPASSWORD_FILE')) {
+$certificateLogin = \CCS\Runtime::certificateDatabaseLogin();
+if (!$certificateLogin && getenv('PGPASSWORD_FILE')) {
     putenv('PGPASSWORD='.\CCS\Runtime::secret('PGPASSWORD'));
 }
 $role = $argv[1] ?? '';
@@ -52,7 +53,8 @@ function verifyLatest(): array
     if ($host !== 'restore-db' || getenv('CCS_RESTORE_ISOLATED') !== '1') {
         throw new RuntimeException('Use the dedicated restore network.');
     }
-    $admin = new PDO('pgsql:host=restore-db;dbname=postgres',getenv('PGUSER') ?: null,getenv('PGPASSWORD') ?: null);
+    $admin = new PDO('pgsql:host=restore-db;dbname=postgres',getenv('PGUSER') ?: null,
+        \CCS\Runtime::certificateDatabaseLogin() ? null : (getenv('PGPASSWORD') ?: null));
     $dbName = 'ccs_restore_' . bin2hex(random_bytes(12));
     $keyDir = '/tmp/' . $dbName;
     $admin->exec("CREATE DATABASE $dbName");

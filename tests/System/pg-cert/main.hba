@@ -1,0 +1,3 @@
+local   all all scram-sha-256
+hostssl ccs ccs,ccs_runtime,ccs_backup samenet cert map=ccs_service
+host    all all all reject

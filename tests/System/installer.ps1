@@ -15,7 +15,7 @@ $mounts = 'postgres-password','runtime-password','backup-password','broker-passw
 function runInstaller {
     $options = @{}
     if ($VerifiedBuild) {$options.VerifiedBuild = $VerifiedBuild} else {$options.BuildFromSource = $true}
-    & (Join-Path $root 'install.ps1') -Project $project -FpmPort 0 @options | Out-Null
+    & (Join-Path $root 'install.ps1') -Project $project -LegacyPasswordProfile -FpmPort 0 @options | Out-Null
 }
 function fingerprints {
     foreach ($mount in $mounts) { (Get-FileHash -LiteralPath (Join-Path $fixture $mount)).Hash }

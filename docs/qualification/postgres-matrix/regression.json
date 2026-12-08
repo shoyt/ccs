@@ -1,0 +1,28 @@
+{
+    "instrumentedPg17":  {
+                             "php":  "8.6.0",
+                             "phpunit":  "12.5.1",
+                             "exitCode":  0,
+                             "tests":  122,
+                             "assertions":  2631,
+                             "errors":  0,
+                             "failures":  0,
+                             "skipped":  0
+                         },
+    "ordinaryPg18":  {
+                         "php":  "8.6.0",
+                         "phpunit":  "12.5.1",
+                         "exitCode":  0,
+                         "tests":  122,
+                         "assertions":  2631,
+                         "errors":  0,
+                         "failures":  0,
+                         "skipped":  0
+                     },
+    "phpstan":  {
+                    "level":  "max",
+                    "version":  "2.1.32",
+                    "errors":  0
+                },
+    "coverageReportSha256":  "082c032841a0877dc5875a04ae9342a2bd386e5b55d403b6a5e3ec11624d87ce"
+}

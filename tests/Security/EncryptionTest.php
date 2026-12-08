@@ -36,6 +36,21 @@ final class EncryptionTest extends TestCase
         $crypto->open($a, 'app:1');
     }
 
+    public function testStoredEnvelopesMustDecodeToRecords(): void
+    {
+        foreach ([null, false, 'null', '1', '"incomplete"'] as $value) {
+            try {
+                Envelope::fromJson($value);
+                self::fail('Accepted scalar storage as an encrypted record.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Invalid encrypted record.',$error->getMessage());
+            }
+        }
+        $crypto = new Envelope('one',['one'=>random_bytes(32)]);
+        $record = $crypto->seal(null,'version:fixture:1');
+        self::assertNull($crypto->open(Envelope::fromJson(json_encode($record,JSON_THROW_ON_ERROR)),'version:fixture:1'));
+    }
+
     public function testUnusableWrappingKeysAndMalformedRecordsAreRejected(): void
     {
         foreach ([[],['one'=>random_bytes(31)],['one'=>random_bytes(32),'old'=>false]] as $keys) {

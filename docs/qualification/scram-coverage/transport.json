@@ -1,0 +1,47 @@
+{
+    "platform":  "linux/amd64",
+    "gitBase":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
+    "sourceState":  "local working tree",
+    "images":  {
+                   "app":  "sha256:3ed1a64da990cdb5cdde347279ad04db982aee9db59cea4f2ca7bbb979227d8a",
+                   "postgres17":  "sha256:e1e9140e5239b11262455d2ead736d5210d63331c79525a033197e3720c17e12",
+                   "upstream18":  "sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba",
+                   "patched18":  "sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f",
+                   "xdebug":  "sha256:0da344cb7331ca24491c5b1a49bc96b42ff731d64a55a179d1fc2d224bb474fd"
+               },
+    "probes":  [
+                   {
+                       "major":  17,
+                       "profile":  "mandatory",
+                       "exitCode":  1,
+                       "authenticatedQueryReturned":  false,
+                       "diagnostic":  "unrecognized curve name: X25519MLKEM768",
+                       "observedUtc":  "2026-12-08T02:15:14.8314414Z"
+                   },
+                   {
+                       "major":  17,
+                       "profile":  "defaultCurve",
+                       "exitCode":  1,
+                       "authenticatedQueryReturned":  false,
+                       "diagnostic":  "no suitable key share",
+                       "observedUtc":  "2026-12-08T02:25:57.1532938Z"
+                   },
+                   {
+                       "major":  18,
+                       "profile":  "mandatory",
+                       "exitCode":  1,
+                       "authenticatedQueryReturned":  false,
+                       "diagnostic":  "could not find digest for NID UNDEF",
+                       "observedUtc":  "2026-12-08T02:15:36.0210686Z"
+                   },
+                   {
+                       "major":  18,
+                       "profile":  "patched",
+                       "exitCode":  1,
+                       "authenticatedQueryReturned":  false,
+                       "diagnostic":  "could not find digest for NID UNDEF",
+                       "observedUtc":  "2026-12-08T02:26:17.2866099Z"
+                   }
+               ],
+    "releaseQualified":  false
+}

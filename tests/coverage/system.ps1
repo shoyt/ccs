@@ -21,6 +21,7 @@ $services.api.environment.CCS_METRICS_TOKEN_FILE='/run/metrics-token'
 $services.api.environment.CCS_BACKUP_STATUS_FILE='/tmp/coverage-backup.json'
 $services.api.environment.CCS_VERIFY_STATUS_FILE='/tmp/coverage-verify.json'
 $services.api.volumes+=($metricsFile.Replace('\','/')+':/run/metrics-token:ro')
+$services.postgres = @{networks=@{default=@{aliases=@('ccs-callback-fixture.test')}}}
 $override=Join-Path $measurementPath ($project+'.json')
 [IO.File]::WriteAllText($override,(@{services=$services}|ConvertTo-Json -Depth 6))
 $env:COMPOSE_FILE=(Join-Path $repo 'compose.yaml')+[IO.Path]::PathSeparator+$override
@@ -54,6 +55,8 @@ try {
     }
     & docker run --pull never --rm --network ($project+'_default') -v ("${repo}/tests:/app/tests:ro") $Image php tests/System/http-contract.php
     checkExit 'HTTP interface'
+    & docker run --pull never --rm --network ($project+'_default') -v ("${repo}/tests:/app/tests:ro") -v ("${bind}:/coverage") -e CCS_COVERAGE_DIR=/coverage $Image php tests/System/callback-dns.php
+    checkExit 'private callback hostname resolution'
     foreach ($command in 'migrate','keys:upgrade-usage','keys:rotate','keys:rewrap') {
         & docker compose -p $project exec -T api php bin/ccs.php $command
         checkExit $command
@@ -77,6 +80,35 @@ try {
         $id= & docker compose -p $project ps -aq $role
         $status= & docker inspect -f '{{.State.ExitCode}}' $id
         if ($LASTEXITCODE -or $status -ne '0') {throw "Worker $role did not exit cleanly."}
+    }
+    # On this disposable legacy source, exercise the password transition that can precede major upgrade.
+    & docker compose -p $project stop api
+    checkExit 'source API fence'
+    $newPassword = [guid]::NewGuid().ToString('N')
+    $nextFile = Join-Path $measurementPath ($project+'.next')
+    [IO.File]::WriteAllText($nextFile,$newPassword)
+    try {
+        $rotate = @('compose','-p',$project,'run','--rm','-T','--no-deps',
+            '-e','CCS_PROVISION_ROLES=1','-e','CCS_RUNTIME_PASSWORD','-e','CCS_BACKUP_PASSWORD',
+            '-v',"${nextFile}:/run/next:ro",'-e','CCS_NEXT_ADMIN_FILE=/run/next')
+        & docker @rotate init php bin/initialize.php --rotate-admin
+        checkExit 'legacy administrator rotation'
+        # The caller still has the old password. Only the independently mounted next credential allows resume.
+        & docker @rotate init php bin/initialize.php --rotate-admin
+        checkExit 'interrupted administrator rotation resume'
+        $check = @('compose','-p',$project,'run','--rm','-T','--no-deps','-e','PGPASSWORD','init','psql','-w','-h','postgres','-U','ccs','-d','ccs','-XAtc','SELECT 1')
+        $env:PGPASSWORD = $env:CCS_DB_PASSWORD
+        $errorMode = $ErrorActionPreference
+        try {
+            $ErrorActionPreference = 'Continue'
+            $denied = & docker @check 2>&1 | Out-String
+        } finally {$ErrorActionPreference = $errorMode}
+        if (!$LASTEXITCODE -or $denied -notmatch 'password authentication failed') {throw 'Retired source password was not rejected.'}
+        $env:PGPASSWORD = $newPassword
+        $accepted = & docker @check
+        if ($LASTEXITCODE -or $accepted -ne '1') {throw 'Replacement source password did not authenticate.'}
+    } finally {
+        [IO.File]::Delete($nextFile)
     }
 } finally {
     & docker compose -p $project down --volumes

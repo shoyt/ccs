@@ -1,6 +1,11 @@
 name: CCS release qualification checks
 on:
   workflow_dispatch:
+    inputs:
+      compare_postgres19:
+        description: Run the isolated PostgreSQL 19 client/server comparison
+        type: boolean
+        default: false
 permissions:
   contents: read
 
@@ -29,6 +34,13 @@ jobs:
           mkdir -m 777 "$out"
           docker compose -p ccs-test-coverage -f compose.test.yaml -f compose.release-test.yaml run --rm -T \
             -v "$out:/app/docs/test-results" tests sh tests/coverage/run.sh /app/docs/test-results/measurement --collect
+      - name: Exercise strict STOMP transport and record application coverage
+        run: sudo pwsh -NoProfile -File tests/System/service-transport.ps1 -Image "$CCS_RELEASE_IMAGE" -Service rabbitmq -CoverageDirectory "$RUNNER_TEMP/ccs-results/measurement/runs"
+      - name: Exercise isolated PostgreSQL certificate logins and signed recovery
+        run: |
+          pwsh -NoProfile -File scripts/build-postgres18.ps1
+          docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
+          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image "$CCS_RELEASE_IMAGE" -CoverageDirectory "$RUNNER_TEMP/ccs-results/measurement/runs"
       - name: Include HTTP, workers, administrative commands, signed backups and restores before evaluating thresholds
         run: sudo pwsh -NoProfile -File tests/coverage/system.ps1 -Image "$CCS_RELEASE_IMAGE" -Measurement "$RUNNER_TEMP/ccs-results/measurement"
       - name: Record coverage measurements for the reviewed source
@@ -50,7 +62,75 @@ jobs:
           ' "$path" >> "$GITHUB_STEP_SUMMARY"
       - name: Remove the disposable test stack
         if: always()
-        run: docker compose -p ccs-test-coverage -f compose.test.yaml down --volumes
+        run: |
+          docker compose -p ccs-test-coverage --profile tests -f compose.test.yaml down --volumes
+          docker volume ls -q --filter label=com.docker.compose.project=ccs-test-coverage > "$RUNNER_TEMP/ccs-coverage-volumes"
+          test ! -s "$RUNNER_TEMP/ccs-coverage-volumes"
+  strict-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        major: [17, 18]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: docker compose build api postgres
+      - name: Prepare the isolated PostgreSQL 18 comparison
+        if: matrix.major == 18
+        run: |
+          pwsh -NoProfile -File scripts/build-postgres18.ps1
+          docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
+          docker compose build rabbitmq
+      - name: Run the SQL compatibility suite on PostgreSQL 18
+        if: matrix.major == 18
+        env:
+          CCS_RELEASE_IMAGE: ccs-local:dev
+          CCS_TEST_PASSWORD: disposable-pg18-qualification
+        run: |
+          phar="$RUNNER_TEMP/pg18-phpunit.phar"
+          curl -fsSL https://phar.phpunit.de/phpunit-12.5.1.phar -o "$phar"
+          echo "21f4c1d4cb06d9f5dd3e4bebe53d99ae78f6529581d763c11bb7011d1f1c5953  $phar" | sha256sum -c -
+          out="$RUNNER_TEMP/pg18-regression"
+          sudo install -d -o 10001 -m 700 "$out"
+          stack=(docker compose -p ccs-test-pg18-ci --profile tests -f compose.test.yaml -f compose.release-test.yaml -f tests/System/pg18-tests.compose.yaml)
+          trap '"${stack[@]}" down --volumes' EXIT
+          "${stack[@]}" run --rm -T --pull never -e CCS_PHPUNIT=/tools/phpunit.phar -v "$phar:/tools/phpunit.phar:ro" -v "$PWD/scripts:/app/scripts:ro" -v "$out:/app/docs/test-results" tests php tests/run.php
+          sudo cat "$out/phpunit-summary.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Rehearse signed 17-to-18 recovery and fenced fallback
+        if: matrix.major == 18
+        run: |
+          scratch=$(mktemp -d /tmp/ccs-pg18-XXXXXXXX)
+          sudo chown 10001 "$scratch"
+          sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/System/pg18-migration.ps1 -Image ccs-local:dev -ReportFile "$scratch/migration.json"
+          sudo cat "$scratch/migration.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Install the supported certificate-only Compose profile and exercise FastCGI
+        if: matrix.major == 18
+        run: |
+          scratch=$(mktemp -d /tmp/ccs-profile-XXXXXXXX)
+          sudo chown 10001 "$scratch"
+          sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/System/certificate-compose.ps1 -Image ccs-local:dev
+      - name: Require an actual strict PostgreSQL session on the selected service image
+        if: matrix.major == 17
+        run: pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-local:dev -Service postgres
+      - name: Require an actual strict PostgreSQL 18 session including SCRAM channel binding
+        if: matrix.major == 18
+        run: pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-local:dev -Service postgres -Postgres18
+  postgres19-comparison:
+    if: inputs.compare_postgres19
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          docker compose build api
+          docker pull --platform linux/amd64 postgres@sha256:8e81a484097154610d0b72f2fd1b70e1f8c31fd6b743b6d0da8b2a8c1ab2ea1d
+          docker build --network none -t ccs-matrix:libpq19 -f tests/System/libpq19.Dockerfile tests/System
+          pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-matrix:libpq19 -Service postgres -PostgresMajor 19
   maximum-static-analysis:
     runs-on: ubuntu-latest
     timeout-minutes: 30

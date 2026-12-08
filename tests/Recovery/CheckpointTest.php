@@ -75,6 +75,8 @@ final class CheckpointTest extends TestCase
     {
         $path = "$this->dir/state";
         $valid = $this->identity(4);
+        $this->rejected(fn()=>@SignedBundle::checkpoint("$this->dir/missing/state",$valid,'enroll'),'lock unavailable');
+        self::assertFileDoesNotExist("$this->dir/missing/state");
         $verify = fn()=>SignedBundle::checkpoint($path,$valid,'verify');
         $this->rejected($verify,'unavailable');
         foreach ([false,[],array_replace($valid,['sequence'=>'4']),array_replace($valid,['sequence'=>0]),
@@ -88,5 +90,26 @@ final class CheckpointTest extends TestCase
         file_put_contents($path,str_repeat(' ',4097));
         clearstatcache(true,$path);
         $this->rejected($verify,'unavailable');
+    }
+
+    public function testEnrollmentAndVerificationKeepIndirectOrUnreadableTrustIntact(): void
+    {
+        $identity = $this->identity(4);
+        $state = "$this->dir/state";
+        $alias = "$this->dir/alias";
+        symlink($state,$alias);
+        $this->rejected(fn()=>SignedBundle::checkpoint($alias,$identity,'enroll'),'already exists');
+        self::assertFileDoesNotExist($state);
+        SignedBundle::checkpoint($state,$identity,'enroll');
+        $original = file_get_contents($state);
+        $this->rejected(fn()=>SignedBundle::checkpoint($alias,$identity,'verify'),'unavailable');
+        chmod($state,0000);
+        try {
+            $this->rejected(fn()=>@SignedBundle::checkpoint($state,$this->identity(5),'advance'),'Invalid independent checkpoint');
+        } finally {
+            chmod($state,0600);
+        }
+        self::assertSame($original,file_get_contents($state));
+        SignedBundle::checkpoint($state,$identity,'verify');
     }
 }

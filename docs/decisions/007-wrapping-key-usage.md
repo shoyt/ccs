@@ -18,6 +18,8 @@ The current verifier can migrate the signing ring and replay pending writes on a
 
 ## Alternatives and acceptance tests
 
+During service startup the read-only rotation check can use the request's already authenticated PostgreSQL connection in autocommit. A caller with an open transaction gets a fresh reader so an older transaction snapshot cannot conceal committed usage. Enrollment, retirement and reservations use separate synchronous connections. The request connection is never captured by the envelope reservation callback.
+
 - Counting committed envelopes misses crashes, failed transactions and rewraps. Counting age or versions also misses credential and operation envelopes.
 - Deterministic IVs would move the same cross-replica and rollback problem into nonce allocation and require a migration of the encryption implementation. Time-based rotation can remain an additional bound.
 - A separately operated key service could provide non-rollbackable counters. It adds a service and custody dependency to the supported deployment.

@@ -1,0 +1,12 @@
+# Disposable qualification overlay. Paths are relative to the repository's base Compose file.
+services:
+  postgres:
+    image: postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
+    user: postgres
+    command: [postgres, -c, config_file=/etc/ccs-transport/postgres18.conf]
+    volumes: !override
+      - pg18-test:/var/lib/postgresql
+      - ./docker/transport:/etc/ccs-transport:ro
+      - {type: volume, source: service-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: postgres}}
+volumes:
+  pg18-test:

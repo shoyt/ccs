@@ -1,0 +1,142 @@
+# Apply after the base, production, backup and backup-production files.
+x-policy: &policy ./docker/transport:/etc/ccs-transport:ro
+x-client: &client
+  CCS_DB_AUTH: certificate
+  OPENSSL_CONF: /etc/ccs-transport/openssl.cnf
+  PGSSLMODE: verify-full
+  PGSSLCERTMODE: require
+  PGREQUIREAUTH: none
+  PGGSSENCMODE: disable
+  PGSSLMINPROTOCOLVERSION: TLSv1.3
+  PGSSLMAXPROTOCOLVERSION: TLSv1.3
+  PGSSLROOTCERT: /run/ccs-db/ca.crt
+  PGSSLCERT: /run/ccs-db/leaf.crt
+  PGSSLKEY: /run/ccs-db/leaf.key
+  PGSSLCRLDIR: /run/ccs-db/crls
+services:
+  init:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+      CCS_RUNTIME_PASSWORD_FILE: !reset null
+      CCS_BACKUP_PASSWORD_FILE: !reset null
+    secrets: !override []
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: init}}
+  api:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+    secrets: !override []
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: api}}
+  worker:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+      CCS_SERVICE_TRANSPORT: strict
+    secrets: !override [ccs_broker]
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: worker}}
+      - {type: volume, source: broker-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: worker}}
+  dispatcher:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+      CCS_SERVICE_TRANSPORT: strict
+    secrets: !override [ccs_broker]
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: dispatcher}}
+      - {type: volume, source: broker-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: dispatcher}}
+  notifier:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+    secrets: !override []
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: notifier}}
+  maintenance:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+    secrets: !override []
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: maintenance}}
+  backup:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+      PGPASSWORD_FILE: !reset null
+    secrets: !override []
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: backup}}
+  verifier:
+    environment:
+      <<: *client
+      CCS_DB_PASSWORD_FILE: !reset null
+      PGPASSWORD_FILE: !reset null
+    secrets: !override []
+    tmpfs: [/tmp]
+    volumes:
+      - *policy
+      - {type: volume, source: restore-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: verifier}}
+  postgres:
+    image: sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
+    pull_policy: never
+    build: !reset null
+    user: postgres
+    environment:
+      OPENSSL_CONF: /etc/ccs-transport/openssl.cnf
+    command: [postgres, -c, config_file=/etc/ccs-transport/postgres18.conf, -c, hba_file=/etc/ccs-transport/main.hba, -c, ident_file=/etc/ccs-transport/main.ident]
+    volumes: !override
+      - postgres18:/var/lib/postgresql
+      - *policy
+      - {type: volume, source: db-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: postgres}}
+  restore-db:
+    image: sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
+    pull_policy: never
+    build: !reset null
+    user: postgres
+    environment:
+      OPENSSL_CONF: /etc/ccs-transport/openssl.cnf
+      POSTGRES_DB: postgres
+    command: [postgres, -c, config_file=/etc/ccs-transport/postgres18.conf, -c, hba_file=/etc/ccs-transport/restore.hba, -c, ident_file=/etc/ccs-transport/restore.ident]
+    tmpfs: !override ["/var/lib/postgresql:uid=70,gid=70,mode=0700"]
+    volumes: !override
+      - *policy
+      - {type: volume, source: restore-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: restore-db}}
+  rabbitmq:
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_CONFIG_FILE: /etc/ccs-transport/rabbitmq.conf
+      RABBITMQ_ADVANCED_CONFIG_FILE: /etc/ccs-transport/advanced.config
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","check_port_listener","61614"]
+    volumes:
+      - *policy
+      - {type: volume, source: broker-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: rabbitmq}}
+volumes:
+  postgres18:
+  db-pki:
+    external: true
+    name: ${CCS_DB_PKI_VOLUME:?Provision the main database identities}
+  restore-pki:
+    external: true
+    name: ${CCS_RESTORE_PKI_VOLUME:?Provision the restore identities}
+  broker-pki:
+    external: true
+    name: ${CCS_BROKER_PKI_VOLUME:?Provision the broker identities}

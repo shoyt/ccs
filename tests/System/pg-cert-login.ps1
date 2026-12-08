@@ -1,0 +1,117 @@
+param([Parameter(Mandatory=$true)][string]$Image, [string]$CoverageDirectory)
+# Disposable local PostgreSQL 18 qualification. The networks have no published ports.
+$ErrorActionPreference='Stop'
+$repo=(Resolve-Path "$PSScriptRoot/../..").Path
+$project='ccs-test-pgcert-'+[guid]::NewGuid().ToString('N')
+$postgres='sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f'
+$config="${repo}/docker/transport:/etc/ccs-transport:ro"
+$tests="${repo}/tests:/app/tests:ro"
+$createdVolumes=@()
+$createdNetworks=@()
+$bootstrapPassword=[guid]::NewGuid().ToString('N')
+$coverage=@()
+if ($CoverageDirectory) {
+    $path=(Resolve-Path -LiteralPath $CoverageDirectory).Path
+    $coverage=@('-v',"${path}:/coverage",'-e','CCS_COVERAGE_DIR=/coverage')
+}
+function dockerStep {
+    & docker @args
+    if ($LASTEXITCODE) {throw "Docker $($args[0]) failed ($LASTEXITCODE)."}
+}
+function mountPart($volume,$part,$dest,$readOnly=$true) {
+    $mount="type=volume,source=$project-$volume,volume-subpath=$part,target=$dest"
+    if ($readOnly) {$mount+=',readonly'}
+    return $mount
+}
+function startDatabase($cluster,$cert) {
+    $name=if ($cluster -eq 'main') {'postgres'} else {'restore-db'}
+    $user=if ($cluster -eq 'main') {'ccs'} else {'verify'}
+    $db=if ($cluster -eq 'main') {'ccs'} else {'postgres'}
+    dockerStep run -d --pull never --name "$project-$cluster" --network "$project-$cluster" --network-alias $name --user postgres `
+        -e "POSTGRES_PASSWORD=$bootstrapPassword" -e "POSTGRES_USER=$user" -e "POSTGRES_DB=$db" `
+        -e OPENSSL_CONF=/etc/ccs-transport/openssl.cnf -v $config `
+        --mount (mountPart "$cluster-pki" $cert /run/ccs-tls) -v "${project}-$cluster-data:/var/lib/postgresql" `
+        $postgres postgres -c config_file=/etc/ccs-transport/postgres18.conf -c "hba_file=/etc/ccs-transport/$cluster.hba" -c "ident_file=/etc/ccs-transport/$cluster.ident" | Out-Null
+    for ($i=0;$i -lt 50;$i++) {
+        & docker exec "$project-$cluster" pg_isready -h 127.0.0.1 -U $user -d $db | Out-Null
+        if (!$LASTEXITCODE) {return}
+        Start-Sleep -Milliseconds 400
+    }
+    throw "Database $cluster did not start."
+}
+function client($cluster,$identity,$role,$database,[array]$options,[array]$command) {
+    $name=if ($cluster -eq 'main') {'postgres'} else {'restore-db'}
+    dockerStep run --rm --pull never --network "$project-$cluster" --env-file "$PSScriptRoot/pg-cert/client.env.example" `
+        -e "PGHOST=$name" -e "PGDATABASE=$database" -e "PGUSER=$role" -e "CCS_DB_USER=$role" `
+        -e "CCS_DSN=pgsql:host=$name;dbname=$database" -v $config -v $tests `
+        --mount (mountPart "$cluster-pki" $identity /run/ccs-tls) @coverage @options $Image @command
+}
+try {
+    foreach ($vol in 'main-data','restore-data','main-pki','restore-pki','state') {
+        dockerStep volume create "$project-$vol" | Out-Null
+        $createdVolumes+="$project-$vol"
+    }
+    foreach ($cluster in 'main','restore') {
+        dockerStep network create --internal "$project-$cluster" | Out-Null
+        $createdNetworks+="$project-$cluster"
+        dockerStep run --rm --network none --pull never --tmpfs /tmp --user 0 -v $tests -v "${project}-$cluster-pki:/fixture" `
+            $Image sh /app/tests/System/service-pki.sh database
+    }
+    dockerStep run --rm --network none --pull never --user 0 -v $tests -v "${project}-state:/state" $Image sh /app/tests/System/pg-cert/custody.sh
+    startDatabase main postgres
+    startDatabase restore restore-db
+    $keys=@('--mount',(mountPart state keys /run/ccs $false))
+    $initialize=$keys+@('-e','CCS_PROVISION_ROLES=1')
+    foreach ($i in 1,2) {client main init ccs ccs $initialize @('php','bin/initialize.php')}
+    foreach ($identity in 'init','api','worker','dispatcher','notifier','maintenance','backup','verifier') {
+        $role=switch ($identity) {'init' {'ccs'} 'backup' {'ccs_backup'} 'verifier' {'unmapped'} default {'ccs_runtime'}}
+        client main $identity $role ccs @() @('php','tests/System/pg-cert/check.php',$identity,$role)
+    }
+    client restore verifier verify postgres @() @('php','tests/System/pg-cert/check.php','verifier','verify')
+    client main api ccs_runtime ccs @() @('php','tests/System/pg-cert/profile-errors.php')
+    client main api ccs_runtime postgres @() @('php','tests/System/pg-cert/check.php','api','unmapped')
+    client restore worker ccs_runtime postgres @() @('php','tests/System/pg-cert/check.php','worker','unmapped')
+    # Use libpq directly to verify the server refuses the real bootstrap password without a client certificate.
+    $passwordOnly=@('-e','PGSSLCERTMODE=disable','-e',"PGPASSWORD=$bootstrapPassword")
+    client main worker ccs ccs $passwordOnly @('sh','/app/tests/System/pg-cert/password-only.sh')
+    client main worker ccs_runtime ccs @() @('sh','tests/System/service-tls.sh','postgres')
+    foreach ($case in @(@('expired','/expired/i'),@('revoked','/revoked/i'),@('revoked-servers','/verify failed|revoked/i'),
+        @('missing-client','/TLS material unavailable/'),@('missing-crl','/revocation information unavailable/'))) {
+        client main $case[0] ccs_runtime ccs @() @('php','tests/System/pg-cert/rejection.php',$case[1])
+    }
+    $foreign=@('--mount',(mountPart restore-pki worker /foreign),'-e','PGSSLCERT=/foreign/leaf.crt','-e','PGSSLKEY=/foreign/leaf.key')
+    client main worker ccs_runtime ccs $foreign @('php','tests/System/pg-cert/rejection.php','/unknown ca|certificate verify failed|valid client certificate/i')
+    $exchange=@('--mount',(mountPart state exchange /exchange $false))
+    client main api ccs_runtime ccs ($keys+$exchange+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) `
+        @('sh','-ec','php tests/Recovery/restored-access.php seed >/exchange/sealed')
+    $archives=@('--mount',(mountPart state archives /backups $false))
+    $writer=@('--mount',(mountPart state writer /writer),'-e','CCS_BACKUP_PUBLIC_FILE=/writer/public',
+        '-e','CCS_BACKUP_CERT_FILE=/writer/cert','-e','CCS_BACKUP_SIGNER_FILE=/writer/key','-e','CCS_BACKUP_SCOPE=fixture')
+    $backup=client main backup ccs_backup ccs ($archives+$writer+@('--mount',(mountPart state keys /run/ccs))) @('php','bin/backup.php','create','--local-only')
+    $id=($backup | ConvertFrom-Json).backupId
+    if ($id -notmatch '^\d{8}T\d{6}Z-[0-9a-f-]{36}$') {throw 'Invalid backup result.'}
+    dockerStep run --pull never --rm --network none --mount (mountPart state archives /backups) --mount (mountPart state recovery /recovery) `
+        --mount (mountPart state checkpoint /checkpoint $false) $Image php bin/artifact.php enroll backup fixture "/backups/$id" /recovery/cert /checkpoint/latest
+    $recover=@('--mount',(mountPart state archives /backups),'--mount',(mountPart state recovery /recovery),
+        '--mount',(mountPart state checkpoint /checkpoint),'-e','CCS_BACKUP_PRIVATE_FILE=/recovery/recipient/private',
+        '-e','CCS_BACKUP_CERT_FILE=/recovery/cert','-e','CCS_BACKUP_CHECKPOINT_FILE=/checkpoint/latest',
+        '-e','CCS_BACKUP_SCOPE=fixture','-e','CCS_RESTORE_ISOLATED=1')
+    client restore verifier verify postgres $recover @('createdb','ccs_restore_verify')
+    client restore verifier verify ccs_restore_verify ($recover+$exchange+@('-e','CCS_KEY_DIR=/tmp/restore-keys')) `
+        @('sh','-ec',"php tests/Recovery/restored-access.php verify $id </exchange/sealed")
+    client restore verifier verify postgres ($recover+@('-e','CCS_SCHEDULE_DIR=/tmp')) @('php','bin/schedule-backup.php','verify','--once')
+    dockerStep stop "$project-main" | Out-Null
+    dockerStep rm "$project-main" | Out-Null
+    startDatabase main postgres-next
+    client main worker-next ccs_runtime ccs @() @('sh','tests/System/service-tls.sh','postgres')
+    client main worker-next ccs_runtime ccs @() @('php','tests/System/pg-cert/check.php','worker','ccs_runtime')
+    client main worker ccs_runtime ccs @() @('php','tests/System/pg-cert/rejection.php','/revoked/i')
+    Write-Output 'PASS certificate database logins, role boundaries, signed restore and rotation'
+} finally {
+    foreach ($cluster in 'main','restore') {
+        $existing=& docker ps -aq --filter "name=^/$project-$cluster$"
+        if ($existing) {dockerStep rm -f "$project-$cluster" | Out-Null}
+    }
+    foreach ($vol in $createdVolumes) {dockerStep volume rm $vol | Out-Null}
+    foreach ($net in $createdNetworks) {dockerStep network rm $net | Out-Null}
+}

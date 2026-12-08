@@ -49,7 +49,7 @@ while (!$stop) {
             $refresh = time()+10;
         }
         if ($role === 'notify') {
-            $worked = Delivery::once($service->db,Runtime::keys()->load()[2]);
+            $worked = Delivery::once($service->db,Runtime::keys()->load(budgetReader: $service->db)[2]);
         } else {
             if ($broker === null) {throw new LogicException('Worker broker unavailable.');}
             if ($role === 'consume') {
