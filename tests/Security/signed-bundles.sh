@@ -34,12 +34,21 @@ reject run sign-release release evaluation one release.crt 1 stable-meta release
 test ! -e one/manifest.cms && test ! -e one/manifest.json
 openssl rand -hex 32 >unlock
 openssl pkcs8 -topk8 -in release.key -out encrypted.key -v2 aes-256-cbc -passout file:unlock
+mv one/recovery.tar saved-recovery
+reject run sign-release release evaluation one release.crt 1 meta release.key
+test ! -e one/manifest.cms && test ! -e one/manifest.json
+mv saved-recovery one/recovery.tar
 CCS_SIGNER_PASSPHRASE_FILE="$dir/unlock" run sign-release release evaluation one release.crt 1 meta encrypted.key
 run sign-release release evaluation two release.crt 2 meta release.key
 reject run verify release evaluation one release.crt checkpoint installed
 reject run enroll release evaluation one backup.crt checkpoint
 reject run enroll release another one release.crt checkpoint
 run enroll release evaluation one release.crt checkpoint
+cp checkpoint before-publication
+long_name=$(printf '%0260d' 0)
+reject run verify release evaluation one release.crt checkpoint "$long_name"
+cmp before-publication checkpoint
+test -z "$(find . -maxdepth 1 -name '.ccs-artifact-*' -print)"
 php /app/tests/Recovery/signed-io-failures.php
 run verify release evaluation one release.crt checkpoint installed
 cmp one/source.bundle installed/source.bundle

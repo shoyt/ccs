@@ -4,7 +4,7 @@ Use a fresh checkout and disposable Docker project. Keep raw reports, fixture cr
 
 ## Coverage and mutation tests
 
-For 1.0.0-rc.4, use the application and coverage image manifest digests recorded in the certificate-only recovery profile. The report identifies the regression counts and coverage denominator for this candidate. [Image digests](cert-recovery-edges/profile.json) · [Measured results](cert-recovery-edges/README.md)
+For 1.0.0-rc.4, select the pinned application and coverage images and use the qualification checkout containing the measured fixtures. Run the commands below with those image names. Keep the inventory and process receipts under the same measurement directory for the final system report. [Image digests](cert-recovery-edges/profile.json) · [Measured results and fixture hashes](rc4-edge-completion/README.md)
 
 Build the candidate and the test-only Xdebug derivative. The second image uses the same production PHP files. Its additional Zend extension is pinned by the SHA-256 of the Xdebug 3.6.0alpha1 source distribution. PHP 8.6 is supported in the 3.6 series. [Compatibility matrix](https://xdebug.org/docs/compat)
 

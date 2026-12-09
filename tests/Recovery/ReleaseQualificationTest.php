@@ -90,6 +90,26 @@ final class ReleaseQualificationTest extends TestCase
         return $manifest;
     }
 
+    public function testQualificationRefusesMissingReceiptAndAcceptsItsReturn(): void
+    {
+        $manifest = $this->writeQualificationFixture();
+        $subject = ['sourceCommit'=>$manifest['sourceCommit'],'images'=>$manifest['images']];
+        $path = "$this->dir/qualification.json";
+        $receipt = "$this->dir/transport/receipt.txt";
+        rename($receipt,$receipt.'.saved');
+        try {
+            try {
+                ReleaseQualification::verify($path,$subject,$this->dir);
+                self::fail('Accepted missing transport evidence.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Supporting artifact digest mismatch for transport.',$error->getMessage());
+            }
+        } finally {
+            rename($receipt.'.saved',$receipt);
+        }
+        ReleaseQualification::verify($path,$subject,$this->dir);
+    }
+
     public function testReleaseReviewRequiresEveryGateAndNamedEvidence(): void
     {
         $manifest = $this->writeQualificationFixture();

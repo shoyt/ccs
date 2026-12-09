@@ -12,7 +12,7 @@
 | Protected files and S3 | An occupied checkpoint destination preserved the original contents, cleaned its temporary file and accepted a retry. Missing parent directories failed closed. MinIO tests rejected incomplete and malformed completion records, preserved an existing archive during duplicate download and cleaned the staging directory. |
 | Release evidence | Coverage is below the required thresholds. The callback process killed by the fault test cannot emit its final Xdebug receipt. Counts are lower bounds. Retain the throughput, recovery and custody gates for the exact release candidate. |
 
-The qualification directory includes the PHPUnit report, per-file Xdebug counts and the sanitized migration report. Local image and source identities are in [evidence.json](evidence.json). The [operator runbook](../../postgres18-install.md) describes prerequisites and fallback. The [release register](../v1.md) tracks other gates.
+The qualification directory includes the PHPUnit report, per-file Xdebug counts and the sanitized migration report. Local image and source identities are in [evidence.json](evidence.json). The [operator runbook](../../postgres18-install.md) describes prerequisites and fallback. The [release register](../v1.md) tracks other gates. The subsequent rc.4 rehearsal repeated the signed installation and migration and passed the local coverage gates. [rc.4 evidence](../rc4-edge-completion/README.md)
 
 ## Image security and outstanding transport gates
 

@@ -6,6 +6,11 @@ use CCS\Runtime;
 
 require '/app/bootstrap.php';
 
+$unreadable = tempnam(sys_get_temp_dir(),'ccs-unreadable-');
+if ($unreadable === false || !chmod($unreadable,0000) || is_readable($unreadable)) {
+    throw new LogicException('Expected an unreadable file for the unprivileged certificate client.');
+}
+register_shutdown_function(static fn() => unlink($unreadable));
 // The real certificate profile must work again after each rejected configuration.
 foreach ([
     ['PGSSLMODE', 'prefer', 'Incomplete certificate database profile.'],
@@ -17,6 +22,7 @@ foreach ([
     ['OPENSSL_CONF', '', 'Incomplete certificate database profile.'],
     ['PGSSLROOTCERT', '/missing', 'Database TLS material unavailable.'],
     ['PGSSLKEY', '', 'Database TLS material unavailable.'],
+    ['PGSSLKEY', $unreadable, 'Database TLS material unavailable.'],
     ['PGSSLCERT', '/tmp', 'Database TLS material unavailable.'],
     ['PGSERVICE', 'unexpected', 'Invalid database transport configuration.'],
     ['PGSSLCRLDIR', '', 'Database revocation information unavailable.'],

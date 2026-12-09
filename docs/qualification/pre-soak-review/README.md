@@ -4,7 +4,7 @@ The December 7–8 Ubuntu workload reached 86,403.64 seconds. The caller reporte
 
 ## Local runtime
 
-The subsequent frozen candidate review expanded certificate-only PostgreSQL, signed restore and failure-path coverage. [Latest regression and decision-edge measurements](../cert-recovery-edges/README.md)
+The subsequent frozen candidate review expanded certificate-only PostgreSQL, signed restore and failure-path coverage. [Latest regression and decision-edge measurements](../rc4-edge-completion/README.md)
 
 The regression, recovery and mutation fixtures used Linux/amd64 manifest `sha256:7c964ab5b60063dbeeff0a3d6ee54d840ddc68eb59c647cf16ea94ab9ad092ae`. It layers the working `src/`, `bin/` and `database/` on rc.3. The matching Xdebug derivative has manifest `sha256:806100d6bace8e059d10723e70e690e9825dfb8cab66e7572dad8a492a711e74`. The test suite mounts its coverage collector for child-process measurement. The system entry points use the derivative's installed collector. Each process report must match the source hashes and control-flow graph in the inventory.
 

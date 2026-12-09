@@ -98,6 +98,7 @@ try {
     }
     dockerStep @stack @client worker php /test/service-transport.php $Service
     if ($services -contains 'rabbitmq') {
+        dockerStep @stack @client worker php /test/broker-verifier-faults.php
         setIdentities worker-next rabbit-next
         dockerStep @stack up -d --no-build --pull never --wait --wait-timeout 100 rabbitmq
         dockerStep @stack @client worker php /test/service-transport.php rabbitmq

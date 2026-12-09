@@ -1,6 +1,6 @@
 # PostgreSQL 18.7 certificate-only recovery and decision-edge qualification
 
-The frozen CCS application and its Xdebug derivative both passed the certificate-only recovery drill. Decision-edge coverage is still below the 90% release threshold. The next staging soak remains pending.
+At this checkpoint the frozen CCS application and its Xdebug derivative both passed the certificate-only recovery drill and decision-edge coverage was below 90%. A subsequent run on the same images exercised additional dependency failures and passed the threshold. [Subsequent qualification results](../rc4-edge-completion/README.md)
 
 ## Certificate-only recovery
 

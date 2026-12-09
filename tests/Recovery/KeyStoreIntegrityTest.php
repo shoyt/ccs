@@ -85,6 +85,15 @@ final class KeyStoreIntegrityTest extends TestCase
         $this->rejectsWithoutWriting('Key store unavailable.');
     }
 
+    public function testInvalidRingShapeIsRejectedBeforeKeyGeneration(): void
+    {
+        $original = file_get_contents("$this->dir/ring");
+        file_put_contents("$this->dir/ring",'null');
+        $this->rejectsWithoutWriting('Invalid key ring.');
+        file_put_contents("$this->dir/ring",$original);
+        self::assertNotEmpty($this->keys->load()[3]);
+    }
+
     public function testAuthenticatedRingRequiresConsistentFields(): void
     {
         $key = base64_decode($this->root['current'],true);

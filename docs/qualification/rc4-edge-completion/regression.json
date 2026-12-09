@@ -1,0 +1,30 @@
+{
+    "release":  {
+                    "php":  "8.6.0",
+                    "phpunit":  "12.5.1",
+                    "exitCode":  0,
+                    "tests":  192,
+                    "assertions":  3206,
+                    "errors":  0,
+                    "failures":  0,
+                    "skipped":  0
+                },
+    "coverage":  {
+                     "php":  "8.6.0",
+                     "phpunit":  "12.5.1",
+                     "exitCode":  0,
+                     "tests":  192,
+                     "assertions":  3206,
+                     "errors":  0,
+                     "failures":  0,
+                     "skipped":  0
+                 },
+    "processReceipts":  {
+                            "suite":  164,
+                            "system":  103,
+                            "certificate":  118,
+                            "broker":  8,
+                            "fresh":  393,
+                            "cumulative":  1417
+                        }
+}

@@ -145,9 +145,20 @@ try {
     $faultWriter=$archives+$writer+@('--mount',(mountPart state keys /run/ccs))
     $faultPrimary=$keys+@('-e','CCS_FAULT_FIXTURE=disposable')
     $fixtureId=client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/archive-record.php','seed')
-    foreach ($fault in 'invalid-operation-envelope','unfinished-replay','missing-operation-payload','invalid-version-envelope') {
-        client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/archive-record.php',$fault,$fixtureId)
-        $faultArchive=(client main backup ccs_backup ccs $faultWriter @('php','bin/backup.php','create','--local-only') | ConvertFrom-Json).backupId
+    foreach ($fault in 'version-column-id','version-column-version','version-column-document',
+            'invalid-operation-envelope','unfinished-replay','missing-operation-payload','invalid-version-envelope') {
+        $field=$null
+        if ($fault.StartsWith('version-column-')) {
+            $field=$fault.Substring('version-column-'.Length)
+            client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/version-shape.php','stage',$field)
+        } else {
+            client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/archive-record.php',$fault,$fixtureId)
+        }
+        try {
+            $faultArchive=(client main backup ccs_backup ccs $faultWriter @('php','bin/backup.php','create','--local-only') | ConvertFrom-Json).backupId
+        } finally {
+            if ($field) {client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/version-shape.php','restore',$field)}
+        }
         if ($faultArchive -notmatch '^\d{8}T\d{6}Z-[0-9a-f-]{36}$') {throw 'Missing fixture archive.'}
         dockerStep run --rm --pull never --network none --mount (mountPart state archives /backups) --mount (mountPart state recovery /recovery) `
             --mount (mountPart state checkpoint /checkpoint $false) $Image php bin/artifact.php enroll backup fixture "/backups/$faultArchive" /recovery/cert "/checkpoint/$fault"

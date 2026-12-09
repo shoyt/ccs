@@ -8,44 +8,9 @@ use CCS\Runtime;
 use CCS\Workers\Maintenance;
 
 require '/app/bootstrap.php';
+require __DIR__.'/callback-options.php';
 
-// The separate observer uses the normal PostgreSQL driver throughout. Only the fetched result
-// in the caller under test is changed, simulating a driver or query projection mismatch.
-final class FixtureStatement extends PDOStatement
-{
-    protected function __construct(private readonly stdClass $fault) {}
-
-    public function fetch(int $mode = PDO::FETCH_DEFAULT, int $orientation = PDO::FETCH_ORI_NEXT, int $offset = 0): mixed
-    {
-        return $this->project(parent::fetch($mode,$orientation,$offset));
-    }
-
-    public function fetchAll(int $mode = PDO::FETCH_DEFAULT, mixed ...$args): array
-    {
-        $rows = parent::fetchAll($mode,...$args);
-        if ($rows) {$rows[0] = $this->project($rows[0]);}
-        return $rows;
-    }
-
-    private function project(mixed $row): mixed
-    {
-        if (is_array($row) && isset($this->fault->prefix) && str_starts_with($this->queryString,$this->fault->prefix)) {
-            $field = $this->fault->field;
-            if (!array_key_exists($field,$row)) {throw new LogicException("Fixture column $field unavailable.");}
-            // libpq settings can turn numeric fields into strings. Other projection changes
-            // can return an integer in a field that previously contained text.
-            if ($this->fault->value === MissingColumn::Field) {
-                unset($row[$field]);
-            } else {
-                $row[$field] = $this->fault->value;
-            }
-            unset($this->fault->prefix);
-        }
-        return $row;
-    }
-}
-
-enum MissingColumn {case Field;}
+require __DIR__.'/projection-statement.php';
 
 $service = Runtime::service();
 $observer = Runtime::db();
@@ -70,9 +35,19 @@ function expectRefusal(stdClass $fault, string $prefix, string $field, mixed $va
     throw new LogicException("Unexpected success with invalid $field.");
 }
 
-putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST={"10.9.8.7:443":["10.9.8.7"]}');
+putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST={"callback.fixture.test:443":["10.9.8.7","fd00::7"]}');
+foreach ([[['ip'=>123]],[['ip'=>'invalid address']]] as $callbackAnswers) {
+    try {
+        \CCS\Notifications\Destination::resolve('https://callback.fixture.test/events');
+    } catch (\CCS\Api\Problem $problem) {
+        if ($problem->status !== 400) {throw $problem;}
+        continue;
+    }
+    throw new LogicException('Malformed DNS answer accepted.');
+}
+$callbackAnswers = [['ip'=>'10.9.8.7']];
 $input = (object)['idempotencyKey'=>Input::uuid(),'configuration'=>(object)['revision'=>1],
-    'callbackUri'=>'https://10.9.8.7/events'];
+    'callbackUri'=>'https://callback.fixture.test/events'];
 $accept = static fn() => $service->ops->accept($input,null);
 $counts = static fn() => $observer->row('SELECT (SELECT count(*) FROM owners) AS owners,
     (SELECT count(*) FROM configurations) AS configurations,(SELECT count(*) FROM operations) AS operations');
@@ -92,6 +67,13 @@ $initial = $state();
 if ($initial !== ['status'=>'accepted','version'=>0,'processing_attempts'=>0,'pending'=>true]) {
     throw new LogicException('Unexpected registration baseline.');
 }
+// A malformed claimed identity must stop before publishing. The outbox lease remains durable.
+$unconnectedBroker = (new ReflectionClass(\CCS\Messaging\Broker::class))->newInstanceWithoutConstructor();
+$observer->query("UPDATE outbox_events SET next_attempt_at=clock_timestamp()-interval '1 day' WHERE operation_id=?",[$id]);
+expectRefusal($fault,'WITH due AS (','operation_id',false,'Invalid outbox operation identity.',
+    fn()=>\CCS\Workers\Dispatcher::once($service->db,$unconnectedBroker));
+if ($observer->row('SELECT attempts,next_attempt_at>clock_timestamp() AS leased FROM outbox_events WHERE operation_id=?',[$id])
+    !== ['attempts'=>1,'leased'=>true]) {throw new LogicException('Dispatcher lost its retry lease.');}
 $expectedTypes = [
     ['SELECT o.*,o.xmin','Invalid stored operation.',[
         'id'=>1,'app_id'=>1,'type'=>1,'revision'=>1,'public_owner'=>1,'base_version'=>'0',
@@ -153,6 +135,23 @@ foreach ([['id',null],['app_id',null],['event',null],['callback_uri',null],['key
 }
 echo "PASS credential, snapshot, status and delivery projection checks\n";
 
+putenv('CCS_CALLBACK_CA_FILE=/run/ccs-tls/ca.crt');
+foreach (['options','ca'] as $index=>$callbackFault) {
+    $callbackAnswers = $index ? [['ipv6'=>'fd00::7']] : [['ip'=>'10.9.8.7']];
+    $callbackPin = 'callback.fixture.test:443:'.($index ? '[fd00::7]' : '10.9.8.7');
+    $callbackSetup = [];
+    $observer->query("UPDATE notification_deliveries SET next_attempt_at=clock_timestamp()-interval '1 day' WHERE id=?",[$delivery['id']]);
+    $send();
+    $queued = $observer->row('SELECT status, attempts, last_http_status, claim_token,
+        delivered_at, terminal_at, next_attempt_at>clock_timestamp() AS delayed FROM notification_deliveries WHERE id=?',[$delivery['id']]);
+    if ($callbackSetup !== ($index ? ['options','ca'] : ['options']) ||
+        $queued !== ['status'=>'pending','attempts'=>$index+1,'last_http_status'=>null,'claim_token'=>null,
+            'delivered_at'=>null,'terminal_at'=>null,'delayed'=>true]) {
+        throw new LogicException("Callback retry state incorrect after $callbackFault failure.");
+    }
+}
+echo "PASS callback TLS option failures retained for retry without network I/O\n";
+
 $actor = $service->auth->principal($token);
 $configuration = $actor['configuration_id'];
 $recipient = (object)['appId'=>$login->appId,'callbackUri'=>$input->callbackUri,'rotate'=>true];
@@ -169,16 +168,20 @@ if ($rotate()[1]['keyId'] !== 'v2') {throw new LogicException('Callback key rota
 
 // Each accepted write keeps its durable retry after a failed commit. Expire that delay
 // in the isolated database and check that a clean redelivery advances exactly one version.
-$registry = (object)['reader'=>(object)[]];
+$registry = (object)['reader'=>(object)['$callbackUri'=>$input->callbackUri]];
 $version = 1;
 $cases = [
     ['INSERT INTO clients(','id','1'],
     ['SELECT * FROM clients WHERE configuration_id=?','client_id',null],
+    ['SELECT * FROM clients WHERE configuration_id=?','row',MissingColumn::Row],
     ['SELECT * FROM clients WHERE configuration_id=?','id','1'],
     ['SELECT * FROM clients WHERE configuration_id=?','revoked','f'],
     ['SELECT * FROM clients WHERE configuration_id=?','callback_uri',MissingColumn::Field],
     ['SELECT * FROM clients WHERE configuration_id=?','callback_uri',1],
     ['INSERT INTO configuration_versions(','id',null],
+    ['SELECT id,callback_uri FROM clients','row',MissingColumn::Row],
+    ['SELECT id,callback_uri FROM clients','id','1'],
+    ['SELECT id,callback_uri FROM clients','callback_uri',false],
 ];
 foreach ($cases as [$prefix,$field,$value]) {
     $change = (object)['appId'=>$login->appId,'expectedVersion'=>$version,'idempotencyKey'=>Input::uuid(),
@@ -190,10 +193,11 @@ foreach ($cases as [$prefix,$field,$value]) {
     $service->ops->process($write);
     $persisted = $observer->row('SELECT o.processing_attempts,o.retry_after IS NOT NULL AS delayed,
         a.version,(SELECT count(*) FROM configuration_versions v WHERE v.configuration_id=a.id) AS snapshots,
-        EXISTS(SELECT 1 FROM outbox_events e WHERE e.operation_id=o.id) AS pending
+        EXISTS(SELECT 1 FROM outbox_events e WHERE e.operation_id=o.id) AS pending,
+        EXISTS(SELECT 1 FROM notification_deliveries d WHERE d.operation_id=o.id) AS notified
         FROM operations o JOIN configurations a ON a.id=o.configuration_id WHERE o.id=?',[$write]);
     if (isset($fault->prefix) || $persisted !== ['processing_attempts'=>1,'delayed'=>true,'version'=>$version,
-        'snapshots'=>$version,'pending'=>true]) {throw new LogicException("Incomplete rollback for $field.");}
+        'snapshots'=>$version,'pending'=>true,'notified'=>false]) {throw new LogicException("Incomplete rollback for $field.");}
     $observer->query('UPDATE operations SET retry_after=NULL WHERE id=?',[$write]);
     $service->ops->process($write);
     $service->ops->process($write);
@@ -212,7 +216,7 @@ echo "PASS callback key rollback, client reconciliation and version publication 
 $beforeVersions = static fn() => $observer->query('SELECT id,document FROM configuration_versions ORDER BY id')->fetchAll();
 $ciphertext = $beforeVersions();
 $rewrap = static fn() => Maintenance::rewrap($service->db,$crypto,'fixture-retired-generation');
-foreach (['context'=>null,'id'=>false] as $field=>$value) {
+foreach (['row'=>MissingColumn::Row,'context'=>null,'id'=>false] as $field=>$value) {
     expectRefusal($fault,'SELECT v.id,v.document',$field,$value,'Invalid encrypted record identity.',$rewrap);
     if ($service->db->pdo->inTransaction() || $beforeVersions() !== $ciphertext) {
         throw new LogicException('Rejected maintenance row changed stored ciphertext.');

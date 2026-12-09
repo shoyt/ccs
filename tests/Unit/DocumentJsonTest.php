@@ -13,6 +13,16 @@ use PHPUnit\Framework\TestCase;
 
 final class DocumentJsonTest extends TestCase
 {
+    public function testExactNumberSurvivesCollisionWithEscapedUserString(): void
+    {
+        $proc = proc_open([PHP_BINARY,__DIR__.'/json-marker-source.php'],[STDIN,1=>['pipe','w'],STDERR],$pipes);
+        self::assertIsResource($proc);
+        $wire = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        self::assertSame(0,proc_close($proc));
+        self::assertSame('["ccs-number-'.str_repeat('00',16).':0",1e999]',$wire);
+    }
+
     public function testNativeNumbersAndWhitespaceInStrictMode(): void
     {
         $value = DocumentJson::decode('[1.5, null]  ', uniqueMembers:true);

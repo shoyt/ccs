@@ -44,12 +44,24 @@ try {
         array_diff(scandir($root),['.','..'])) {
         throw new RuntimeException('An incomplete PostgreSQL export changed backup state.');
     }
+    unlink("$dir/backup.failed");
+    putenv("CCS_HEALTHY_PATH=$originalPath");
+    $proc = proc_open([PHP_BINARY,'-d','disable_functions=sleep',__DIR__.'/scheduler-loop.php'],
+        [0=>['file','/dev/null','r'],1=>['pipe','w'],2=>['pipe','w']],$pipes);
+    $out = stream_get_contents($pipes[1]);
+    $err = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    if (proc_close($proc) !== 0 || !str_contains($err,'"status":"failed"')) {
+        throw new RuntimeException('Scheduled retry failed.');
+    }
+    echo "PASS scheduler recovered on the following iteration\n";
 } finally {
     putenv("PATH=$originalPath");
     unlink("$bin/pg_dump");
     rmdir($bin);
 }
-$completed = json_decode($run(),true,flags:JSON_THROW_ON_ERROR);
+$completed = json_decode($out,true,flags:JSON_THROW_ON_ERROR);
 $id = $completed['backupId'] ?? '';
 $after = $archives();
 if (array_values(array_diff($after,$before)) !== ["$root/$id"] ||
