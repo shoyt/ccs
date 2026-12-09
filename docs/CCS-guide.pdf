@@ -781,7 +781,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 37 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 37 0 obj
-<< /Length 4878 >>
+<< /Length 4961 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -796,14 +796,14 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 614 Tm (qualification report li
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 588 Tm (The isolated 17-to-18 rehearsal restored encrypted history, replayed pending operations and verified an) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 573 Tm (authorized write. The PostgreSQL 18 report gives the commands and results. The migration design) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 558 Tm (describes source fencing, cutover and rollback.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 532 Tm (The published rc.3 evaluation passed 188 tests and 3,195 assertions. The latest local regression suite) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 517 Tm (against the same image passed 164 tests and 3,029 assertions. It includes restore failures and worker) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 502 Tm (redelivery after a prerequisite version commits.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 476 Tm (The frozen candidate passed 188 tests and 3,195 assertions on each image. PostgreSQL 18.7) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 461 Tm (certificate-only recovery passed, including rejection of four damaged backups and successful retry.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 446 Tm (Cumulative coverage reached 97.66% of executable lines, 94.35% of basic blocks and 88.33% of) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 431 Tm (decision edges. Another 49 decision edges are required for 90%. See the measured results and review) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 416 Tm (of the uncovered instructions.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 532 Tm (For 1.0.0-rc.4, the packaged application and its coverage image each passed 188 tests and 3,195) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 517 Tm (assertions. Both passed PostgreSQL 18.7 certificate-only recovery, including rejection of four damaged) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 502 Tm (backups and successful retry. Cumulative coverage reached 97.66% of executable lines, 94.35% of) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 487 Tm (basic blocks and 88.33% of decision edges. Another 49 decision edges are required for 90%. See the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 472 Tm (measured results and review of the uncovered instructions.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 446 Tm (The December 7 to 8 staging workload ran for 24 hours on the preceding candidate. All 31,763) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 431 Tm (accepted writes committed. The read p95 upper bound was 266 ms against the 250 ms limit, so the run) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 416 Tm (failed. The rc.4 staging soak remains the final qualification step. See the release criteria and status.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 390 Tm (The local notifier candidate passed tests for broker acknowledgements, signing-key retirement,) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 375 Tm (credential upgrades and stable release verification. Its coverage report includes every production PHP) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 360 Tm (file. The candidate comparison records results and open release gates.) Tj ET
@@ -1139,20 +1139,20 @@ xref
 0000066349 00000 n 
 0000071718 00000 n 
 0000071866 00000 n 
-0000076796 00000 n 
-0000076944 00000 n 
-0000082594 00000 n 
-0000082742 00000 n 
-0000088293 00000 n 
-0000088441 00000 n 
-0000093983 00000 n 
-0000094131 00000 n 
-0000097329 00000 n 
-0000097477 00000 n 
-0000103312 00000 n 
-0000103460 00000 n 
+0000076879 00000 n 
+0000077027 00000 n 
+0000082677 00000 n 
+0000082825 00000 n 
+0000088376 00000 n 
+0000088524 00000 n 
+0000094066 00000 n 
+0000094214 00000 n 
+0000097412 00000 n 
+0000097560 00000 n 
+0000103395 00000 n 
+0000103543 00000 n 
 trailer
 << /Size 50 /Root 1 0 R >>
 startxref
-107785
+107868
 %%EOF
