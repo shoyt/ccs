@@ -77,6 +77,9 @@ final class MigrationsTest extends TestCase
             Migrations::apply($db);
             self::assertSame(['status'=>'delivered','attempts'=>1,'last_http_status'=>null,'delivered_at'=>null,'terminal_at'=>null],
                 $db->row('SELECT status,attempts,last_http_status,delivered_at,terminal_at FROM notification_deliveries'));
+            foreach (['configuration_versions','operation_payloads','credential_results'] as $table) {
+                self::assertSame($table.'_wrap_kid',$db->row('SELECT to_regclass(?)::text AS name',["ccs.{$table}_wrap_kid"])['name']);
+            }
             self::assertSame(['outcome'=>'completed','correlation_id'=>null],$db->row('SELECT outcome,correlation_id FROM audit_events'));
         } finally {
             unset($db);

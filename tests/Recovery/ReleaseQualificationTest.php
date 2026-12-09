@@ -107,7 +107,7 @@ final class ReleaseQualificationTest extends TestCase
         }
         $transport = $manifest['gates']['transport'];
         foreach ([null, [], array_replace($transport,['status'=>'failed']),
-            array_replace($transport,['sha512'=>str_repeat('z',128)])] as $invalid) {
+            array_replace($transport,['sha512'=>null]),array_replace($transport,['sha512'=>str_repeat('z',128)])] as $invalid) {
             $changed = $manifest;
             $changed['gates']['transport'] = $invalid;
             file_put_contents($path,json_encode($changed,JSON_THROW_ON_ERROR));
@@ -121,6 +121,18 @@ final class ReleaseQualificationTest extends TestCase
         $reportFile = "$this->dir/transport.json";
         $original = json_decode(file_get_contents($reportFile),true,flags:JSON_THROW_ON_ERROR);
         $digest = $original['evidence']['receipt.txt'];
+        foreach ([null,'receipt.txt'] as $evidence) {
+            $report = json_encode(array_replace($original,['evidence'=>$evidence]),JSON_THROW_ON_ERROR);
+            file_put_contents($reportFile,$report);
+            $manifest['gates']['transport']['sha512'] = hash('sha512',$report);
+            file_put_contents($path,json_encode($manifest,JSON_THROW_ON_ERROR));
+            try {
+                ReleaseQualification::verify($path,$subject,$this->dir);
+                self::fail('Accepted a report without its evidence map.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Missing supporting artifacts for transport.',$error->getMessage());
+            }
+        }
         foreach ([[0=>$digest],['../receipt.txt'=>$digest],['receipt.txt'=>null],['receipt.txt'=>'abc']] as $invalid) {
             $report = json_encode(array_replace($original,['evidence'=>$invalid]),JSON_THROW_ON_ERROR);
             file_put_contents($reportFile,$report);

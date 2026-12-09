@@ -84,6 +84,17 @@ if (DocumentJson::encode($view->configuration) !== $expected || $view->version !
     throw new RuntimeException('Incorrect partial update or numerical precision at the HTTP boundary.');
 }
 request('get',$read,401);
+foreach (['null','[]','"fixture"','12'] as $nonObject) {
+    $error = json_decode(request('get',$nonObject,400,$owner),true,flags:JSON_THROW_ON_ERROR);
+    if ($error !== ['appId'=>null,'version'=>null,'lastUpdate'=>null,'configuration'=>null,
+        'errors'=>[['code'=>'INVALID_REQUEST','message'=>'Expected an object.']]]) {
+        throw new RuntimeException('Invalid document type changed the configuration read error contract.');
+    }
+}
+$query = json_decode(request('get?mode=base',$read,400,$owner),true,flags:JSON_THROW_ON_ERROR);
+if (($query['errors'][0]['code'] ?? null) !== 'QUERY_UNSUPPORTED' || $query['configuration'] !== null) {
+    throw new RuntimeException('Configuration read accepted unsupported query parameters.');
+}
 request('get',$read,200,$owner,contentType:'Application/JSON; charset=utf-8');
 request('get',$read,415,$owner,contentType:'');
 $media = json_decode(request('get',$read,415,$owner,contentType:'text/plain'));
@@ -100,6 +111,30 @@ if (json_decode($deep)->errors[0]->code !== 'INVALID_JSON') {
     throw new RuntimeException('Expected ingress depth rejection.');
 }
 request('put','{"configuration":"'.str_repeat('x',2097152).'"}',413);
+$invalidRegistry = '{"appId":"'.$registration->appId.'","expectedVersion":2,"writeMode":"partial",'
+    .'"configuration":{"clientIds":{"fixture-first":{},"bad\u0000id":{}}}}';
+$pending = json_decode(request('put',$invalidRegistry,202,$owner),flags:JSON_THROW_ON_ERROR);
+for ($attempt=0;$attempt<100;++$attempt) {
+    $outcome = json_decode(request('operations/'.$pending->operationId,null,200,$owner),flags:JSON_THROW_ON_ERROR);
+    if ($outcome->status === 'failed') {break;}
+    usleep(100000);
+}
+if ($outcome->status !== 'failed' || ($outcome->errors[0]->code ?? null) !== 'INVALID_CLIENTS' ||
+    ($outcome->credentialResults ?? []) !== []) {
+    throw new RuntimeException('An unrepresentable client identifier did not roll back the registry update.');
+}
+$after = DocumentJson::decode(request('get',$read,200,$owner));
+if ($after->version !== 2 || DocumentJson::encode($after->configuration) !== $expected) {
+    throw new RuntimeException('A failed client registry update changed the stored configuration.');
+}
+$repair = json_encode(['appId'=>$registration->appId,'expectedVersion'=>2,'writeMode'=>'partial',
+    'configuration'=>['clientIds'=>['fixture-first'=>(object)[]]]],JSON_THROW_ON_ERROR);
+$pending = json_decode(request('put',$repair,202,$owner),flags:JSON_THROW_ON_ERROR);
+waitForCommit('operations/'.$pending->operationId,null,$owner);
+$committed = json_decode(request('operations/'.$pending->operationId,null,200,$owner),flags:JSON_THROW_ON_ERROR);
+if (count($committed->credentialResults) !== 1 || DocumentJson::decode(request('get',$read,200,$owner))->version !== 3) {
+    throw new RuntimeException('Corrected registry update did not create one client credential and version.');
+}
 echo json_encode(['partialNulls'=>true,'exactNumbers'=>true,'arrayReplaced'=>true,'noStore'=>true,
     'unauthenticatedRead'=>401,'excessiveDepth'=>400,'excessiveBody'=>413,'duplicateMember'=>400,
     'unsupportedMediaType'=>415,'mediaTypeWithParameters'=>200], JSON_THROW_ON_ERROR).PHP_EOL;

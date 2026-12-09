@@ -1,0 +1,93 @@
+{
+    "candidate":  "1.0.0-rc.3",
+    "sourceTag":  "1.0.0-rc.3",
+    "sourceRevision":  "531e89c1b923a84b253103891d8c311c27eb37cf",
+    "scope":  "Local working-tree tests against the published rc.3 application",
+    "applicationImage":  "sha256:3ed1a64da990cdb5cdde347279ad04db982aee9db59cea4f2ca7bbb979227d8a",
+    "xdebugImageConfig":  "sha256:7dc70554d68c032ff7c5ce76c96eee8f035ccbca879c04c3afda2560aae64a0c",
+    "productionFileCount":  44,
+    "receiptHashes":  {
+                          "regression.json":  "e4516688c5e8609fe5d99c68c8aef04fe1119dab8aa4ddb5f9a2ab724c417218",
+                          "coverage.html":  "ea2d7567f396292f8617513674adaad8acc99b402d85049a150db2a0fe96c561",
+                          "coverage.json":  "f8966d519470839653ffbf5863f83342bd477a96f4263f1655d24bce65a41155"
+                      },
+    "changedTestInputsSha256":  {
+                                    "tests/Integration/RetryTest.php":  "982c477fbe66bf43323b47499155fb42867fbd0e7f95f00d57b34a46b6e7b32a",
+                                    "tests/Recovery/BackupCommandTest.php":  "b9aabe1d867f718cd41e97ee3b2964e78b291deaa252e7d8b071f9a99468c4c6",
+                                    "tests/Recovery/SchedulerStateTest.php":  "0984247c32faac17f661bc7d6074b045d00e2def90127b48479d9f86e9852ed8",
+                                    "tests/Recovery/minio.php":  "38c8e6783b926d854abd46172b105870f3f8bd73ae75aa69a66c3311991d92a7",
+                                    "tests/System/http-contract.php":  "0578a5497945998b6e4f1e1438f1fe1b65ac6def33018ff0a8c248087ec06da1",
+                                    "tests/System/pg-cert-login.ps1":  "3f196fdea1b4c4ac93376f2f007d424a0d9085543dda0486aeca28b3dcbab64b",
+                                    "tests/System/pg-cert/scheduled-backup.php":  "e133790d9dc8812e69918b8cc735bdd0aa0d6834cf734448f702ba062fa0b2ce",
+                                    "tests/coverage/system.ps1":  "e4388de2ca6d64fc7232f577c0108c52ee0129e2bb7e32414e2cc6f281bf6443"
+                                },
+    "measured":  {
+                     "lines":  {
+                                   "covered":  2413,
+                                   "applicable":  2521
+                               },
+                     "branches":  {
+                                      "covered":  3049,
+                                      "applicable":  3323
+                                  },
+                     "decisionEdges":  {
+                                           "covered":  2378,
+                                           "applicable":  2893
+                                       }
+                 },
+    "edgeChangesFromRc3":  {
+                               "bin/schedule-backup.php":  {
+                                                               "gained":  [
+                                                                              "{main}@32\u003e1:34",
+                                                                              "{main}@34\u003e1:36",
+                                                                              "{main}@37\u003e1:41"
+                                                                          ],
+                                                               "lost":  [
+
+                                                                        ]
+                                                           },
+                               "public/index.php":  {
+                                                        "gained":  [
+                                                                       "{main}@8\u003e0:9",
+                                                                       "{main}@54\u003e0:55",
+                                                                       "{main}@60\u003e1:62",
+                                                                       "{main}@62\u003e0:63",
+                                                                       "{main}@64\u003e0:65",
+                                                                       "{main}@88\u003e0:89",
+                                                                       "{main}@94\u003e1:96",
+                                                                       "{main}@97\u003e1:99",
+                                                                       "{main}@106\u003e1:108"
+                                                                   ],
+                                                        "lost":  [
+
+                                                                 ]
+                                                    },
+                               "src/Operations/Operations.php":  {
+                                                                     "gained":  [
+                                                                                    "{closure:/app/src/Operations/Operations.php:89-131}@8\u003e1:10",
+                                                                                    "{closure:/app/src/Operations/Operations.php:172-222}@35\u003e1:37",
+                                                                                    "CCS\\Operations\\Operations-\u003eprepare@0\u003e0:1",
+                                                                                    "CCS\\Operations\\Operations-\u003eprepare@7\u003e1:11",
+                                                                                    "CCS\\Operations\\Operations-\u003eprepare@11\u003e1:15",
+                                                                                    "CCS\\Operations\\Operations-\u003eprepare@15\u003e0:16"
+                                                                                ],
+                                                                     "lost":  [
+
+                                                                              ]
+                                                                 },
+                               "src/Recovery/ObjectStore.php":  {
+                                                                    "gained":  [
+                                                                                   "CCS\\Recovery\\ObjectStore-\u003efetch@9\u003e0:10",
+                                                                                   "CCS\\Recovery\\ObjectStore-\u003efetch@11\u003e1:13"
+                                                                               ],
+                                                                    "lost":  [
+
+                                                                             ]
+                                                                }
+                           },
+    "interruptedReceipts":  1,
+    "coverageExit":  1,
+    "postgres17Scram":  "mandatory-blocked",
+    "postgres18Scram":  "mandatory-blocked",
+    "productionQualification":  "hold"
+}

@@ -69,7 +69,37 @@ final class CallbackDeliveryTest extends TestCase
             foreach (['lastHttpStatus','deliveredAt','terminalAt'] as $field) {
                 self::assertNull($pending[$field]);
             }
-            self::assertTrue(Delivery::once($api->db,$root));
+            $directory = getenv('CCS_KEY_DIR');
+            try {
+                putenv("CCS_KEY_DIR=$dir/missing");
+                try {
+                    Delivery::once($api->db);
+                    self::fail('Claimed delivery proceeded with no current signing key.');
+                } catch (\RuntimeException $failure) {
+                    self::assertSame('Key store unavailable.',$failure->getMessage());
+                }
+                self::assertFalse(Delivery::once($api->db));
+                self::assertSame(0,$metadata($initial['operationId'])['attempts']);
+                self::assertFileDoesNotExist("$dir/events");
+            } finally {
+                putenv($directory === false ? 'CCS_KEY_DIR' : 'CCS_KEY_DIR='.$directory);
+            }
+            $api->db->query('UPDATE notification_deliveries SET next_attempt_at=clock_timestamp() WHERE operation_id=?',[$initial['operationId']]);
+            $this->verifyLeaseBeforeSending($api,$initial['operationId'],$dir);
+            $api->db->query('UPDATE notification_deliveries SET next_attempt_at=clock_timestamp() WHERE operation_id=?',[$initial['operationId']]);
+            // The disposable CA is absent from the system trust store.
+            putenv('CCS_CALLBACK_CA_FILE');
+            try {
+                self::assertTrue(Delivery::once($api->db));
+                $untrusted = $metadata($initial['operationId']);
+                self::assertSame('pending',$untrusted['status']);
+                self::assertNull($untrusted['lastHttpStatus']);
+                self::assertFileDoesNotExist("$dir/events");
+            } finally {
+                putenv("CCS_CALLBACK_CA_FILE=$dir/cert.pem");
+            }
+            $api->db->query('UPDATE notification_deliveries SET next_attempt_at=clock_timestamp() WHERE operation_id=?',[$initial['operationId']]);
+            self::assertTrue(Delivery::once($api->db));
             $success = $metadata($initial['operationId']);
             self::assertSame(200,$success['lastHttpStatus']);
             self::assertMatchesRegularExpression('/Z$/',$success['deliveredAt']);
@@ -79,6 +109,18 @@ final class CallbackDeliveryTest extends TestCase
             $headers = $event['headers'];
             self::assertSame(Delivery::signature(base64_decode($keyResult['signingKey']), (int)$headers['x-ccs-timestamp'],$headers['x-ccs-delivery-id'],$event['body']), $headers['x-ccs-signature']);
             self::assertSame('versionChanged',json_decode($event['body'])->eventType);
+            [, $status] = $api->handle('GET','/api/v1/operations/'.$initial['operationId'],(object)[],$token);
+            [, $result] = $api->handle('GET','/api/v1/credential-results/'.$status['credentialResults'][0]['resultId'],(object)[],$token);
+            $clientToken = $api->auth->exchange((object)['appId'=>$initial['appId'],'clientId'=>'qa','credential'=>$result['credential']])['accessToken'];
+            $rotation = ['appId'=>$initial['appId'],'callbackUri'=>"$base/change",'rotate'=>true];
+            try {
+                $api->handle('POST','/api/v1/callback-keys',(object)($rotation+['clientId'=>'another']),$clientToken);
+                self::fail('Client rotated a different recipient key.');
+            } catch (\CCS\Api\Problem $problem) {
+                self::assertSame(403,$problem->status);
+            }
+            [, $rotated] = $api->handle('POST','/api/v1/callback-keys',(object)$rotation,$clientToken);
+            self::assertSame('v2',$rotated['keyId']);
             $actor = $api->auth->principal($token);
             foreach (['redirect'=>'undelivered','gone'=>'undelivered','fail'=>'pending','timeout'=>'pending'] as $path=>$expected) {
                 $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/$path"],$actor);
@@ -186,9 +228,45 @@ final class CallbackDeliveryTest extends TestCase
         self::assertSame(0,$receiverExit,'Callback receiver failed during the fixture run.');
     }
 
+    private function verifyLeaseBeforeSending(Service $api, string $operation, string $dir): void
+    {
+        $lock = fopen(getenv('CCS_KEY_DIR').'/lock','re');
+        self::assertTrue(flock($lock,LOCK_EX));
+        try {
+            $child = proc_open([phpCliBinary(),__DIR__.'/callback-attempt.php'],
+                [STDIN,1=>['pipe','w'],STDERR],$pipes);
+            stream_set_timeout($pipes[1],5);
+            self::assertGreaterThan(0,(int)fgets($pipes[1]));
+            $deadline = hrtime(true) + 5_000_000_000;
+            do {
+                $row = $api->db->row('SELECT claim_token,next_attempt_at>clock_timestamp() AS leased
+                    FROM notification_deliveries WHERE operation_id=?',[$operation]);
+                if ($row['leased']) {break;}
+                usleep(10000);
+            } while (hrtime(true) < $deadline);
+            self::assertTrue($row['leased']);
+            // A second connection supersedes the claim while the notifier waits for the key ring.
+            $updated = $api->db->query('UPDATE notification_deliveries SET claim_token=gen_random_uuid()
+                WHERE operation_id=? AND claim_token=?',[$operation,$row['claim_token']]);
+            self::assertSame(1,$updated->rowCount());
+        } finally {
+            flock($lock,LOCK_UN);
+            fclose($lock);
+            if (isset($pipes[1])) {fclose($pipes[1]);}
+            if (isset($child) && is_resource($child)) {$exit = proc_close($child);}
+        }
+        self::assertSame(0,$exit);
+        self::assertSame(['status'=>'pending','attempts'=>0],$api->db->row(
+            'SELECT status,attempts FROM notification_deliveries WHERE operation_id=?',[$operation]));
+        self::assertFileDoesNotExist("$dir/events");
+    }
+
     private function verifyInterruptedDelivery(Service $api, string $dir, string $fault, string $operation, string $root): void
     {
-        $proc = proc_open([phpCliBinary(),__DIR__.'/callback-attempt.php'],[STDIN,1=>['pipe','w'],STDERR],$pipes);
+        $command = [phpCliBinary(),__DIR__.'/callback-attempt.php'];
+        $checkpoint = $fault === 'worker-stop' && getenv('CCS_COVERAGE_DIR');
+        if ($checkpoint) {$command[] = '--checkpoint-kill';}
+        $proc = proc_open($command,[STDIN,1=>['pipe','w'],STDERR],$pipes);
         $marker = "$dir/$fault";
         try {
             stream_set_timeout($pipes[1],5);
@@ -203,7 +281,7 @@ final class CallbackDeliveryTest extends TestCase
                 WHERE pid=? AND datname=current_database()",[$pid]);
             self::assertTrue($session['outside_transaction']);
             if ($fault === 'worker-stop') {
-                self::assertTrue(proc_terminate($proc,9));
+                self::assertTrue(proc_terminate($proc,$checkpoint ? SIGUSR1 : SIGKILL));
             } else {
                 self::assertTrue($api->db->row('SELECT pg_terminate_backend(pid) AS stopped FROM pg_stat_activity
                     WHERE pid=? AND datname=current_database()',[$pid])['stopped']);

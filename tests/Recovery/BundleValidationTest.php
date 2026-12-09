@@ -67,6 +67,11 @@ final class BundleValidationTest extends TestCase
             $release['images']['postgres'] = $digest;
             $this->refuse(fn()=>$this->sign('release',$release),'Invalid release image digest.');
         }
+        $incomplete = $release;
+        unset($incomplete['images']);
+        $this->refuse(fn()=>$this->sign('release',$incomplete),'Invalid release manifest metadata.');
+        $this->refuse(fn()=>SignedBundle::copy($this->payload,"$this->dir/staged",'other',null),'Unknown signing role.');
+        self::assertDirectoryDoesNotExist("$this->dir/staged");
         $this->refuse(fn()=>$this->sign('other',[]),'Unknown signing role.');
         self::assertFileDoesNotExist("$this->payload/manifest.json");
         self::assertFileDoesNotExist("$this->payload/manifest.cms");
@@ -231,6 +236,8 @@ final class BundleValidationTest extends TestCase
             rename("$this->dir/indirect",$path);
         }
         $pinned = file_get_contents($cert);
+        file_put_contents($cert,"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n");
+        $this->refuse(fn()=>@$verify(),'Invalid pinned ML-DSA-65 certificate.');
         file_put_contents($cert,$pinned.$pinned);
         $this->refuse($verify,'Invalid pinned ML-DSA-65 certificate.');
         file_put_contents($cert,$pinned);

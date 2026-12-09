@@ -4,6 +4,10 @@ The isolated PostgreSQL 18.7 server accepted CCS's ordinary PHP PDO connections 
 
 ## What ran
 
+The follow-up drill enrolled four signed archives containing damaged database records. Both images refused each archive, preserved the independent checkpoint, removed the temporary restore state and successfully retried the original backup. [Recovery outcomes and current coverage](../cert-recovery-edges/README.md)
+
+The December 8 frozen candidate also passed an ordered comparison of the effective HBA rules and certificate identity maps on both clusters. The fixture checked table, column and sequence privileges as the backup role. Rotation disconnected an established worker session, admitted the replacement credential and refused the retired credential. The restore verifier and scheduled verification both consumed the signed archive downloaded from isolated HTTPS MinIO. [Frozen candidate measurements](../cert-edge-review/README.md)
+
 | Check | Locally observed behavior |
 | --- | --- |
 | Installation and restart | The installer applied migrations, initialized keys and provisioned passwordless runtime and backup roles. A second invocation rechecked the existing roles using the installer certificate. |
@@ -16,6 +20,8 @@ The isolated PostgreSQL 18.7 server accepted CCS's ordinary PHP PDO connections 
 The two clusters ran on separate internal Docker networks with independent ephemeral issuers. The fixture mounted only each client's own TLS directory. Separate mounts held signer, recipient, checkpoint and archive material. The fixture preparer controlled both sides of the rehearsal. Real custody, multi-node rotation, load and disaster recovery on independent infrastructure remain external qualification steps.
 
 ## Regression and release thresholds
+
+The frozen candidate also exercised a competing weekly verifier and an unavailable archive. Both images preserved the checkpoint, removed the failed job's temporary database, retried successfully and skipped a second verification within the same interval. [Verifier retry fixture](../../../tests/System/pg-cert/verifier-retry.php) · [Frozen candidate results](../cert-edge-review/profile.json)
 
 The ordinary candidate and its Xdebug derivative each passed 125 regression tests with 2,661 assertions, zero failures and zero skips. Maximum-level PHPStan reported zero errors. The signed restore decrypted two versions, replayed one accepted operation and verified a new write. [Image and source identities and test results](evidence.json)
 
@@ -33,8 +39,10 @@ From the reviewed CCS checkout on a local Linux/amd64 Docker engine, run the fol
 
 ```powershell
 docker compose build api
-docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/System/pg-cert-login.ps1 -Image ccs-local:dev
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/build-postgres18.ps1
+if ($LASTEXITCODE) { throw 'PostgreSQL service build failed.' }
+$minio = (Resolve-Path (Join-Path $env:TEMP 'ccs-test-minio-20250907')).Path
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/System/pg-cert-login.ps1 -Image ccs-local:dev -MeasureReads -MinioBinary $minio
 ```
 
 The credential-free client policy is in `client.env.example`. The client environment and server HBA and identity maps are under `tests/System/pg-cert/`. The shared transport policy is under `docker/transport/`. The backup uses the normal CCS command-line entry points. The local review layered the changed application source over the recorded candidate image using the fixture Dockerfile. The qualification workflow runs the same drill with coverage instrumentation. [Fixture](../../../tests/System/pg-cert-login.ps1) · [Workflow](../../../.github/workflows/qualification.yml)

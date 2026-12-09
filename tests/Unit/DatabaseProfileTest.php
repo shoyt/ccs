@@ -9,6 +9,24 @@ use RuntimeException;
 
 final class DatabaseProfileTest extends TestCase
 {
+    public function testRoleConnectionRequiresAnExplicitPostgreSqlDsn(): void
+    {
+        $dsn = getenv('CCS_DSN');
+        try {
+            foreach (['CCS_DSN','CCS_DSN=invalid:fixture'] as $setting) {
+                putenv($setting);
+                try {
+                    \CCS\Persistence\DatabaseRoles::connect('fixture','fixture');
+                    self::fail('Opened a role connection with no PostgreSQL DSN.');
+                } catch (RuntimeException $failure) {
+                    self::assertSame('PostgreSQL connection is required.',$failure->getMessage());
+                }
+            }
+        } finally {
+            putenv($dsn === false ? 'CCS_DSN' : "CCS_DSN=$dsn");
+        }
+    }
+
     public function testCertificateModeIsExplicitAndRequiresTheStrictSettings(): void
     {
         $original = getenv('CCS_DB_AUTH');

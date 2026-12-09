@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Image, [string]$CoverageDirectory)
+param([Parameter(Mandatory=$true)][string]$Image, [string]$CoverageDirectory, [switch]$MeasureReads, [string]$MinioBinary)
 # Disposable local PostgreSQL 18 qualification. The networks have no published ports.
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path "$PSScriptRoot/../..").Path
@@ -10,6 +10,13 @@ $createdVolumes=@()
 $createdNetworks=@()
 $bootstrapPassword=[guid]::NewGuid().ToString('N')
 $coverage=@()
+$restoreSource='archives'
+if ($MinioBinary) {
+    $MinioBinary=(Resolve-Path -LiteralPath $MinioBinary).Path
+    if ((Get-FileHash -LiteralPath $MinioBinary -Algorithm SHA256).Hash -ne '7c5bd8512c6e966455b1d198209358b2d191c77a83ab377c4073281065fb855f') {
+        throw 'Unexpected MinIO digest.'
+    }
+}
 if ($CoverageDirectory) {
     $path=(Resolve-Path -LiteralPath $CoverageDirectory).Path
     $coverage=@('-v',"${path}:/coverage",'-e','CCS_COVERAGE_DIR=/coverage')
@@ -63,12 +70,16 @@ try {
     $keys=@('--mount',(mountPart state keys /run/ccs $false))
     $initialize=$keys+@('-e','CCS_PROVISION_ROLES=1')
     foreach ($i in 1,2) {client main init ccs ccs $initialize @('php','bin/initialize.php')}
+    client main init ccs ccs $initialize @('php','tests/System/admin-rotation-guard.php')
+    client main init ccs ccs @('-e','CCS_FAULT_FIXTURE=disposable') @('php','tests/System/pg-cert/grants.php')
+    client main api ccs_runtime ccs @() @('php','tests/load/database-sample.php')
     foreach ($identity in 'init','api','worker','dispatcher','notifier','maintenance','backup','verifier') {
         $role=switch ($identity) {'init' {'ccs'} 'backup' {'ccs_backup'} 'verifier' {'unmapped'} default {'ccs_runtime'}}
         client main $identity $role ccs @() @('php','tests/System/pg-cert/check.php',$identity,$role)
     }
     client restore verifier verify postgres @() @('php','tests/System/pg-cert/check.php','verifier','verify')
     client main api ccs_runtime ccs @() @('php','tests/System/pg-cert/profile-errors.php')
+    client main api ccs_runtime ccs ($keys+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1')) @('php','tests/System/pg-cert/controller.php')
     client main api ccs_runtime postgres @() @('php','tests/System/pg-cert/check.php','api','unmapped')
     client restore worker ccs_runtime postgres @() @('php','tests/System/pg-cert/check.php','worker','unmapped')
     # Use libpq directly to verify the server refuses the real bootstrap password without a client certificate.
@@ -83,31 +94,72 @@ try {
     client main worker ccs_runtime ccs $foreign @('php','tests/System/pg-cert/rejection.php','/unknown ca|certificate verify failed|valid client certificate/i')
     $exchange=@('--mount',(mountPart state exchange /exchange $false))
     client main api ccs_runtime ccs ($keys+$exchange+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) `
-        @('sh','-ec','php tests/Recovery/restored-access.php seed >/exchange/sealed')
+        @('sh','-ec','php tests/Recovery/restored-access.php seed-deferred >/exchange/sealed')
     $archives=@('--mount',(mountPart state archives /backups $false))
     $writer=@('--mount',(mountPart state writer /writer),'-e','CCS_BACKUP_PUBLIC_FILE=/writer/public',
         '-e','CCS_BACKUP_CERT_FILE=/writer/cert','-e','CCS_BACKUP_SIGNER_FILE=/writer/key','-e','CCS_BACKUP_SCOPE=fixture')
     $backup=client main backup ccs_backup ccs ($archives+$writer+@('--mount',(mountPart state keys /run/ccs))) @('php','bin/backup.php','create','--local-only')
     $id=($backup | ConvertFrom-Json).backupId
     if ($id -notmatch '^\d{8}T\d{6}Z-[0-9a-f-]{36}$') {throw 'Invalid backup result.'}
+    client main backup ccs_backup ccs ($archives+$writer+@('--mount',(mountPart state keys /run/ccs))) `
+        @('php','tests/System/pg-cert/scheduled-backup.php')
     dockerStep run --pull never --rm --network none --mount (mountPart state archives /backups) --mount (mountPart state recovery /recovery) `
         --mount (mountPart state checkpoint /checkpoint $false) $Image php bin/artifact.php enroll backup fixture "/backups/$id" /recovery/cert /checkpoint/latest
-    $recover=@('--mount',(mountPart state archives /backups),'--mount',(mountPart state recovery /recovery),
+    if ($MinioBinary) {
+        dockerStep run --pull never --rm --network none -v $tests -v "${MinioBinary}:/fixture/minio:ro" `
+            --mount (mountPart state archives /source) --mount (mountPart state download /download $false) `
+            @coverage $Image php tests/Recovery/minio.php $id
+        $restoreSource='download'
+        Write-Output 'PASS isolated HTTPS MinIO upload, download and archive byte verification'
+    }
+    $recover=@('--mount',(mountPart state $restoreSource /backups),'--mount',(mountPart state recovery /recovery),
         '--mount',(mountPart state checkpoint /checkpoint),'-e','CCS_BACKUP_PRIVATE_FILE=/recovery/recipient/private',
         '-e','CCS_BACKUP_CERT_FILE=/recovery/cert','-e','CCS_BACKUP_CHECKPOINT_FILE=/checkpoint/latest',
         '-e','CCS_BACKUP_SCOPE=fixture','-e','CCS_RESTORE_ISOLATED=1')
     client restore verifier verify postgres $recover @('createdb','ccs_restore_verify')
     client restore verifier verify ccs_restore_verify ($recover+$exchange+@('-e','CCS_KEY_DIR=/tmp/restore-keys')) `
         @('sh','-ec',"php tests/Recovery/restored-access.php verify $id </exchange/sealed")
-    client restore verifier verify postgres ($recover+@('-e','CCS_SCHEDULE_DIR=/tmp')) @('php','bin/schedule-backup.php','verify','--once')
+    client restore verifier verify postgres ($recover+@('-e','CCS_FAULT_FIXTURE=disposable')) @('php','tests/System/pg-cert/verifier-retry.php')
+    dockerStep run -d --pull never --name "$project-live" --network "$project-main" --env-file "$PSScriptRoot/pg-cert/client.env.example" `
+        -e PGHOST=postgres -e PGDATABASE=ccs -e PGUSER=ccs_runtime -e CCS_DB_USER=ccs_runtime -e 'CCS_DSN=pgsql:host=postgres;dbname=ccs' -e CCS_FAULT_FIXTURE=disposable `
+        -v $tests -v $config --mount (mountPart main-pki worker /run/ccs-tls) @coverage $Image php tests/System/pg-cert/live-session.php | Out-Null
+    for ($i=0;$i -lt 50;$i++) {
+        if ((dockerStep logs "$project-live") -contains 'READY existing worker session') {break}
+        if ($i -eq 49) {throw 'Worker did not open its pre-rotation session.'}
+        Start-Sleep -Milliseconds 200
+    }
     dockerStep stop "$project-main" | Out-Null
+    if ((dockerStep wait "$project-live") -ne '0') {throw 'Retiring worker session failed its termination check.'}
+    dockerStep logs "$project-live"
     dockerStep rm "$project-main" | Out-Null
     startDatabase main postgres-next
     client main worker-next ccs_runtime ccs @() @('sh','tests/System/service-tls.sh','postgres')
     client main worker-next ccs_runtime ccs @() @('php','tests/System/pg-cert/check.php','worker','ccs_runtime')
+    client main worker-next ccs_runtime ccs ($keys+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) `
+        @('php','tests/System/pg-cert/worker-row-contract.php')
     client main worker ccs_runtime ccs @() @('php','tests/System/pg-cert/rejection.php','/revoked/i')
+    if ($MeasureReads) {
+        client main api ccs_runtime ccs ($keys+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) `
+            @('php','tests/load/database-read.php','--certificate-fixture')
+    }
+    $faultWriter=$archives+$writer+@('--mount',(mountPart state keys /run/ccs))
+    $faultPrimary=$keys+@('-e','CCS_FAULT_FIXTURE=disposable')
+    $fixtureId=client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/archive-record.php','seed')
+    foreach ($fault in 'invalid-operation-envelope','unfinished-replay','missing-operation-payload','invalid-version-envelope') {
+        client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/archive-record.php',$fault,$fixtureId)
+        $faultArchive=(client main backup ccs_backup ccs $faultWriter @('php','bin/backup.php','create','--local-only') | ConvertFrom-Json).backupId
+        if ($faultArchive -notmatch '^\d{8}T\d{6}Z-[0-9a-f-]{36}$') {throw 'Missing fixture archive.'}
+        dockerStep run --rm --pull never --network none --mount (mountPart state archives /backups) --mount (mountPart state recovery /recovery) `
+            --mount (mountPart state checkpoint /checkpoint $false) $Image php bin/artifact.php enroll backup fixture "/backups/$faultArchive" /recovery/cert "/checkpoint/$fault"
+        $faultVerifier=$recover+@('--mount',(mountPart state archives /fault-archives),'-e','CCS_BACKUP_DIR=/fault-archives',
+            '-e',"CCS_BACKUP_CHECKPOINT_FILE=/checkpoint/$fault",'-e','CCS_FAULT_FIXTURE=disposable')
+        client restore verifier verify postgres $faultVerifier @('php','tests/System/pg-cert/verifier-retry.php','invalid-record')
+        Write-Output "PASS signed archive rejected for $fault"
+    }
+    client restore verifier verify postgres ($recover+@('-e','CCS_FAULT_FIXTURE=disposable')) @('php','tests/System/pg-cert/verifier-retry.php')
     Write-Output 'PASS certificate database logins, role boundaries, signed restore and rotation'
 } finally {
+    if (& docker ps -aq --filter "name=^/$project-live$") {dockerStep rm -f "$project-live" | Out-Null}
     foreach ($cluster in 'main','restore') {
         $existing=& docker ps -aq --filter "name=^/$project-$cluster$"
         if ($existing) {dockerStep rm -f "$project-$cluster" | Out-Null}

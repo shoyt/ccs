@@ -38,6 +38,9 @@ final class Migrations
             if (!($db->row("SELECT to_regclass('ccs.wrap_usage') AS id")['id'] ?? null)) {
                 $db->executeSqlFile(dirname(__DIR__,2).'/database/migrations/010_wrap_usage.sql');
             }
+            if (!($db->row("SELECT to_regclass('ccs.configuration_versions_wrap_kid') AS id")['id'] ?? null)) {
+                $db->executeSqlFile(dirname(__DIR__,2).'/database/migrations/011_rewrap_indexes.sql');
+            }
         } finally {
             if ($db->pdo->inTransaction()) {
                 $db->pdo->rollBack();

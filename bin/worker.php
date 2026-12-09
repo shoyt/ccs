@@ -29,10 +29,10 @@ if (function_exists('pcntl_async_signals')) {
 while (!$stop) {
     try {
         if ($role === 'maintain') {
-            $service = Runtime::service();
-            [$crypto,,,$kid] = Runtime::keys()->load();
-            $changed = \CCS\Workers\Maintenance::rewrap($service->db, $crypto, $kid);
-            $service->db->query('INSERT INTO worker_health(id) VALUES (?) ON CONFLICT (id) DO UPDATE SET last_update=now()',[$role]);
+            $db = Runtime::db();
+            [$crypto,,,$kid] = Runtime::keys()->load(budgetReader: $db);
+            $changed = \CCS\Workers\Maintenance::rewrap($db, $crypto, $kid);
+            $db->query('INSERT INTO worker_health(id) VALUES (?) ON CONFLICT (id) DO UPDATE SET last_update=now()',[$role]);
             sleep($changed ? 1 : 30);
             continue;
         }
@@ -49,7 +49,7 @@ while (!$stop) {
             $refresh = time()+10;
         }
         if ($role === 'notify') {
-            $worked = Delivery::once($service->db,Runtime::keys()->load(budgetReader: $service->db)[2]);
+            $worked = Delivery::once($service->db);
         } else {
             if ($broker === null) {throw new LogicException('Worker broker unavailable.');}
             if ($role === 'consume') {

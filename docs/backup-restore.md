@@ -1,6 +1,8 @@
 # Backup and recovery
 
-The signing candidate requires an independently provisioned backup signer, verifier certificate and current checkpoint. Follow the [key custody procedure](key-custody.md) before installation. Archive verification stops if the checkpoint is absent, stale or names different bytes. The published evaluation image predates these controls.
+CCS 1.0.0-rc.4 requires an independently provisioned backup signer, verifier certificate and current checkpoint for normal signed recovery. Verification stops if the checkpoint is absent, stale or names different bytes. [Key custody procedure](key-custody.md)
+
+A restore can import and migrate PostgreSQL before it discovers unusable key material. Keep that target fenced. A nonzero verifier exit means it cannot be promoted. Preserve the archive and its independent inventory, correct the recovery inputs and retry with a fresh isolated database and key directory. [Isolated restore regression tests](../tests/Recovery/BackupCommandTest.php)
 
 For release qualification, run `tests/Recovery/verify-backup.ps1 -ExerciseReplay` against a disposable CCS test project. The fixture seeds version history, a rotated client credential, an open registration recovery proof, a pending callback and ready and deferred work. It restores the encrypted archive into an isolated PostgreSQL instance and exercises owner and client reads using the restored keys. It also checks rejection of the retired credential and JWT, one-time result consumption, closure of pre-restore proofs, idempotency, audit history and callback continuity. Supplying the pinned MinIO binary repeats the checks after an S3-compatible upload and download. The source and restore processes exchange the test identities and credential expectations in an encrypted envelope. The saved report contains aggregate checks.
 
@@ -40,6 +42,8 @@ During incident recovery, preserve the affected system, verify the chosen backup
 The token-review verifier recognizes an older encrypted key ring only inside a fresh isolated restore target. It authenticates and upgrades the restored copy before replay. Historical wrapping keys remain available, and the recovered process issues only ML-DSA-65 tokens. The original archive is preserved. Fence the former live deployment and reconcile revocation before promoting restored state. [Migration and qualification](qualification/v1.md)
 
 ## Approved restoration of a signed historical generation
+
+The PostgreSQL 18.7 certificate-only rehearsal exercises a signed archive fetched from isolated MinIO. It checks that the weekly verifier can restore that copy after an upload retry and that deferred work survives until its retry deadline. The fixture uses synthetic keys and independent primary and restore networks on one host. [Results and reproduction](qualification/cert-edge-review/README.md)
 
 For routine restore, mount the independently enrolled current checkpoint as `CCS_BACKUP_CHECKPOINT_FILE`. To authorize an older signed archive, the recovery custodian provides its separately protected checkpoint as `CCS_HISTORICAL_CHECKPOINT_FILE`. Supply the previously trusted backup signing certificate for that generation, the recipient private key and the unchanged current checkpoint. Both checkpoints must belong to the same deployment and the current sequence must be greater.
 

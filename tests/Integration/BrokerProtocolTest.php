@@ -44,6 +44,7 @@ final class BrokerProtocolTest extends TestCase
             ['malformed header', 'Malformed broker header.', 0],
             ['header limit', 'Too many broker headers.', 0],
             ['body limit', 'Incomplete or oversized broker frame.', 0],
+            ['disconnect before body', 'Incomplete or oversized broker frame.', 0],
         ];
     }
 

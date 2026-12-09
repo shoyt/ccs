@@ -1,0 +1,284 @@
+{
+    "catalog": "critical-boundaries-v1",
+    "applicable": 14,
+    "detected": 14,
+    "outcomes": {
+        "detected": 14
+    },
+    "controls": {
+        "Integration\/DatabaseBoundaryTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "92fa67365011935273e7eab6d434f69ce59d9e2d4e7d5734bd97b05c42bb16de0fa314beb3bd3729b88ec06c8c12d102c655ea744ac4dc347ddcc3f87e45782b"
+        },
+        "Unit\/DatabaseProfileTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "f8968b093208b701b26d4c7a754bde19fbe36dc43ab4e8c9a4c57a7a409a8468e043dbacab80c06f4a1bee0768eaccf6378de9df4cef99be5ae18823cea8fe05"
+        },
+        "Integration\/CredentialRotationTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "f619c6b666d73296771097d222088ab9150af6ece010972c9fc3234fec6ee3b25eab2c9a6a2f8d9ad7ca740e064d09d2540f949ac90cd6fde12ab692315f2310"
+        },
+        "Integration\/BrokerProtocolTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "c92b11a8acc1a0fbcbd3a1a5a3521690ae25c92f4843932a7f4027522c204be25e83bf56c53614ff5d71c5aed40e45a581801b4f86693c42de823845a6ebedb2"
+        },
+        "Security\/CriticalBoundariesTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "d60a35f4aed34c40994cff565531935e84d28431c058e14b7ae78d613b05097161314857f6615e93283146535a0d9fe787fb714b00c07ef5a0acf09f117ebd40"
+        },
+        "Recovery\/KeyStoreIntegrityTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 7,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "519e5b474596820ba71f7a6a3e1d88394a6c2d4f62eb0b0c64815374c1b11c1d8fd6c051ed629be401768ba811084e02cf60d07f5a584fc9438dc9f555ec8685"
+        },
+        "Integration\/RegistrationRecoveryTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "e9083b2e4592fb27980b7408b4061e247b70d6ec42b74528ccc8fe5f20e4e046f90ac6800663c0cde74c325f72ea1c5eeafdc867130313c569dd8675b3edea46"
+        },
+        "Integration\/LifecycleTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 11,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "8161bcdc87a429451db47529ff3808df234dba8d817238252d83662a5ae6f4391b9b623f4035a3b5854dec66428714cc2cafb484c485134c4369bb1f46a4c2ab"
+        },
+        "Integration\/RetryTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "1dc9532669ee8dd394417a6337559653a52cad6886230d361d2948f39861eb71bda2d4423d5d4cdbcacbfc8cc84066d91555b115a71bb4ea074866f79c8cd65c"
+        },
+        "Recovery\/RecipientTest.php": {
+            "outcome": "passed",
+            "exit": 0,
+            "tests": 3,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "8dd2182502f6d2794317eaca057de5a043e178757823bcaa0274e9587a491e6474f937f9f1840bcd7754b2f7e558f3d0b7edaf1b36cb69a60cdf7b3c0484d6a2"
+        }
+    },
+    "cases": {
+        "TX-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 6,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "add67a3c603c53e2da483b1095d78221c94816d46b52806d66f0417119597357e939f00693012836abd9f364e327e8965848e01d64925a0f290d997bd5084803",
+            "source": "Persistence\/Database.php",
+            "originalSha256": "50ac1ce6fbbcaaadae819b6756c2781ccaa68eca246bc55a6bc70affc714b9e5",
+            "mutantSha256": "de3c183036e02ab1a65b3d4fd4b2825e62a2cf63bc992302b3705396daa31224",
+            "test": "Integration\/DatabaseBoundaryTest.php"
+        },
+        "DBTLS-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 1,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "7f8377df2e33b03290bf159f230eb4ef8a7061b94972405abe2505128781c51d6f47c6493a5530f6ffb4b4e5c3c9bb17055078c56a037c6fec78eed28d2ad8a2",
+            "source": "Runtime.php",
+            "originalSha256": "85d26b71bebde2dd1a6d5bdfb39c64f8aedd68e5159c587192e7555677702340",
+            "mutantSha256": "51e7c4f903c921ab5ed0b779fa8ea3723cad6cc19c057c4f9db9af40dd77b12d",
+            "test": "Unit\/DatabaseProfileTest.php"
+        },
+        "AUTH-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "7edfdf043c2a9870de86314ae4541005661de01279f97736be8fd3200546c386a5284e10cec088b1993f80c64d2f08d71ccd1f8858c4e84df3bb14ff1ae40837",
+            "source": "Auth\/Credentials.php",
+            "originalSha256": "10d128c779f7d6b74604985ad15968002f85d4ccc5a4a764a0abd15662a093f4",
+            "mutantSha256": "d8b63d20aecda06f3d12244a6fee36eeedb965f74f3f79093667ef3732d44f28",
+            "test": "Integration\/CredentialRotationTest.php"
+        },
+        "MQ-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 12,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "5d17262657639ed5f7c7dbd9f864e6837f4f47bf4e36eae8c10bdcc0c675fb844bd9d7dc79c68bf01e8759736921f868bf1acb91238194601559c6e6fa205c1f",
+            "source": "Messaging\/Broker.php",
+            "originalSha256": "413672a45c2783623e96950e89b7921f98acf02801f1ebb492830b08347431f2",
+            "mutantSha256": "2c04485128b60b934ae086ad9ba50eb1e32a51b8a7fdfb24779869e6222203e8",
+            "test": "Integration\/BrokerProtocolTest.php"
+        },
+        "JWT-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "81dfe7ce475c9cb35ca85533ffd22f31d4603b293754d8b878e5eaaa3967f64b83d84c4ff48643f7ded7bb67736fcd5d241c831538a4b4dbde353021cbcecba7",
+            "source": "Auth\/Tokens.php",
+            "originalSha256": "ab8047c56374d5231970754329c1642b2feecc2df28c9765d6aaa14d69b26ea7",
+            "mutantSha256": "c527c4540a7aa4de5a286a9ddbb66ab640fdf50621dc9f6dfda8a5012265980c",
+            "test": "Security\/CriticalBoundariesTest.php"
+        },
+        "JWT-02": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "ce9d6a5d065410b8f0cee26b968d50222d42e9493765b8a9b4d5aa4b2ee5647d0dc7baec93870ea8b8aa7065ea5e91461a33965cffc3f041a6365a3e771d126f",
+            "source": "Auth\/Tokens.php",
+            "originalSha256": "ab8047c56374d5231970754329c1642b2feecc2df28c9765d6aaa14d69b26ea7",
+            "mutantSha256": "01e49eb4a49e61fd8078df966188bc12979f83d4f32ae85b90a5e1b5912686d9",
+            "test": "Security\/CriticalBoundariesTest.php"
+        },
+        "JWT-03": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 7,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "aff5c231e8b3701d2e418df4599ddf1c7324c64e9f35fcab1ac9dfeed0acb22473622184f98c184a5e140a0f1533100f394127c656223b96c111417a3dd51023",
+            "source": "Crypto\/KeyStore.php",
+            "originalSha256": "5f57559d41532bd86ff1eb0fce693d0404eda9e513d3521fb35549e76eb738d5",
+            "mutantSha256": "8f7d4d53222fd081f1b7ca0ea1151bc86615bf9962a1f8e9e5a387ef8db3a1a5",
+            "test": "Recovery\/KeyStoreIntegrityTest.php"
+        },
+        "KEK-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "0f34fb89a815c1aa455908988de75cee93a094fab849d1527988dd40462a669bd2b7c12fd70b07b2373ca00af99eb1a4a46198a65ad5edad1992be979c43b381",
+            "source": "Crypto\/Envelope.php",
+            "originalSha256": "fdcab3f90cf1b7409b8813979f3392488d06080806cb96ae2c5c947bd9f6e3f0",
+            "mutantSha256": "b291303ec070d03c4632ea5ba5febeebdf223acbc82f42fde54e88a8344c2692",
+            "test": "Security\/CriticalBoundariesTest.php"
+        },
+        "REC-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "6ab42b560f68de0a688f6aab3bd825cef0fa54ab32a8faac9ee8b0097e1577728ece5c16cf2310a674327cc6394daa787c332036fedea601af49802e23766ece",
+            "source": "Auth\/RegistrationRecovery.php",
+            "originalSha256": "76e15429becaded77ba0127c2932ec9fb595de671200b9992b879e5cea003202",
+            "mutantSha256": "535b0107fc4b26e63653ca124bc0a087cf272e468d9a6da3998dde3fb4031aa1",
+            "test": "Integration\/RegistrationRecoveryTest.php"
+        },
+        "IDEM-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 11,
+            "failures": 4,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "c9b667ae74a5a06b20d09ca59e37e1c7ff34646fba411e2849ac2a1c8b64d3dca62992bc0f2657c7db64a69407946a38894838ee6bfe9768266ab54aee924134",
+            "source": "Operations\/Operations.php",
+            "originalSha256": "1fab1415021ddba9c8ef11d5cf83e019437339e1905188083740ac451d4ad682",
+            "mutantSha256": "1143509e3f17c47a3d961bf0eb5171edc823a1d3c38e7d6b71fc0e0005e9e131",
+            "test": "Integration\/LifecycleTest.php"
+        },
+        "CAS-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 11,
+            "failures": 6,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "dcd442671b806b8d93b51cf8d07a56d454ad2790c168e12b1d6a191d3f88265856d792b308bf2ef58e8bfb97d784c5e77ad62465632cca5ee1f173c22ae2f03d",
+            "source": "Operations\/Operations.php",
+            "originalSha256": "1fab1415021ddba9c8ef11d5cf83e019437339e1905188083740ac451d4ad682",
+            "mutantSha256": "42a3793a5c94f3777177bbe7f98577580b018e463950572c3cf3f3945da9686c",
+            "test": "Integration\/LifecycleTest.php"
+        },
+        "WEB-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "0fda861e771a893d68e7da914f9d077623f8161c481cb0c294074a7b49768f8a89e8cdc883e03e554ee81e49ff85128877f5899d53db0b0e523d81aa62e7d704",
+            "source": "Notifications\/Delivery.php",
+            "originalSha256": "70fc5d697e6b2426fff953b5a3900a1de2e739b05f89bcc170d68e2abd0ccee0",
+            "mutantSha256": "b88a9e3463f16ad42b2cf1bff48380af2936ea22fec871594932436558b5cdb0",
+            "test": "Security\/CriticalBoundariesTest.php"
+        },
+        "RETRY-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 2,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "de5f256b5f59413071e98360a4a1b1fcea85184f4d6495ca9aceca45e25bc56889a6204007e8cefb8cd8a9781ffeff6b09ce2f7af1677afc6f1af2664236dab4",
+            "source": "Operations\/Operations.php",
+            "originalSha256": "1fab1415021ddba9c8ef11d5cf83e019437339e1905188083740ac451d4ad682",
+            "mutantSha256": "f0ba605eef3a8a003207507697b3547ea8b9a877cecff0da9b7806fa390fb5aa",
+            "test": "Integration\/RetryTest.php"
+        },
+        "KEM-01": {
+            "outcome": "detected",
+            "exit": 1,
+            "tests": 3,
+            "failures": 1,
+            "errors": 0,
+            "skipped": 0,
+            "reportSha512": "6b7e42994b2759e1c5b455345dc968273665fb52e547d490bb0dde428b45e262bfdae58896c161fb011f0d6603c00c430c49ecaff83a6befb05731529c180820",
+            "source": "Recovery\/Recipient.php",
+            "originalSha256": "05219ce44fbb6a399317d61ca6d52e6aea480330fd68c89012b6cde08c509b1e",
+            "mutantSha256": "9f7cc538c175057955ddf8d3d7e455961c3297c9fa7ea655c5f2e6525effd16f",
+            "test": "Recovery\/RecipientTest.php"
+        }
+    }
+}

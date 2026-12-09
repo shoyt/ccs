@@ -18,6 +18,7 @@ $interrupted = [
     'disconnect'=>'',
     'unexpected frame'=>"RECEIPT\n\n\0",
     'incomplete headers'=>"MESSAGE\nack:fixture-ack\n",
+    'disconnect before body'=>"MESSAGE\nack:fixture-ack\n\n",
     'malformed header'=>"MESSAGE\nunfinished\n",
     'header limit'=>"MESSAGE\n".str_repeat("key:value\n",64),
     'body limit'=>"MESSAGE\nack:fixture-ack\n\n".str_repeat('x',4096)."\0",

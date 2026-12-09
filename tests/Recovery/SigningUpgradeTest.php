@@ -12,6 +12,46 @@ use PHPUnit\Framework\TestCase;
 
 final class SigningUpgradeTest extends TestCase
 {
+    public function testIncompleteLegacySignerCannotAdvanceTheKeyRing(): void
+    {
+        $dir = sys_get_temp_dir().'/ccs-legacy-'.bin2hex(random_bytes(12));
+        mkdir($dir,0700);
+        try {
+            $store = new KeyStore($dir);
+            $root = random_bytes(32);
+            $box = new Envelope('root',['root'=>$root]);
+            $id = Input::uuid();
+            $pair = sodium_crypto_sign_keypair();
+            $legacy = ['active'=>$id,'wrap'=>[$id=>base64_encode(random_bytes(32))],
+                'public'=>[$id=>base64_encode(sodium_crypto_sign_publickey($pair))],
+                'signing'=>base64_encode(sodium_crypto_sign_secretkey($pair)),'callback'=>base64_encode(random_bytes(32))];
+            file_put_contents("$dir/root",base64_encode($root));
+            foreach ([
+                ['active'=>null,'wrap'=>[]],
+                ['signing'=>'!'],
+                ['signing'=>base64_encode('short')],
+                ['public'=>[]],
+                ['public'=>[$id=>base64_encode(sodium_crypto_sign_publickey(sodium_crypto_sign_keypair()))]],
+            ] as $invalid) {
+                $raw = json_encode($box->seal(array_replace($legacy,$invalid),'ccs:keyring:v1'),JSON_THROW_ON_ERROR);
+                file_put_contents("$dir/ring",$raw);
+                try {
+                    $store->upgradeSigning();
+                    self::fail('Invalid historical signer was promoted.');
+                } catch (\RuntimeException $error) {
+                    self::assertSame('Invalid legacy signing key ring.',$error->getMessage());
+                }
+                self::assertSame($raw,file_get_contents("$dir/ring"));
+                self::assertSame(base64_encode($root),file_get_contents("$dir/root"));
+            }
+        } finally {
+            foreach (['lock','ring','root'] as $file) {
+                if (is_file("$dir/$file")) {unlink("$dir/$file");}
+            }
+            rmdir($dir);
+        }
+    }
+
     public function testFencedLegacyMigrationPreservesDataAndRejectsDowngrade(): void
     {
         $dir = sys_get_temp_dir().'/ccs-signing-'.bin2hex(random_bytes(12));

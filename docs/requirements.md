@@ -125,6 +125,8 @@ The local Trivy 0.77.0 image scans use the cached advisory database. Run `./scri
 
 ## Deployment acceptance
 
+The December 8 certificate-only PostgreSQL rehearsal covers effective login rules, database grants, active-session retirement and recovery from a signed MinIO download. The final 24-hour staging workload follows the remaining release gates. [Current local verification](qualification/cert-edge-review/README.md) · [Outstanding gates](qualification/v1.md)
+
 The local candidate is `stevenhoyt/ccs:1.0.0-beta.1` at `sha256:d52de4ef4ec6f21e6ca795475de6e3fcd4b8814dc24a52c7017256be68e28354` (Linux/amd64). The PHP suite ran against the packaged application and migrations. The source-installer test independently rebuilt the checkout. From a dedicated persistent soak project, run `scripts/verify-release-soak.ps1` with the project name, release image and k6 start timestamp to check runtime image identity and reconcile the completed report with PostgreSQL. [Release evidence](test-results/release-verification.json)
 
 Migration 007 adds callback HTTP outcome fields and audit correlation IDs without rewriting historical audit records. The notifier and owner status endpoint report the last HTTP result, delivery time and terminal time. The FastCGI regression checks the actual response header against the worker's audit record. [Upgrade regression](../tests/Integration/MigrationsTest.php) · [Callback regression](../tests/System/CallbackDeliveryTest.php) · [Request tracing](../tests/System/production.ps1)

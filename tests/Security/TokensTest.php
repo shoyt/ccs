@@ -12,6 +12,31 @@ use PHPUnit\Framework\TestCase;
 
 final class TokensTest extends TestCase
 {
+    public function testVerifierMaterialCannotSignAndMalformedPublicEncodingsAreRefused(): void
+    {
+        [$private, $public] = MlDsa65::generate();
+        self::assertTrue(MlDsa65::validPublicKey($public));
+        self::assertFalse(MlDsa65::validPublicKey($private));
+        $encode = static fn(string $der): string => "-----BEGIN PUBLIC KEY-----\n"
+            . chunk_split(base64_encode($der), 64, "\n") . "-----END PUBLIC KEY-----\n";
+        $der = base64_decode(implode('', array_slice(explode("\n", trim($public)), 1, -1)), true);
+        self::assertIsString($der);
+        self::assertFalse(MlDsa65::validPublicKey(str_replace(base64_encode(substr($der,0,3)), '=AAA', $public)));
+        self::assertFalse(MlDsa65::validPublicKey($encode(substr($der, 0, -1))));
+        $der[0] = "\0";
+        self::assertFalse(MlDsa65::validPublicKey($encode($der)));
+        $verifier = openssl_pkey_get_public($public);
+        self::assertInstanceOf(\OpenSSLAsymmetricKey::class, $verifier);
+        try {
+            @MlDsa65::sign('verification only', $verifier);
+            self::fail('A verifier key produced a signature.');
+        } catch (\RuntimeException $failure) {
+            self::assertSame('Token signing failed.', $failure->getMessage());
+        }
+        $signature = MlDsa65::sign('round trip', MlDsa65::privateKey($private));
+        self::assertSame(1, openssl_verify('round trip', $signature, $verifier, 0));
+    }
+
     public function testIssuerRequiresMatchingActiveKeyAndPositiveLifetime(): void
     {
         [$private,$public] = MlDsa65::generate();

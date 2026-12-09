@@ -20,7 +20,7 @@ $collectCoverage = static function (): void {
         throw new RuntimeException('Cannot open coverage receipt.');
     }
     $pid = getmypid();
-    register_shutdown_function(static function () use ($output,$root,$paths,$runId,$pending,$pid): void {
+    $finish = static function () use ($output,$root,$paths,$runId,$pending,$pid): void {
         $result = [];
         foreach (xdebug_get_code_coverage() as $path=>$data) {
             if ($path !== $paths[3] && !str_starts_with($path,$paths[0]) &&
@@ -42,7 +42,19 @@ $collectCoverage = static function (): void {
         if (getmypid() === $pid && !unlink($pending)) {
             throw new RuntimeException('Cannot complete coverage receipt.');
         }
-    });
+    };
+    register_shutdown_function($finish);
+    // Only the instrumented callback fault fixture requests this signal. Record every hit
+    // up to interruption, then die before any more application PHP or shutdown code runs.
+    if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === '/app/tests/System/callback-attempt.php' &&
+        ($_SERVER['argv'][1] ?? '') === '--checkpoint-kill') {
+        pcntl_async_signals(true);
+        pcntl_signal(SIGUSR1,static function () use ($finish): void {
+            $finish();
+            posix_kill(getmypid(),SIGKILL);
+            throw new RuntimeException('Callback fixture survived SIGKILL.');
+        });
+    }
 };
 $collectCoverage();
 unset($collectCoverage);

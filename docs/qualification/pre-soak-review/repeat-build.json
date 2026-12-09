@@ -1,0 +1,14 @@
+{
+    "platform":  "linux/amd64",
+    "sourceDateEpoch":  0,
+    "startedUtc":  "2026-12-08T13:12:50.7390111Z",
+    "images":  {
+                   "app":  {
+                               "manifests":  [
+                                                 "sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322"
+                                             ],
+                               "matched":  false
+                           }
+               },
+    "finishedUtc":  "2026-12-08T13:15:48.0994019Z"
+}

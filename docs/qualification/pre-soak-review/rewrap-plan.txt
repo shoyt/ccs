@@ -1,0 +1,55 @@
+BEGIN
+CREATE TABLE
+INSERT 0 31859
+ANALYZE
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Limit (actual rows=0.00 loops=1)
+   Buffers: local hit=98 read=1018
+   ->  LockRows (actual rows=0.00 loops=1)
+         Buffers: local hit=98 read=1018
+         ->  Index Scan using rewrap_plan_fixture_pkey on rewrap_plan_fixture (actual rows=0.00 loops=1)
+               Filter: (((document -> 'wrap'::text) ->> 'kid'::text) <> 'm'::text)
+               Rows Removed by Filter: 31859
+               Index Searches: 1
+               Buffers: local hit=98 read=1018
+ Planning:
+   Buffers: shared hit=16 read=3, local read=1
+ Planning Time: 0.306 ms
+ Execution Time: 78.276 ms
+(13 rows)
+
+CREATE INDEX
+ANALYZE
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual rows=0.00 loops=1)
+   Buffers: local hit=1 read=3
+   ->  LockRows (actual rows=0.00 loops=1)
+         Buffers: local hit=1 read=3
+         ->  Sort (actual rows=0.00 loops=1)
+               Sort Key: id
+               Sort Method: quicksort  Memory: 25kB
+               Buffers: local hit=1 read=3
+               ->  Bitmap Heap Scan on rewrap_plan_fixture (actual rows=0.00 loops=1)
+                     Recheck Cond: ((((document -> 'wrap'::text) ->> 'kid'::text) < 'm'::text) OR (((document -> 'wrap'::text) ->> 'kid'::text) > 'm'::text))
+                     Buffers: local hit=1 read=3
+                     ->  BitmapOr (actual rows=0.00 loops=1)
+                           Buffers: local hit=1 read=3
+                           ->  Bitmap Index Scan on fixture_wrap_kid (actual rows=0.00 loops=1)
+                                 Index Cond: (((document -> 'wrap'::text) ->> 'kid'::text) < 'm'::text)
+                                 Index Searches: 1
+                                 Buffers: local read=2
+                           ->  Bitmap Index Scan on fixture_wrap_kid (actual rows=0.00 loops=1)
+                                 Index Cond: (((document -> 'wrap'::text) ->> 'kid'::text) > 'm'::text)
+                                 Index Searches: 1
+                                 Buffers: local hit=1 read=1
+ Planning:
+   Buffers: shared hit=20 read=1, local read=1
+ Planning Time: 0.329 ms
+ Execution Time: 0.117 ms
+(25 rows)
+
+INSERT 0 3
+DO
+ROLLBACK

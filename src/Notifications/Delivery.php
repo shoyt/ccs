@@ -6,6 +6,7 @@ namespace CCS\Notifications;
 
 use CCS\Api\Problem;
 use CCS\Persistence\Database;
+use CCS\Runtime;
 use SensitiveParameter;
 
 final class Delivery
@@ -20,7 +21,7 @@ final class Delivery
         return hash_hmac('sha256', "$time\n$id\n$body", $key);
     }
 
-    public static function once(Database $db, #[SensitiveParameter] string $root): bool
+    public static function once(Database $db, #[SensitiveParameter] ?string $root = null): bool
     {
         if ($db->pdo->inTransaction()) {
             throw new \LogicException('Delivery requires an independent database transaction.');
@@ -46,6 +47,8 @@ final class Delivery
             ($row['client_id'] !== null && !is_int($row['client_id']))) {
             throw new \RuntimeException('Invalid claimed delivery record.');
         }
+        // Load the current key only for a claimed delivery. The lease is rechecked before sending.
+        $root ??= Runtime::keys()->load(budgetReader: $db)[2];
         $code = 0;
         try {
             [$host,$port,$ip] = Destination::resolve($row['callback_uri']);

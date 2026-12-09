@@ -11,6 +11,18 @@ use Random\Randomizer;
 
 final class PointerPropertyTest extends TestCase
 {
+    public function testPointersRejectRelativePathsAndTraversalBeyondScalarValues(): void
+    {
+        foreach ([['index','INVALID_PATH'],['/0/key','PATH_NOT_FOUND']] as [$pointer,$reason]) {
+            try {
+                Pointer::read([42],$pointer);
+                self::fail('Unexpected pointer resolution.');
+            } catch (\CCS\Api\Problem $problem) {
+                self::assertSame($reason,$problem->errors[0]['code']);
+            }
+        }
+    }
+
     public function testNestedKeysRoundTripAndExclusionNeverMutatesSource(): void
     {
         $rng = new Randomizer(new Mt19937(786));

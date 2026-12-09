@@ -40,6 +40,7 @@ reject run verify release evaluation one release.crt checkpoint installed
 reject run enroll release evaluation one backup.crt checkpoint
 reject run enroll release another one release.crt checkpoint
 run enroll release evaluation one release.crt checkpoint
+php /app/tests/Recovery/signed-io-failures.php
 run verify release evaluation one release.crt checkpoint installed
 cmp one/source.bundle installed/source.bundle
 cp checkpoint enrolled

@@ -35,7 +35,7 @@ function auditFingerprint(Service $service, string $app): string
     return hash('sha256',$row['events']);
 }
 
-function seedAccess(): void
+function seedAccess(bool $includeDeferred = false): void
 {
     $s = Runtime::service();
     verifyCondition(getenv('CCS_FAULT_FIXTURE') === 'disposable' &&
@@ -68,6 +68,11 @@ function seedAccess(): void
     [, $open] = $s->handle('POST',$recovery,$scope,null);
     verifyCondition($open['generation'] === 0,'Recovery proof must be open when captured.');
     $fixture = compact('request','identity','route','consumed','client','oldToken','pending','scope','recovery','host');
+    if ($includeDeferred) {
+        $deferred = $s->ops->accept((object)['configuration'=>(object)['retry'=>'preserved']], null);
+        $fixture['deferredId'] = $deferred['operationId'];
+        $s->db->query("UPDATE operations SET retry_after=now()+interval '1 day' WHERE id=?", [$deferred['operationId']]);
+    }
     $fixture['audit'] = auditFingerprint($s,$app);
     $fixture['deliveries'] = $status['deliveries'];
     [$crypto] = Runtime::keys()->load();
@@ -105,6 +110,10 @@ function verifyAccess(string $backupId): void
     denied(404,fn () => $s->handle('GET',$f->pending,(object)[],$owner));
     $f->client->credential = $new['credential'];
     $token = $s->auth->exchange($f->client)['accessToken'];
+    denied(403,fn () => $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'mode'=>'base'],$token));
+    denied(403,fn () => $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'clientId'=>'other'],$token));
+    denied(403,fn () => $s->handle('POST','/api/v1/credentials/revoke',(object)['appId'=>$app,'clientId'=>'reader'],$token));
+    denied(404,fn () => $s->handle('GET','/api/v1/absent',(object)[],$token));
     [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app],$token);
     verifyCondition($view['configuration']->marker === 2,'Restored client read failed.');
     putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST='.json_encode([$f->host.':443'=>[$f->host]],JSON_THROW_ON_ERROR));
@@ -119,6 +128,20 @@ function verifyAccess(string $backupId): void
     [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'mode'=>'base'],$owner);
     verifyCondition($view['version'] === 3 && $view['configuration']->marker === 3,'Restored write did not commit.');
     $report['verifiedRestoredWrites'] = 1;
+    if (isset($f->deferredId)) {
+        $id = $f->deferredId;
+        $state = static fn() => $s->db->row("SELECT a.version,
+            EXISTS(SELECT 1 FROM outbox_events WHERE operation_id=o.id) AS pending
+            FROM operations o JOIN configurations a ON a.id=o.configuration_id WHERE o.id=?", [$id]);
+        $s->ops->process($id);
+        verifyCondition($report['deferredOperationsVerified'] === 1 && $state() === ['version'=>0,'pending'=>true],
+            'Restore lost deferred work or applied it before its retry deadline.');
+        $s->db->query("UPDATE operations SET retry_after=now()-interval '1 second' WHERE id=?", [$id]);
+        $s->ops->process($id);
+        $s->ops->process($id);
+        verifyCondition($state() === ['version'=>1,'pending'=>false], 'Deferred redelivery did not commit exactly once.');
+        $report['deferredRedeliveryVerified'] = true;
+    }
     $report['restoredAccessVerified'] = true;
     echo json_encode($report,JSON_THROW_ON_ERROR).PHP_EOL;
 }
@@ -157,6 +180,7 @@ match ($argv[1] ?? '') {
     'pending' => seedPending(),
     'fallback' => verifyMigrationFallback(),
     'seed' => seedAccess(),
+    'seed-deferred' => seedAccess(true),
     'verify' => verifyAccess($argv[2]),
     default => throw new RuntimeException('Specify a restore fixture action.'),
 };

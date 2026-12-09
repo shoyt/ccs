@@ -36,6 +36,21 @@ final class EncryptionTest extends TestCase
         $crypto->open($a, 'app:1');
     }
 
+    public function testAuthenticatedWrappedKeyMustHaveTheExpectedLength(): void
+    {
+        $root = random_bytes(32);
+        $crypto = new Envelope('one',['one'=>$root]);
+        $record = $crypto->seal('fixture','version:app:1');
+        $nonce = random_bytes(12);
+        $short = openssl_encrypt(random_bytes(31),'aes-256-gcm',$root,OPENSSL_RAW_DATA,$nonce,$tag,
+            "key\0one\0version:app:1",16);
+        self::assertIsString($short);
+        $record['wrap']['box'] = base64_encode($nonce.$tag.$short);
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Invalid data key.');
+        $crypto->open($record,'version:app:1');
+    }
+
     public function testStoredEnvelopesMustDecodeToRecords(): void
     {
         foreach ([null, false, 'null', '1', '"incomplete"'] as $value) {

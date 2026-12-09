@@ -104,6 +104,36 @@ try {
         }
     }
     $store->upload('/source',$id);
+    // Old completion records carry only the encrypted components. Downloading one
+    // must not promote it into a signed archive accepted by normal recovery.
+    if (signedRequest('PUT',"/ccs/$id/complete.json",$secret,json_encode(['backupId'=>$id,'format'=>1],JSON_THROW_ON_ERROR)) !== 200) {
+        throw new RuntimeException('Could not prepare the historical S3 inventory.');
+    }
+    $legacy = '/tmp/legacy-download';
+    try {
+        @$store->fetch($legacy,$id);
+        throw new LogicException('Published a restore into an unavailable directory.');
+    } catch (RuntimeException $error) {
+        if ($error->getMessage() !== 'Could not stage S3 restore.' || file_exists($legacy)) {throw $error;}
+    }
+    mkdir($legacy,0700);
+    $store->fetch($legacy,$id);
+    $historicalFiles = array_values(array_diff(scandir("$legacy/$id"),['.','..']));
+    if ($historicalFiles !== ['database','keys','recipient']) {throw new RuntimeException('Unexpected historical backup components.');}
+    foreach ($historicalFiles as $name) {
+        if (hash_file('sha512',"$legacy/$id/$name") !== hash_file('sha512',"/source/$id/$name")) {
+            throw new RuntimeException('Historical component differs from the archived bytes.');
+        }
+    }
+    try {
+        \CCS\Recovery\SignedBundle::copy("$legacy/$id","$legacy/verified",'backup',null);
+        throw new LogicException('Normal recovery accepted a historical unsigned download.');
+    } catch (RuntimeException $error) {
+        if ($error->getMessage() !== 'Artifact copy failed.' || file_exists("$legacy/verified")) {
+            throw new RuntimeException('Unexpected historical download verification result.',previous:$error);
+        }
+    }
+    $store->upload('/source',$id);
     $store->fetch('/download',$id);
     try {
         @$store->fetch('/download',$id);

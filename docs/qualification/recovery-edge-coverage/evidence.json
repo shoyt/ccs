@@ -1,0 +1,136 @@
+{
+    "candidate":  "1.0.0-rc.3",
+    "sourceTag":  "1.0.0-rc.3",
+    "sourceRevision":  "531e89c1b923a84b253103891d8c311c27eb37cf",
+    "applicationImage":  "sha256:3ed1a64da990cdb5cdde347279ad04db982aee9db59cea4f2ca7bbb979227d8a",
+    "xdebugImageConfig":  "sha256:7dc70554d68c032ff7c5ce76c96eee8f035ccbca879c04c3afda2560aae64a0c",
+    "productionFileCount":  44,
+    "basis":  "Fresh local measurements of rc.3 with expanded working-tree tests",
+    "baseline":  "../post-rc3-coverage/evidence.json",
+    "baselineSha256":  "183fe4ede1fa28445a66264a6bef958a936633c8bf90e5079109b99d48c22aa5",
+    "changedTestInputsSha256":  {
+                                    "tests/Concurrency/WritersTest.php":  "06dce72a733bc10127cfef14952002279b6a902e8a0b6f66be8641a8bf7895cb",
+                                    "tests/Recovery/BackupCommandTest.php":  "23c6c7eb1902d7ea325db9be75335863eeb2cc4071739e4c0a0f9fe28562eca9",
+                                    "tests/Recovery/SigningUpgradeTest.php":  "43e73808047c161476155e2f611f94e392418d56a545527a44b59b8282c9b264",
+                                    "tests/Recovery/full-volume.php":  "796b6058cfeacc5339b3d1360d677f75d257cb200a6f9c1d1e779f173a6610ff",
+                                    "tests/System/fastcgi-smoke.php":  "d198b917ac7e6778a9e41eb53b582ecd502909b0edfa2fa2c68b6a02a6f6efb2",
+                                    "tests/System/http-contract.php":  "e01234a02d94d46e52fc035e6f6837232b1031f6677c6795a927b1ff88349cc5",
+                                    "tests/System/pg-cert/profile-errors.php":  "8a1f1b9b84c3aa3b52cb426c8f2bd0d92ba35afdcd023c452ec7440214dd7305",
+                                    "tests/coverage/system.ps1":  "26ddb385782f1cc1352a64d1335d3548ebbf9d33a5ba66bb474e233399a8dc96"
+                                },
+    "receiptHashes":  {
+                          "coverage.json":  "ab6455c73fb50f516fc9cca4020135a8a23bf4354a63d4d953ee4ff2e3c36bd6",
+                          "coverage.html":  "154b03c3bdb23f51059b4339112a1feb0e594d734add56bac191e2faa43df072",
+                          "regression.json":  "2650899593449e39962f50e574b95b546c417a4d0c8273fb1140a279317281ab",
+                          "phpstan.json":  "8a2618dcfb8ad960ac412fad85ab0311b7dbbf06c45dc7220a5d6928fb867ae9"
+                      },
+    "measured":  {
+                     "lines":  {
+                                   "covered":  2423,
+                                   "applicable":  2521
+                               },
+                     "branches":  {
+                                      "covered":  3060,
+                                      "applicable":  3323
+                                  },
+                     "decisionEdges":  {
+                                           "covered":  2403,
+                                           "applicable":  2893
+                                       }
+                 },
+    "edgeChanges":  {
+                        "bin/backup.php":  {
+                                               "gained":  [
+                                                              "pg@15\u003e0:16",
+                                                              "{main}@66\u003e1:68",
+                                                              "{main}@68\u003e0:69",
+                                                              "{main}@75\u003e1:77",
+                                                              "{main}@77\u003e0:78",
+                                                              "{main}@92\u003e1:94",
+                                                              "{main}@94\u003e1:96",
+                                                              "{main}@96\u003e0:97",
+                                                              "{main}@98\u003e0:99"
+                                                          ],
+                                               "lost":  [
+
+                                                        ]
+                                           },
+                        "public/index.php":  {
+                                                 "gained":  [
+                                                                "{main}@4\u003e1:6",
+                                                                "{main}@6\u003e0:7",
+                                                                "{main}@29\u003e1:31"
+                                                            ],
+                                                 "lost":  [
+
+                                                          ]
+                                             },
+                        "src/Crypto/DurableFile.php":  {
+                                                           "gained":  [
+                                                                          "CCS\\Crypto\\DurableFile-\u003ewrite@18\u003e1:20",
+                                                                          "CCS\\Crypto\\DurableFile-\u003ewrite@20\u003e1:22",
+                                                                          "CCS\\Crypto\\DurableFile-\u003ewrite@22\u003e0:23"
+                                                                      ],
+                                                           "lost":  [
+
+                                                                    ]
+                                                       },
+                        "src/Crypto/KeyStore.php":  {
+                                                        "gained":  [
+                                                                       "CCS\\Crypto\\KeyStore-\u003ereadKeys@53\u003e1:55",
+                                                                       "CCS\\Crypto\\KeyStore-\u003ereadKeys@55\u003e1:57",
+                                                                       "CCS\\Crypto\\KeyStore-\u003ereadKeys@57\u003e1:59",
+                                                                       "CCS\\Crypto\\KeyStore-\u003ereadKeys@59\u003e1:61",
+                                                                       "CCS\\Crypto\\KeyStore-\u003ereadKeys@61\u003e0:62"
+                                                                   ],
+                                                        "lost":  [
+
+                                                                 ]
+                                                    },
+                        "src/Messaging/BrokerTransport.php":  {
+                                                                  "gained":  [
+                                                                                 "CCS\\Messaging\\BrokerTransport-\u003econnect@27\u003e0:28"
+                                                                             ],
+                                                                  "lost":  [
+
+                                                                           ]
+                                                              },
+                        "src/Operations/Operations.php":  {
+                                                              "gained":  [
+                                                                             "{closure:/app/src/Operations/Operations.php:172-222}@14\u003e0:15",
+                                                                             "CCS\\Operations\\Operations-\u003esyncClients@22\u003e0:23"
+                                                                         ],
+                                                              "lost":  [
+
+                                                                       ]
+                                                          },
+                        "src/Runtime.php":  {
+                                                "gained":  [
+                                                               "CCS\\Runtime-\u003ecertificateDatabaseLogin@24\u003e1:26",
+                                                               "CCS\\Runtime-\u003ecertificateDatabaseLogin@26\u003e1:28"
+                                                           ],
+                                                "lost":  [
+
+                                                         ]
+                                            }
+                    },
+    "incompleteProcesses":  [
+                                "callback-attempt.php"
+                            ],
+    "coverageExit":  1,
+    "postgres17Scram":  {
+                            "mandatory":  true,
+                            "exit":  1,
+                            "outcome":  "blocked",
+                            "reason":  "ECDH: unrecognized curve name: X25519MLKEM768"
+                        },
+    "postgres18Scram":  {
+                            "mandatory":  true,
+                            "exit":  1,
+                            "outcome":  "blocked",
+                            "reason":  "SCRAM channel binding: could not find digest for NID UNDEF"
+                        },
+    "certificateLogin":  "passed",
+    "brokerRotation":  "passed",
+    "productionQualification":  "hold"
+}

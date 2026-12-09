@@ -132,4 +132,55 @@ final class WritersTest extends TestCase
             putenv('CCS_MAX_PENDING');
         }
     }
+
+    public function testWorkerRedeliveryUsesThePrerequisiteVersionThatCommittedWhileWaiting(): void
+    {
+        $api = Runtime::service();
+        $lock = Runtime::db();
+        self::assertSame('ccs_test',$lock->row('SELECT current_database() AS db')['db']);
+        $registration = $api->ops->accept((object)['configuration'=>(object)['initial'=>1]],null);
+        $api->ops->process($registration['operationId']);
+        $app = $registration['appId'];
+        $login = $api->auth->exchange((object)['appId'=>$app,'ownerId'=>$registration['ownerId'],
+            'credential'=>$registration['ownerCredential']]);
+        $actor = $api->auth->principal($login['accessToken']);
+        $write = fn(int $version,array $patch)=>$api->ops->accept((object)['appId'=>$app,'expectedVersion'=>$version,
+            'writeMode'=>'partial','configuration'=>(object)$patch],$actor)['operationId'];
+        $first = $write(1,['prerequisite'=>2]);
+        $second = $write(2,['final'=>3]);
+        $lock->pdo->beginTransaction();
+        try {
+            $lock->row('SELECT id FROM operations WHERE id=? FOR UPDATE',[$second]);
+            $proc = proc_open([phpCliBinary(),__DIR__.'/writer.php'],[0=>['pipe','r'],1=>['pipe','w'],2=>STDERR],$pipes);
+            fwrite($pipes[0],json_encode(['operationId'=>$second],JSON_THROW_ON_ERROR));
+            fclose($pipes[0]);
+            $pid = (int)fgets($pipes[1]);
+            $deadline = hrtime(true)+5_000_000_000;
+            do {
+                $waiting = $lock->row('SELECT pg_backend_pid()=ANY(pg_blocking_pids(?)) AS waiting',[$pid])['waiting'];
+                if (!$waiting) {usleep(10000);}
+            } while (!$waiting && hrtime(true)<$deadline);
+            self::assertTrue($waiting,'The second worker must have read version 1 before the first commit.');
+            $api->ops->process($first);
+            $lock->pdo->commit();
+        } finally {
+            if ($lock->pdo->inTransaction()) {$lock->pdo->rollBack();}
+            if (isset($proc) && is_resource($proc)) {
+                fclose($pipes[1]);
+                $exit = proc_close($proc);
+            }
+        }
+        self::assertSame(0,$exit);
+        self::assertSame('completed',$lock->row('SELECT status FROM operations WHERE id=?',[$first])['status']);
+        self::assertSame(['status'=>'accepted','version'=>2,'pending'=>true],$lock->row('SELECT o.status,a.version,
+            EXISTS(SELECT 1 FROM outbox_events WHERE operation_id=o.id) AS pending FROM operations o
+            JOIN configurations a ON a.id=o.configuration_id WHERE o.id=?',[$second]));
+        $api->ops->process($second);
+        $api->ops->process($second);
+        self::assertSame(['status'=>'completed','version'=>3,'pending'=>false],$lock->row('SELECT o.status,a.version,
+            EXISTS(SELECT 1 FROM outbox_events WHERE operation_id=o.id) AS pending FROM operations o
+            JOIN configurations a ON a.id=o.configuration_id WHERE o.id=?',[$second]));
+        [$view] = $api->ops->snapshot($actor['configuration_id'],$app,3);
+        self::assertEquals((object)['initial'=>1,'prerequisite'=>2,'final'=>3],$view);
+    }
 }

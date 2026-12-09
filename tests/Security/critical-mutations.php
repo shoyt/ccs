@@ -18,6 +18,8 @@ $work = sys_get_temp_dir().'/ccs-mutants-'.bin2hex(random_bytes(12));
 mkdir($work,0700);
 $root = dirname(__DIR__,2);
 $catalog = [
+    'TX-01'=>['Persistence/Database.php','$this->pdo->rollBack();','$this->pdo->commit();','Integration/DatabaseBoundaryTest.php'],
+    'DBTLS-01'=>['Runtime.php',"if (\$mode !== 'certificate')","if (\$mode !== 'fixture-mode')",'Unit/DatabaseProfileTest.php'],
     'AUTH-01'=>['Auth/Credentials.php','SET secret_hash=? WHERE id=? AND secret_hash=?',
         'SET secret_hash=? WHERE id=? AND false AND secret_hash=?','Integration/CredentialRotationTest.php'],
     'MQ-01'=>['Messaging/Broker.php','$process($id);', "\$process(\$id); \$headers['ack'] = 'unrelated';",

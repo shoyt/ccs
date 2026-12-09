@@ -149,6 +149,13 @@ final class KeyStoreIntegrityTest extends TestCase
         $context = 'ccs:keyring:v3:'.$record['rootId'];
         $envelope = new Envelope('root', ['root'=>base64_decode($state['current'], true)]);
         $ring = $envelope->open($record, $context);
+        foreach (['signingKid','signing'] as $field) {
+            $incomplete = clone $ring;
+            unset($incomplete->{$field});
+            $modified = ['keyringVersion'=>3,'rootId'=>$record['rootId']]+$envelope->seal($incomplete, $context);
+            file_put_contents("$this->dir/ring", json_encode($modified, JSON_THROW_ON_ERROR));
+            $this->rejectsWithoutWriting('Incomplete active key generation.');
+        }
         foreach (['','!'] as $invalid) {
             $ring->wrap->{$ring->active} = $invalid;
             $modified = ['keyringVersion'=>3,'rootId'=>$record['rootId']]+$envelope->seal($ring, $context);

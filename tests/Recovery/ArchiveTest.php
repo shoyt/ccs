@@ -9,6 +9,40 @@ use PHPUnit\Framework\TestCase;
 
 final class ArchiveTest extends TestCase
 {
+    public function testNativeSourceReadFailureIsReportedDuringSealAndRestore(): void
+    {
+        $key = random_bytes(32);
+        foreach (['seal'=>'Backup source unavailable.', 'open'=>'Backup truncated.'] as $method=>$message) {
+            // On Linux a directory opens for reading, then read(2) returns EISDIR.
+            $directory = fopen(sys_get_temp_dir(), 'rb');
+            $output = fopen('php://memory', 'w+b');
+            try {
+                @Archive::$method($directory, $output, $key, 'fixture');
+                self::fail('Accepted an unreadable archive stream.');
+            } catch (\RuntimeException $failure) {
+                self::assertSame($message, $failure->getMessage());
+                if ($method === 'open') {
+                    self::assertSame(0, ftell($output));
+                } else {
+                    rewind($output);
+                    $plaintext = fopen('php://memory', 'w+b');
+                    try {
+                        Archive::open($output, $plaintext, $key, 'fixture');
+                        self::fail('Accepted a partial archive as complete.');
+                    } catch (\RuntimeException $truncated) {
+                        self::assertSame('Backup truncated.', $truncated->getMessage());
+                        self::assertSame(0, ftell($plaintext));
+                    } finally {
+                        fclose($plaintext);
+                    }
+                }
+            } finally {
+                fclose($output);
+                fclose($directory);
+            }
+        }
+    }
+
     public function testInvalidFormatOrFrameSizePublishesNoPlaintext(): void
     {
         $key = random_bytes(32);

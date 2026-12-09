@@ -1,0 +1,9 @@
+{
+    "artifact":  "ccs-prequal-index:review",
+    "findings":  [
+
+                 ],
+    "scanner":  "Trivy 0.77.0",
+    "localImage":  "sha256:7c964ab5b60063dbeeff0a3d6ee54d840ddc68eb59c647cf16ea94ab9ad092ae",
+    "image":  "sha256:82e9a08a43bbd5f21531b0dd0d85c9306d8c74ce0e35ae327d083ee839779233"
+}

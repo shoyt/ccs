@@ -8,7 +8,7 @@ if [[ ${1:-} == --strict-session-policy && -z ${2:-} ]]; then
 fi
 upstream=127.0.0.1:19000
 if [[ ${1:-} == --soak ]]; then
-    [[ $# == 4 ]] || { echo 'Expected --soak PROJECT POLICY NEW-OUTPUT.' >&2; exit 2; }
+    [[ $# == 4 || $# == 5 ]] || { echo 'Expected --soak PROJECT POLICY NEW-OUTPUT [REPEAT-BUILD-RECEIPT].' >&2; exit 2; }
     [[ $2 =~ ^ccs-system-[a-z0-9-]+$ ]] || { echo 'Expected an isolated qualification project.' >&2; exit 2; }
     api=$(sudo docker ps -q --filter "label=com.docker.compose.project=$2" --filter label=com.docker.compose.service=api)
     [[ $api =~ ^[0-9a-f]{12}$ ]] || { echo 'Expected one running staging API.' >&2; exit 1; }
@@ -17,6 +17,8 @@ if [[ ${1:-} == --soak ]]; then
     soakRepo=$(realpath "$(dirname "$0")/../..")
     soakPolicy=$(realpath "$3")
     soakOutput=$(realpath -m "$4")
+    soakReceipt=$(realpath "${5:-$soakRepo/docs/qualification/hardening/repeat-build.json}")
+    [[ -f $soakReceipt && -r $soakReceipt ]]
 fi
 if (( EUID == 0 )); then echo 'Run this probe as your ordinary login user.' >&2; exit 1; fi
 [[ $(stat -f -c %T /dev/shm) == tmpfs ]] || { echo 'A temporary memory filesystem is required.' >&2; exit 1; }
@@ -188,7 +190,7 @@ EOF
     if [[ $1 == --soak ]]; then
         openssl x509 -in active/leaf.crt -pubkey -noout >leaf-public.pem
         rm -- ca.key
-        sudo bash "$soakRepo/tests/load/strict-soak.sh" "$2" "$soakPolicy" "$work" "$soakOutput"
+        sudo bash "$soakRepo/tests/load/strict-soak.sh" "$2" "$soakPolicy" "$work" "$soakOutput" "$soakReceipt"
         exit
     fi
     issueLeaf replacement 3

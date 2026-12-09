@@ -38,6 +38,8 @@ jobs:
       - name: Verify soak duration gates
         shell: pwsh
         run: ./tests/load/soak-duration.ps1
+      - name: Verify collector outcomes on synthetic evidence
+        run: bash tests/load/collector-finalization.sh
       - name: Check PHP syntax, formatting and restricted primitives
         run: docker run --rm --network none -v "$PWD:/app:ro" ccs-local:dev php scripts/check-source.php
       - name: Require zero maximum-level PHPStan diagnostics

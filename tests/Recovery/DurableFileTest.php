@@ -8,6 +8,17 @@ use RuntimeException;
 
 final class DurableFileTest extends TestCase
 {
+    public function testInterruptedPublicationAndRetry(): void
+    {
+        $process = proc_open([PHP_BINARY,__DIR__.'/durable-file-faults.php'],
+            [0=>['file','/dev/null','r'],1=>['pipe','w'],2=>STDERR],$pipes);
+        self::assertIsResource($process);
+        $output = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        self::assertSame(0,proc_close($process));
+        self::assertSame("PASS eight durable publication failures and retries\n",$output);
+    }
+
     public function testMissingSyncTargetAndReadOnlyParentAreReportedBeforePublication(): void
     {
         $dir = sys_get_temp_dir().'/ccs-read-only-'.bin2hex(random_bytes(10));

@@ -10,6 +10,31 @@ use RuntimeException;
 
 final class SecretFileTest extends TestCase
 {
+    public function testStartupLimitsAcceptDocumentedBoundariesAndRejectOutOfRangeValues(): void
+    {
+        foreach (['CCS_MAX_DEPTH'=>[4,256],'CCS_CREDENTIAL_OVERLAP_SECONDS'=>[0,2147483647],
+            'CCS_MAX_BODY'=>[1,2147483647]] as $name=>[$min,$max]) {
+            $previous = getenv($name);
+            try {
+                foreach ([$min,$max] as $value) {
+                    putenv("$name=$value");
+                    Runtime::validateSettings();
+                }
+                foreach ([$min-1,$max+1] as $value) {
+                    putenv("$name=$value");
+                    try {
+                        Runtime::validateSettings();
+                        self::fail("Accepted out-of-range $name.");
+                    } catch (RuntimeException $failure) {
+                        self::assertSame("Invalid setting $name.",$failure->getMessage());
+                    }
+                }
+            } finally {
+                putenv($previous === false ? $name : "$name=$previous");
+            }
+        }
+    }
+
     public function testInvalidDepthFailsInitialization(): void
     {
         putenv('CCS_MAX_DEPTH=257');

@@ -9,6 +9,17 @@ use PHPUnit\Framework\TestCase;
 
 final class ObjectStoreTest extends TestCase
 {
+    public function testInterruptedUploadClosesEveryComponentAndPreservesLocalArchive(): void
+    {
+        $proc = proc_open([PHP_BINARY,__DIR__.'/object-upload-failures.php'],
+            [0=>['file','/dev/null','r'],1=>['pipe','w'],2=>STDERR],$pipes);
+        self::assertIsResource($proc);
+        $result = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        self::assertSame(0,proc_close($proc));
+        self::assertSame("PASS interrupted upload preparation preserves components and closes streams\n",$result);
+    }
+
     public function testInvalidStorageConfigurationFailsAtConstruction(): void
     {
         $endpoint = getenv('CCS_S3_ENDPOINT');

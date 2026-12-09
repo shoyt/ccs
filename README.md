@@ -4,18 +4,18 @@ CCS is a self-hosted configuration and secrets service for applications that sha
 
 PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll an operation or subscribe to optional signed HTTPS callbacks. CCS supports credential rotation and revocation, ML-DSA-65 tokens, and encrypted backups with independently verifiable signatures and recovery checkpoints.
 
-## Evaluate 1.0.0-rc.3
+## Evaluate 1.0.0-rc.4
 
-The Linux/amd64 candidate passed 155 regression tests and 2,875 assertions on the packaged application. Both strict PostgreSQL SCRAM probes remain mandatory and blocked. Decision-edge coverage, the strict 24-hour workload on the release image, independent recovery and external review remain open. [Candidate evidence](docs/qualification/rc3/README.md)
+The Linux/amd64 candidate passed 188 regression tests and 3,195 assertions on the packaged application. Both strict PostgreSQL SCRAM probes remain mandatory and blocked. Decision-edge coverage reached 2,559 of 2,897 (88.33%) against the 90% gate. The strict 24-hour workload on this image, independent recovery and external review remain open. [Candidate evidence](docs/qualification/cert-recovery-edges/README.md)
 
 The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
 
 Retrieve the matching source and application image:
 
 ```sh
-git clone --branch 1.0.0-rc.3 --depth 1 https://github.com/shoyt/ccs.git
+git clone --branch 1.0.0-rc.4 --depth 1 https://github.com/shoyt/ccs.git
 cd ccs
-docker pull stevenhoyt/ccs:1.0.0-rc.3@sha256:3ed1a64da990cdb5cdde347279ad04db982aee9db59cea4f2ca7bbb979227d8a
+docker pull stevenhoyt/ccs:1.0.0-rc.4@sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322
 ```
 
 Use a Docker Hub account with pull access. The application image contains the PHP API and workers. The checkout includes the PostgreSQL and RabbitMQ service definitions. For a disposable evaluation, follow **Run locally for development** below. [Docker Hub](https://hub.docker.com/r/stevenhoyt/ccs)
@@ -53,4 +53,4 @@ Build the service image, set `CCS_TEST_PASSWORD` to a disposable password, and r
 For HTTP smoke, load or soak tests, start a separate Compose project using synthetic data. Run `docker compose -p PROJECT -f compose.yaml -f compose.load.yaml run --rm k6` against that project. Select the scenario with `CCS_SCENARIO`. The soak default is one hour. All test connections target the Compose service named api. The reports include check totals, request latency, accepted writes, committed writes and version conflicts where applicable. [Load matrix](tests/load/matrix.ps1) · [Mixed soak and resource sampling](tests/load/soak.ps1)
 ## Signing candidate
 
-The published evaluation snapshot is GitHub commit `59dac5de0a2c2c09e6ecba844c762afd90d89e35` and Docker manifest `sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c`. The subsequent local candidate adds signed backups and installation packages, independent checkpoints and per-key wrapping limits. Provision the signing and recovery roles before running the candidate installer. [Key custody and commands](docs/key-custody.md)
+An earlier evaluation snapshot is GitHub commit `59dac5de0a2c2c09e6ecba844c762afd90d89e35` and Docker manifest `sha256:28ad71bbbcfe2bd44408a9c80eaab10841397b63cccf7c5eee295759d3952d0c`. The current candidate includes signed backups and installation packages, independent checkpoints and per-key wrapping limits. Provision the signing and recovery roles before running the candidate installer. [Key custody and commands](docs/key-custody.md)

@@ -14,15 +14,16 @@ function sizeField(string $value): string
     return $length < 128 ? chr($length) : pack('N',$length | 0x80000000);
 }
 
-function probe(string $path,string $method,string $body,?string $token = null,string $scheme = 'Bearer'): string
+function probe(string $path,string $method,string $body,?string $token = null,string $scheme = 'Bearer',bool $https = true): string
 {
     $socket = stream_socket_client('tcp://api:9000',$errno,$error,3);
     stream_set_timeout($socket,5);
     $params = [
         'SCRIPT_FILENAME'=>'/app/public/index.php','SCRIPT_NAME'=>'/index.php','REQUEST_URI'=>$path,
-        'REQUEST_METHOD'=>$method,'HTTPS'=>'on','CONTENT_TYPE'=>'application/json',
+        'REQUEST_METHOD'=>$method,'CONTENT_TYPE'=>'application/json',
         'CONTENT_LENGTH'=>(string)strlen($body),'REMOTE_ADDR'=>'127.0.0.1','SERVER_PROTOCOL'=>'HTTP/1.1',
     ];
+    if ($https) {$params['HTTPS'] = 'on';}
     $fields = '';
     if ($token !== null) {
         $params['HTTP_AUTHORIZATION'] = $scheme.' '.$token;
@@ -51,6 +52,33 @@ function probe(string $path,string $method,string $body,?string $token = null,st
     return $output;
 }
 
+if (($argv[1] ?? '') === 'dependency-outage') {
+    $deadline = hrtime(true)+5_000_000_000;
+    do {
+        $socket = @stream_socket_client('tcp://api:9000',$errno,$error,0.25);
+        if ($socket) {fclose($socket); break;}
+        usleep(50000);
+    } while (hrtime(true)<$deadline);
+    $live = probe('/health/live','GET','',https:false);
+    if (!str_contains($live,'{"status":"live"}')) {throw new RuntimeException('Liveness required a database connection.');}
+    foreach ([
+        ['/api/v1/get','POST',false,403,'HTTPS_REQUIRED'],
+        ['/health/ready','GET',true,503,'SERVICE_UNAVAILABLE'],
+        ['/api/v1/get','POST',true,503,'SERVICE_UNAVAILABLE'],
+    ] as [$path,$method,$https,$status,$code]) {
+        $raw = probe($path,$method,$method === 'POST' ? '{}' : '',https:$https);
+        $body = response($raw);
+        if (!str_contains($raw,"Status: $status") || !str_contains(strtolower($raw),'cache-control: no-store') ||
+            ($body->errors[0]->code ?? null) !== $code || str_contains($raw,'PostgreSQL connection is required')) {
+            throw new RuntimeException('FastCGI dependency or HTTPS rejection exposed an unexpected response.');
+        }
+        if ($path === '/api/v1/get' && (!property_exists($body,'configuration') || $body->configuration !== null)) {
+            throw new RuntimeException('Failed configuration read supplied an invalid envelope.');
+        }
+    }
+    echo "PASS isolated FastCGI liveness, readiness and HTTPS enforcement\n";
+    exit(0);
+}
 if (($argv[1] ?? '') === 'metrics') {
     $token = file_get_contents('/fixture-token');
     $text = probe('/metrics','GET','',$token,'bEaReR');

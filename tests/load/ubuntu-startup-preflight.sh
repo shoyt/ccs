@@ -40,20 +40,23 @@ if [[ $mode == full ]]; then
     printf '%s  %s\n' "$expected" "$policy" | sha256sum -c -
     sudo cmp "$policy" "$prior/policy.json"
     sudo cmp "$prior/services.txt" "$prior/services-after.txt"
+    sudo cmp "$kit/docs/qualification/hardening/repeat-build.json" "$prior/repeat-build.json"
     sudo cut -d' ' -f1 "$prior/inputs.sha256" >"$run/preflight-hashes"
-    sha256sum "$kit/tests/load/strict-soak.php" "$kit/tests/load/strict-soak.sh" \
+    sha256sum "$kit/tests/load/strict-soak.php" "$kit/tests/load/strict-soak.sh" "$kit/tests/load/database-sample.php" \
         "$kit/tests/System/apache-strict-staging.sh" "$policy" | cut -d' ' -f1 | cmp "$run/preflight-hashes" -
     # Recheck the previous workload and authoritative count reconciliation before switching services.
     sudo docker run --rm --pull never --network none --read-only --user 0:0 \
         -v "$prior:/prior:ro" "$image" php -r '
         $read = static fn($path) => json_decode(file_get_contents("/prior/$path"),true,flags:JSON_THROW_ON_ERROR);
         $s = $read("workload/summary.json");
+        $collection = $read("collector.json");
         $p = $read("policy.json");
         $rows = file("/prior/database.jsonl", FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
         $first = json_decode(reset($rows),true,flags:JSON_THROW_ON_ERROR);
         $last = json_decode(end($rows),true,flags:JSON_THROW_ON_ERROR);
         $writes = $s["counts"]["committed"];
-        if ($s["kind"] !== "preflight" || $s["passedWorkload"] !== true || $s["policySha256"] !== $argv[1] ||
+        if (($collection["passedCollection"] ?? null) !== true || $s["kind"] !== "preflight" ||
+            $s["passedWorkload"] !== true || $s["policySha256"] !== $argv[1] ||
             $p["image"] !== $argv[2] || $p["seconds"] !== 60 || !is_int($writes) || $writes <= 0 ||
             $writes !== $s["counts"]["accepted"] || $first["outbox"] !== 0 || $last["outbox"] !== 0 ||
             $last["operations"]-$first["operations"] !== $writes+$p["clients"] ||

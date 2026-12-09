@@ -6,32 +6,61 @@ Use a fresh checkout and disposable Docker project. Keep raw reports, fixture cr
 
 Build the candidate and the test-only Xdebug derivative. The second image uses the same production PHP files. Its additional Zend extension is pinned by the SHA-256 of the Xdebug 3.6.0alpha1 source distribution. PHP 8.6 is supported in the 3.6 series. [Compatibility matrix](https://xdebug.org/docs/compat)
 
+For comparison with the local rc.3 results, select the application and test derivative identified in the evidence manifest. The commands below use Windows PowerShell, Docker Desktop, the existing local service images, and the disposable PostgreSQL 18 image prepared by `scripts/build-postgres18.ps1`. Place the approved PHPUnit 12.5.1 PHAR and MinIO fixture executable in the temporary directory under the names shown below. The test runners verify both file digests. [Measured images and fixture hashes](post-rc3-coverage/evidence.json)
+
 ```powershell
 docker build --target extensions -f docker/Dockerfile -t ccs-coverage-compiler:local .
 docker build -f docker/Dockerfile -t ccs-hardening-q:review .
 docker build -f tests/coverage/Dockerfile -t ccs-coverage-q:review tests/coverage
-$project = 'ccs-test-' + [guid]::NewGuid().ToString('N')
-$output = [IO.Directory]::CreateDirectory((Join-Path $PWD ('.local/' + $project))).FullName
-$env:CCS_RELEASE_IMAGE = 'ccs-coverage-q:review'
-$env:CCS_TEST_PASSWORD = [guid]::NewGuid().ToString('N')
-$stack = @('compose','-p',$project,'--profile','tests','-f','compose.test.yaml','-f','compose.release-test.yaml')
-try {
-    docker @stack run --rm -T -v ("${output}:/app/docs/test-results") tests sh tests/coverage/run.sh /app/docs/test-results/measurement --collect
-    if ($LASTEXITCODE) { throw 'Coverage collection failed.' }
-    $env:CCS_RELEASE_IMAGE = 'ccs-hardening-q:review'
-    docker @stack run --rm -T -v ("${output}:/app/docs/test-results") tests php tests/run.php
-    if ($LASTEXITCODE) { throw 'Candidate regression suite failed.' }
-} finally {
-    docker @stack down --volumes
+$phar = (Resolve-Path (Join-Path $env:TEMP 'ccs-phpunit-12.5.1.phar')).Path
+$minio = (Resolve-Path (Join-Path $env:TEMP 'ccs-test-minio-20250907')).Path
+$instrumented = 'ccs-coverage-q:review'
+foreach ($image in 'ccs-hardening-q:review',$instrumented) {
+    $project = 'ccs-test-' + [guid]::NewGuid().ToString('N')
+    $output = [IO.Directory]::CreateDirectory((Join-Path $PWD ('.local/' + $project))).FullName
+    $env:CCS_RELEASE_IMAGE = $image
+    $env:CCS_TEST_PASSWORD = [guid]::NewGuid().ToString('N')
+    $stack = @('compose','-p',$project,'--profile','tests','-f','compose.test.yaml','-f','compose.release-test.yaml','-f','tests/System/pg18-tests.compose.yaml')
+    $command = @('php','tests/run.php')
+    if ($image -eq $instrumented) {
+        $command = @('sh','tests/coverage/run.sh','/app/docs/test-results/measurement','--collect')
+        $measurement = Join-Path $output 'measurement'
+    }
+    try {
+        docker @stack run --rm -T --pull never -v "${phar}:/tmp/phpunit-12.5.1.phar:ro" -v "${output}:/app/docs/test-results" tests @command
+        if ($LASTEXITCODE) { throw 'Regression or collection failed.' }
+    } finally {
+        docker @stack down --volumes
+    }
 }
-powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/coverage/system.ps1 -Image ccs-coverage-q:review -Measurement (Join-Path $output 'measurement')
+$receipts = Join-Path $measurement 'runs'
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/System/pg-cert-login.ps1 -Image ccs-hardening-q:review -MinioBinary $minio -MeasureReads
+if ($LASTEXITCODE) { throw 'Ordinary certificate-login exercise failed.' }
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/System/pg-cert-login.ps1 -Image $instrumented -CoverageDirectory $receipts -MinioBinary $minio
+if ($LASTEXITCODE) { throw 'Certificate-login exercise failed.' }
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/System/service-transport.ps1 -Service rabbitmq -Image $instrumented -CoverageDirectory $receipts
+if ($LASTEXITCODE) { throw 'Broker exercise failed.' }
+powershell -NoProfile -ExecutionPolicy RemoteSigned -File tests/coverage/system.ps1 -Image $instrumented -Measurement $measurement -MinioBinary $minio
 ```
 
 The collector compiles each production PHP file without executing its entry point. Instrumented callers and subprocesses record which executable lines and Xdebug basic blocks ran. A separate decision-edge count records which exits were taken at branches with multiple destinations.
 
+To locate the remaining decision edges, run the following command inside the matching instrumented image with the source and tests at `/app`. The mapper verifies every recorded source digest and control-flow graph before reporting the corresponding PHP lines.
+
+```sh
+php -d opcache.enable=1 -d opcache.enable_cli=1 -d opcache.optimization_level=0 tests/coverage/locate-edges.php /path/to/coverage.json > uncovered-edges.csv
+```
+
+To identify the PHP instruction behind each exit, run both commands in the same instrumented container. The listing uses the production paths and source ranges to identify closures. Disabling timestamp validation allows OPcache to dump scripts with the reproducible build's epoch timestamps. These commands read the completed coverage report.
+
+```sh
+php -d opcache.validate_timestamps=0 -d opcache.file_update_protection=0 -d opcache.file_cache= -d opcache.enable=1 -d opcache.enable_cli=1 -d opcache.optimization_level=0 -d opcache.opt_debug_level=0x20000 tests/coverage/locate-edges.php /path/to/coverage.json >/dev/null 2>/tmp/ccs-opcodes
+php -d opcache.validate_timestamps=0 -d opcache.file_update_protection=0 -d opcache.file_cache= -d opcache.enable=1 -d opcache.enable_cli=1 -d opcache.optimization_level=0 tests/coverage/locate-edges.php /path/to/coverage.json /tmp/ccs-opcodes >uncovered-instructions.csv
+```
+
 Format 2 identifies a block by its position among the blocks of its function. PHP can assign different opcode offsets to the same block in different processes. Before combining hits, the reporter compares both the source hash and a fingerprint of the complete graph against the inventory. The fingerprint includes source lines, ordered exits, exit slots and their destinations. An incompatible receipt fails collection. A format 2 comparison requires a fresh inventory and fresh measurements for both test suites.
 
-The bootstrap, API front controller, administrative commands and all PHP classes participate in the security boundary. The critical scope therefore includes all production PHP. The gate enforces 95% lines and 90% branches. Process termination can leave a partial measurement. The report identifies those receipts and returns a failure. Open `measurement/system-report/index.html` or inspect the per-file uncovered lines and branches in `coverage.json`.
+The bootstrap, API front controller, administrative commands and all PHP classes participate in the security boundary. The critical scope therefore includes all production PHP. The gate requires 95% executable lines, 90% basic blocks and 90% decision edges. Process termination can leave a partial measurement. The report identifies those receipts and returns a failure. Open `measurement/system-report/index.html` or inspect the per-file uncovered lines and branches in `coverage.json`.
 
 The routine CI command runs the seven configuration mutations and the critical-boundary catalog after the control suite. Each critical mutation runs against an isolated source copy. Its control and mutant have separate JUnit files. A syntax error, exception in the runner, missing report or skipped test cannot count as a detected mutant. Inspect `summary.json` for every outcome. The catalog measures selected faults in specified tests. Additional trust and transaction boundaries require their own cases.
 
@@ -47,9 +76,21 @@ $result = Join-Path ([IO.Path]::GetTempPath()) ('ccs-outage-' + [guid]::NewGuid(
 
 ## Strict staging workload
 
+Complete candidate engineering, local qualification, recovery exercises and review before the final staging workload. Keep each earlier candidate's receipts with its original image digest. Repeat the short preflight on the final candidate under the predeclared policy before starting its 24-hour workload. Retain the final signed evidence and review the result before publication.
+
+Run `bash tests/load/collector-finalization.sh` to verify the collector using synthetic records on a host with Bash and PHP. The test starts no containers. A failed workload still produces independent continuity and database results in `collector.json`. Preserve this file, both service snapshots, the database samples and the workload summary.
+
 Use the [Ubuntu qualification procedure](ubuntu-rc2.md) to install the digest-pinned candidate, supply the staging service objectives, and run the one-minute preflight followed by the full 86,400-second workload. The listener discovers the FastCGI port published by the dedicated staging project. The harness checks all seven running service images against the repeat-build receipt.
 
 Each caller creates a synthetic application, renews its token, reads base and resolved configurations and verifies each asynchronous partial write. The driver verifies TLS 1.3, the hybrid group, the ML-DSA signature, the CA, hostname, leaf public key and CRL. It refuses HTTP, redirects and proxy fallback. The collector samples container resources, disk I/O, database size, connections and queue backlog and reconciles accepted writes with committed versions. A separate exercise must cover interruption and recovery under sustained traffic. The operator reviews trends, saturation and agreed resource limits before signing any result.
+
+## Collector and process evidence
+
+For the final signed candidate, pass its reviewed repeat-build JSON as the fifth argument to `tests/System/apache-strict-staging.sh --soak PROJECT POLICY NEW-OUTPUT REPEAT-BUILD-RECEIPT`. The older four-argument invocation selects the historical receipt. The collector verifies the two matching manifests for each role, retains the supplied receipt and samples PostgreSQL via the API's configured service identity. Include `tests/load/database-sample.php` with the listener, collector and driver in a diagnostic kit.
+
+Run `bash tests/load/collector-finalization.sh` for the seven synthetic collector outcomes. This uses local files and PHP. The finalizer writes `collector.json` with the caller exit code, service continuity, database reconciliation and the combined verdict. Keep that file alongside the policy, caller summary, before/after service snapshots and database samples for each actual run.
+
+The ordinary callback termination test sends SIGKILL directly. In the instrumented callback fixture, SIGUSR1 first records the live coverage counters and then sends SIGKILL before resuming application code. Both variants check the lease, exit signal, redelivery and signature. Every unexpected interruption still leaves a pending receipt and fails the coverage gate. [Local evidence](pre-soak-review/README.md)
 
 ## Stable release evidence
 

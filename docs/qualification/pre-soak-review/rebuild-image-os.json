@@ -1,0 +1,9 @@
+{
+    "artifact":  "ccs-rebuild-ef91c63e30784726af25e5d6bd52b298:app-b",
+    "findings":  [
+
+                 ],
+    "scanner":  "Trivy 0.77.0",
+    "localImage":  "sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322",
+    "image":  "sha256:ff79e931fe045f46e60eb375855baf93469af5701accbbd7a8562114e5ab4b21"
+}

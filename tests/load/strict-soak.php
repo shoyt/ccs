@@ -155,6 +155,19 @@ function client(int $slot, string $out): void
     if (file_put_contents("$out/client-$slot.json",json_encode($data,JSON_THROW_ON_ERROR)) === false || !$passed) {exit(1);}
 }
 
+function failedWorkloadChecks(bool $callersPassed, array $counts, float $throughput, array $percentiles, array $policy): array
+{
+    $checks = [
+        'callersCompletedDuration' => $callersPassed,
+        'allAcceptedWritesCommitted' => $counts['accepted'] > 0 && $counts['accepted'] === $counts['committed'],
+        'minReadsPerSecond' => $throughput >= $policy['minReadsPerSecond'],
+        'readP95Ms' => ($percentiles['read']['p95'] ?? INF) <= $policy['readP95Ms'],
+        'completionP99Ms' => ($percentiles['completion']['p99'] ?? INF) <= $policy['completionP99Ms'],
+    ];
+    return array_keys($checks, false, true);
+}
+
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') !== __FILE__) {return;}
 try {
     if (count($argv) !== 3 || !is_dir('/trust') || !is_dir($argv[2])) {throw new RuntimeException('Supply staging policy, fresh result directory and mounted trust.');}
     $policy = json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
@@ -211,18 +224,20 @@ try {
         }
     }
     $throughput = $counts['reads']/$elapsed;
-    $ok = $ok && $counts['accepted'] === $counts['committed'] && $counts['accepted'] > 0 &&
-        $throughput >= $policy['minReadsPerSecond'] && ($percentiles['read']['p95'] ?? INF) <= $policy['readP95Ms'] &&
-        ($percentiles['completion']['p99'] ?? INF) <= $policy['completionP99Ms'];
+    $failed = failedWorkloadChecks($ok, $counts, $throughput, $percentiles, $policy);
+    $ok = $failed === [];
     $summary = ['passedWorkload'=>$ok,'kind'=>$policy['seconds'] === 86400 ? '24-hour-workload':'preflight',
         'policySha256'=>hash_file('sha256',$argv[1]),'elapsedSeconds'=>$elapsed,'readsPerSecond'=>$throughput,
-        'counts'=>$counts,'latencyUpperBoundMs'=>$percentiles];
+        'counts'=>$counts,'latencyUpperBoundMs'=>$percentiles,'failedChecks'=>$failed];
     if ($slowestWrite !== null) {
         $slowestWrite['totalMs'] = round($slowestWrite['totalNs']/1e6, 2);
         unset($slowestWrite['totalNs']);
         $summary['slowestWrite'] = $slowestWrite;
     }
-    file_put_contents("$out/summary.json",json_encode($summary,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR));
+    $json = json_encode($summary,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR);
+    if (file_put_contents("$out/summary.json",$json) !== strlen($json)) {
+        throw new RuntimeException('Could not save workload summary.');
+    }
     echo json_encode($summary,JSON_THROW_ON_ERROR).PHP_EOL;
     exit($ok ? 0 : 1);
 } catch (Throwable $failure) {

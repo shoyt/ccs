@@ -1,0 +1,9 @@
+{
+    "artifact":  "ccs-rebuild-ef91c63e30784726af25e5d6bd52b298:postgres-b",
+    "findings":  [
+
+                 ],
+    "scanner":  "Trivy 0.77.0",
+    "localImage":  "sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f",
+    "image":  "sha256:1f32eb5ecb61495e053594bdbd9a2a031b03edf2ab7f4699021fdb2688b52354"
+}

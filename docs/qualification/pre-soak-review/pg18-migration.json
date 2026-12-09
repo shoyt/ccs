@@ -1,0 +1,26 @@
+{
+    "backupId":  "20261208T130158Z-5a30ea15-a256-4159-bd7c-7a8aa4a34745",
+    "status":  "verified",
+    "versionsDecrypted":  2,
+    "operationsReplayed":  2,
+    "deferredOperationsVerified":  1,
+    "legacySigningMigrated":  false,
+    "restoreToFirstAuthorizedReadMilliseconds":  999.303,
+    "verifiedRestoredWrites":  1,
+    "restoredAccessVerified":  true,
+    "migration":  {
+                      "sourceVersion":  170012,
+                      "targetVersion":  180007,
+                      "validatedRoleGrants":  true,
+                      "sourceStopThroughRestoredWriteMs":  139230,
+                      "certificateOnlyRestoreVerified":  true,
+                      "scope":  "Disposable data compatibility target and separate certificate-only restore target. Both fenced before source fallback.",
+                      "rehearsalTargetStoppedBeforeSourceWrite":  true,
+                      "installerPromotionAndRepeatVerified":  true
+                  },
+    "verificationMilliseconds":  2293,
+    "provisionAndVerifyMilliseconds":  16370,
+    "historicalSymmetricRestoreVerified":  true,
+    "fencedHistoricalInventoryVerified":  true,
+    "oldWrapBudgetsRetired":  true
+}

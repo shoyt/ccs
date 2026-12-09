@@ -52,6 +52,28 @@ final class SchedulerStateTest extends TestCase
         }
     }
 
+    public function testSchedulerPreservesExistingSuccessWhenLockOrStateIsInaccessible(): void
+    {
+        $path = "$this->dir/verify";
+        $state = json_encode(['job'=>'verify','completedAt'=>time()],JSON_THROW_ON_ERROR);
+        file_put_contents($path,$state);
+        mkdir($path.'.lock');
+        try {
+            self::assertSame(1,$this->runScheduler('verify')[0]);
+        } finally {
+            rmdir($path.'.lock');
+        }
+        chmod($path,0000);
+        try {
+            self::assertNotSame(0,$this->runScheduler('verify')[0]);
+        } finally {
+            chmod($path,0600);
+        }
+        self::assertSame($state,file_get_contents($path));
+        self::assertFileDoesNotExist($path.'.failed');
+        self::assertSame([0,'',''],$this->runScheduler('verify'));
+    }
+
     public function testRestoreSchedulerRequiresCheckpointAndSeparateDatabase(): void
     {
         $checkpoint = "$this->dir/checkpoint";
@@ -67,5 +89,48 @@ final class SchedulerStateTest extends TestCase
             self::assertFileDoesNotExist("$this->dir/verify");
             self::assertSame($state,file_get_contents($checkpoint));
         }
+    }
+
+    public function testBothSchedulesSkipRecentSuccessAndPreserveTheOriginalCheckpoint(): void
+    {
+        foreach (['backup','verify'] as $role) {
+            $path = "$this->dir/$role";
+            $state = json_encode(['job'=>$role,'completedAt'=>time(),'status'=>'completed'],JSON_THROW_ON_ERROR);
+            file_put_contents($path,$state);
+            self::assertSame([0,'',''],$this->runScheduler($role));
+            self::assertSame($state,file_get_contents($path));
+            self::assertFileDoesNotExist($path.'.failed');
+        }
+    }
+
+    public function testFailedPendingUploadKeepsTheSameArchiveScheduledForRetry(): void
+    {
+        $id = '20261206T120000Z-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+        $path = "$this->dir/backup";
+        $state = json_encode(['pendingId'=>$id,'completedAt'=>0],JSON_THROW_ON_ERROR);
+        file_put_contents($path,$state);
+        $settings = ['CCS_BACKUP_DIR'=>$this->dir,'CCS_S3_ENDPOINT'=>'https://127.0.0.1:1','CCS_S3_BUCKET'=>'ccs-fixture',
+            'CCS_S3_ACCESS_KEY'=>'fixture','CCS_S3_SECRET_KEY'=>'fixture'];
+        for ($attempt=0;$attempt<2;++$attempt) {
+            [$code,$out,$err] = $this->runScheduler('backup',$settings);
+            self::assertSame(1,$code);
+            self::assertSame('',$out);
+            self::assertStringContainsString('"job":"backup","status":"failed"',$err);
+            self::assertSame($state,file_get_contents($path));
+            self::assertFileExists($path.'.failed');
+        }
+    }
+
+    public function testRestoreHostNameAloneCannotAuthorizeScheduledVerification(): void
+    {
+        $id = '20261206T120000Z-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+        [$code,$out,$err] = $this->runScheduler('verify',['CCS_BACKUP_CHECKPOINT_FILE'=>'',
+            'CCS_BACKUP_CHECKPOINT'=>json_encode(['artifact'=>$id],JSON_THROW_ON_ERROR),
+            'PGHOST'=>'restore-db','CCS_RESTORE_ISOLATED'=>'0']);
+        self::assertSame(1,$code);
+        self::assertSame('',$out);
+        self::assertSame(['severity'=>'alert','job'=>'verify','status'=>'failed','category'=>'RuntimeException'],
+            json_decode(trim($err),true,flags:JSON_THROW_ON_ERROR));
+        self::assertFileDoesNotExist("$this->dir/verify");
     }
 }

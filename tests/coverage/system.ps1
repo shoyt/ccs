@@ -18,8 +18,10 @@ $metricsToken=[guid]::NewGuid().ToString('N')
 $metricsFile=Join-Path $measurementPath ($project+'.token')
 [IO.File]::WriteAllText($metricsFile,$metricsToken)
 $services.api.environment.CCS_METRICS_TOKEN_FILE='/run/metrics-token'
-$services.api.environment.CCS_BACKUP_STATUS_FILE='/tmp/coverage-backup.json'
-$services.api.environment.CCS_VERIFY_STATUS_FILE='/tmp/coverage-verify.json'
+$statusDir=[IO.Directory]::CreateDirectory((Join-Path $measurementPath ($project+'-status'))).FullName
+$services.api.environment.CCS_BACKUP_STATUS_FILE='/schedule-fixture/backup'
+$services.api.environment.CCS_VERIFY_STATUS_FILE='/schedule-fixture/verify'
+$services.api.volumes+=($statusDir.Replace('\','/')+':/schedule-fixture:ro')
 $services.api.volumes+=($metricsFile.Replace('\','/')+':/run/metrics-token:ro')
 $services.postgres = @{networks=@{default=@{aliases=@('ccs-callback-fixture.test')}}}
 $override=Join-Path $measurementPath ($project+'.json')
@@ -32,6 +34,13 @@ function checkExit([string]$action) {if ($LASTEXITCODE) {throw "Failed $action."
 $probe="if (!extension_loaded('xdebug') || ini_get('auto_prepend_file') !== '/opt/ccs-test/collect.php') {exit(1);}"
 & docker run --pull never --rm --network none $Image php -r $probe
 checkExit 'coverage image preflight'
+& docker run --pull never --rm --network none --tmpfs '/ccs-small-volume:size=1m,uid=10001,gid=10001,mode=0700' `
+    -v ("${repo}/tests:/app/tests:ro") -v ("${bind}:/coverage") -e CCS_COVERAGE_DIR=/coverage $Image php tests/Recovery/full-volume.php
+checkExit 'bounded disk exhaustion and recovery'
+& docker run --pull never --rm --network none --add-host api:127.0.0.1 -e CCS_INTERNAL_HTTP=0 `
+    -v ("${repo}/tests:/app/tests:ro") -v ("${bind}:/coverage") -e CCS_COVERAGE_DIR=/coverage $Image `
+    sh -ec 'php-fpm -F & pid=$!; trap ''kill -QUIT $pid; wait $pid'' EXIT; php tests/System/fastcgi-smoke.php dependency-outage'
+checkExit 'isolated FastCGI dependency outage'
 Push-Location $repo
 try {
     & docker compose -p $project up -d --no-build --wait --wait-timeout 180
@@ -52,6 +61,35 @@ try {
     $metrics=Invoke-RestMethod -Uri "$url/metrics" -Headers @{Authorization=('bEaReR '+$metricsToken)}
     foreach ($line in 'ccs_pending_operations [0-9]+','ccs_key_rotation_unixtime [0-9]+','ccs_backup_last_success_unixtime\{job="backup"\} 0','ccs_backup_last_failure_unixtime\{job="verify"\} 0') {
         if ($metrics -cnotmatch ("(?m)^"+$line+'\r?$')) {throw 'A required numeric metric is missing.'}
+    }
+    $backupState=Join-Path $statusDir 'backup'
+    $headers=@{Authorization=('Bearer '+$metricsToken)}
+    try {
+        [IO.File]::WriteAllText($metricsFile," `n")
+        try {
+            Invoke-RestMethod -Uri "$url/metrics" -Headers $headers -ErrorAction Stop | Out-Null
+            throw 'Metrics accepted a previous credential after its file was cleared.'
+        } catch {
+            if ([int]$_.Exception.Response.StatusCode -ne 403) {throw}
+        }
+    } finally {
+        [IO.File]::WriteAllText($metricsFile,$metricsToken)
+    }
+    [IO.File]::WriteAllText((Join-Path $statusDir 'backup.failed'),'1700000001')
+    foreach ($invalidState in 'null','{"completedAt":"invalid"}') {
+        [IO.File]::WriteAllText($backupState,$invalidState)
+        try {
+            Invoke-RestMethod -Uri "$url/metrics" -Headers $headers -ErrorAction Stop | Out-Null
+            throw 'Metrics accepted a damaged backup checkpoint.'
+        } catch {
+            if ([int]$_.Exception.Response.StatusCode -ne 503) {throw}
+        }
+        if ((Invoke-RestMethod -Uri "$url/health/ready").status -ne 'ready') {throw 'Metrics failure affected API readiness.'}
+    }
+    [IO.File]::WriteAllText($backupState,'{"completedAt":1700000002}')
+    $metrics=Invoke-RestMethod -Uri "$url/metrics" -Headers $headers
+    foreach ($line in 'ccs_backup_last_success_unixtime{job="backup"} 1700000002','ccs_backup_last_failure_unixtime{job="backup"} 1700000001') {
+        if ($metrics -cnotmatch ('(?m)^'+[regex]::Escape($line)+'\r?$')) {throw 'Metrics did not recover the recorded backup timestamps.'}
     }
     & docker run --pull never --rm --network ($project+'_default') -v ("${repo}/tests:/app/tests:ro") $Image php tests/System/http-contract.php
     checkExit 'HTTP interface'
@@ -91,11 +129,27 @@ try {
         $rotate = @('compose','-p',$project,'run','--rm','-T','--no-deps',
             '-e','CCS_PROVISION_ROLES=1','-e','CCS_RUNTIME_PASSWORD','-e','CCS_BACKUP_PASSWORD',
             '-v',"${nextFile}:/run/next:ro",'-e','CCS_NEXT_ADMIN_FILE=/run/next')
+        & docker @rotate -v ("${repo}/tests:/app/tests:ro") init php tests/System/admin-rotation-guard.php
+        checkExit 'administrator rotation refused with an active session'
         & docker @rotate init php bin/initialize.php --rotate-admin
         checkExit 'legacy administrator rotation'
         # The caller still has the old password. Only the independently mounted next credential allows resume.
         & docker @rotate init php bin/initialize.php --rotate-admin
         checkExit 'interrupted administrator rotation resume'
+        $errorMode = $ErrorActionPreference
+        $env:CCS_NEXT_ADMIN = $newPassword
+        try {
+            $ErrorActionPreference = 'Continue'
+            $ordinary = & docker compose -p $project run --rm -T --no-deps init php bin/initialize.php 2>&1 | Out-String
+            if (!$LASTEXITCODE -or $ordinary -notmatch 'password authentication failed') {throw 'Installer accepted the retired administrator login.'}
+            $unmounted = & docker compose -p $project run --rm -T --no-deps -e CCS_NEXT_ADMIN init php bin/initialize.php --rotate-admin 2>&1 | Out-String
+            if (!$LASTEXITCODE -or $unmounted -notmatch 'Resuming administrator rotation requires the mounted next credential') {
+                throw 'Interrupted rotation did not require the mounted replacement.'
+            }
+        } finally {
+            $ErrorActionPreference = $errorMode
+            Remove-Item Env:CCS_NEXT_ADMIN
+        }
         $check = @('compose','-p',$project,'run','--rm','-T','--no-deps','-e','PGPASSWORD','init','psql','-w','-h','postgres','-U','ccs','-d','ccs','-XAtc','SELECT 1')
         $env:PGPASSWORD = $env:CCS_DB_PASSWORD
         $errorMode = $ErrorActionPreference

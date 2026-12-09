@@ -28,12 +28,34 @@ final class DatabaseBoundaryTest extends TestCase
         self::assertSame('ccs_test',$db->row('SELECT current_database() AS db')['db']);
         $roles = static fn () => $db->query("SELECT rolname FROM pg_roles WHERE rolname LIKE 'ccs%' ORDER BY rolname")->fetchAll();
         $before = $roles();
+        $this->rejects(fn()=>@$db->executeSqlFile(sys_get_temp_dir().'/absent-'.bin2hex(random_bytes(12))),
+            'Required SQL script is empty or unavailable.');
         $this->rejects(fn()=>DatabaseRoles::provision($db),'Unexpected CCS database ownership.');
         $this->rejects(fn()=>DatabaseRoles::check($db,'ccs_runtime'),'Unexpected PostgreSQL service privileges.');
         $this->rejects(fn()=>DatabaseRoles::password($db,'ccs_runtime','unused-fixture-value'),'Invalid role password change.');
         $this->rejects(fn()=>$db->atomic(fn()=>DatabaseRoles::password($db,'unmanaged_fixture','unused-fixture-value')),'Invalid role password change.');
         self::assertFalse($db->pdo->inTransaction());
         self::assertSame($before,$roles());
+    }
+
+    public function testUnknownPrincipalCannotProvisionCredentials(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Unknown credential principal.');
+        Runtime::service()->auth->create('unassigned',0);
+    }
+
+    public function testOneShotQueriesKeepValuesBoundAndReturnedStatementsIndependent(): void
+    {
+        $db = Runtime::db();
+        $sample = "O'Brien\\fixture";
+        $statement = $db->query('SELECT ?::text AS value, ?::integer AS n', [$sample, 17]);
+        self::assertSame(['zone'=>'UTC','schema'=>'ccs'], $db->row(
+            "SELECT current_setting('TimeZone') AS zone, current_schema() AS schema"
+        ));
+        self::assertSame(['value'=>$sample,'n'=>17], $statement->fetch());
+        $statement->execute([null, 18]);
+        self::assertSame(['value'=>null,'n'=>18], $statement->fetch());
     }
 
     public function testNotificationWorkerCannotClaimWorkInsideCallerTransaction(): void
@@ -52,6 +74,28 @@ final class DatabaseBoundaryTest extends TestCase
             self::assertSame(1,$db->row('SELECT 1 AS n')['n']);
         } finally {
             $db->pdo->rollBack();
+        }
+    }
+
+    public function testSqlFilesAndTransactionFailureLeaveConnectionUsable(): void
+    {
+        $db = Runtime::db();
+        $file = tempnam(sys_get_temp_dir(),'ccs-sql-');
+        try {
+            $this->rejects(fn()=>$db->executeSqlFile($file),'Required SQL script is empty or unavailable.');
+            file_put_contents($file,'CREATE TEMP TABLE boundary_fixture (n integer)');
+            $db->executeSqlFile($file);
+            foreach ([false,true] as $rollback) {
+                $this->rejects(fn()=>$db->atomic(static function () use ($db,$rollback) {
+                    $db->query('INSERT INTO boundary_fixture VALUES (1)');
+                    if ($rollback) {$db->pdo->rollBack();}
+                    throw new RuntimeException('fixture abort');
+                }),'fixture abort');
+                self::assertFalse($db->pdo->inTransaction());
+                self::assertSame(0,$db->row('SELECT count(*) AS n FROM boundary_fixture')['n']);
+            }
+        } finally {
+            unlink($file);
         }
     }
 

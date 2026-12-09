@@ -1,0 +1,225 @@
+{
+    "observations": [
+        0,
+        3,
+        "ok",
+        "caught",
+        2,
+        "abc",
+        1,
+        "missing"
+    ],
+    "switchResults": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0
+    ],
+    "exceptionPropagated": true,
+    "driverEdges": [
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\lowercase",
+            "opcode": 2,
+            "targets": [
+                3,
+                7
+            ],
+            "hits": [
+                0,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\requireResult",
+            "opcode": 8,
+            "targets": [
+                9,
+                13
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\sum",
+            "opcode": 4,
+            "targets": [
+                5,
+                9
+            ],
+            "hits": [
+                2,
+                0
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\sum",
+            "opcode": 5,
+            "targets": [
+                6,
+                9
+            ],
+            "hits": [
+                1,
+                2
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\catchOne",
+            "opcode": 5,
+            "targets": [
+                6,
+                2147483645
+            ],
+            "hits": [
+                1,
+                0
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\lookup",
+            "opcode": 2,
+            "targets": [
+                3,
+                5
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\guarded",
+            "opcode": 4,
+            "targets": [
+                5,
+                9
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\guarded",
+            "opcode": 10,
+            "targets": [
+                19,
+                11
+            ],
+            "hits": [
+                16,
+                0
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\guarded",
+            "opcode": 13,
+            "targets": [
+                14,
+                2147483645
+            ],
+            "hits": [
+                1,
+                0
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\guarded",
+            "opcode": 15,
+            "targets": [
+                19,
+                16
+            ],
+            "hits": [
+                8,
+                0
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\choose",
+            "opcode": 2,
+            "targets": [
+                14,
+                16,
+                18,
+                20,
+                22,
+                24,
+                3
+            ],
+            "hits": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                128
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\choose",
+            "opcode": 4,
+            "targets": [
+                5,
+                14
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\choose",
+            "opcode": 6,
+            "targets": [
+                7,
+                16
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\choose",
+            "opcode": 8,
+            "targets": [
+                9,
+                18
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\choose",
+            "opcode": 10,
+            "targets": [
+                11,
+                20
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        },
+        {
+            "function": "CCS\\Tests\\Coverage\\Sample\\choose",
+            "opcode": 12,
+            "targets": [
+                13,
+                22
+            ],
+            "hits": [
+                2,
+                4
+            ]
+        }
+    ]
+}

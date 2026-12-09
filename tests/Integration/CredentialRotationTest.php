@@ -10,6 +10,30 @@ use PHPUnit\Framework\TestCase;
 
 final class CredentialRotationTest extends TestCase
 {
+    public function testAuthenticatedPrincipalStillRequiresTheLiveCredentialBinding(): void
+    {
+        $service = Runtime::service();
+        self::assertSame('ccs_test', $service->db->row('SELECT current_database() AS db')['db']);
+        $registration = $service->ops->accept((object)['configuration'=>null], null);
+        $service->ops->process($registration['operationId']);
+        [, $issuer] = Runtime::keys()->load();
+        $claims = ['credentialId'=>explode('.', $registration['ownerCredential'], 2)[0],
+            'appId'=>$registration['appId'], 'sub'=>$registration['ownerId'], 'type'=>'owner'];
+        foreach ([['appId'=>\CCS\Api\Input::uuid()], ['sub'=>\CCS\Api\Input::uuid()], ['type'=>'client']] as $changed) {
+            $token = $issuer->issue(array_replace($claims, $changed), time());
+            try {
+                $service->auth->principal($token);
+                self::fail('Accepted a claim inconsistent with the stored identity.');
+            } catch (Problem $failure) {
+                self::assertSame(401, $failure->status);
+                self::assertSame('UNAUTHORIZED', $failure->errors[0]['code']);
+            }
+        }
+        $actor = $service->auth->principal($issuer->issue($claims, time()));
+        self::assertSame($registration['appId'], $actor['app_id']);
+        self::assertSame($registration['ownerId'], $actor['subject']);
+    }
+
     public function testUnknownClientManagementRequestsLeaveRegistryAndAuditIntact(): void
     {
         $api = Runtime::service();

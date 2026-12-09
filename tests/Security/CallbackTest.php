@@ -39,6 +39,25 @@ final class CallbackTest extends TestCase
         }
     }
 
+    public function testInvalidConfigurationAndUnresolvedHostDoNotAuthorizeDelivery(): void
+    {
+        $previous = getenv('CCS_CALLBACK_PRIVATE_ALLOWLIST');
+        try {
+            putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST=null');
+            foreach ([null,'https://hostname.invalid:99999/','https://ccs-no-record.invalid/','https://10.10.0.1/'] as $uri) {
+                try {
+                    // An isolated resolver may return a temporary DNS failure for the reserved domain.
+                    @Destination::resolve($uri);
+                    self::fail('Accepted an unresolved or unauthorized callback.');
+                } catch (Problem $failure) {
+                    self::assertSame('INVALID_CALLBACK',$failure->errors[0]['code']);
+                }
+            }
+        } finally {
+            putenv($previous === false ? 'CCS_CALLBACK_PRIVATE_ALLOWLIST' : 'CCS_CALLBACK_PRIVATE_ALLOWLIST='.$previous);
+        }
+    }
+
     public function testPrivateSubscriptionApprovalIncludesBothAddressAndPort(): void
     {
         $previous = getenv('CCS_CALLBACK_PRIVATE_ALLOWLIST');

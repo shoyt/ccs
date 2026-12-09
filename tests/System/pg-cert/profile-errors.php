@@ -19,6 +19,8 @@ foreach ([
     ['PGSSLKEY', '', 'Database TLS material unavailable.'],
     ['PGSSLCERT', '/tmp', 'Database TLS material unavailable.'],
     ['PGSERVICE', 'unexpected', 'Invalid database transport configuration.'],
+    ['PGSSLCRLDIR', '', 'Database revocation information unavailable.'],
+    ['PGSSLCRLDIR', '/run/ccs-tls/leaf.crt', 'Database revocation information unavailable.'],
     ['PGSSLCRLDIR', '/tmp', 'Database revocation information unavailable.'],
     ['CCS_DSN', 'pgsql:host=postgres;dbname=ccs;port=5432', 'Expected a certificate-profile host and database.'],
 ] as [$name, $value, $expected]) {

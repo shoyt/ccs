@@ -9,6 +9,26 @@ use PHPUnit\Framework\TestCase;
 
 final class RecipientTest extends TestCase
 {
+    public function testKeyGenerationRefusesProviderAndDescriptorOutages(): void
+    {
+        $config = tempnam(sys_get_temp_dir(),'ccs-provider-');
+        file_put_contents($config,"openssl_conf = init\n[init]\nproviders = providers\n[providers]\nbase = base_provider\n[base_provider]\nactivate = 1\n");
+        try {
+            foreach (['provider','descriptors'] as $case) {
+                $env = getenv();
+                if ($case === 'provider') {$env['CCS_TEST_PROVIDER_CONFIG'] = $config;}
+                $proc = proc_open([PHP_BINARY,__DIR__.'/provider-outage.php',$case],
+                    [0=>['file','/dev/null','r'],1=>['pipe','w'],2=>STDERR],$pipes,env_vars:$env);
+                $output = stream_get_contents($pipes[1]);
+                fclose($pipes[1]);
+                self::assertSame(0,proc_close($proc),$case);
+                self::assertSame("PASS $case\n",$output);
+            }
+        } finally {
+            unlink($config);
+        }
+    }
+
     public function testRepeatProvisioningPreservesOriginalRecoveryPair(): void
     {
         $dir = sys_get_temp_dir().'/ccs-recipient-'.bin2hex(random_bytes(12));

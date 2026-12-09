@@ -2,7 +2,7 @@
 # Synthetic custody fixture. Only the fixture preparer sees both sides.
 set -eu
 umask 077
-mkdir /state/keys /state/writer /state/recovery /state/archives /state/exchange /state/checkpoint
+mkdir /state/keys /state/writer /state/recovery /state/archives /state/exchange /state/checkpoint /state/download
 chown 10001 /state/*
 php bin/backup.php recipient:init /state/recovery/recipient
 cp /state/recovery/recipient/public /state/writer/public

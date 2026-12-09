@@ -19,7 +19,9 @@ final class Maintenance
         $count = 0;
         foreach ($sources as $table => [$sql,$alias]) {
             $count += $db->atomic(static function () use ($db,$crypto,$kid,$table,$alias,$sql) {
-                $rows = $db->query("$sql WHERE $alias.document->'wrap'->>'kid' <> ? ORDER BY $alias.id LIMIT 50 FOR UPDATE OF $alias SKIP LOCKED", [$kid])->fetchAll();
+                // Both ranges use the wrap-key index when all or most rows already have the active key.
+                $key = "$alias.document->'wrap'->>'kid'";
+                $rows = $db->query("$sql WHERE ($key < ? OR $key > ?) ORDER BY $alias.id LIMIT 50 FOR UPDATE OF $alias SKIP LOCKED", [$kid,$kid])->fetchAll();
                 foreach ($rows as $row) {
                     if (!is_array($row) || !is_string($row['context'] ?? null) ||
                         (!is_int($row['id'] ?? null) && !is_string($row['id'] ?? null))) {

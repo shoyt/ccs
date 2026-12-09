@@ -7,7 +7,7 @@ declare(strict_types=1);
 $context = stream_context_create(['ssl'=>[
     'local_cert'=>"$dir/cert.pem",'local_pk'=>"$dir/key.pem",'verify_peer'=>false,
 ]]);
-$server = stream_socket_server("tls://$ip:0", $errno, $error, STREAM_SERVER_BIND | STREAM_SERVER_LISTEN, $context);
+$server = stream_socket_server("tcp://$ip:0", $errno, $error, STREAM_SERVER_BIND | STREAM_SERVER_LISTEN, $context);
 if (!$server) {
     exit(1);
 }
@@ -21,7 +21,15 @@ while (true) {
     if (in_array(STDIN,$ready,true)) {break;}
     $conn = stream_socket_accept($server,5);
     if ($conn === false) {exit(3);}
+    if (@stream_socket_enable_crypto($conn,true,STREAM_CRYPTO_METHOD_TLS_SERVER) !== true) {
+        fclose($conn);
+        continue;
+    }
     $line = fgets($conn);
+    if ($line === false) {
+        fclose($conn);
+        continue;
+    }
     $route = explode(' ', $line)[1];
     $headers = [];
     while (($line = fgets($conn)) !== false && trim($line) !== '') {

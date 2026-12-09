@@ -15,6 +15,7 @@ final class ContractTest extends TestCase
         $root = dirname(__DIR__,2);
         $composer = json_decode(file_get_contents($root.'/composer.json'),true,flags:JSON_THROW_ON_ERROR);
         self::assertSame(['CCS\\'=>'src/'],$composer['autoload']['psr-4']);
+        self::assertFalse(class_exists('CCS\\UnavailableFixtureClass'));
         $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root.'/src',\FilesystemIterator::SKIP_DOTS));
         foreach ($files as $file) {
             if ($file->getExtension() === 'php') {

@@ -22,6 +22,8 @@ Configure hybrid X25519MLKEM768 key exchange in the existing proxy and check the
 
 ## Work and keys
 
+During a planned upgrade, allow the initializer to finish migration 011 before opening traffic. It builds three expression indexes on stored wrapping-key identifiers in one transaction. PostgreSQL can block writes to each indexed table during creation. Budget space and migration time for the retained version, operation and credential-result histories. A failed transaction rolls back all three indexes and the initializer can retry. The maintenance worker uses them to find older envelopes. [Local query plan and fixture](qualification/pre-soak-review/README.md)
+
 PHP authenticates the caller, checks the PostgreSQL registry and resolves an immutable version in memory. The outbox dispatcher sends an operation UUID to RabbitMQ. Consumers commit changes to PostgreSQL before acknowledgement. A notifier delivers signed events over HTTPS.
 
 The external key directory holds a root and an encrypted key ring. Use private persistent storage supporting file locks and atomic rename. Missing keys beside an existing database stop startup. Rotation generates new signing and wrapping keys. Maintenance rewraps snapshots, pending operations and outstanding credential results in batches. Old wrapping keys are retained for backups. Run `docker compose exec api php bin/ccs.php keys:rotate` to rotate and `docker compose exec api php bin/ccs.php keys:rewrap` to finish eligible batches immediately.
