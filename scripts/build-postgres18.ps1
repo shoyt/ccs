@@ -7,7 +7,7 @@ $expected = 'sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde9671
 $archive = Join-Path ([IO.Path]::GetTempPath()) ('ccs-postgres18-'+[guid]::NewGuid().ToString('N')+'.tar')
 try {
     & docker buildx build --no-cache --platform linux/amd64 --provenance=false --build-arg SOURCE_DATE_EPOCH=0 `
-        --output "type=docker,name=$Tag,rewrite-timestamp=true,dest=$archive" --build-arg "SERVICE_BASE=$base" --target postgres -f "$root/docker/service.Dockerfile" "$root/docker"
+        --output "type=docker,oci-mediatypes=true,name=$Tag,rewrite-timestamp=true,dest=$archive" --build-arg "SERVICE_BASE=$base" --target postgres -f "$root/docker/service.Dockerfile" "$root/docker"
     if ($LASTEXITCODE) {throw 'PostgreSQL service build failed.'}
     & docker image load --input $archive
     if ($LASTEXITCODE) {throw 'PostgreSQL service image load failed.'}

@@ -48,7 +48,7 @@ try {
             } else {
                 $archive = Join-Path ([IO.Path]::GetTempPath()) ("$group-$role-$run.tar")
                 $options = @('buildx','build','--no-cache','--platform',$locked.platform,'--provenance=false',
-                    '--build-arg','SOURCE_DATE_EPOCH=0','--output',"type=docker,name=$tag,rewrite-timestamp=true,dest=$archive")
+                    '--build-arg','SOURCE_DATE_EPOCH=0','--output',"type=docker,oci-mediatypes=true,name=$tag,rewrite-timestamp=true,dest=$archive")
                 if ($role -eq 'app') {
                     $options += @('-f','docker/Dockerfile','.')
                 } else {

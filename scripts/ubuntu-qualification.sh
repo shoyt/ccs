@@ -38,7 +38,7 @@ serviceImage() {
         base=$(docker compose --env-file /dev/null -f compose.yaml config --format json | value services "$role" build args SERVICE_BASE)
         [[ $base =~ @sha256:[0-9a-f]{64}$ ]] || fail 'Missing pinned service base.'
         docker buildx build --platform linux/amd64 --provenance=false --build-arg SOURCE_DATE_EPOCH=0 \
-            --output "type=docker,name=$ref,rewrite-timestamp=true" --build-arg "SERVICE_BASE=$base" \
+            --output "type=docker,oci-mediatypes=true,name=$ref,rewrite-timestamp=true" --build-arg "SERVICE_BASE=$base" \
             --target "$role" -f docker/service.Dockerfile docker >&2
     fi
     checkImage "$ref" "$hash"
