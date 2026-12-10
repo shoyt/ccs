@@ -1,0 +1,16 @@
+{
+    "revision":  "1df747b877c5be7f5af35c929eb08416917dbfa5",
+    "tree":  "e2f44cbfb57166c8e21f7523add246fe104e6f85",
+    "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "scannedUtc":  "2026-12-10T13:53:03.5710746Z",
+    "scope":  "Tracked tree exported with git archive. Offline vulnerability and secret scan.",
+    "dependencyTargets":  [
+
+                          ],
+    "vulnerabilities":  [
+
+                        ],
+    "secrets":  [
+
+                ]
+}

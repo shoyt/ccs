@@ -24,7 +24,7 @@ $env:CCS_BROKER_PKI_VOLUME = 'ccs-broker-pki'
 
 For a reviewed source build, run `./install.ps1 -BuildFromSource -Project ccs18 -FpmPort 19000`. For signed packages, supply the independently provisioned verifier, release certificate and checkpoint to `scripts/verify-release.ps1 -Install`. A fresh installation and a repeat invocation use the same Docker context, project name, secrets directory and PKI volumes. Keep the FastCGI port on loopback behind the authorized TLS proxy.
 
-The supported PostgreSQL service image has platform digest `sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413`. The installer builds it from the pinned 18.7 base, applies Alpine package updates, removes the unused privilege-switching helper and checks the resulting digest. A package refresh that changes the digest requires a new inventory, security scan and qualification.
+The supported PostgreSQL service image has platform digest `sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413`. In source-build mode the installer builds from the pinned 18.7 base, applies Alpine updates, removes the unused privilege-switching helper and checks the OCI manifest digest. In signed-package mode the verifier loads the packaged images and the installer checks the database digest. A package refresh that changes the digest requires a new inventory, security scan and qualification.
 
 ## Migrate the authoritative database
 
