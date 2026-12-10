@@ -22,6 +22,28 @@ jobs:
           persist-credentials: false
       - name: Verify a clean PostgreSQL rebuild against the qualified manifest
         run: pwsh -NoProfile -File scripts/build-postgres18.ps1
+      - name: Compare the published image with a divergent rebuild
+        if: failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/amd64 "$CCS_POSTGRES187_IMAGE"
+          mkdir -p "$RUNNER_TEMP/pg-compare"
+          cd "$RUNNER_TEMP/pg-compare"
+          for variant in published rebuilt; do
+            ref="$CCS_POSTGRES187_IMAGE"
+            if [[ $variant == rebuilt ]]; then ref=ccs-postgres:18.7; fi
+            docker image save "$ref" -o "$variant.tar"
+            config=$(tar -xOf "$variant.tar" manifest.json | php -r 'echo json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR)[0]["Config"];')
+            tar -xOf "$variant.tar" "$config" | php -r 'echo json_encode(json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR),JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES),PHP_EOL;' > "$variant.config"
+            container=$(docker create "$ref")
+            docker export "$container" -o "$variant.rootfs"
+            docker rm -v "$container"
+            tar --full-time --numeric-owner -tvf "$variant.rootfs" | LC_ALL=C sort -k6 > "$variant.files"
+          done
+          diff -u published.config rebuilt.config || true
+          diff -u published.files rebuilt.files > files.diff || true
+          head -n 100 files.diff
   coverage:
     runs-on: ubuntu-latest
     timeout-minutes: 45

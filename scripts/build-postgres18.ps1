@@ -15,4 +15,4 @@ try {
     if ([IO.File]::Exists($archive)) {[IO.File]::Delete($archive)}
 }
 $actual = & docker image inspect --format '{{.Descriptor.digest}}' $Tag
-if ($LASTEXITCODE -or $actual -cne $expected) {throw 'PostgreSQL service inputs changed. Review the inventory and scan the new build before accepting its digest.'}
+if ($LASTEXITCODE -or $actual -cne $expected) {throw "PostgreSQL rebuild produced $actual. Expected $expected. Compare the package inventory, filesystem layers and builder metadata before changing the pin."}
