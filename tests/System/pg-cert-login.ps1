@@ -116,6 +116,13 @@ try {
         '--mount',(mountPart state checkpoint /checkpoint),'-e','CCS_BACKUP_PRIVATE_FILE=/recovery/recipient/private',
         '-e','CCS_BACKUP_CERT_FILE=/recovery/cert','-e','CCS_BACKUP_CHECKPOINT_FILE=/checkpoint/latest',
         '-e','CCS_BACKUP_SCOPE=fixture','-e','CCS_RESTORE_ISOLATED=1')
+    client restore verifier verify postgres $recover @('createdb','ccs_restore_missing_keys')
+    try {
+        $missingKeys = $recover+@('-e','CCS_KEY_DIR=/tmp/missing-parent/keys')
+        client restore verifier verify ccs_restore_missing_keys $missingKeys @('sh','tests/System/pg-cert/restore-missing-keys.sh',$id)
+    } finally {
+        client restore verifier verify postgres $recover @('dropdb','ccs_restore_missing_keys')
+    }
     client restore verifier verify postgres $recover @('createdb','ccs_restore_verify')
     client restore verifier verify ccs_restore_verify ($recover+$exchange+@('-e','CCS_KEY_DIR=/tmp/restore-keys')) `
         @('sh','-ec',"php tests/Recovery/restored-access.php verify $id </exchange/sealed")

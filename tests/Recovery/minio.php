@@ -90,6 +90,19 @@ try {
         }
     }
     $store->upload('/source', $id);
+    // The download parent is writable, but local policy denies writes inside the new staging directory.
+    $previousMask = umask(0777);
+    try {
+        @$store->fetch('/download',$id);
+        throw new LogicException('Published a download without writable component files.');
+    } catch (RuntimeException $error) {
+        if ($error->getMessage() !== 'Could not create restore component.' ||
+            file_exists("/download/$id") || glob('/download/.download-*')) {
+            throw new RuntimeException('Local component failure left an incomplete download.',previous:$error);
+        }
+    } finally {
+        umask($previousMask);
+    }
     foreach ([null,[],['backupId'=>'wrong','format'=>2],['backupId'=>$id],['backupId'=>$id,'format'=>'2']] as $invalid) {
         if (signedRequest('PUT',"/ccs/$id/complete.json",$secret,json_encode($invalid,JSON_THROW_ON_ERROR)) !== 200) {
             throw new RuntimeException('Could not prepare synthetic completion record.');
