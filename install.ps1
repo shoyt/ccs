@@ -182,7 +182,7 @@ try {
                 'postgres' {'postgres','restore-db'}
                 'rabbitmq' {'rabbitmq'}
             }
-            if ($certificate -and $role -eq 'postgres' -and $digest -cne 'sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f') {throw 'The package must contain the supported patched PostgreSQL 18.7 platform image.'}
+            if ($certificate -and $role -eq 'postgres' -and $digest -cne 'sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413') {throw 'The package must contain the supported patched PostgreSQL 18.7 platform image.'}
             foreach ($target in $targets) {$services[$target]=@{image=$name;pull_policy='never'}}
         }
         $imageOverride = Join-Path $dir '.verified-images.json'

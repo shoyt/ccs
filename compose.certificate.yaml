@@ -95,7 +95,7 @@ services:
       - *policy
       - {type: volume, source: restore-pki, target: /run/ccs-db, read_only: true, volume: {nocopy: true, subpath: verifier}}
   postgres:
-    image: sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
+    image: sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
     pull_policy: never
     build: !reset null
     user: postgres
@@ -107,7 +107,7 @@ services:
       - *policy
       - {type: volume, source: db-pki, target: /run/ccs-tls, read_only: true, volume: {nocopy: true, subpath: postgres}}
   restore-db:
-    image: sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
+    image: sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
     pull_policy: never
     build: !reset null
     user: postgres

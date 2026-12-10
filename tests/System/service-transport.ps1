@@ -1,6 +1,7 @@
 param([Parameter(Mandatory=$true)][string]$Image,
       [ValidateSet('both','postgres','rabbitmq')][string]$Service = 'both',
       [string]$CoverageDirectory,
+      [string]$BrokerImage,
       [switch]$Postgres18,
       [switch]$CompareDefaultCurve,
       [switch]$CompareCurveList,
@@ -47,9 +48,10 @@ function setIdentities([string]$Caller, [string]$Server, [string]$Database = 'po
         $services.postgres.command = @('postgres','-c','config_file=/etc/ccs-transport/postgres.conf','-c',"ssl_ecdh_curve=$curve")
     }
     if ($PatchedPostgres18) {
-        $services.postgres.image = 'sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f'
+        $services.postgres.image = 'sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'
     }
     $services.rabbitmq.hostname = 'rabbitmq'
+    if ($BrokerImage) { $services.rabbitmq.image = $BrokerImage }
     $services.worker.tmpfs = @('/tmp')
     $model = @{services=$services;networks=@{default=@{internal=$true}}}
     [IO.File]::WriteAllText($override, ($model | ConvertTo-Json -Depth 9))

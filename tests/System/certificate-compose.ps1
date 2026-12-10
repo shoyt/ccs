@@ -36,7 +36,7 @@ try {
         $compose += @('-f',$file)
     }
     if ($WindowsInstaller) {
-        $digests = @{postgres='sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f'}
+        $digests = @{postgres='sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'}
         $digests.app = dockerStep image inspect --format '{{.Descriptor.digest}}' $Image
         $digests.rabbitmq = dockerStep image inspect --format '{{.Descriptor.digest}}' $BrokerImage
         $options = @{Project=$project;ReleaseImages=$digests;FpmPort=0}

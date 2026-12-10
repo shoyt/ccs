@@ -3,7 +3,7 @@ param([ValidatePattern('^[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*$')][string]$T
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/..").Path
 $base = 'postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba'
-$expected = 'sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f'
+$expected = 'sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'
 $archive = Join-Path ([IO.Path]::GetTempPath()) ('ccs-postgres18-'+[guid]::NewGuid().ToString('N')+'.tar')
 try {
     & docker buildx build --no-cache --platform linux/amd64 --provenance=false --build-arg SOURCE_DATE_EPOCH=0 `

@@ -1,7 +1,7 @@
 # Use with compose.test.yaml and compose.release-test.yaml for SQL compatibility only.
 services:
   postgres:
-    image: sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
+    image: sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
     user: postgres
     ports: !reset []
     tmpfs: !override ["/var/lib/postgresql:uid=70,gid=70,mode=0700"]

@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 if ($WindowsInstaller -and !$Pg18Migration) {throw 'The installer migration test requires the disposable major upgrade fixture.'}
 if ($Pg18Migration) {
     if (!$ExerciseReplay -or $Project -notmatch '^ccs-test-pg18-[0-9a-f]{32}$') {throw 'Use the disposable PostgreSQL 18 migration runner.'}
-    $DatabaseImage = 'sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f'
+    $DatabaseImage = 'sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'
 }
 if ($ReportFile -and (Test-Path -LiteralPath $ReportFile)) {throw 'Choose a new recovery report path.'}
 . (Join-Path $PSScriptRoot '../System/custody-fixture.ps1')

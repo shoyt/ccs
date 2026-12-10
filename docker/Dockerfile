@@ -1,5 +1,7 @@
 FROM php:8.6-cli-alpine@sha256:19c9ad299d11db9b15a2198c1e5aa8345b1907f0ac48731f50cf024d2b64221e AS extensions
-RUN apk add --no-cache postgresql-dev oniguruma-dev $PHPIZE_DEPS && docker-php-ext-install -j2 pdo_pgsql mbstring pcntl
+RUN apk upgrade --no-cache \
+    && apk add --no-cache postgresql-dev oniguruma-dev $PHPIZE_DEPS \
+    && docker-php-ext-install -j2 pdo_pgsql mbstring pcntl
 
 FROM php:8.6-fpm-alpine@sha256:31d659619113bbf45ca69dfb04c7220f095c2b814d58ea373204aaa237eeb2a1
 RUN apk upgrade --no-cache \

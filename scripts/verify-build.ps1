@@ -43,16 +43,27 @@ try {
         $report.images[$role] = $result
         foreach ($run in 'a','b') {
             $tag = "${group}:$role-$run"
-            $options = @('buildx','build','--no-cache','--platform',$locked.platform,'--provenance=false',
-                '--build-arg','SOURCE_DATE_EPOCH=0','--output',"type=docker,name=$tag,rewrite-timestamp=true")
-            if ($role -eq 'app') {
-                & docker @options -f docker/Dockerfile .
-            } elseif ($role -eq 'postgres') {
+            if ($role -eq 'postgres') {
                 & "$PSScriptRoot/build-postgres18.ps1" -Tag $tag
             } else {
-                $base = $model.services.$role.build.args.SERVICE_BASE
-                if ($base -notmatch '@sha256:[0-9a-f]{64}$') { throw "Unpinned base for $role." }
-                & docker @options --build-arg "SERVICE_BASE=$base" --target $role -f docker/service.Dockerfile docker
+                $archive = Join-Path ([IO.Path]::GetTempPath()) ("$group-$role-$run.tar")
+                $options = @('buildx','build','--no-cache','--platform',$locked.platform,'--provenance=false',
+                    '--build-arg','SOURCE_DATE_EPOCH=0','--output',"type=docker,name=$tag,rewrite-timestamp=true,dest=$archive")
+                if ($role -eq 'app') {
+                    $options += @('-f','docker/Dockerfile','.')
+                } else {
+                    $base = $model.services.$role.build.args.SERVICE_BASE
+                    if ($base -notmatch '@sha256:[0-9a-f]{64}$') { throw "Unpinned base for $role." }
+                    $options += @('--build-arg',"SERVICE_BASE=$base",'--target',$role,'-f','docker/service.Dockerfile','docker')
+                }
+                try {
+                    & docker @options
+                    if ($LASTEXITCODE) { throw "Clean build failed for $tag." }
+                    & docker image load --input $archive
+                    if ($LASTEXITCODE) { throw "Cannot load $tag." }
+                } finally {
+                    if ([IO.File]::Exists($archive)) { [IO.File]::Delete($archive) }
+                }
             }
             if ($LASTEXITCODE) { throw "Clean build failed for $tag." }
             $descriptor = & docker image inspect --format '{{json .Descriptor}}' $tag | ConvertFrom-Json
