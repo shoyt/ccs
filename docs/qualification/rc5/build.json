@@ -1,0 +1,47 @@
+{
+    "platform":  "linux/amd64",
+    "sourceDateEpoch":  0,
+    "source":  "faed37adf5c2cc170bc0946bf1adf1d79ac92c49",
+    "images":  {
+                   "app":  {
+                               "matched":  true,
+                               "manifests":  [
+                                                 "sha256:dfe78033dc40bfa9eed13087783eacea3dca69d5de4782d0e63df15aaa3f8981",
+                                                 "sha256:dfe78033dc40bfa9eed13087783eacea3dca69d5de4782d0e63df15aaa3f8981"
+                                             ],
+                               "localImage":  "ccs-rebuild-3d7e2253168a4a76b4860e410e160361:app-b",
+                               "packageSet":  {
+                                                  "packages":  45,
+                                                  "sha256":  "e5540c2288c3aeebe23a24aaf65ddb0dc23f11961b0bc88d9a4cc73a5ed59a6b"
+                                              },
+                               "compilerPackages":  {
+                                                        "packages":  93,
+                                                        "sha256":  "fcf775a6e935519cfd3d151c5e47c71584e407943710b02d8802925451b2f14c"
+                                                    }
+                           },
+                   "postgres":  {
+                                    "matched":  true,
+                                    "manifests":  [
+                                                      "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+                                                      "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413"
+                                                  ],
+                                    "localImage":  "ccs-rebuild-3d7e2253168a4a76b4860e410e160361:postgres-b",
+                                    "packageSet":  {
+                                                       "packages":  53,
+                                                       "sha256":  "fac609094e12f5bdca9aa17e20b82165bf2f71c0033e7c347b40342e8f1cb37a"
+                                                   }
+                                },
+                   "rabbitmq":  {
+                                    "matched":  true,
+                                    "manifests":  [
+                                                      "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9",
+                                                      "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9"
+                                                  ],
+                                    "localImage":  "ccs-rebuild-3d7e2253168a4a76b4860e410e160361:rabbitmq-b",
+                                    "packageSet":  {
+                                                       "packages":  30,
+                                                       "sha256":  "c660c24eeefcae06ea92b4b7dff6b90e45aca39892be2a376c21b39918788588"
+                                                   }
+                                }
+               }
+}

@@ -1,0 +1,193 @@
+{
+    "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "scannedUtc":  "2026-12-10T13:28:45.7919769Z",
+    "manifest":  "sha256:e5ea0bdda7d2b0d81a110abec3d931d0fe1d52d8a7f8e87be7f555f84b09ddb0",
+    "config":  "sha256:b622eb00cf83f6e023af12c05a511ce1ec0f59ad6bae53fc34abeb44beaf30b7",
+    "vulnerabilities":  [
+                            {
+                                "VulnerabilityID":  "CVE-2026-140044",
+                                "PkgName":  "busybox",
+                                "InstalledVersion":  "1.37.0-r31",
+                                "FixedVersion":  "1.37.0-r32",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-140044",
+                                "PkgName":  "busybox-binsh",
+                                "InstalledVersion":  "1.37.0-r31",
+                                "FixedVersion":  "1.37.0-r32",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-11979",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r5",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86138",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86139",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86140",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86142",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86143",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86144",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r3",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-0990",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-1757",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r5",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86137",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-0989",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r5",
+                                "Severity":  "LOW"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-0992",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "LOW"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-86141",
+                                "PkgName":  "libxml2",
+                                "InstalledVersion":  "2.13.9-r2",
+                                "FixedVersion":  "2.13.9-r4",
+                                "Severity":  "LOW"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119373",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119374",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119379",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "HIGH"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119371",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119372",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119375",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119376",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119378",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119591",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "MEDIUM"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-119377",
+                                "PkgName":  "sqlite-libs",
+                                "InstalledVersion":  "3.53.4-r0",
+                                "FixedVersion":  "3.54.1-r0",
+                                "Severity":  "LOW"
+                            },
+                            {
+                                "VulnerabilityID":  "CVE-2026-140044",
+                                "PkgName":  "ssl_client",
+                                "InstalledVersion":  "1.37.0-r31",
+                                "FixedVersion":  "1.37.0-r32",
+                                "Severity":  "HIGH"
+                            }
+                        ],
+    "secrets":  [
+
+                ]
+}

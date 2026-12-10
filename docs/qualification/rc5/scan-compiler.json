@@ -1,0 +1,12 @@
+{
+    "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "scannedUtc":  "2026-12-10T13:43:14.4478567Z",
+    "manifest":  "sha256:56eebd171d65b8ea9d163f2e678b1df86efb839ae1d91387576a108be6192b25",
+    "config":  "sha256:1298164b7c45c4e306150aa37ab06db9e5f913441876d9b5dbeb56e898e1322c",
+    "vulnerabilities":  [
+
+                        ],
+    "secrets":  [
+
+                ]
+}

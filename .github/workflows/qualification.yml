@@ -9,7 +9,9 @@ on:
 permissions:
   contents: read
 env:
-  CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.4@sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
+  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:1.0.0-rc.5@sha256:dfe78033dc40bfa9eed13087783eacea3dca69d5de4782d0e63df15aaa3f8981
+  CCS_BROKER_IMAGE: stevenhoyt/ccs:rabbitmq-4.4.1-rc.5@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
+  CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.5@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 
 jobs:
   postgres18-rebuild:
@@ -42,12 +44,24 @@ jobs:
           sudo -u '#10001' mkdir "$fixture/source" "$fixture/tmp" "$fixture/results"
           git archive "$GITHUB_SHA" | sudo -u '#10001' tar -x -C "$fixture/source"
           echo "CCS_FIXTURE=$fixture" >> "$GITHUB_ENV"
-      - name: Build the candidate and its test-only coverage derivative
+      - &load-candidate
+        name: Load the release images and verify packaged files against this checkout
+        run: |
+          docker pull --platform linux/amd64 "$CCS_CANDIDATE_IMAGE"
+          docker pull --platform linux/amd64 "$CCS_BROKER_IMAGE"
+          docker tag "$CCS_CANDIDATE_IMAGE" ccs-qualification:local
+          docker tag "$CCS_CANDIDATE_IMAGE" ccs-local:dev
+          docker tag "$CCS_BROKER_IMAGE" ccs-rabbitmq:4.4.1
+          docker run --rm --pull never --network none -v "$PWD:/checkout:ro" "$CCS_CANDIDATE_IMAGE" sh -ec '
+            for path in bootstrap.php composer.json src bin public database; do
+              diff -r "/checkout/$path" "/app/$path"
+            done
+            cmp /checkout/docker/ccs.ini /usr/local/etc/php/conf.d/zz-ccs.ini'
+      - name: Build the test-only coverage derivative
         run: |
           docker build --target extensions -t ccs-coverage-compiler:local -f docker/Dockerfile .
-          docker build -t ccs-qualification:local -f docker/Dockerfile .
           docker build --build-arg CANDIDATE=ccs-qualification:local -t "$CCS_RELEASE_IMAGE" -f tests/coverage/Dockerfile tests/coverage
-          docker compose build postgres rabbitmq
+          docker compose build postgres
       - name: Verify compound outage recovery using the uninstrumented candidate
         run: pwsh -NoProfile -File tests/Recovery/compound-outage.ps1 -Image ccs-qualification:local -Postgres ccs-postgres:17.12 -Rabbitmq ccs-rabbitmq:4.4.1 -Report "$RUNNER_TEMP/ccs-compound.json"
       - name: Measure executable lines and branches in a disposable test stack
@@ -104,11 +118,11 @@ jobs:
         with:
           persist-credentials: false
       - *prepare-fixture
-      - run: docker compose build api postgres
+      - *load-candidate
+      - run: docker compose build postgres
       - name: Prepare the supported PostgreSQL 18.7 service
         run: |
           docker pull --platform linux/amd64 "$CCS_POSTGRES187_IMAGE"
-          docker compose build rabbitmq
       - *fetch-minio
       - name: Require PostgreSQL 18.7 certificate-only logins, role mapping, rotation and signed recovery
         run: |
@@ -150,7 +164,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: docker compose build api postgres
+      - *load-candidate
+      - run: docker compose build postgres
       - name: Load the PostgreSQL 18.7 comparison image
         if: matrix.major == 18
         run: docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
@@ -180,9 +195,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - *load-candidate
       - name: Analyze the packaged production code and bootstrap at maximum level
         run: |
-          docker build -t ccs-qualification:local -f docker/Dockerfile .
           phar="$RUNNER_TEMP/phpstan.phar"
           curl --fail --silent --show-error --location https://github.com/phpstan/phpstan/releases/download/2.1.32/phpstan.phar --output "$phar"
           printf '%s  %s\n' 14a4a22c51c88d00370e0c43d0d2b4f5d31f46a1e38d692bca1f803096d1a625 "$phar" | sha256sum -c -

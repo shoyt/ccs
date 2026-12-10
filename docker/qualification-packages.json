@@ -3,11 +3,11 @@
   "packages": {
     "postgres18": {
       "packages": 53,
-      "sha256": "a2c39784781767c8e70bf35276a65983c9d1cc90640e931beafe74ce2d2e3710"
+      "sha256": "fac609094e12f5bdca9aa17e20b82165bf2f71c0033e7c347b40342e8f1cb37a"
     },
     "compiler": {
       "packages": 93,
-      "sha256": "a836c9cf9e6256014edc53e8aae55dc7a1def99b20803a58b1465d536efe9e38"
+      "sha256": "fcf775a6e935519cfd3d151c5e47c71584e407943710b02d8802925451b2f14c"
     },
     "app": {
       "packages": 45,

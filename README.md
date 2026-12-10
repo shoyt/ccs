@@ -4,18 +4,20 @@ CCS is a self-hosted configuration and secrets service for applications that sha
 
 PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll an operation or subscribe to optional signed HTTPS callbacks. CCS supports credential rotation and revocation, ML-DSA-65 tokens, and encrypted backups with independently verifiable signatures and recovery checkpoints.
 
-## Evaluate 1.0.0-rc.4
+## Evaluate 1.0.0-rc.5
 
-The packaged Linux/amd64 application and its coverage image each passed 192 regression tests and 3,206 assertions. The fresh run covered 2,609 of 2,897 decision edges (90.06%), passing the 90% gate. PostgreSQL 18.7 certificate-only authentication is mandatory for release. The PostgreSQL 17.12 and 18.7 SCRAM probes report compatibility separately. Independent recovery and external review remain open. The 24-hour staging soak stays last. [Candidate evidence](docs/qualification/rc4-edge-completion/README.md)
+Use the three Linux/amd64 manifests below with the tagged checkout. The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. Both SCRAM probes are compatibility diagnostics. See the candidate record for the tested digests, results and outstanding release work. [rc.5 qualification](docs/qualification/rc5/README.md)
 
 The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
 
-Retrieve the matching source and application image:
+Retrieve the matching source and service images.
 
 ```sh
-git clone --branch 1.0.0-rc.4 --depth 1 https://github.com/shoyt/ccs.git
+git clone --branch 1.0.0-rc.5 --depth 1 https://github.com/shoyt/ccs.git
 cd ccs
-docker pull stevenhoyt/ccs:1.0.0-rc.4@sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322
+docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.5@sha256:dfe78033dc40bfa9eed13087783eacea3dca69d5de4782d0e63df15aaa3f8981
+docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.5@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
+docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.5@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
 ```
 
 Use a Docker Hub account with pull access. The application image contains the PHP API and workers. The checkout includes the PostgreSQL and RabbitMQ service definitions. For a disposable evaluation, follow **Run locally for development** below. [Docker Hub](https://hub.docker.com/r/stevenhoyt/ccs)
