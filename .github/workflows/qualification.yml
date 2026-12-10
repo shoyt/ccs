@@ -21,10 +21,30 @@ jobs:
         with:
           persist-credentials: false
       - name: Compare the independent build and package set with the candidate receipt
-        shell: pwsh
+        shell: bash
         env:
           BUILD_ROLE: ${{ matrix.role }}
-        run: ./scripts/verify-build.ps1 -Roles $env:BUILD_ROLE -ReferenceReceipt docs/qualification/rc5/build.json -ReportPath "$env:RUNNER_TEMP/rebuild.json"
+        run: |
+          set -euo pipefail
+          context=$(mktemp -d "$RUNNER_TEMP/ccs-rebuild-XXXXXXXX")
+          git archive "$GITHUB_SHA" | tar -x -C "$context"
+          cd "$context"
+          if [[ $BUILD_ROLE == app ]]; then
+            # The rc.5 Windows build context supplied 0755 for every copied file and directory.
+            chmod -R 0755 -- bootstrap.php composer.json src bin public database docker/ccs.ini
+          fi
+          pwsh -NoProfile -File scripts/verify-build.ps1 -Roles "$BUILD_ROLE" -ReferenceReceipt docs/qualification/rc5/build.json -ReportPath "$RUNNER_TEMP/rebuild.json"
+      - name: Locate differences in a divergent application rebuild
+        if: failure() && matrix.role == 'app'
+        shell: bash
+        run: |
+          set -euo pipefail
+          rebuilt=$(php -r '$r=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR); echo $r["images"]["app"]["localImage"];' "$RUNNER_TEMP/rebuild.json")
+          docker pull --platform linux/amd64 "$CCS_CANDIDATE_IMAGE"
+          for ref in "$CCS_CANDIDATE_IMAGE" "$rebuilt"; do
+            docker image inspect --format '{{json .RootFS.Layers}}' "$ref"
+            docker run --pull never --rm --network none "$ref" sh -ec 'sha256sum /usr/local/lib/php/extensions/*/*.so'
+          done
   postgres18-rebuild:
     runs-on: ubuntu-latest
     steps:
