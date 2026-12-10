@@ -133,7 +133,7 @@ final class ReleaseQualification
             'scans'=>['sourceSecrets','imageSecrets','dependencyScan','allImageScans'],
             'reproducibility'=>['independentCleanBuilds','packageInventoriesMatch'],
             'provenance'=>['protectedBuilder','sourceVerified','sbomVerified'],
-            'transport'=>['allEnabledBoundaries','revocation','downgradeRejection'],
+            'transport'=>['allEnabledBoundaries','revocation','downgradeRejection','postgres187CertificateOnly'],
             'soak'=>['strictTransport','predeclaredObjectivesMet','resourcesBounded'],
             'recovery'=>['independentHost','sourceFenced','freshKeys','restoredAccess','recoveryObjectivesMet'],
             'independentReview'=>['humanReview','cryptographyReviewed','findingsClosed'],

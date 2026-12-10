@@ -6,7 +6,7 @@ PostgreSQL stores encrypted snapshots, audit records and accepted writes. Rabbit
 
 ## Evaluate 1.0.0-rc.4
 
-The packaged Linux/amd64 application and its coverage image each passed 192 regression tests and 3,206 assertions. The fresh run covered 2,609 of 2,897 decision edges (90.06%), passing the 90% gate. Both mandatory strict PostgreSQL SCRAM probes, independent recovery and external review remain open. The 24-hour staging soak stays last. [Candidate evidence](docs/qualification/rc4-edge-completion/README.md)
+The packaged Linux/amd64 application and its coverage image each passed 192 regression tests and 3,206 assertions. The fresh run covered 2,609 of 2,897 decision edges (90.06%), passing the 90% gate. PostgreSQL 18.7 certificate-only authentication is mandatory for release. The PostgreSQL 17.12 and 18.7 SCRAM probes report compatibility separately. Independent recovery and external review remain open. The 24-hour staging soak stays last. [Candidate evidence](docs/qualification/rc4-edge-completion/README.md)
 
 The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
 

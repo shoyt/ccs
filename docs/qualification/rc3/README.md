@@ -13,9 +13,9 @@ The ordinary application image and the Xdebug derivative passed the same suite. 
 
 The coverage run included certificate-only database logins, broker rotation, API and worker processes, signed backup and isolated recovery. The mandatory coverage check exited 1. Another 246 decision edges are needed at the present denominator. One intentionally interrupted subprocess left an incomplete receipt and the counts are lower bounds. [Coverage by file](coverage.html) · [Machine-readable coverage](coverage.json) · [Evidence manifest](evidence.json)
 
-## Mandatory SCRAM gates
+## SCRAM gates at the rc.3 checkpoint
 
-PostgreSQL 17.12 rejected the required hybrid group at startup. PostgreSQL 18.7 completed mutual TLS, then the client could not select a certificate digest for SCRAM channel binding. Both mandatory native logins remain blocked on the tested runtime. The separate PostgreSQL 18.7 certificate-only login and signed-restore control passed in this run. [SCRAM probes and reproduction steps](../scram-followup/README.md)
+PostgreSQL 17.12 rejected the required hybrid group at startup. PostgreSQL 18.7 completed mutual TLS, then the client could not select a certificate digest for SCRAM channel binding. Both native logins failed on the tested runtime under the policy in force at that checkpoint. The separate PostgreSQL 18.7 certificate-only login and signed-restore control passed in this run. [SCRAM probes and reproduction steps](../scram-followup/README.md)
 
 ## Remaining qualification
 

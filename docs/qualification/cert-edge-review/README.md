@@ -2,7 +2,7 @@
 
 The follow-up report records the latest regression results, certificate-only recovery checks and instruction-level review on these same production bytes. [Current decision-edge measurement](../cert-recovery-edges/README.md)
 
-The PostgreSQL 18.7 certificate-only profile passed on the clean CCS image and its Xdebug derivative. The release remains on hold for decision-edge coverage, strict SCRAM compatibility and deployment evidence. The previous Ubuntu workload finished its 24 hours and missed the read p95 limit by 16 ms. [Build identities](../pre-soak-review/verified-build.json) · [Earlier workload and local checks](../pre-soak-review/README.md) · [Release register](../hardening-matrix.md)
+The PostgreSQL 18.7 certificate-only profile passed on the clean CCS image and its Xdebug derivative. At this earlier checkpoint, the release was on hold for decision-edge coverage, strict SCRAM compatibility and deployment evidence. The previous Ubuntu workload finished its 24 hours and missed the read p95 limit by 16 ms. [Build identities](../pre-soak-review/verified-build.json) · [Earlier workload and local checks](../pre-soak-review/README.md) · [Release register](../hardening-matrix.md)
 
 ## Certificate-only database and recovery
 

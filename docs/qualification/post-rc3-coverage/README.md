@@ -28,6 +28,6 @@ Use the rc.3 application and service images, the working-tree tests identified i
 
 ## Release status
 
-Both strict SCRAM login probes remain mandatory and blocked. PostgreSQL 17.12 rejected the hybrid TLS group at startup. PostgreSQL 18.7 negotiated mutual TLS, then libpq failed to select a digest for channel binding with the ML-DSA certificate. This run exercised the separate certificate-only database profile. The earlier SCRAM results still apply to the recorded builds. [SCRAM probes](../scram-followup/README.md)
+Both strict SCRAM login probes were mandatory and blocked at that checkpoint. They now run as compatibility diagnostics. PostgreSQL 17.12 rejected the hybrid TLS group at startup. PostgreSQL 18.7 negotiated mutual TLS, then libpq failed to select a digest for channel binding with the ML-DSA certificate. This run exercised the separate certificate-only database profile. The earlier SCRAM results still apply to the recorded builds. [SCRAM probes](../scram-followup/README.md)
 
 Production qualification remains open. This local run supplies no new evidence for the Ubuntu soak, independent off-host recovery or external review. [Qualification register](../v1.md)

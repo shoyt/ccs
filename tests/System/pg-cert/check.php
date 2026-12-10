@@ -18,9 +18,9 @@ foreach ($roles as $role) {
         }
         continue;
     }
-    $row = $db->row("SELECT current_user AS role, current_database() AS db, ssl, version, client_dn
+    $row = $db->row("SELECT current_user AS role, current_database() AS db, current_setting('server_version_num') AS server, ssl, version, client_dn
         FROM pg_stat_ssl WHERE pid=pg_backend_pid()");
-    if ($role !== $allowed || $row !== ['role'=>$allowed,'db'=>getenv('PGDATABASE'),'ssl'=>true,
+    if ($role !== $allowed || $row !== ['role'=>$allowed,'db'=>getenv('PGDATABASE'),'server'=>'180007','ssl'=>true,
         'version'=>'TLSv1.3','client_dn'=>'/CN='.$identity]) {
         throw new RuntimeException("Unexpected certificate login for $identity as $role: ".json_encode($row, JSON_THROW_ON_ERROR));
     }

@@ -26,7 +26,7 @@ The TLS profile permits TLS 1.3, X25519MLKEM768 key exchange and ML-DSA-65 hands
 
 The worker authenticates the broker hostname and certificate during the handshake. Before sending the STOMP login it checks the certificate from that same socket against the mounted CRL. RabbitMQ requires the caller's certificate, verifies its revocation status, disables session tickets and closes the plaintext STOMP and AMQP listeners. The test covers the STOMP data path on a single broker. Cluster distribution, certificate rotation across replicas and retirement of already-open connections remain operational qualification items. [RabbitMQ STOMP TLS](https://www.rabbitmq.com/docs/stomp) · [Erlang CRL directory](https://www.erlang.org/doc/apps/ssl/ssl_crl_hash_dir.html)
 
-## Database blocker H-11
+## Historical PostgreSQL SCRAM compatibility finding
 
 The PostgreSQL service stopped with `FATAL: ECDH: unrecognized curve name: X25519MLKEM768`. Version 17 looks up the configured curve through an elliptic-curve API. PostgreSQL 18 provides the native `ssl_groups` setting. A provider capability listing alone cannot establish database interoperability. [PostgreSQL 17 TLS implementation](https://github.com/postgres/postgres/blob/REL_17_STABLE/src/backend/libpq/be-secure-openssl.c) · [PostgreSQL 18 connection settings](https://www.postgresql.org/docs/18/runtime-config-connection.html)
 

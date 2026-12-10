@@ -1,6 +1,6 @@
 # CCS implementation and verification record
 
-The supported installer uses patched PostgreSQL 18.7, TLS 1.3 and certificate-only network logins with exact role maps. The owner also requires the independent PostgreSQL 17 and 18 SCRAM probes to pass. Both release gates are open. [Installer and migration evidence](qualification/postgres18-install/README.md) · [SCRAM matrix](qualification/postgres-matrix.md)
+The supported installer uses patched PostgreSQL 18.7, TLS 1.3 and certificate-only network logins with exact role maps. Release requires a passing certificate-only transport check on the candidate. Record both strict SCRAM probes (17.12 and 18.7) as nonblocking diagnostics. [Installer and migration evidence](qualification/postgres18-install/README.md) · [SCRAM matrix](qualification/postgres-matrix.md)
 
 The [current hardening register](qualification/hardening-matrix.md) records the local candidate, failed gates and remaining external exercises. Earlier receipts below retain their original scope.
 

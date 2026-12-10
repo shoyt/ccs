@@ -1,6 +1,6 @@
 # Strict PostgreSQL login compatibility
 
-The latest local check repeated both mandatory logins on the current upstream minors. PostgreSQL 18.7 also completed direct TLS negotiation before failing at the same SCRAM binding step. [Supported-version review and direct TLS comparison](scram-followup/README.md) · [Curve and certificate comparisons](scram-coverage/README.md)
+The local comparison exercised both strict SCRAM logins. The release workflow reports each as a nonblocking diagnostic. PostgreSQL 18.7 also completed direct TLS negotiation before failing at the same SCRAM binding step. [Supported-version review and direct TLS comparison](scram-followup/README.md) · [Curve and certificate comparisons](scram-coverage/README.md)
 
 **Release gate failed.** On December 7, 2026, CCS attempted an authenticated query with each of the following Linux/amd64 server and client combinations. PostgreSQL lists both major versions as supported. [Upstream support policy](https://www.postgresql.org/support/versioning/)
 

@@ -70,7 +70,7 @@ final class ReleaseQualificationTest extends TestCase
             'scans'=>['unacceptedHigh'=>0,'unacceptedCritical'=>0,'secretLeaks'=>0,'sourceSecrets'=>true,'imageSecrets'=>true,'dependencyScan'=>true,'allImageScans'=>true],
             'reproducibility'=>['independentCleanBuilds'=>true,'packageInventoriesMatch'=>true],
             'provenance'=>['protectedBuilder'=>true,'sourceVerified'=>true,'sbomVerified'=>true],
-            'transport'=>['allEnabledBoundaries'=>true,'revocation'=>true,'downgradeRejection'=>true],
+            'transport'=>['allEnabledBoundaries'=>true,'revocation'=>true,'downgradeRejection'=>true,'postgres187CertificateOnly'=>true],
             'soak'=>['lostOperations'=>0,'integrityFailures'=>0,'continuousSeconds'=>86400,'completedReads'=>1,'completedWrites'=>1,
                 'strictTransport'=>true,'predeclaredObjectivesMet'=>true,'resourcesBounded'=>true],
             'recovery'=>['verifiedRestoredWrites'=>1,'independentHost'=>true,'sourceFenced'=>true,'freshKeys'=>true,'restoredAccess'=>true,'recoveryObjectivesMet'=>true],
@@ -107,6 +107,30 @@ final class ReleaseQualificationTest extends TestCase
         } finally {
             rename($receipt.'.saved',$receipt);
         }
+        ReleaseQualification::verify($path,$subject,$this->dir);
+    }
+
+    public function testStableReleaseRequiresCertificateOnlyTransportEvenWhenScramSucceeds(): void
+    {
+        $manifest = $this->writeQualificationFixture();
+        $subject = ['sourceCommit'=>$manifest['sourceCommit'],'images'=>$manifest['images']];
+        $path = "$this->dir/qualification.json";
+        $manifest['diagnostics'] = ['postgres17Scram'=>'passed','postgres18Scram'=>'passed'];
+        unset($manifest['gates']['transport']['metrics']['postgres187CertificateOnly']);
+        foreach ([[],['postgres187CertificateOnly'=>false],['postgres187CertificateOnly'=>'true']] as $invalid) {
+            $changed = $manifest;
+            $changed['gates']['transport']['metrics'] += $invalid;
+            file_put_contents($path,json_encode($changed,JSON_THROW_ON_ERROR));
+            try {
+                ReleaseQualification::verify($path,$subject);
+                self::fail('Accepted release without a passing PostgreSQL certificate-only check.');
+            } catch (RuntimeException $error) {
+                self::assertSame('Unverified transport requirement postgres187CertificateOnly.',$error->getMessage());
+            }
+        }
+        $manifest['gates']['transport']['metrics']['postgres187CertificateOnly'] = true;
+        $manifest['diagnostics'] = ['postgres17Scram'=>'failed','postgres18Scram'=>'failed'];
+        file_put_contents($path,json_encode($manifest,JSON_THROW_ON_ERROR));
         ReleaseQualification::verify($path,$subject,$this->dir);
     }
 

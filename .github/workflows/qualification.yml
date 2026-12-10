@@ -66,26 +66,24 @@ jobs:
           docker compose -p ccs-test-coverage --profile tests -f compose.test.yaml down --volumes
           docker volume ls -q --filter label=com.docker.compose.project=ccs-test-coverage > "$RUNNER_TEMP/ccs-coverage-volumes"
           test ! -s "$RUNNER_TEMP/ccs-coverage-volumes"
-  strict-database:
+  postgres18-certificate-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        major: [17, 18]
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - run: docker compose build api postgres
-      - name: Prepare the isolated PostgreSQL 18 comparison
-        if: matrix.major == 18
+      - name: Prepare the supported PostgreSQL 18.7 service
         run: |
           pwsh -NoProfile -File scripts/build-postgres18.ps1
-          docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
           docker compose build rabbitmq
+      - name: Require PostgreSQL 18.7 certificate-only logins, role mapping, rotation and signed recovery
+        run: |
+          set -o pipefail
+          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image ccs-local:dev | tee "$RUNNER_TEMP/postgres187-certificate-only.log"
+          echo 'PostgreSQL 18.7 certificate-only transport passed.' >> "$GITHUB_STEP_SUMMARY"
       - name: Run the SQL compatibility suite on PostgreSQL 18
-        if: matrix.major == 18
         env:
           CCS_RELEASE_IMAGE: ccs-local:dev
           CCS_TEST_PASSWORD: disposable-pg18-qualification
@@ -100,24 +98,38 @@ jobs:
           "${stack[@]}" run --rm -T --pull never -e CCS_PHPUNIT=/tools/phpunit.phar -v "$phar:/tools/phpunit.phar:ro" -v "$PWD/scripts:/app/scripts:ro" -v "$out:/app/docs/test-results" tests php tests/run.php
           sudo cat "$out/phpunit-summary.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Rehearse signed 17-to-18 recovery and fenced fallback
-        if: matrix.major == 18
         run: |
           scratch=$(mktemp -d /tmp/ccs-pg18-XXXXXXXX)
           sudo chown 10001 "$scratch"
           sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/System/pg18-migration.ps1 -Image ccs-local:dev -ReportFile "$scratch/migration.json"
           sudo cat "$scratch/migration.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Install the supported certificate-only Compose profile and exercise FastCGI
-        if: matrix.major == 18
         run: |
           scratch=$(mktemp -d /tmp/ccs-profile-XXXXXXXX)
           sudo chown 10001 "$scratch"
           sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/System/certificate-compose.ps1 -Image ccs-local:dev
-      - name: Require an actual strict PostgreSQL session on the selected service image
-        if: matrix.major == 17
-        run: pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-local:dev -Service postgres
-      - name: Require an actual strict PostgreSQL 18 session including SCRAM channel binding
+  scram-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        major: [17, 18]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: docker compose build api postgres
+      - name: Load the PostgreSQL 18.7 comparison image
         if: matrix.major == 18
-        run: pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-local:dev -Service postgres -Postgres18
+        run: docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
+      - name: Probe strict SCRAM compatibility
+        id: probe
+        run: pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-local:dev -Service postgres -PostgresMajor ${{ matrix.major }}
+      - name: Record the diagnostic outcome
+        if: always()
+        run: echo 'PostgreSQL ${{ matrix.major }} strict SCRAM diagnostic — ${{ steps.probe.outcome }}' >> "$GITHUB_STEP_SUMMARY"
   postgres19-comparison:
     if: inputs.compare_postgres19
     runs-on: ubuntu-latest

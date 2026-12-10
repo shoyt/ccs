@@ -1,6 +1,6 @@
 # PostgreSQL certificate-only service authentication
 
-**Approved production profile.** The Windows installer now selects PostgreSQL 18.7 and certificate-only network logins. The owner approved installation and upgrade rehearsals on disposable projects. Live cutover requires separate authorization. [Installer, migration and rollback evidence](../qualification/postgres18-install/README.md)
+**Approved production profile.** The Windows installer now selects PostgreSQL 18.7 and certificate-only network logins. The owner approved installation and upgrade rehearsals on disposable projects. The December 9 owner amendment makes the 18.7 certificate-only checks mandatory for release. Both strict SCRAM probes run as nonblocking diagnostics. Live cutover requires separate authorization. [Installer, migration and rollback evidence](../qualification/postgres18-install/README.md)
 
 ## Decision and trade-off
 

@@ -13,6 +13,6 @@ git clone --depth 1 --branch 1.0.0-rc.4 https://github.com/shoyt/ccs.git
 docker pull stevenhoyt/ccs:1.0.0-rc.4@sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322
 ```
 
-Production qualification remains open. Both mandatory PostgreSQL SCRAM login probes are blocked. Other open gates include decision-edge coverage, the strict 24-hour workload, independent recovery and external review. [Qualification report](https://github.com/shoyt/ccs/blob/1.0.0-rc.4/docs/qualification/cert-recovery-edges/README.md)
+Production qualification remains open. Release requires PostgreSQL 18.7 certificate-only authentication. Local rc.4 testing passed the certificate checks and the decision-edge threshold. Both SCRAM probes remain diagnostics. Independent recovery, external review and the final staging soak remain open. [Qualification report](https://github.com/shoyt/ccs/blob/1.0.0-rc.4/docs/qualification/cert-recovery-edges/README.md)
 
 The guide covers installation, client calls, administration, the system map and asset inventory. [Tagged source and quick start](https://github.com/shoyt/ccs/tree/1.0.0-rc.4) · [PDF guide](https://github.com/shoyt/ccs/blob/1.0.0-rc.4/docs/CCS-guide.pdf)
