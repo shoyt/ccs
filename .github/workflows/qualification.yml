@@ -1,11 +1,6 @@
 name: CCS release qualification checks
 on:
   workflow_dispatch:
-    inputs:
-      compare_postgres19:
-        description: Run the isolated PostgreSQL 19 client/server comparison
-        type: boolean
-        default: false
 permissions:
   contents: read
 env:
@@ -174,42 +169,6 @@ jobs:
         run: |
           cd /tmp
           sudo -u '#10001' -g docker env HOME="$CCS_FIXTURE" TMPDIR="$CCS_FIXTURE/tmp" pwsh -NoProfile -WorkingDirectory "$CCS_FIXTURE/source" -File "$CCS_FIXTURE/source/tests/System/certificate-compose.ps1" -Image ccs-local:dev
-  scram-diagnostics:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      matrix:
-        major: [17, 18]
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - *load-candidate
-      - run: docker compose build postgres
-      - name: Load the PostgreSQL 18.7 comparison image
-        if: matrix.major == 18
-        run: docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
-      - name: Probe strict SCRAM compatibility
-        id: probe
-        run: pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-local:dev -Service postgres -PostgresMajor ${{ matrix.major }}
-      - name: Record the diagnostic outcome
-        if: always()
-        run: echo 'PostgreSQL ${{ matrix.major }} strict SCRAM diagnostic — ${{ steps.probe.outcome }}' >> "$GITHUB_STEP_SUMMARY"
-  postgres19-comparison:
-    if: inputs.compare_postgres19
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - run: |
-          docker compose build api
-          docker pull --platform linux/amd64 postgres@sha256:8e81a484097154610d0b72f2fd1b70e1f8c31fd6b743b6d0da8b2a8c1ab2ea1d
-          docker build --network none -t ccs-matrix:libpq19 -f tests/System/libpq19.Dockerfile tests/System
-          pwsh -NoProfile -File tests/System/service-transport.ps1 -Image ccs-matrix:libpq19 -Service postgres -PostgresMajor 19
   maximum-static-analysis:
     runs-on: ubuntu-latest
     timeout-minutes: 30

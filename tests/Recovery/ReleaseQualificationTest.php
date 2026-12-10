@@ -110,12 +110,11 @@ final class ReleaseQualificationTest extends TestCase
         ReleaseQualification::verify($path,$subject,$this->dir);
     }
 
-    public function testStableReleaseRequiresCertificateOnlyTransportEvenWhenScramSucceeds(): void
+    public function testStableReleaseRequiresCertificateOnlyTransport(): void
     {
         $manifest = $this->writeQualificationFixture();
         $subject = ['sourceCommit'=>$manifest['sourceCommit'],'images'=>$manifest['images']];
         $path = "$this->dir/qualification.json";
-        $manifest['diagnostics'] = ['postgres17Scram'=>'passed','postgres18Scram'=>'passed'];
         unset($manifest['gates']['transport']['metrics']['postgres187CertificateOnly']);
         foreach ([[],['postgres187CertificateOnly'=>false],['postgres187CertificateOnly'=>'true']] as $invalid) {
             $changed = $manifest;
@@ -129,7 +128,6 @@ final class ReleaseQualificationTest extends TestCase
             }
         }
         $manifest['gates']['transport']['metrics']['postgres187CertificateOnly'] = true;
-        $manifest['diagnostics'] = ['postgres17Scram'=>'failed','postgres18Scram'=>'failed'];
         file_put_contents($path,json_encode($manifest,JSON_THROW_ON_ERROR));
         ReleaseQualification::verify($path,$subject,$this->dir);
     }

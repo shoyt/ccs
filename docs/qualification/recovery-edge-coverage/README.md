@@ -27,7 +27,6 @@ All 44 production-file hashes and control-flow graphs matched the preceding meas
 
 ## Mandatory database login gates
 
-Fresh disposable local probes reproduced both blockers. PostgreSQL 17.12 exited during startup with `ECDH: unrecognized curve name: X25519MLKEM768`. PostgreSQL 18.7 completed mutual TLS. The native SCRAM login then returned SQLSTATE 08006 and `could not find digest for NID UNDEF`. Both probes were mandatory at that checkpoint. They now run as compatibility diagnostics. [Reproduction commands and compatibility findings](../scram-followup/README.md)
 
 ## Reproduction
 

@@ -4,7 +4,7 @@
 
 ## Why evaluate a new major version
 
-PostgreSQL 17.12 refused the hybrid group during startup. PostgreSQL 18.7 accepted `ssl_groups = 'X25519MLKEM768'` and served a TLS 1.3 handshake with ML-DSA-65 authentication. The application’s libpq client subsequently failed to compute the certificate digest used for SCRAM channel binding. The current release gate requires certificate-authenticated queries with exact role mapping and all TLS controls enabled. The SCRAM comparison records a diagnostic outcome. [Local transport and migration evidence](../qualification/postgres18.md) · [PostgreSQL 18 connection settings](https://www.postgresql.org/docs/18/runtime-config-connection.html)
+PostgreSQL 17.12 refused the hybrid group during startup. PostgreSQL 18.7 accepted `ssl_groups = 'X25519MLKEM768'` and served a TLS 1.3 handshake with ML-DSA-65 authentication. The current release gate requires certificate-authenticated queries with exact role mapping and all TLS controls enabled. [Local transport and migration evidence](../qualification/postgres18.md) · [PostgreSQL 18 connection settings](https://www.postgresql.org/docs/18/runtime-config-connection.html)
 
 ## Selected migration path
 

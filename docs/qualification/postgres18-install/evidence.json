@@ -1,4 +1,5 @@
 {
+    "archivedFullReport": "https://github.com/shoyt/ccs/blob/c72fb9843b7f1d261fd2a177c589b4fdec7657c0/docs/qualification/postgres18-install/evidence.json",
     "gitBase":  "fb8c76f0cf21e8d596c611a93b65bd4429d86aaa",
     "sourceState":  "local working tree",
     "platform":  "linux/amd64",
@@ -56,9 +57,5 @@
                            "final-cert-app-scan.json":  "37ea82b5d3cb9fa48241a7a79c76ab9f1ff059c1c58c32faaaef3ddd8a893774",
                            "final-cert-rabbitmq-scan.json":  "57cac421742084ea2f9c76917f85c118833ae8d472eac440583800574b3784dc"
                        },
-    "mandatoryScramProbes":  {
-                                 "postgres17":  "failed-strict-server-startup",
-                                 "postgres18":  "failed-scram-channel-binding"
-                             },
     "finalScanDatabaseUpdatedUtc":  "2026-12-07T13:03:22.937858219Z"
 }

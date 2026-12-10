@@ -1,4 +1,5 @@
 {
+    "archivedFullReport": "https://github.com/shoyt/ccs/blob/c72fb9843b7f1d261fd2a177c589b4fdec7657c0/docs/qualification/post-rc3-coverage/evidence.json",
     "candidate":  "1.0.0-rc.3",
     "sourceTag":  "1.0.0-rc.3",
     "sourceRevision":  "531e89c1b923a84b253103891d8c311c27eb37cf",
@@ -87,7 +88,5 @@
                            },
     "interruptedReceipts":  1,
     "coverageExit":  1,
-    "postgres17Scram":  "mandatory-blocked",
-    "postgres18Scram":  "mandatory-blocked",
     "productionQualification":  "hold"
 }

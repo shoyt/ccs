@@ -1,12 +1,12 @@
 # PostgreSQL certificate-only service authentication
 
-**Approved production profile.** The Windows installer now selects PostgreSQL 18.7 and certificate-only network logins. The owner approved installation and upgrade rehearsals on disposable projects. The December 9 owner amendment makes the 18.7 certificate-only checks mandatory for release. Both strict SCRAM probes run as nonblocking diagnostics. Live cutover requires separate authorization. [Installer, migration and rollback evidence](../qualification/postgres18-install/README.md)
+**Approved production profile.** The Windows installer now selects PostgreSQL 18.7 and certificate-only network logins. The owner approved installation and upgrade rehearsals on disposable projects. The December 9 owner amendment makes the 18.7 certificate-only checks mandatory for release. Live cutover requires separate authorization. [Installer, migration and rollback evidence](../qualification/postgres18-install/README.md)
 
 ## Decision and trade-off
 
 Use PostgreSQL's native `cert` authentication for CCS database connections. Keep TLS 1.3, X25519MLKEM768, ML-DSA-65 certificates and handshake signatures, hostname verification, independent trust anchors, revocation checks on both peers, and fresh authentication on new connections. The TLS handshake proves possession of the service private key. PostgreSQL checks the authenticated certificate name against the requested SQL role. No separate database password is exchanged on these connections. [PostgreSQL certificate authentication](https://www.postgresql.org/docs/18/auth-cert.html)
 
-The existing SCRAM profile requires a trusted client certificate and a SCRAM password. All four tested libpq/server pairs completed the TLS checks and failed during SCRAM channel binding. The approved isolated profile replaces that login method. It removes an independent password check: theft of a service key together with its public certificate would be sufficient to log in as its mapped role until expiry or effective revocation. Issuer control, key isolation, short certificate lifetimes and prompt revocation therefore become essential. [Observed login failures](../qualification/postgres-matrix.md)
+Theft of a service key together with its public certificate would be sufficient to log in as its mapped role until expiry or effective revocation. Issuer control, key isolation, short certificate lifetimes and prompt revocation therefore become essential.
 
 This changes database service identity only. Application owners and clients continue to authenticate through the CCS API.
 
@@ -25,13 +25,9 @@ Preserve the existing SQL grants and ownership checks. In the strict HBA policy,
 
 ## Client and provisioning changes
 
-The current strict profile sets `PGCHANNELBINDING=require`, which requires a SCRAM exchange. Scope its replacement to an explicit certificate-only database profile. Require verified TLS and use libpq's `sslcertmode=require` and `require_auth=none` to require presentation of a client certificate and refuse SQL password challenges. These settings alone cannot prove server enforcement. Qualification must inspect effective HBA and identity-map rules and exercise denied logins. [libpq connection parameters](https://www.postgresql.org/docs/18/libpq-connect.html)
+Require verified TLS and use libpq's `sslcertmode=require` and `require_auth=none` to require presentation of a client certificate and refuse SQL password challenges. These settings alone cannot prove server enforcement. Qualification must inspect effective HBA and identity-map rules and exercise denied logins. [libpq connection parameters](https://www.postgresql.org/docs/18/libpq-connect.html)
 
 Apply the selected identity to PDO, `pg_dump`, `pg_restore` and other database clients. Remove the network service password dependency only inside that profile, including password-file handling in the backup path. Keep the password-based installation path available for its existing deployment mode. Strict-mode provisioning must verify service roles using catalog ownership, membership and grants and a connection under each service's own credentials. The migrator must never receive the service private keys to perform those checks. The initializer currently verifies provisioned roles by reconnecting with their passwords, so changing only HBA would leave installation incomplete.
-
-## Alternatives
-
-Waiting for a supported SCRAM channel binding compatible with the strict certificate profile preserves the two-credential design. Choose that path if the independent password is mandatory. A TLS exporter is a standardized binding, but the completed compatibility matrix provides no working PostgreSQL implementation for CCS. A private libpq patch would introduce a security-sensitive fork and ongoing maintenance. Merely relaxing channel binding or substituting a classical certificate would fail the current release criteria. [RFC 9266](https://www.rfc-editor.org/rfc/rfc9266)
 
 ## Acceptance and rollback
 

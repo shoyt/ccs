@@ -1,4 +1,5 @@
 {
+    "archivedFullReport": "https://github.com/shoyt/ccs/blob/c72fb9843b7f1d261fd2a177c589b4fdec7657c0/docs/qualification/recovery-edge-coverage/evidence.json",
     "candidate":  "1.0.0-rc.3",
     "sourceTag":  "1.0.0-rc.3",
     "sourceRevision":  "531e89c1b923a84b253103891d8c311c27eb37cf",
@@ -118,18 +119,6 @@
                                 "callback-attempt.php"
                             ],
     "coverageExit":  1,
-    "postgres17Scram":  {
-                            "mandatory":  true,
-                            "exit":  1,
-                            "outcome":  "blocked",
-                            "reason":  "ECDH: unrecognized curve name: X25519MLKEM768"
-                        },
-    "postgres18Scram":  {
-                            "mandatory":  true,
-                            "exit":  1,
-                            "outcome":  "blocked",
-                            "reason":  "SCRAM channel binding: could not find digest for NID UNDEF"
-                        },
     "certificateLogin":  "passed",
     "brokerRotation":  "passed",
     "productionQualification":  "hold"

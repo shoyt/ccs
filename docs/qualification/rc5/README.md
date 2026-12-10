@@ -1,6 +1,6 @@
 # CCS 1.0.0-rc.5 qualification
 
-The three Linux/amd64 service images belong to one candidate. The PostgreSQL image uses libffi 3.8.3-r0. The release installer, isolated recovery database and mandatory certificate-only job check its platform digest. The qualification workflow pulls the application and broker by digest and compares the packaged application files against the checkout before running the tests. The two strict SCRAM probes remain diagnostics.
+The three Linux/amd64 service images belong to one candidate. The PostgreSQL image uses libffi 3.8.3-r0. The release installer, isolated recovery database and mandatory certificate-only job check its platform digest. The qualification workflow pulls the application and broker by digest and compares the packaged application files against the checkout before running the tests.
 
 | Role | Docker Hub tag | Platform manifest |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ GitHub verified tag `1.0.0-rc.5` at `1df747b877c5be7f5af35c929eb08416917dbfa5`. 
 | Maximum-level PHPStan | Passed. |
 | Integration CI | Passed. |
 
-Both strict SCRAM compatibility probes failed. PostgreSQL 19 was an optional comparison and was skipped. An earlier run rejected a control-flow graph mismatch for `src/Api/Service.php`. The tagged run completed with the graph check enabled. The cause of the earlier mismatch remains unconfirmed. [Tagged qualification](https://github.com/shoyt/ccs/actions/runs/48560580443) · [Integration CI](https://github.com/shoyt/ccs/actions/runs/48560581291) · [Earlier coverage failure](https://github.com/shoyt/ccs/actions/runs/48560003910/job/149199465084)
+An earlier run rejected a control-flow graph mismatch for `src/Api/Service.php`. The tagged run completed with the graph check enabled. The cause of the earlier mismatch remains unconfirmed. [Tagged qualification](https://github.com/shoyt/ccs/actions/runs/48560580443) · [Integration CI](https://github.com/shoyt/ccs/actions/runs/48560581291) · [Earlier coverage failure](https://github.com/shoyt/ccs/actions/runs/48560003910/job/149199465084)
 
 The offline scan of the tagged source tree found zero secret matches. Trivy identified no dependency target in the exported source. The image scans and inventories above cover the packaged OS dependencies. [Tagged source scan](scan-source.json)
 

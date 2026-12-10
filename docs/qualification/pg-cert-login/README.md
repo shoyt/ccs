@@ -1,6 +1,6 @@
 # PostgreSQL certificate login qualification
 
-The isolated PostgreSQL 18.7 server accepted CCS's ordinary PHP PDO connections with TLS 1.3, hybrid X25519MLKEM768 key exchange and ML-DSA-65 certificates. The server authenticated a client certificate and authorized its exact identity for the requested role. This is the certificate-only policy approved for local testing. The previously tested SCRAM policy still fails with these certificates. [Authentication decision](../../decisions/009-postgresql-service-authentication.md) · [SCRAM compatibility matrix](../postgres-matrix.md)
+The isolated PostgreSQL 18.7 server accepted CCS's ordinary PHP PDO connections with TLS 1.3, hybrid X25519MLKEM768 key exchange and ML-DSA-65 certificates. The server authenticated a client certificate and authorized its exact identity for the requested role. This is the certificate-only policy approved for local testing. [Authentication decision](../../decisions/009-postgresql-service-authentication.md)
 
 ## What ran
 

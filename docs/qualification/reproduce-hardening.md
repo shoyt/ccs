@@ -96,7 +96,7 @@ The ordinary callback termination test sends SIGKILL directly. In the instrument
 
 ## Stable release evidence
 
-Set the transport metric `postgres187CertificateOnly` to the boolean `true` only after the candidate passes `tests/System/pg-cert-login.ps1` on the pinned PostgreSQL 18.7 service. Include the drill log in the transport report’s hashed evidence and retain the source and image identities. The `postgres18-certificate-only` qualification job also requires SQL regression, installation, migration and fenced fallback. The separate `scram-diagnostics` job runs both native SCRAM probes and records their outcomes in the workflow summary.
+Set the transport metric `postgres187CertificateOnly` to the boolean `true` only after the candidate passes `tests/System/pg-cert-login.ps1` on the pinned PostgreSQL 18.7 service. Include the drill log in the transport report’s hashed evidence and retain the source and image identities. The `postgres18-certificate-only` qualification job also requires SQL regression, installation, migration and fenced fallback.
 
 A stable version requires thirteen named reports. Their exact names and typed criteria are defined in `src/Recovery/ReleaseQualification.php`. The build, schema migration, signing, recovery and operator evidence must apply to the source and image digests in `metadata.json`. Keep raw supporting files under `reports/<gate>/`. Each `reports/<gate>.json` contains `gate`, `status`, `sourceCommit`, `images`, `metrics` and an `evidence` map of filename to SHA-512 digest. Each report is limited to 1 MiB. Supporting logs may be larger. Store them under custodian access controls.
 

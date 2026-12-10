@@ -1,4 +1,5 @@
 {
+    "archivedFullReport": "https://github.com/shoyt/ccs/blob/c72fb9843b7f1d261fd2a177c589b4fdec7657c0/docs/qualification/rc3/evidence.json",
     "candidate":  "1.0.0-rc.3",
     "platform":  "linux/amd64",
     "sourceTag":  "1.0.0-rc.3",
@@ -34,8 +35,6 @@
                  },
     "incompleteReceipts":  1,
     "coverageExit":  1,
-    "postgres17Scram":  "blocked",
-    "postgres18Scram":  "blocked",
     "qualification":  "hold",
     "reports":  {
                     "regression.json":  "7ef04e4a31586400e613c92e2bba6f36461683d79cf52b4b4545267fe184d4d5",

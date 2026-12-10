@@ -6,7 +6,7 @@ PostgreSQL stores encrypted snapshots, audit records and accepted writes. Rabbit
 
 ## Evaluate 1.0.0-rc.5
 
-Use the three Linux/amd64 manifests below with the tagged checkout. The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. Both SCRAM probes are compatibility diagnostics. See the candidate record for the tested digests, results and outstanding release work. [rc.5 qualification](docs/qualification/rc5/README.md)
+Use the three Linux/amd64 manifests below with the tagged checkout. The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. See the candidate record for the tested digests, results and outstanding release work. [rc.5 qualification](docs/qualification/rc5/README.md)
 
 The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
 

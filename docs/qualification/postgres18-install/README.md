@@ -20,7 +20,7 @@ The qualification directory includes the PHPUnit report, per-file Xdebug counts 
 
 Two clean builds produced identical Linux/amd64 platform manifests for all three images. The final scans used the vulnerability database updated December 7, 2026 at 13:03 UTC and recorded zero findings for each tested digest. [Build receipt](repeat-build.json) · [CycloneDX inventory index](inventory/index.json) · [Application scan](final-cert-app-scan.json) · [Database scan](final-cert-postgres-scan.json) · [Broker scan](final-cert-rabbitmq-scan.json)
 
-The approved release gate requires PostgreSQL 18.7 certificate-only network logins. PostgreSQL 17 fails strict startup. On 18 the certificate handshake succeeds and the SCRAM login fails during channel binding. The certificate-only tests passed locally. Both SCRAM outcomes remain nonblocking diagnostics.
+The approved release gate requires PostgreSQL 18.7 certificate-only network logins. PostgreSQL 17 fails strict startup. The certificate-only tests passed locally.
 
 ## Regression and coverage
 

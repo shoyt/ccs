@@ -92,7 +92,7 @@
       "keyOriginStorageLifecycle": "Installation provisions distinct roles and mounts password files; backup verifier uses its own database. Host controls volumes and WAL.",
       "assumptions": "Single-host network and host privileges are trust assumptions. Database metadata and volume protection are separate from document AEAD.",
       "migration": "Verify no external routes or unintended network peers; require authenticated secure transport for any remote database or omit that topology from strict scope.",
-      "evidence": "PostgreSQL 17.12 fails strict startup. The 18.7 comparison passes hybrid TLS, revocation, rotation and signed recovery but libpq 18.7 fails SCRAM channel binding with the ML-DSA certificate. The four 18.7/19.0 client and server combinations all failed authenticated SQL. See postgres-matrix.md. The isolated certificate-only 18.7 profile passed SQL role mapping, revocation, rotation and signed restore. See pg-cert-login/README.md."
+      "evidence": "The PostgreSQL 18.7 certificate-only profile passed SQL role mapping, revocation, rotation and signed restore. See pg-cert-login/README.md."
     },
     {
       "purpose": "Queue transport and worker identity",

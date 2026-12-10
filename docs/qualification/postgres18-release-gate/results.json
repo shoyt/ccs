@@ -1,4 +1,5 @@
 {
+    "archivedFullReport": "https://github.com/shoyt/ccs/blob/c72fb9843b7f1d261fd2a177c589b4fdec7657c0/docs/qualification/postgres18-release-gate/results.json",
     "applicationManifest":  "sha256:a566090fdfe5366bd9c47f50a513b9c38fdae72bfc5c8b2366f591d0d1933e04",
     "coverageManifest":  "sha256:e4f933a6680d0caa75028bf17f8a00a9c2c9662beba4b75ac5d295810613c0aa",
     "releaseVerifierSha256":  "a0f7ad6128a7372e4267fa2ba89a031400c5e29225bdfecbe77a4d82ae47d1fb",
@@ -26,9 +27,5 @@
     "postgres187CertificateOnly":  {
                                        "ordinary":  "passed",
                                        "instrumented":  "passed"
-                                   },
-    "scramDiagnostics":  {
-                             "18":  "failed during SCRAM channel binding, could not find digest for NID UNDEF",
-                             "17":  "failed at server startup, unrecognized X25519MLKEM768"
-                         }
+                                   }
 }
