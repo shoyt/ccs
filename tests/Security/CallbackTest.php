@@ -33,6 +33,9 @@ final class CallbackTest extends TestCase
         $root = random_bytes(32);
         $key = Delivery::signingKey($root, 'app', 1, 'https://example.com');
         self::assertNotSame($key, Delivery::signingKey($root, 'app', 2, 'https://example.com'));
+        self::assertNotSame($key, Delivery::signingKey($root, 'app', 1, 'https://example.com', 2));
+        self::assertNotSame($key, Delivery::signingKey($root, 'app', 1, 'https://example.com/other'));
+        self::assertNotSame($key, Delivery::signingKey($root, 'other', 1, 'https://example.com'));
         $sig = Delivery::signature($key, 123, 'id', '{}');
         foreach ([[124,'id','{}'],[123,'other','{}'],[123,'id','{ }']] as [$time,$id,$body]) {
             self::assertNotSame($sig, Delivery::signature($key, $time, $id, $body));

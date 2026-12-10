@@ -27,5 +27,14 @@ foreach (['app','postgres','rabbitmq'] as $role) {
         || count($bom['components']) !== $entry['components']) {
         throw new RuntimeException("Inventory count mismatch for $role.");
     }
+    if (isset($argv[3])) {
+        $scan = document("$argv[3]/scan-$role.json");
+        $properties = array_column($bom['metadata']['component']['properties'], 'value', 'name');
+        $config = $properties['aquasecurity:trivy:ImageID'] ?? '';
+        if (!preg_match('/^sha256:[0-9a-f]{64}$/D', $config) || ($scan['config'] ?? null) !== $config
+            || ($scan['manifest'] ?? null) !== $entry['manifest'] || ($scan['scanner'] ?? null) !== $index['scanner']) {
+            throw new RuntimeException("Scan subject or scanner mismatch for $role.");
+        }
+    }
 }
 echo "Three platform image inventories verified.\n";

@@ -57,6 +57,7 @@ jobs:
         run: |
           php scripts/verify-image-inventory.php
           php scripts/verify-image-inventory.php docs/qualification/candidate-inventory docs/qualification/candidate-build.json
+          php scripts/verify-image-inventory.php docs/qualification/rc5/inventory docs/qualification/rc5/build.json docs/qualification/rc5
           php scripts/verify-invariants.php
           bash tests/System/ubuntu-stage.sh
           for probe in pq-tls-provider pq-signature-provider; do

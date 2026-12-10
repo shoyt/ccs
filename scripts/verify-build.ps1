@@ -1,8 +1,13 @@
 # Compare clean platform images on the qualification host. Use unique local names for every run.
-param([string]$ReportPath = 'docs/test-results/local-build-check.json')
+param(
+    [string]$ReportPath = 'docs/test-results/local-build-check.json',
+    [ValidateSet('app','postgres','rabbitmq')][string[]]$Roles = @('app','postgres','rabbitmq'),
+    [string]$ReferenceReceipt
+)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $locked = Get-Content -Raw -LiteralPath (Join-Path $root 'docker/qualification-packages.json') | ConvertFrom-Json
+$reference = if ($ReferenceReceipt) { Get-Content -Raw -LiteralPath $ReferenceReceipt | ConvertFrom-Json }
 $group = 'ccs-rebuild-'+[guid]::NewGuid().ToString('N')
 $report = [ordered]@{platform=$locked.platform; sourceDateEpoch=0; startedUtc=[datetime]::UtcNow.ToString('o'); images=[ordered]@{}}
 
@@ -38,10 +43,11 @@ Push-Location $root
 try {
     $model = (& docker compose -f compose.yaml config --format json) -join "`n" | ConvertFrom-Json
     if ($LASTEXITCODE) { throw 'Cannot resolve base image references.' }
-    foreach ($role in 'app','postgres','rabbitmq') {
+    foreach ($role in $Roles) {
         $result = [ordered]@{manifests=@();matched=$false}
         $report.images[$role] = $result
-        foreach ($run in 'a','b') {
+        $runs = if ($ReferenceReceipt) { 'independent' } else { 'a','b' }
+        foreach ($run in $runs) {
             $tag = "${group}:$role-$run"
             if ($role -eq 'postgres') {
                 & "$PSScriptRoot/build-postgres18.ps1" -Tag $tag
@@ -81,7 +87,16 @@ try {
                 $result.compilerPackages = checkPackages compiler "${group}:compiler"
             }
         }
-        $result.matched = $result.manifests[0] -eq $result.manifests[1]
+        if ($ReferenceReceipt) {
+            $expected = @($reference.images.$role.manifests)
+            if ($reference.platform -ne $locked.platform -or $expected.Count -ne 2 -or $expected[0] -cne $expected[1] -or $digest -cne $expected[0]) {
+                throw "$role rebuild produced $digest. Expected the two matching $($locked.platform) manifests in $ReferenceReceipt ($expected)."
+            }
+            $result.matched = $true
+            Write-Host "Verified independent $role rebuild $digest."
+        } else {
+            $result.matched = $result.manifests[0] -eq $result.manifests[1]
+        }
         if (!$result.matched) { throw "Clean $role manifests differ. Inspect the two local images." }
     }
 } finally {

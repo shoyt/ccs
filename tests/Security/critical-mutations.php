@@ -32,6 +32,10 @@ $catalog = [
     'IDEM-01'=>['Operations/Operations.php',"'operationId'=>\$existing['id']","'operationId'=>\$key",'Integration/LifecycleTest.php'],
     'CAS-01'=>['Operations/Operations.php',"\$op['expected_version'] !== \$config['version']","\$op['expected_version'] !== \$config['version'] + 1",'Integration/LifecycleTest.php'],
     'WEB-01'=>['Notifications/Delivery.php','"$time\n$id\n$body"','"$id\n$time\n$body"','Security/CriticalBoundariesTest.php'],
+    'WEB-02'=>['Notifications/Destination.php',"return [\$host, \$parts['port'] ?? 443, \$pinned];",
+        'return [$host, 443, $pinned];','Security/CallbackTest.php'],
+    'WEB-03'=>['Notifications/Delivery.php',"'callback-v1',\$appId,\$client,\$uri,\$generation",
+        "'callback-v1',\$appId,\$client,\$uri,1",'Security/CallbackTest.php'],
     'RETRY-01'=>['Operations/Operations.php','$attempt >= max(1,','$attempt > max(1,','Integration/RetryTest.php'],
     'KEM-01'=>['Recovery/Recipient.php',"return hash_hkdf('sha256', \$shared, 32, 'ccs:backup:ml-kem-768:'","return hash_hkdf('sha256', \$shared, 32, 'ccs:backup:incompatible:'",'Recovery/RecipientTest.php'],
 ];
@@ -88,7 +92,7 @@ try {
     $outcomes = array_count_values(array_column($results,'outcome'));
     $detected = $outcomes['detected'] ?? 0;
     $total = count($catalog);
-    $report = ['catalog'=>'critical-boundaries-v1','applicable'=>$total,'detected'=>$detected,'outcomes'=>$outcomes,'controls'=>$baseline,'cases'=>$results];
+    $report = ['catalog'=>'critical-boundaries-v2','applicable'=>$total,'detected'=>$detected,'outcomes'=>$outcomes,'controls'=>$baseline,'cases'=>$results];
     if (!file_put_contents("$out/summary.json",json_encode($report,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR))) {
         throw new RuntimeException('Cannot save mutation evidence.');
     }
