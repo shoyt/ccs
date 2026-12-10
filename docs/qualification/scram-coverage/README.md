@@ -1,6 +1,6 @@
 # Strict SCRAM and coverage qualification
 
-**Release decision: hold.** Both database gates require an authenticated SQL query from CCS with SCRAM channel binding, certificate and hostname verification, revocation checks, TLS 1.3, X25519MLKEM768 and ML-DSA-65. Each local run used an isolated Linux/amd64 Docker project and disposable keys.
+At the time of this measurement, both SCRAM checks were mandatory. Under the current policy these checks are compatibility diagnostics. Each probe requires an authenticated SQL query with SCRAM channel binding, certificate and hostname verification, revocation checks, TLS 1.3, X25519MLKEM768 and ML-DSA-65. Each local run used an isolated Linux/amd64 Docker project and disposable keys. [Current certificate-only release gate](../postgres18-release-gate/README.md)
 
 | Server and experiment | Last successful step | Blocking observation |
 | --- | --- | --- |
