@@ -52,7 +52,13 @@ jobs:
           docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
           sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image "$CCS_RELEASE_IMAGE" -CoverageDirectory "$RUNNER_TEMP/ccs-results/measurement/runs"
       - name: Include HTTP, workers, administrative commands, signed backups and restores before evaluating thresholds
-        run: sudo pwsh -NoProfile -File tests/coverage/system.ps1 -Image "$CCS_RELEASE_IMAGE" -Measurement "$RUNNER_TEMP/ccs-results/measurement"
+        run: |
+          if ! getent passwd 10001 >/dev/null; then
+            sudo useradd --uid 10001 --gid docker --no-create-home --shell /usr/sbin/nologin ccs-fixture
+          fi
+          scratch=$(mktemp -d /tmp/ccs-coverage-XXXXXXXX)
+          sudo chown 10001 "$scratch"
+          sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/coverage/system.ps1 -Image "$CCS_RELEASE_IMAGE" -Measurement "$RUNNER_TEMP/ccs-results/measurement"
       - name: Record coverage measurements for the reviewed source
         if: always()
         run: |
@@ -109,6 +115,9 @@ jobs:
           sudo cat "$out/phpunit-summary.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Rehearse signed 17-to-18 recovery and fenced fallback
         run: |
+          if ! getent passwd 10001 >/dev/null; then
+            sudo useradd --uid 10001 --gid docker --no-create-home --shell /usr/sbin/nologin ccs-fixture
+          fi
           scratch=$(mktemp -d /tmp/ccs-pg18-XXXXXXXX)
           sudo chown 10001 "$scratch"
           sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/System/pg18-migration.ps1 -Image ccs-local:dev -ReportFile "$scratch/migration.json"
