@@ -8,8 +8,18 @@ on:
         default: false
 permissions:
   contents: read
+env:
+  CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.4@sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
 
 jobs:
+  postgres18-rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify a clean PostgreSQL rebuild against the qualified manifest
+        run: pwsh -NoProfile -File scripts/build-postgres18.ps1
   coverage:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -38,7 +48,7 @@ jobs:
         run: sudo pwsh -NoProfile -File tests/System/service-transport.ps1 -Image "$CCS_RELEASE_IMAGE" -Service rabbitmq -CoverageDirectory "$RUNNER_TEMP/ccs-results/measurement/runs"
       - name: Exercise isolated PostgreSQL certificate logins and signed recovery
         run: |
-          pwsh -NoProfile -File scripts/build-postgres18.ps1
+          docker pull --platform linux/amd64 "$CCS_POSTGRES187_IMAGE"
           docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
           sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image "$CCS_RELEASE_IMAGE" -CoverageDirectory "$RUNNER_TEMP/ccs-results/measurement/runs"
       - name: Include HTTP, workers, administrative commands, signed backups and restores before evaluating thresholds
@@ -76,7 +86,7 @@ jobs:
       - run: docker compose build api postgres
       - name: Prepare the supported PostgreSQL 18.7 service
         run: |
-          pwsh -NoProfile -File scripts/build-postgres18.ps1
+          docker pull --platform linux/amd64 "$CCS_POSTGRES187_IMAGE"
           docker compose build rabbitmq
       - name: Require PostgreSQL 18.7 certificate-only logins, role mapping, rotation and signed recovery
         run: |

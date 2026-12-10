@@ -227,7 +227,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 15 0 obj
-<< /Length 5522 >>
+<< /Length 5431 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -235,83 +235,86 @@ BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (5) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (Have the PKI custodian provision separate Docker volumes for the main database, recovery cluster) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (and broker. Set the three names in the installer session.) Tj ET
-0.92 0.96 0.95 rg 54 655 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 659 Tm ($env:CCS_DB_PKI_VOLUME = 'ccs-main-pki') Tj ET
-0.92 0.96 0.95 rg 54 642 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 646 Tm ($env:CCS_RESTORE_PKI_VOLUME = 'ccs-restore-pki') Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (To load the PostgreSQL image used in rc.4 qualification, pull its Linux/amd64 manifest.) Tj ET
 0.92 0.96 0.95 rg 54 629 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 633 Tm ($env:CCS_BROKER_PKI_VOLUME = 'ccs-broker-pki') Tj ET
-0.92 0.96 0.95 rg 54 616 504 13 re f
-BT /F3 9 Tf 98 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 620 Tm (powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\\install.ps1 -BuildFromSource) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 595 Tm (This execution policy applies to the installer process. Follow your organization's script-signing policy) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 580 Tm (when using a downloaded checkout.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 554 Tm (The source installer builds CCS, RabbitMQ and the patched PostgreSQL 18.7 service. It verifies the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 539 Tm (database image digest before startup. It creates two local database bootstrap passwords, a broker) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 524 Tm (password and a recovery key pair. Network database clients use their individual service certificates.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 498 Tm (The installer reports the loopback FastCGI address. Use -FpmPort 9100 if 9000 is already allocated.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 483 Tm (Rerun with the same project and port to reuse the existing volumes and secrets.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 457 Tm (Make an offline copy of the recovery private key and keep an encrypted backup off-host.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 431 Tm (Compose and the Dockerfiles pin upstream bases by digest. Docker fetches docker.io/library/php,) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 416 Tm (docker.io/library/postgres and docker.io/library/rabbitmq during the build.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 390 Tm (The CCS image repository is https://hub.docker.com/r/stevenhoyt/ccs. Use the release candidate tag) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 375 Tm (and digest below to retrieve the application image. The checkout supplies the PostgreSQL and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 360 Tm (RabbitMQ definitions.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 334 Tm (Sign in to Docker Hub with an account that can pull from stevenhoyt/ccs. On Windows, run docker) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 319 Tm (login. If you use sudo for Docker on Ubuntu, run sudo -H docker login in PuTTY and use sudo -H) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 304 Tm (docker pull for the command below. Open the displayed activation URL on your workstation and enter) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 289 Tm (the code there.) Tj ET
-0.92 0.96 0.95 rg 54 259 504 13 re f
-BT /F3 9 Tf 83 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 263 Tm (docker pull stevenhoyt/ccs:1.0.0-rc.4@sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322) Tj ET
+BT /F3 9 Tf 64 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 633 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.4@sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f) Tj ET
+0.92 0.96 0.95 rg 54 604 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 608 Tm ($env:CCS_DB_PKI_VOLUME = 'ccs-main-pki') Tj ET
+0.92 0.96 0.95 rg 54 591 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 595 Tm ($env:CCS_RESTORE_PKI_VOLUME = 'ccs-restore-pki') Tj ET
+0.92 0.96 0.95 rg 54 578 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 582 Tm ($env:CCS_BROKER_PKI_VOLUME = 'ccs-broker-pki') Tj ET
+0.92 0.96 0.95 rg 54 565 504 13 re f
+BT /F3 9 Tf 98 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 569 Tm (powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\\install.ps1 -BuildFromSource) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 544 Tm (This execution policy applies to the installer process. Follow your organization's script-signing policy) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 529 Tm (when using a downloaded checkout.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 503 Tm (The source installer builds CCS, RabbitMQ and the patched PostgreSQL 18.7 service. It verifies the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 488 Tm (database image digest before startup. It creates two local database bootstrap passwords, a broker) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 473 Tm (password and a recovery key pair. Network database clients use their individual service certificates.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 447 Tm (The installer reports the loopback FastCGI address. Use -FpmPort 9100 if 9000 is already allocated.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 432 Tm (Rerun with the same project and port to reuse the existing volumes and secrets.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 406 Tm (Make an offline copy of the recovery private key and keep an encrypted backup off-host.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 380 Tm (Compose and the Dockerfiles pin upstream bases by digest. Docker fetches docker.io/library/php,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 365 Tm (docker.io/library/postgres and docker.io/library/rabbitmq during the build.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 339 Tm (The CCS image repository is https://hub.docker.com/r/stevenhoyt/ccs. Use the release candidate tag) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 324 Tm (and digest below to retrieve the application image. The checkout supplies the PostgreSQL and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 309 Tm (RabbitMQ definitions.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 283 Tm (Sign in to Docker Hub with an account that can pull from stevenhoyt/ccs. On Windows, run docker) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 268 Tm (login. If you use sudo for Docker on Ubuntu, run sudo -H docker login in PuTTY and use sudo -H) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 253 Tm (docker pull for the command below. Open the displayed activation URL on your workstation and enter) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 238 Tm (the code there.) Tj ET
+0.92 0.96 0.95 rg 54 208 504 13 re f
+BT /F3 9 Tf 83 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 212 Tm (docker pull stevenhoyt/ccs:1.0.0-rc.4@sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322) Tj ET
 /Span << /ActualText (Upgrade PostgreSQL 17 to 18.7) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 238 Tm (U) Tj /F2 11.2 Tf (PGRADE) Tj /F2 14 Tf ( P) Tj /F2 11.2 Tf (OSTGRE) Tj /F2 14 Tf (SQL 17 ) Tj /F2 11.2 Tf (TO) Tj /F2 14 Tf ( 18.7) Tj ET
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 187 Tm (U) Tj /F2 11.2 Tf (PGRADE) Tj /F2 14 Tf ( P) Tj /F2 11.2 Tf (OSTGRE) Tj /F2 14 Tf (SQL 17 ) Tj /F2 11.2 Tf (TO) Tj /F2 14 Tf ( 18.7) Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 214 Tm (Fence every source writer before taking the final signed backup. Have the custodian verify the backup) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 199 Tm (and advance the independent checkpoint. Stop the source project. Keep its volumes, secrets and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 184 Tm (recovery key offline during cutover.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 158 Tm (Use a new target project. Supply the source project name, selected archive directory and original) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 143 Tm (recovery private key. The installer verifies the backup, installs fresh wrapping keys, checks encrypted) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 128 Tm (history and replays eligible work before it promotes the restored database to ccs.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 102 Tm (If verification fails, the source retains its history. Fence the target before rollback. Any writes accepted) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 87 Tm (after activation must be reconciled before returning traffic to the source. Follow the installation and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 72 Tm (cutover runbook for commands, interruption handling and custody requirements.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 163 Tm (Fence every source writer before taking the final signed backup. Have the custodian verify the backup) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 148 Tm (and advance the independent checkpoint. Stop the source project. Keep its volumes, secrets and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 133 Tm (recovery key offline during cutover.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 107 Tm (Use a new target project. Supply the source project name, selected archive directory and original) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 92 Tm (recovery private key. The installer verifies the backup, installs fresh wrapping keys, checks encrypted) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 77 Tm (history and replays eligible work before it promotes the restored database to ccs.) Tj ET
 endstream
 endobj
 16 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 17 0 obj
-<< /Length 3178 >>
+<< /Length 3661 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (6) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (If verification fails, the source retains its history. Fence the target before rollback. Any writes accepted) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (after activation must be reconciled before returning traffic to the source. Follow the installation and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 670 Tm (cutover runbook for commands, interruption handling and custody requirements.) Tj ET
 /Span << /ActualText (Verify the backend) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (V) Tj /F2 11.2 Tf (ERIFY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (THE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (BACKEND) Tj /F2 14 Tf () Tj ET
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 644 Tm (V) Tj /F2 11.2 Tf (ERIFY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (THE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (BACKEND) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 676 Tm (From the cloned directory in PowerShell, check the default installation before setting up HTTPS. This) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 661 Tm (opens a FastCGI connection to the API and checks database and key-store readiness. It creates no) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 646 Tm (configuration.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 620 Tm (A successful check prints "CCS FastCGI ready." For a custom project, replace ccs-api-1 and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 605 Tm (ccs_default with its API container and network names.) Tj ET
-0.92 0.96 0.95 rg 54 575 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 579 Tm ($image = docker inspect --format '{{.Config.Image}}' ccs-api-1) Tj ET
-0.92 0.96 0.95 rg 54 562 504 13 re f
-BT /F3 9 Tf 77 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 566 Tm (docker run --rm --network ccs_default -v "${PWD}/tests:/app/tests:ro" $image php tests/System/fastcgi-smoke.php ready) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 620 Tm (From the cloned directory in PowerShell, check the default installation before setting up HTTPS. This) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 605 Tm (opens a FastCGI connection to the API and checks database and key-store readiness. It creates no) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 590 Tm (configuration.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 564 Tm (A successful check prints "CCS FastCGI ready." For a custom project, replace ccs-api-1 and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 549 Tm (ccs_default with its API container and network names.) Tj ET
+0.92 0.96 0.95 rg 54 519 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 523 Tm ($image = docker inspect --format '{{.Config.Image}}' ccs-api-1) Tj ET
+0.92 0.96 0.95 rg 54 506 504 13 re f
+BT /F3 9 Tf 77 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 510 Tm (docker run --rm --network ccs_default -v "${PWD}/tests:/app/tests:ro" $image php tests/System/fastcgi-smoke.php ready) Tj ET
 /Span << /ActualText (Connect and verify the proxy) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 541 Tm (C) Tj /F2 11.2 Tf (ONNECT) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (AND) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (VERIFY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (THE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (PROXY) Tj /F2 14 Tf () Tj ET
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 485 Tm (C) Tj /F2 11.2 Tf (ONNECT) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (AND) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (VERIFY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (THE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (PROXY) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 517 Tm (Forward to the reported FastCGI socket with SCRIPT_FILENAME=/app/public/index.php and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 502 Tm (HTTPS=on. Forward Authorization, request URI, method, content type, length and the trusted remote) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 487 Tm (address. Restrict upstream access, disable body logging and caching, and configure hybrid) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 472 Tm (X25519MLKEM768 key agreement. Verify the certificate and negotiated group on the deployed) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 457 Tm (hostname.) Tj ET
-0.92 0.96 0.95 rg 54 427 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 431 Tm ($base = 'https://ccs.example.test') Tj ET
-0.92 0.96 0.95 rg 54 414 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 418 Tm (Invoke-RestMethod "$base/health/ready") Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 393 Tm (Replace the example hostname with your TLS endpoint. Readiness checks PostgreSQL and the key) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 378 Tm (store. Confirm that the dispatcher and consumer can complete a write using the next section.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 461 Tm (Forward to the reported FastCGI socket with SCRIPT_FILENAME=/app/public/index.php and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 446 Tm (HTTPS=on. Forward Authorization, request URI, method, content type, length and the trusted remote) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 431 Tm (address. Restrict upstream access, disable body logging and caching, and configure hybrid) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 416 Tm (X25519MLKEM768 key agreement. Verify the certificate and negotiated group on the deployed) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 401 Tm (hostname.) Tj ET
+0.92 0.96 0.95 rg 54 371 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 375 Tm ($base = 'https://ccs.example.test') Tj ET
+0.92 0.96 0.95 rg 54 358 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 362 Tm (Invoke-RestMethod "$base/health/ready") Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 337 Tm (Replace the example hostname with your TLS endpoint. Readiness checks PostgreSQL and the key) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 322 Tm (store. Confirm that the dispatcher and consumer can complete a write using the next section.) Tj ET
 endstream
 endobj
 18 0 obj
@@ -1122,42 +1125,42 @@ xref
 0000015490 00000 n 
 0000021067 00000 n 
 0000021215 00000 n 
-0000026789 00000 n 
-0000026937 00000 n 
-0000030167 00000 n 
-0000030315 00000 n 
-0000035859 00000 n 
-0000036007 00000 n 
-0000038728 00000 n 
-0000038876 00000 n 
-0000041907 00000 n 
-0000042055 00000 n 
-0000048237 00000 n 
-0000048385 00000 n 
-0000054686 00000 n 
-0000054834 00000 n 
-0000059762 00000 n 
-0000059910 00000 n 
-0000065446 00000 n 
-0000065594 00000 n 
-0000066201 00000 n 
-0000066349 00000 n 
-0000071738 00000 n 
-0000071886 00000 n 
-0000077550 00000 n 
-0000077698 00000 n 
-0000083332 00000 n 
-0000083480 00000 n 
-0000088873 00000 n 
-0000089021 00000 n 
-0000094741 00000 n 
-0000094889 00000 n 
-0000098163 00000 n 
-0000098311 00000 n 
-0000104146 00000 n 
-0000104294 00000 n 
+0000026698 00000 n 
+0000026846 00000 n 
+0000030559 00000 n 
+0000030707 00000 n 
+0000036251 00000 n 
+0000036399 00000 n 
+0000039120 00000 n 
+0000039268 00000 n 
+0000042299 00000 n 
+0000042447 00000 n 
+0000048629 00000 n 
+0000048777 00000 n 
+0000055078 00000 n 
+0000055226 00000 n 
+0000060154 00000 n 
+0000060302 00000 n 
+0000065838 00000 n 
+0000065986 00000 n 
+0000066593 00000 n 
+0000066741 00000 n 
+0000072130 00000 n 
+0000072278 00000 n 
+0000077942 00000 n 
+0000078090 00000 n 
+0000083724 00000 n 
+0000083872 00000 n 
+0000089265 00000 n 
+0000089413 00000 n 
+0000095133 00000 n 
+0000095281 00000 n 
+0000098555 00000 n 
+0000098703 00000 n 
+0000104538 00000 n 
+0000104686 00000 n 
 trailer
 << /Size 50 /Root 1 0 R >>
 startxref
-108619
+109011
 %%EOF

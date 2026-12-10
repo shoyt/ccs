@@ -1,5 +1,11 @@
 # PostgreSQL 18.7 certificate-only release gate
 
+The hosted certificate and coverage jobs pull the tested Linux/amd64 PostgreSQL image by digest. A separate required job rebuilds PostgreSQL and checks the result against the same manifest. Reproduce the image pull with the following command.
+
+```sh
+docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.4@sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
+```
+
 Stable signing requires the boolean `postgres187CertificateOnly` in the transport evidence for the release candidate. The verifier checks the signed evidence subject, report and supporting file hashes. Tests rejected a missing, false or string-valued certificate result even when both SCRAM probes passed. A true certificate result with failed diagnostics passed the transport policy tests. [Evidence preparation](../reproduce-hardening.md)
 
 Both local candidate images passed the certificate drill, including TLS 1.3, exact server version and service role, password-only refusal, certificate rotation, rejection of seven damaged signed archives and recovery from the intact archive. PostgreSQL 17 rejected the required TLS group at startup. On 18.7 the TLS connection succeeded and libpq failed to select a digest for SCRAM channel binding. [Image identities and test results](results.json)

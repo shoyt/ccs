@@ -57,6 +57,8 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Pro
 <p>Use Windows PowerShell 5.1, a running Docker Engine supporting Linux/amd64 containers, a current Compose v2 supporting !override and --wait, and the existing HTTPS proxy with a FastCGI upstream. The first build needs access to Docker Hub and the Alpine package repositories. Reserve a loopback port for PHP-FPM.</p>
 <p>Use the installer and guide from the same revision of the <a href="https://github.com/shoyt/ccs">shoyt/ccs repository on GitHub</a>. Provision the backup signing key, verification certificate and checkpoint directory before running the installer.</p>
 <p>For the PostgreSQL 18.7 profile, obtain the reviewed checkout containing compose.certificate.yaml. Have the PKI custodian provision separate Docker volumes for the main database, recovery cluster and broker. Set the three names in the installer session.</p>
+<p>To load the PostgreSQL image used in rc.4 qualification, pull its Linux/amd64 manifest.</p>
+<pre>docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.4@sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f</pre>
 <pre>$env:CCS_DB_PKI_VOLUME = 'ccs-main-pki'
 $env:CCS_RESTORE_PKI_VOLUME = 'ccs-restore-pki'
 $env:CCS_BROKER_PKI_VOLUME = 'ccs-broker-pki'

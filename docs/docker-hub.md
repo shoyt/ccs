@@ -11,6 +11,7 @@ This Linux/amd64 image supplies the PHP API and workers. The matching source pro
 ```sh
 git clone --depth 1 --branch 1.0.0-rc.4 https://github.com/shoyt/ccs.git
 docker pull stevenhoyt/ccs:1.0.0-rc.4@sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322
+docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.4@sha256:d12a61e1d55df4f6467174c923cae0f3d0adda234da5788c4432c3b339be693f
 ```
 
 Production qualification remains open. Release requires PostgreSQL 18.7 certificate-only authentication. Local rc.4 testing passed the certificate checks and the decision-edge threshold. Both SCRAM probes remain diagnostics. Independent recovery, external review and the final staging soak remain open. [Qualification report](https://github.com/shoyt/ccs/blob/1.0.0-rc.4/docs/qualification/cert-recovery-edges/README.md)
