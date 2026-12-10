@@ -52,7 +52,7 @@ jobs:
       - name: Verify the HTML guide and matching PDF
         run: docker run --rm --network none -v "$PWD:/app:ro" ccs-local:dev php scripts/build-guide.php --check
       - name: Verify signed release artifacts and independent checkpoints
-        run: docker run --pull never --rm --network none --read-only --tmpfs /tmp -v "$PWD/tests/Security:/checks:ro" ccs-local:dev sh /checks/signed-bundles.sh
+        run: docker run --pull never --rm --network none --read-only --tmpfs /tmp -v "$PWD/tests:/app/tests:ro" ccs-local:dev sh /app/tests/Security/signed-bundles.sh
       - name: Verify baseline image inventories and candidate provider capabilities
         run: |
           php scripts/verify-image-inventory.php
