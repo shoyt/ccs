@@ -41,9 +41,27 @@ jobs:
           set -euo pipefail
           rebuilt=$(php -r '$r=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR); echo $r["images"]["app"]["localImage"];' "$RUNNER_TEMP/rebuild.json")
           docker pull --platform linux/amd64 "$CCS_CANDIDATE_IMAGE"
-          for ref in "$CCS_CANDIDATE_IMAGE" "$rebuilt"; do
+          cd "$RUNNER_TEMP"
+          for variant in published rebuilt; do
+            ref=$rebuilt
+            if [[ $variant == published ]]; then ref=$CCS_CANDIDATE_IMAGE; fi
             docker image inspect --format '{{json .RootFS.Layers}}' "$ref"
-            docker run --pull never --rm --network none "$ref" sh -ec 'sha256sum /usr/local/lib/php/extensions/*/*.so'
+            docker save "$ref" -o "$variant.tar"
+            tar -xOf "$variant.tar" manifest.json > "$variant.json"
+            # List the content and metadata of each layer that changed. Never print file contents.
+            php -r 'foreach(json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR)[0]["Layers"] as $layer) echo $layer,PHP_EOL;' "$variant.json" > "$variant.layers"
+          done
+          paste published.layers rebuilt.layers | while read -r old new; do
+            if [[ $old == "$new" ]]; then continue; fi
+            for variant in published rebuilt; do
+              layer=$new
+              if [[ $variant == published ]]; then layer=$old; fi
+              tar -xOf "$variant.tar" "$layer" > "$variant.layer"
+              tar --numeric-owner --full-time -tvf "$variant.layer" | LC_ALL=C sort > "$variant.metadata"
+              tar --to-command='printf "%s %s\n" "$(sha256sum)" "$TAR_FILENAME"' -xf "$variant.layer" > "$variant.hashes"
+            done
+            diff -u published.metadata rebuilt.metadata | head -n 80 || true
+            diff -u <(sort published.hashes) <(sort rebuilt.hashes) | head -n 80 || true
           done
   postgres18-rebuild:
     runs-on: ubuntu-latest
