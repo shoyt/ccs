@@ -30,6 +30,18 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - &prepare-fixture
+        name: Prepare a private checkout for the CCS service user
+        shell: bash
+        run: |
+          if ! getent passwd 10001 >/dev/null; then
+            sudo useradd --uid 10001 --gid docker --no-create-home --shell /usr/sbin/nologin ccs-fixture
+          fi
+          fixture=$(mktemp -d /tmp/ccs-qualification-XXXXXXXX)
+          sudo chown 10001 "$fixture"
+          sudo -u '#10001' mkdir "$fixture/source" "$fixture/tmp" "$fixture/results"
+          git archive "$GITHUB_SHA" | sudo -u '#10001' tar -x -C "$fixture/source"
+          echo "CCS_FIXTURE=$fixture" >> "$GITHUB_ENV"
       - name: Build the candidate and its test-only coverage derivative
         run: |
           docker build --target extensions -t ccs-coverage-compiler:local -f docker/Dockerfile .
@@ -40,29 +52,31 @@ jobs:
         run: pwsh -NoProfile -File tests/Recovery/compound-outage.ps1 -Image ccs-qualification:local -Postgres ccs-postgres:17.12 -Rabbitmq ccs-rabbitmq:4.4.1 -Report "$RUNNER_TEMP/ccs-compound.json"
       - name: Measure executable lines and branches in a disposable test stack
         run: |
-          out="$RUNNER_TEMP/ccs-results"
-          mkdir -m 777 "$out"
+          out="$CCS_FIXTURE/results"
           docker compose -p ccs-test-coverage -f compose.test.yaml -f compose.release-test.yaml run --rm -T \
             -v "$out:/app/docs/test-results" tests sh tests/coverage/run.sh /app/docs/test-results/measurement --collect
       - name: Exercise strict STOMP transport and record application coverage
-        run: sudo pwsh -NoProfile -File tests/System/service-transport.ps1 -Image "$CCS_RELEASE_IMAGE" -Service rabbitmq -CoverageDirectory "$RUNNER_TEMP/ccs-results/measurement/runs"
+        run: sudo pwsh -NoProfile -File tests/System/service-transport.ps1 -Image "$CCS_RELEASE_IMAGE" -Service rabbitmq -CoverageDirectory "$CCS_FIXTURE/results/measurement/runs"
+      - &fetch-minio
+        name: Fetch and verify the isolated object storage fixture
+        run: |
+          asset=minio.linux-amd64.RELEASE.2025-09-07T16-13-09Z
+          curl -fsSL --retry 3 "https://github.com/minio/minio/releases/download/RELEASE.2025-09-07T16-13-09Z/$asset" -o "$RUNNER_TEMP/minio"
+          echo "7c5bd8512c6e966455b1d198209358b2d191c77a83ab377c4073281065fb855f  $RUNNER_TEMP/minio" | sha256sum -c -
+          sudo install -o 10001 -m 0555 "$RUNNER_TEMP/minio" "$CCS_FIXTURE/minio"
       - name: Exercise isolated PostgreSQL certificate logins and signed recovery
         run: |
           docker pull --platform linux/amd64 "$CCS_POSTGRES187_IMAGE"
           docker pull --platform linux/amd64 postgres@sha256:68e33adb18d9962952f00d5e3b8644305e10e375f98dd652bf6ee6a1836314ba
-          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image "$CCS_RELEASE_IMAGE" -CoverageDirectory "$RUNNER_TEMP/ccs-results/measurement/runs"
+          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image "$CCS_RELEASE_IMAGE" -CoverageDirectory "$CCS_FIXTURE/results/measurement/runs" -MinioBinary "$CCS_FIXTURE/minio"
       - name: Include HTTP, workers, administrative commands, signed backups and restores before evaluating thresholds
         run: |
-          if ! getent passwd 10001 >/dev/null; then
-            sudo useradd --uid 10001 --gid docker --no-create-home --shell /usr/sbin/nologin ccs-fixture
-          fi
-          scratch=$(mktemp -d /tmp/ccs-coverage-XXXXXXXX)
-          sudo chown 10001 "$scratch"
-          sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/coverage/system.ps1 -Image "$CCS_RELEASE_IMAGE" -Measurement "$RUNNER_TEMP/ccs-results/measurement"
+          cd /tmp
+          sudo -u '#10001' -g docker env HOME="$CCS_FIXTURE" TMPDIR="$CCS_FIXTURE/tmp" pwsh -NoProfile -WorkingDirectory "$CCS_FIXTURE/source" -File "$CCS_FIXTURE/source/tests/coverage/system.ps1" -Image "$CCS_RELEASE_IMAGE" -Measurement "$CCS_FIXTURE/results/measurement" -MinioBinary "$CCS_FIXTURE/minio"
       - name: Record coverage measurements for the reviewed source
         if: always()
         run: |
-          path="$RUNNER_TEMP/ccs-results/measurement/system-report/coverage.json"
+          path="$CCS_FIXTURE/results/measurement/system-report/coverage.json"
           if ! sudo test -s "$path"; then
             echo "Coverage measurement unavailable for $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
             exit 1
@@ -89,15 +103,17 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - *prepare-fixture
       - run: docker compose build api postgres
       - name: Prepare the supported PostgreSQL 18.7 service
         run: |
           docker pull --platform linux/amd64 "$CCS_POSTGRES187_IMAGE"
           docker compose build rabbitmq
+      - *fetch-minio
       - name: Require PostgreSQL 18.7 certificate-only logins, role mapping, rotation and signed recovery
         run: |
           set -o pipefail
-          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image ccs-local:dev | tee "$RUNNER_TEMP/postgres187-certificate-only.log"
+          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image ccs-local:dev -MinioBinary "$CCS_FIXTURE/minio" | tee "$RUNNER_TEMP/postgres187-certificate-only.log"
           echo 'PostgreSQL 18.7 certificate-only transport passed.' >> "$GITHUB_STEP_SUMMARY"
       - name: Run the SQL compatibility suite on PostgreSQL 18
         env:
@@ -115,18 +131,13 @@ jobs:
           sudo cat "$out/phpunit-summary.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Rehearse signed 17-to-18 recovery and fenced fallback
         run: |
-          if ! getent passwd 10001 >/dev/null; then
-            sudo useradd --uid 10001 --gid docker --no-create-home --shell /usr/sbin/nologin ccs-fixture
-          fi
-          scratch=$(mktemp -d /tmp/ccs-pg18-XXXXXXXX)
-          sudo chown 10001 "$scratch"
-          sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/System/pg18-migration.ps1 -Image ccs-local:dev -ReportFile "$scratch/migration.json"
-          sudo cat "$scratch/migration.json" >> "$GITHUB_STEP_SUMMARY"
+          cd /tmp
+          sudo -u '#10001' -g docker env HOME="$CCS_FIXTURE" TMPDIR="$CCS_FIXTURE/tmp" pwsh -NoProfile -WorkingDirectory "$CCS_FIXTURE/source" -File "$CCS_FIXTURE/source/tests/System/pg18-migration.ps1" -Image ccs-local:dev -ReportFile "$CCS_FIXTURE/migration.json"
+          sudo cat "$CCS_FIXTURE/migration.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Install the supported certificate-only Compose profile and exercise FastCGI
         run: |
-          scratch=$(mktemp -d /tmp/ccs-profile-XXXXXXXX)
-          sudo chown 10001 "$scratch"
-          sudo -u '#10001' -g docker env HOME="$scratch" TMPDIR="$scratch" pwsh -NoProfile -File tests/System/certificate-compose.ps1 -Image ccs-local:dev
+          cd /tmp
+          sudo -u '#10001' -g docker env HOME="$CCS_FIXTURE" TMPDIR="$CCS_FIXTURE/tmp" pwsh -NoProfile -WorkingDirectory "$CCS_FIXTURE/source" -File "$CCS_FIXTURE/source/tests/System/certificate-compose.ps1" -Image ccs-local:dev
   scram-diagnostics:
     runs-on: ubuntu-latest
     timeout-minutes: 20
