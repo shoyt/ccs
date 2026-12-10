@@ -35,6 +35,20 @@ An earlier run rejected a control-flow graph mismatch for `src/Api/Service.php`.
 
 The offline scan of the tagged source tree found zero secret matches. Trivy identified no dependency target in the exported source. The image scans and inventories above cover the packaged OS dependencies. [Tagged source scan](scan-source.json)
 
+## Post-tag verification and trust boundaries
+
+**Independent application rebuild is open.** GitHub rebuilt PostgreSQL and RabbitMQ to their published manifests. On Linux the rc.5 application source files need the `0755` modes that Docker received from the Windows checkout. With those modes, 20 of 21 uncompressed layer digests matched. The remaining layer differed in two cached Alpine repository indexes, `var/cache/apk/APKINDEX.630cb808.tar.gz` and `var/cache/apk/APKINDEX.9c5ff2cc.tar.gz`. The installed package inventory matched the lock. The hosted manifest was `sha256:7487e03915f6987b4b120b3f1a16010b5373c645dbfdbc461bc2aee6c90d5080`. The exact-match check failed. Preserve the published candidate while its original build inputs or a successor are qualified. [Layer comparison](https://github.com/shoyt/ccs/actions/runs/48676297022/job/149615121756) · [RabbitMQ rebuild](https://github.com/shoyt/ccs/actions/runs/48676297022/job/149615121854)
+
+The post-tag test changes in `6ed5baa` ran against the published application and PostgreSQL 18.7 images. All 193 regression tests and 3,217 assertions passed. The harness detected all 16 selected critical mutations and all seven configuration mutations. The two new critical cases check that callback delivery preserves the approved port and that rotating the callback signing generation changes the derived key. Each critical case produced an assertion failure with a passing control and zero runner errors. The independent reviewer still needs to assess whether the catalogue covers the applicable critical code. [Regression receipt](boundary-regression.json) · [Controls and mutation outcomes](mutations.json)
+
+| Trust boundary | Evidence available to the reviewer | Evidence required from the deployment |
+| --- | --- | --- |
+| Callback recipient | The resolver checks every DNS answer. Delivery resolves again before sending, pins the address, verifies the TLS peer and hostname, disables proxies and refuses redirects. Private exceptions bind the host, port and address. [Resolver](../../../src/Notifications/Destination.php) · [Delivery](../../../src/Notifications/Delivery.php) · [Tests](../../../tests/Security/CallbackTest.php) | Identify the allowed receivers, paths and egress routes. Public addresses can pass the resolver without an explicit recipient allowlist. Verify trust, revocation and rotation with the actual receivers. |
+| Backup object store | The operator supplies the HTTPS endpoint. The client signs S3 requests, uploads the completion marker last and stages downloads before publishing them locally. Restore checks the signed bundle against the trusted signer and independent checkpoint. [Object store](../../../src/Recovery/ObjectStore.php) · [Restore drill](../../../tests/Recovery/verify-backup.ps1) | Verify the endpoint, CA, bucket permissions and independently held checkpoint from the recovery site. Measure recovery after fencing the originating site. |
+| Database roles | The primary and recovery databases use separate identity maps. The certificate drill tries each role, checks denied connections and verifies the privileges of successful sessions. [Policy](../../../compose.certificate.yaml) · [Role checks](../../../tests/System/pg-cert/check.php) | Verify issuer custody, service identities, revocation and session retirement on every intended replica. |
+
+The [invariant register](../security-invariants.json) and [ASVS review index](../asvs-review.csv) link these controls to the implementation and tests. The mappings cover selected requirements in the [OWASP ASVS 5.0.0 control inventory](https://github.com/OWASP/ASVS/blob/master/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.flat.json).
+
 ## Work remaining for production
 
 - Establish production custody for the token, archive and release signers, wrapping keys, recipient, historical approvals and independent checkpoints. Verify independent provider interoperability, compromise recovery, legacy migration and the disposition of earlier synthetic credentials and external copies.
@@ -43,7 +57,7 @@ The offline scan of the tagged source tree found zero secret matches. Trivy iden
 - Complete the trust-boundary and invariant review, critical mutation scope and standards mappings. Obtain independent engineering and cryptographic reviews, protected-builder provenance, real release-signing custody and scores of at least 9.5 in all 16 dimensions. GitHub reported that `main` was unprotected when the tag was verified. The repository owner must select and enforce the stable-release review and builder controls.
 - After the other qualification work closes, run the strict staging preflight and then the 24-hour workload on the three recorded images. Review the workload, database reconciliation and service-continuity verdicts. Bind the evidence to the exact candidate, obtain the release decision and signatures, and obtain separate authorization before production deployment.
 
-[Finding details and owners](../findings.json) · [Hardening acceptance criteria](../hardening-matrix.md) · [Stable release criteria](../v1.md)
+[Independent assessment and standards mappings](review.md) · [Finding details and owners](../findings.json) · [Hardening acceptance criteria](../hardening-matrix.md) · [Stable release criteria](../v1.md)
 
 ## Final staging workload
 
