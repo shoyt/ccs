@@ -786,7 +786,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 37 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 37 0 obj
-<< /Length 5687 >>
+<< /Length 5837 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -801,33 +801,34 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 614 Tm (damaged signed backups 
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 599 Tm (95.07% of basic blocks and 90.06% of decision edges, passing all three local coverage gates. See the) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 584 Tm (measured results and reproduction instructions.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 558 Tm (The rc.6 application passed 193 tests and 3,217 assertions against PostgreSQL 18.7. Its signed) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 543 Tm (installation drill checked the running application, database and broker digests. Builders use a separate) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 528 Tm (pinned Alpine package archive for clean rebuilds. The rc.6 qualification record lists the archived build) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 513 Tm (inputs, results and outstanding gates.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 487 Tm (The rc.5 application passed 193 tests and 3,214 assertions against PostgreSQL 18.7. GitHub) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 472 Tm (reproduced the PostgreSQL manifest and measured 2,609 of 2,897 decision edges \(90.06%\).) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 457 Tm (Maximum-level PHPStan and integration CI passed. The signed installer verified the three published) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 442 Tm (service manifests. The 17-to-18 migration exercised interrupted promotion and fenced fallback. See the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 427 Tm (rc.5 results and final staging procedure.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 401 Tm (On December 10, the rc.4 hosted qualification branch passed the 193-test PostgreSQL suite, signed) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 386 Tm (migration and fenced fallback using the published PostgreSQL manifest. Decision-edge coverage) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 371 Tm (reached 90.09%. The clean rebuild selected a newer libffi package and failed the manifest check. The) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 356 Tm (final staging soak is pending. See the hosted qualification record.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 330 Tm (Follow-up tests on the published images passed 3,217 assertions and detected all 16 selected critical) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 315 Tm (mutations. GitHub reproduced the database and broker images. Two cached Alpine package indexes) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 300 Tm (caused the application rebuild to miss its published digest. A successor application preview produced) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 285 Tm (the same digest on the workstation and in two clean hosted builds. CCS selected this application) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 270 Tm (manifest for rc.6. The candidate evidence records the differing layer and the checks needed for) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 255 Tm (callbacks, object storage and database replicas.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 229 Tm (The December 7 to 8 staging workload ran for 24 hours on the preceding candidate. All 31,763) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 214 Tm (accepted writes committed. The read p95 upper bound was 266 ms against the 250 ms limit, so the run) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 199 Tm (failed. Run the rc.6 staging soak after the other qualification gates close. See the release criteria and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 184 Tm (status.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 158 Tm (The local notifier candidate passed tests for broker acknowledgements, signing-key retirement,) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 143 Tm (credential upgrades and stable release verification. Its coverage report includes every production PHP) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 128 Tm (file. The candidate comparison records results and open release gates.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 102 Tm (The subsequent hardening candidate passed 78 regression tests and maximum-level static analysis.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 87 Tm (The release register identifies the measured coverage shortfall and the deployment checks still open.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 543 Tm (installation drill checked the running application, database and broker digests. GitHub reproduced all) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 528 Tm (three published manifests using the pinned Alpine package archive. All six hosted checks passed and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 513 Tm (decision-edge coverage reached 90.09%. The rc.6 qualification record lists the archived build inputs,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 498 Tm (results and outstanding gates.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 472 Tm (The rc.5 application passed 193 tests and 3,214 assertions against PostgreSQL 18.7. GitHub) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 457 Tm (reproduced the PostgreSQL manifest and measured 2,609 of 2,897 decision edges \(90.06%\).) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 442 Tm (Maximum-level PHPStan and integration CI passed. The signed installer verified the three published) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 427 Tm (service manifests. The 17-to-18 migration exercised interrupted promotion and fenced fallback. See the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 412 Tm (rc.5 results and final staging procedure.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 386 Tm (On December 10, the rc.4 hosted qualification branch passed the 193-test PostgreSQL suite, signed) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 371 Tm (migration and fenced fallback using the published PostgreSQL manifest. Decision-edge coverage) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 356 Tm (reached 90.09%. The clean rebuild selected a newer libffi package and failed the manifest check. The) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 341 Tm (final staging soak is pending. See the hosted qualification record.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 315 Tm (Follow-up tests on the published images passed 3,217 assertions and detected all 16 selected critical) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 300 Tm (mutations. GitHub reproduced the database and broker images. Two cached Alpine package indexes) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 285 Tm (caused the application rebuild to miss its published digest. A successor application preview produced) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 270 Tm (the same digest on the workstation and in two clean hosted builds. CCS selected this application) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 255 Tm (manifest for rc.6. The candidate evidence records the differing layer and the checks needed for) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 240 Tm (callbacks, object storage and database replicas.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 214 Tm (The December 7 to 8 staging workload ran for 24 hours on the preceding candidate. All 31,763) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 199 Tm (accepted writes committed. The read p95 upper bound was 266 ms against the 250 ms limit, so the run) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 184 Tm (failed. Run the rc.6 staging soak after the other qualification gates close. See the release criteria and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 169 Tm (status.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 143 Tm (The local notifier candidate passed tests for broker acknowledgements, signing-key retirement,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 128 Tm (credential upgrades and stable release verification. Its coverage report includes every production PHP) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 113 Tm (file. The candidate comparison records results and open release gates.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 87 Tm (The subsequent hardening candidate passed 78 regression tests and maximum-level static analysis.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 72 Tm (The release register identifies the measured coverage shortfall and the deployment checks still open.) Tj ET
 endstream
 endobj
 38 0 obj
@@ -1158,20 +1159,20 @@ xref
 0000067007 00000 n 
 0000072445 00000 n 
 0000072593 00000 n 
-0000078332 00000 n 
-0000078480 00000 n 
-0000084094 00000 n 
-0000084242 00000 n 
-0000089817 00000 n 
-0000089965 00000 n 
-0000095510 00000 n 
-0000095658 00000 n 
-0000100173 00000 n 
-0000100321 00000 n 
-0000106156 00000 n 
-0000106304 00000 n 
+0000078482 00000 n 
+0000078630 00000 n 
+0000084244 00000 n 
+0000084392 00000 n 
+0000089967 00000 n 
+0000090115 00000 n 
+0000095660 00000 n 
+0000095808 00000 n 
+0000100323 00000 n 
+0000100471 00000 n 
+0000106306 00000 n 
+0000106454 00000 n 
 trailer
 << /Size 50 /Root 1 0 R >>
 startxref
-110629
+110779
 %%EOF

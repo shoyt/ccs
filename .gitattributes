@@ -19,3 +19,4 @@ docs/qualification/*.cdx.json text eol=lf
 docs/qualification/rc6/build.json -text
 docs/qualification/rc6/inventory/*.cdx.json -text
 docs/qualification/rc6/packages/*.txt text eol=lf
+docs/qualification/rc6/packages/inputs.sha256 text eol=lf

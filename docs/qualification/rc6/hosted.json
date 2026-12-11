@@ -1,0 +1,57 @@
+{
+    "version":  "1.0.0-rc.6",
+    "taggedCommit":  "ddb291d08445e610922507183fa6ef6f4adb4825",
+    "buildRevision":  "61b1a100d10bd566133efe07d2d32671d5c155ed",
+    "workflow":  "https://github.com/shoyt/ccs/actions/runs/48711065184",
+    "conclusion":  "success",
+    "jobs":  [
+                 {
+                     "name":  "coverage",
+                     "conclusion":  "success",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734209890"
+                 },
+                 {
+                     "name":  "maximum-static-analysis",
+                     "conclusion":  "success",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734210201"
+                 },
+                 {
+                     "name":  "runtime-rebuild (app)",
+                     "conclusion":  "success",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734210206"
+                 },
+                 {
+                     "name":  "runtime-rebuild (rabbitmq)",
+                     "conclusion":  "success",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734210228"
+                 },
+                 {
+                     "name":  "postgres18-certificate-only",
+                     "conclusion":  "success",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734210282"
+                 },
+                 {
+                     "name":  "postgres18-rebuild",
+                     "conclusion":  "success",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734210403"
+                 }
+             ],
+    "coverage":  {
+                     "lines":  {
+                                   "covered":  2482,
+                                   "applicable":  2525
+                               },
+                     "branches":  {
+                                      "covered":  3165,
+                                      "applicable":  3328
+                                  },
+                     "decisionEdges":  {
+                                           "covered":  2610,
+                                           "applicable":  2897
+                                       }
+                 },
+    "runtimeBuildInput":  "stevenhoyt/ccs:alpine-build-inputs-rc.6@sha256:a071e6ca65c336885edc472fd90afe6592aee8788f171306d61caa9db70a698b",
+    "verifiedInputFileHashes":  120,
+    "verifiedAlpinePackageSignatures":  117,
+    "windowsSignedInstallation":  "Disposable signer. Verified three running service digests and authenticated FastCGI read."
+}
