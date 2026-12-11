@@ -4,21 +4,24 @@ RUN apk upgrade --no-cache \
     && docker-php-ext-install -j2 pdo_pgsql mbstring pcntl
 
 FROM php:8.6-fpm-alpine@sha256:31d659619113bbf45ca69dfb04c7220f095c2b814d58ea373204aaa237eeb2a1
+# Preserve the locked system accounts' original rc.5 creation day (20797, 2026-12-10).
+# Exclude mutable repository indexes from the installed runtime.
 RUN apk upgrade --no-cache \
     && apk add --no-cache libpq oniguruma postgresql18-client \
     && addgroup -g 10001 ccs && adduser -D -H -u 10001 -G ccs ccs \
-    && rm -f /var/log/apk.log
+    && sed -E -i '/^(ccs|postgres|klogd):[!*]+:[0-9]+:/s/^([^:]+:[!*]+:)[0-9]+:/\120797:/' /etc/shadow /etc/shadow- \
+    && rm -f /var/cache/apk/APKINDEX.*.tar.gz /var/log/apk.log
 COPY --from=extensions /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
 RUN docker-php-ext-enable pdo_pgsql mbstring pcntl \
     && mkdir -p /run/ccs /backups /schedule /run/ccs-backup-state /run/ccs-verify-state \
     && chown ccs:ccs /run/ccs /backups /schedule /run/ccs-backup-state /run/ccs-verify-state \
     && rm -f /var/log/apk.log
 WORKDIR /app
-COPY docker/ccs.ini /usr/local/etc/php/conf.d/zz-ccs.ini
-COPY --chown=ccs:ccs bootstrap.php composer.json ./
-COPY --chown=ccs:ccs src src
-COPY --chown=ccs:ccs bin bin
-COPY --chown=ccs:ccs public public
-COPY --chown=ccs:ccs database database
+COPY --chmod=0755 docker/ccs.ini /usr/local/etc/php/conf.d/zz-ccs.ini
+COPY --chmod=0755 --chown=ccs:ccs bootstrap.php composer.json ./
+COPY --chmod=0755 --chown=ccs:ccs src src
+COPY --chmod=0755 --chown=ccs:ccs bin bin
+COPY --chmod=0755 --chown=ccs:ccs public public
+COPY --chmod=0755 --chown=ccs:ccs database database
 USER ccs
 CMD ["php", "-S", "0.0.0.0:8080", "-t", "public", "public/index.php"]
