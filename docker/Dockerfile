@@ -9,7 +9,7 @@ FROM php:8.6-fpm-alpine@sha256:31d659619113bbf45ca69dfb04c7220f095c2b814d58ea373
 RUN apk upgrade --no-cache \
     && apk add --no-cache libpq oniguruma postgresql18-client \
     && addgroup -g 10001 ccs && adduser -D -H -u 10001 -G ccs ccs \
-    && sed -E -i '/^(ccs|postgres|klogd):[!*]+:[0-9]+:/s/^([^:]+:[!*]+:)[0-9]+:/\120797:/' /etc/shadow \
+    && sed -E -i '/^(ccs|postgres|klogd):[!*]+:[0-9]+:/s/^([^:]+:[!*]+:)[0-9]+:/\120797:/' /etc/shadow /etc/shadow- \
     && rm -f /var/cache/apk/APKINDEX.*.tar.gz /var/log/apk.log
 COPY --from=extensions /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
 RUN docker-php-ext-enable pdo_pgsql mbstring pcntl \
