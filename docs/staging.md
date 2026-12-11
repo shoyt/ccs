@@ -1,6 +1,20 @@
 # Set up a CCS staging site
 
-Use the [current Ubuntu soak and recovery commands](qualification/ubuntu-rc2.md) for the rc.2 evaluation.
+## Prepare an rc.6 staging handoff
+
+Install the three digests in the [rc.6 candidate record](qualification/rc6/README.md) on a separate Linux/amd64 project with the PostgreSQL 18.7 certificate profile. Use the latest reviewed verification checkout for the following command. On Ubuntu, run it as an operator with access to the local Docker daemon. Substitute the actual staging project name.
+
+```powershell
+pwsh -NoProfile -File ./scripts/verify-rc6-staging.ps1 -Project ccs-system-qualification-rc6
+```
+
+The check compares each running database, broker, API, worker, dispatcher, notifier and maintenance container with the rc.6 build receipt. It opens a database session from each running application service and checks PostgreSQL 18.7, TLS 1.3, certificate authentication, the service certificate subject and the mapped runtime role. Save the output with the checkout revision. Fleet revocation, failover, backup and recovery need their own exercises.
+
+Use `scripts/prepare-staging.ps1` to record the reachable HTTPS endpoint, access route, public trust references, permission for synthetic writes, alert destination and window, off-host restore target and recovery objectives. Keep private material in the staging stores. The [review handoff](qualification/rc6/README.md#remaining-qualification) lists the additional decisions and who makes them. Run the strict preflight and the 24-hour soak after the other gates close.
+
+## Earlier evaluation kits
+
+The [Ubuntu rc.2 soak and recovery commands](qualification/ubuntu-rc2.md) apply to the rc.2 evaluation.
 
 Use a separate x86-64 staging host. The earlier local installation qualification used Windows with Linux containers. Ubuntu Server can host the matching Linux/amd64 images using Docker Engine, a compatible Compose plugin and your existing HTTPS proxy. Keep PostgreSQL, RabbitMQ and FastCGI off the public network. Use synthetic configurations and a staging-only backup destination.
 

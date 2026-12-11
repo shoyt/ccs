@@ -24,11 +24,38 @@ On Windows the disposable signed installer verified the three running service di
 
 All six jobs passed at build revision `61b1a10`. The Linux runner rebuilt all three published manifests, passed maximum-level PHPStan and verified the PostgreSQL 18.7 certificate-only profile, signed migration from 17.12, fenced fallback and FastCGI installation. The compatibility suite passed 193 tests and 3,217 assertions. Coverage reached 2,482 of 2,525 lines, 3,165 of 3,328 basic blocks and **2,610 of 2,897 decision edges (90.09%)**. [Qualification workflow](https://github.com/shoyt/ccs/actions/runs/48711065184) · [Machine-readable results](hosted.json) · [Integration CI](https://github.com/shoyt/ccs/actions/runs/48711063279)
 
-The first tagged run also rejected a control-flow graph mismatch for `src/Api/Service.php`. Its cause remains unconfirmed. Both subsequent runs completed with the same graph check enabled. [Initial coverage job](https://github.com/shoyt/ccs/actions/runs/48708833333/job/149726729171) · [First passing run](https://github.com/shoyt/ccs/actions/runs/48709611727) · [Offline-recipe coverage job](https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734209890)
+The first tagged run passed PHPUnit, then rejected a control-flow graph mismatch for `src/Api/Service.php`. GitHub retained the failure log and zero artifacts. Two subsequent runs completed with the same check enabled. [Initial coverage job](https://github.com/shoyt/ccs/actions/runs/48708833333/job/149726729171) · [First passing run](https://github.com/shoyt/ccs/actions/runs/48709611727) · [Offline-recipe coverage job](https://github.com/shoyt/ccs/actions/runs/48711065184/job/149734209890)
+
+## Coverage investigation
+
+In a retained local transport measurement that failed on the same file, 61 runtime receipts matched the inventory and 32 recorded an empty graph. One empty receipt still recorded six executed lines in the service. All had the rc.6 file SHA-256 `c53486a10b5109d208caf052b4a476e463c0454dd77a09f9d78ccbfa9d40bb8a`. Empty receipts cannot establish which branches ran.
+
+An isolated PHP 8.6.0 / Xdebug 3.6.0alpha1 probe varied when the class was loaded relative to starting coverage. Both processes called the same constructor. Run `php tests/coverage/service-load-order.php before` and `php tests/coverage/service-load-order.php after` in separate processes in the coverage image with the current tests mounted at `/app/tests` and `CCS_COVERAGE_DIR` unset.
+
+| Class loaded | Basic blocks | Decision edges | Graph SHA-256 |
+| --- | ---: | ---: | --- |
+| Before coverage started | 111 | 96 | `882beb528f4f0187138eaa1ccce51d450471af77f8c29824d37490443b2ced74` |
+| After coverage started | 112 | 96 | `070ec2db87f5873742b0d097abdfbbf479bfc7089ed89c0a6fcfcd8b0bd9db68` |
+
+Repeated requests to a local CLI server and a single-worker PHP-FPM pool produced the full graph on all 256 requests across the two opcode-cache settings. Load order can change the graph even when the edge count agrees. The historical hosted trigger is still unknown. A mismatch now stops the merge and reports the receipt, PHP interface and entry script, cache status, whether PHP listed the file before collection, both fingerprints and block counts, and the first different block's line bounds and exits. [Collector](../../../tests/coverage/collect.php) · [Load-order probe](../../../tests/coverage/service-load-order.php)
+
+## Review and staging preparation
+
+The source references for 19 security invariants and all 345 ASVS register entries passed `php scripts/verify-invariants.php`. All three SBOMs and scan identities passed the inventory verifier above. These checks establish traceability. Assessors still decide applicability, sufficiency and scores.
+
+On December 11, the published rc.6 application passed 194 tests and 3,219 assertions on the disposable PostgreSQL 18.7 SQL compatibility stack, including the regression for rejecting an empty graph. All 16 critical mutations were detected with passing unmodified controls. The catalog results identify each source hash, mutation, test and outcome. [Regression counts](regression.json) · [Mutation results](mutations.json)
+
+The Windows signed installer rehearsal used the three rc.6 manifests and disposable signing and PKI material. The new read-only check verified all seven running service manifests. PostgreSQL reported version 18.7, TLS 1.3, certificate authentication and the expected client subject for each of the API, worker, dispatcher, notifier and maintenance sessions as `ccs_runtime`. An authenticated FastCGI read succeeded and the disposable project was removed. To repeat, pass `-VerifyRc6Staging` to `tests/System/signed-install.ps1` with the three published image references. [Operator procedure](../../staging.md#prepare-an-rc6-staging-handoff)
 
 ## Remaining qualification
 
-The release custodian must verify protected-source and builder provenance, signer custody and independent checkpoints. Independent engineering and cryptographic reviewers must complete the standards and mutation assessment, provider interoperability review and all sixteen scores. The deployment team must verify fleet trust, revocation, rotation, failover and alerting, then demonstrate fenced off-host recovery against approved recovery objectives. [Release criteria](../v1.md) · [Review and trust boundaries](../rc5/review.md)
+| Who | Input needed | Acceptance evidence |
+| --- | --- | --- |
+| Owner and assessors | Name independent engineering and cryptographic reviewers and the second provider or independently operated implementation. | Assess the applicable ASVS L3 controls, trust boundaries, critical mutation scope and provider interoperability. Record findings, exclusions and all 16 dimension scores, each at least 9.5/10. [Assessment mappings](../rc5/review.md) |
+| Repository owner and release custodian | Select the protected source and builder policy, name custodians and provide public trust and checkpoint references. Decide the disposition of legacy credentials and external copies. | Verify authenticated build provenance for all three manifests, independent checkpoint recovery and separation of signing roles. GitHub reported `main.protected=false` on December 11. [Release criteria](../v1.md) |
+| Fleet and PKI operators | Supply the authorized staging project and route, in-scope terminators, client and service identities, replicas, callback and object-store endpoints, and public trust references. Approve synthetic writes and a test-alert window and recipient. | Verify certificate rotation, revocation and session retirement across the fleet, failover and receipt of the test alert. The [read-only staging check](../../staging.md#prepare-an-rc6-staging-handoff) covers running images and application-to-database sessions. |
+| Recovery operator and owner | Supply an independent restore host, backup identifier, protected key and checkpoint references, maximum data loss and downtime. | Fence the source, restore off-host with fresh wrapping keys, verify authorization and safe replay, then compare measured recovery point and time with the approved limits. [Recovery procedure](../../backup-restore.md) |
+| Workload and release owners | Confirm the minimum read rate, maximum read p95 and maximum write-completion p99 before preflight. | Run the 24-hour workload last. Review the workload and continuity evidence, sign the release decision and separately authorize production deployment. |
 
 Use a separate certificate-only staging project after those gates close. Run the strict preflight first. Then run the 24-hour workload on the same checkout, images and staging project. Obtain the release decision and signatures and separate deployment authorization.
 

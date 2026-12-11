@@ -12,6 +12,7 @@ $collectCoverage = static function (): void {
     }
     $root = '/app';
     $paths = ["$root/src/","$root/bin/","$root/public/","$root/bootstrap.php"];
+    $alreadyIncluded = array_fill_keys(get_included_files(),true);
     xdebug_set_filter(XDEBUG_FILTER_CODE_COVERAGE,XDEBUG_PATH_INCLUDE,$paths);
     xdebug_start_code_coverage(XDEBUG_CC_UNUSED | XDEBUG_CC_DEAD_CODE | XDEBUG_CC_BRANCH_CHECK);
     $runId = bin2hex(random_bytes(12));
@@ -20,8 +21,9 @@ $collectCoverage = static function (): void {
         throw new RuntimeException('Cannot open coverage receipt.');
     }
     $pid = getmypid();
-    $finish = static function () use ($output,$root,$paths,$runId,$pending,$pid): void {
+    $finish = static function () use ($output,$root,$paths,$runId,$pending,$pid,$alreadyIncluded): void {
         $result = [];
+        $opcacheActive = (bool)opcache_get_status(false);
         foreach (xdebug_get_code_coverage() as $path=>$data) {
             if ($path !== $paths[3] && !str_starts_with($path,$paths[0]) &&
                 !str_starts_with($path,$paths[1]) && !str_starts_with($path,$paths[2])) {
@@ -34,7 +36,7 @@ $collectCoverage = static function (): void {
             }
             $result[$name] = ['sha256'=>hash_file('sha256',$path),'lines'=>$lines,
                 'collector'=>['sapi'=>PHP_SAPI,'entry'=>basename($_SERVER['SCRIPT_FILENAME'] ?? 'unknown'),
-                    'opcacheActive'=>(bool)opcache_get_status(false)]]
+                    'opcacheActive'=>$opcacheActive,'includedBeforeCoverage'=>isset($alreadyIncluded[$path])]]
                 + \CCS\Tests\Coverage\BranchGraph::measure($data['functions']);
         }
         $file = "$output/$runId-".getmypid().'.json';
