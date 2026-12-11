@@ -1,0 +1,37 @@
+{
+    "kind":  "successor-application-build-preview",
+    "sourceCommit":  "04accd78ec2c9c1fd4d0988ec7ff91d22e652d47",
+    "platform":  "linux/amd64",
+    "platformManifest":  "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+    "imageConfig":  "sha256:6089bb14ff69a923fae186ec674ce28d007e58c534803c6cc97bd0037a91034c",
+    "matchingBuilds":  {
+                           "workstation":  1,
+                           "hostedClean":  2,
+                           "hostedJob":  "https://github.com/shoyt/ccs/actions/runs/48678631546/job/149623236868"
+                       },
+    "database":  "PostgreSQL 18.7",
+    "regression":  {
+                       "php":  "8.6.0",
+                       "phpunit":  "12.5.1",
+                       "exitCode":  0,
+                       "tests":  193,
+                       "assertions":  3217,
+                       "errors":  0,
+                       "failures":  0,
+                       "skipped":  0
+                   },
+    "phpstan":  {
+                    "version":  "2.1.32",
+                    "level":  "max",
+                    "diagnostics":  0
+                },
+    "scan":  {
+                 "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+                 "offline":  true,
+                 "vulnerabilityMatches":  0,
+                 "secretMatches":  0,
+                 "sbom":  "application.cdx.json",
+                 "sbomSha256":  "ab1f4c9055a53653d043cfe96465d1d2a8dd6c4a7f6e361500a7f64a39b82f2c",
+                 "apkComponents":  45
+             }
+}

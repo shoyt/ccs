@@ -12,5 +12,6 @@ docs/qualification/candidate-inventory/*.cdx.json text eol=lf
 docs/qualification/candidate-build.json -text
 docs/qualification/rc5/build.json -text
 docs/qualification/rc5/inventory/*.cdx.json -text
+docs/qualification/rc5/preview/*.cdx.json -text
 docs/qualification/*.cdx.json text eol=lf
 *.pdf binary
