@@ -133,7 +133,7 @@ BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (3) Tj ET
 /Span << /ActualText (Install CCS) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (I) Tj /F2 16.8 Tf (NSTALL) Tj /F2 21 Tf ( CCS) Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 669 Tm (Release candidate 1.0.0-rc.5 targets Linux/amd64. Its qualification record identifies the application,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 669 Tm (Release candidate 1.0.0-rc.6 targets Linux/amd64. Its qualification record identifies the application,) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 654 Tm (database and broker manifests and the outstanding release gates.) Tj ET
 /Span << /ActualText (Earlier Ubuntu rc.2 staging qualification) >> BDC
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 628 Tm (E) Tj /F2 11.2 Tf (ARLIER) Tj /F2 14 Tf ( U) Tj /F2 11.2 Tf (BUNTU) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (RC) Tj /F2 14 Tf (.2 ) Tj /F2 11.2 Tf (STAGING) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (QUALIFICATION) Tj /F2 14 Tf () Tj ET
@@ -160,7 +160,7 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 300 Tm (independent client and 
 /Span << /ActualText (Earlier Windows evaluation kit) >> BDC
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 274 Tm (E) Tj /F2 11.2 Tf (ARLIER) Tj /F2 14 Tf ( W) Tj /F2 11.2 Tf (INDOWS) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (EVALUATION) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (KIT) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 250 Tm (Use each archived kit with its matching source. For 1.0.0-rc.5, follow Installing from source below.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 250 Tm (Use each archived kit with its matching source. For 1.0.0-rc.6, follow Installing from source below.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 224 Tm (The earlier GitHub evaluation snapshot is commit 6bd9c91. Its archived kit uses Windows, Docker in) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 209 Tm (Linux-container mode and a FastCGI proxy.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 183 Tm (Verify SHA256SUMS.txt against the hash in the staging handoff, then verify both archives before) Tj ET
@@ -235,11 +235,11 @@ BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (5) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (Have the PKI custodian provision separate Docker volumes for the main database, recovery cluster) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (and broker. Set the three names in the installer session.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (Load the PostgreSQL and RabbitMQ service images for rc.5 by their Linux/amd64 manifest digests.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (Load the PostgreSQL and RabbitMQ service images for rc.6 by their Linux/amd64 manifest digests.) Tj ET
 0.92 0.96 0.95 rg 54 629 504 13 re f
-BT /F3 9 Tf 64 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 633 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.5@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413) Tj ET
+BT /F3 9 Tf 64 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 633 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.6@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413) Tj ET
 0.92 0.96 0.95 rg 54 616 504 13 re f
-BT /F3 9 Tf 64 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 620 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.5@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9) Tj ET
+BT /F3 9 Tf 64 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 620 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.6@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9) Tj ET
 0.92 0.96 0.95 rg 54 591 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 595 Tm ($env:CCS_DB_PKI_VOLUME = 'ccs-main-pki') Tj ET
 0.92 0.96 0.95 rg 54 578 504 13 re f
@@ -266,7 +266,7 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 255 Tm (login. If you use sudo 
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 240 Tm (docker pull for the command below. Open the displayed activation URL on your workstation and enter) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 225 Tm (the code there.) Tj ET
 0.92 0.96 0.95 rg 54 195 504 13 re f
-BT /F3 9 Tf 68 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 199 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.5@sha256:dfe78033dc40bfa9eed13087783eacea3dca69d5de4782d0e63df15aaa3f8981) Tj ET
+BT /F3 9 Tf 68 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 199 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.6@sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788) Tj ET
 /Span << /ActualText (Upgrade PostgreSQL 17 to 18.7) >> BDC
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 174 Tm (U) Tj /F2 11.2 Tf (PGRADE) Tj /F2 14 Tf ( P) Tj /F2 11.2 Tf (OSTGRE) Tj /F2 14 Tf (SQL 17 ) Tj /F2 11.2 Tf (TO) Tj /F2 14 Tf ( 18.7) Tj ET
 EMC
@@ -786,7 +786,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 37 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 37 0 obj
-<< /Length 5706 >>
+<< /Length 5698 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -812,12 +812,12 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 427 Tm (final staging soak is p
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 401 Tm (Follow-up tests on the published images passed 3,217 assertions and detected all 16 selected critical) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 386 Tm (mutations. GitHub reproduced the database and broker images. Two cached Alpine package indexes) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 371 Tm (caused the application rebuild to miss its published digest. A successor application preview produced) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 356 Tm (the same digest on the workstation and in two clean hosted builds. Select and qualify the release) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 341 Tm (candidate before staging. The candidate evidence records the differing layer and the checks needed for) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 356 Tm (the same digest on the workstation and in two clean hosted builds. CCS selected this application) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 341 Tm (manifest for rc.6. The candidate evidence records the differing layer and the checks needed for) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 326 Tm (callbacks, object storage and database replicas.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 300 Tm (The December 7 to 8 staging workload ran for 24 hours on the preceding candidate. All 31,763) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 285 Tm (accepted writes committed. The read p95 upper bound was 266 ms against the 250 ms limit, so the run) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 270 Tm (failed. Run the rc.5 staging soak after the other qualification gates close. See the release criteria and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 270 Tm (failed. Run the rc.6 staging soak after the other qualification gates close. See the release criteria and) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 255 Tm (status.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 229 Tm (The local notifier candidate passed tests for broker acknowledgements, signing-key retirement,) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 214 Tm (credential upgrades and stable release verification. Its coverage report includes every production PHP) Tj ET
@@ -1154,20 +1154,20 @@ xref
 0000067007 00000 n 
 0000072445 00000 n 
 0000072593 00000 n 
-0000078351 00000 n 
-0000078499 00000 n 
-0000084090 00000 n 
-0000084238 00000 n 
-0000089692 00000 n 
-0000089840 00000 n 
-0000095556 00000 n 
-0000095704 00000 n 
-0000099579 00000 n 
-0000099727 00000 n 
-0000105562 00000 n 
-0000105710 00000 n 
+0000078343 00000 n 
+0000078491 00000 n 
+0000084082 00000 n 
+0000084230 00000 n 
+0000089684 00000 n 
+0000089832 00000 n 
+0000095548 00000 n 
+0000095696 00000 n 
+0000099571 00000 n 
+0000099719 00000 n 
+0000105554 00000 n 
+0000105702 00000 n 
 trailer
 << /Size 50 /Root 1 0 R >>
 startxref
-110035
+110027
 %%EOF

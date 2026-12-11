@@ -8,12 +8,12 @@ image=sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7
 receipt="$repo/docs/qualification/hardening/repeat-build.json"
 [[ $EUID != 0 ]] || { echo 'Run as your ordinary staging user.' >&2; exit 1; }
 if [[ $# == 3 ]]; then
-    [[ $3 =~ ^ccs-system-[a-z0-9-]+$ && $3 != "$project" ]] || { echo 'Supply the separate rc.5 staging project name.' >&2; exit 2; }
+    [[ $3 =~ ^ccs-system-[a-z0-9-]+$ && $3 != "$project" ]] || { echo 'Supply the separate rc.6 staging project name.' >&2; exit 2; }
     project=$3
-    image=sha256:dfe78033dc40bfa9eed13087783eacea3dca69d5de4782d0e63df15aaa3f8981
-    receipt="$repo/docs/qualification/rc5/build.json"
+    image=sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788
+    receipt="$repo/docs/qualification/rc6/build.json"
 elif [[ $# != 2 ]]; then
-    echo 'Expected preflight or full, a results directory and optionally the rc.5 staging project.' >&2
+    echo 'Expected preflight or full, a results directory and optionally the rc.6 staging project.' >&2
     exit 2
 fi
 case ${1:-} in
@@ -46,7 +46,7 @@ EOF
         if [[ -f $out/project ]]; then
             [[ $(cat "$out/project") == "$project" ]] || { echo 'Project changed after preflight.' >&2; exit 1; }
         elif [[ $project != ccs-system-qualification-rc2 ]]; then
-            echo 'Run the rc.5 preflight on this project first.' >&2
+            echo 'Run the rc.6 preflight on this project first.' >&2
             exit 1
         fi
         bash "$repo/tests/System/apache-strict-staging.sh" --soak "$project" "$out/86400.json" "$out/full" "$receipt"

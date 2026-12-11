@@ -15,3 +15,7 @@ docs/qualification/rc5/inventory/*.cdx.json -text
 docs/qualification/rc5/preview/*.cdx.json -text
 docs/qualification/*.cdx.json text eol=lf
 *.pdf binary
+
+docs/qualification/rc6/build.json -text
+docs/qualification/rc6/inventory/*.cdx.json -text
+docs/qualification/rc6/packages/*.txt text eol=lf

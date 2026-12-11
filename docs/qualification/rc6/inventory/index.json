@@ -1,0 +1,24 @@
+{
+    "receiptSha256":  "33473bb87b5b91e0136d0aa7e966251c16f66247c1969f784d91e75ab6e572d4",
+    "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "images":  {
+                   "app":  {
+                               "manifest":  "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+                               "file":  "app.cdx.json",
+                               "sha256":  "ab1f4c9055a53653d043cfe96465d1d2a8dd6c4a7f6e361500a7f64a39b82f2c",
+                               "components":  46
+                           },
+                   "postgres":  {
+                                    "manifest":  "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+                                    "file":  "postgres.cdx.json",
+                                    "sha256":  "25e6a8562de0bb79c3759a39835e3bd2a2df31e4706c6b93cc335313f27ebcd1",
+                                    "components":  54
+                                },
+                   "rabbitmq":  {
+                                    "manifest":  "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9",
+                                    "file":  "rabbitmq.cdx.json",
+                                    "sha256":  "786335755ed5e1f46d959372d64249ae22a5230d17e81ce518d075cafc23d389",
+                                    "components":  31
+                                }
+               }
+}

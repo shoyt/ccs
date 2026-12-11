@@ -4,9 +4,9 @@ on:
 permissions:
   contents: read
 env:
-  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:1.0.0-rc.5@sha256:dfe78033dc40bfa9eed13087783eacea3dca69d5de4782d0e63df15aaa3f8981
-  CCS_BROKER_IMAGE: stevenhoyt/ccs:rabbitmq-4.4.1-rc.5@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
-  CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.5@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
+  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:1.0.0-rc.6@sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788
+  CCS_BROKER_IMAGE: stevenhoyt/ccs:rabbitmq-4.4.1-rc.6@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
+  CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.6@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 
 jobs:
   runtime-rebuild:
@@ -29,11 +29,7 @@ jobs:
           context=$(mktemp -d "$RUNNER_TEMP/ccs-rebuild-XXXXXXXX")
           git archive "$GITHUB_SHA" | tar -x -C "$context"
           cd "$context"
-          if [[ $BUILD_ROLE == app ]]; then
-            # The rc.5 Windows build context supplied 0755 for every copied file and directory.
-            chmod -R 0755 -- bootstrap.php composer.json src bin public database docker/ccs.ini
-          fi
-          pwsh -NoProfile -File scripts/verify-build.ps1 -Roles "$BUILD_ROLE" -ReferenceReceipt docs/qualification/rc5/build.json -ReportPath "$RUNNER_TEMP/rebuild.json"
+          pwsh -NoProfile -File scripts/verify-build.ps1 -Roles "$BUILD_ROLE" -ReferenceReceipt docs/qualification/rc6/build.json -ReportPath "$RUNNER_TEMP/rebuild.json"
       - name: Locate differences in a divergent application rebuild
         if: failure() && matrix.role == 'app'
         shell: bash
