@@ -48,4 +48,13 @@ final class CoverageGraphTest extends TestCase
             }
         }
     }
+
+    public function testEmptyRuntimeGraphReportsTheMissingBlockAndStillFails(): void
+    {
+        $expected = BranchGraph::measure($this->graph(0,4,10,0));
+        $empty = BranchGraph::measure([]);
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('"inventoryBlocks":3,"observedBlocks":0,"firstDifferentBlock":"choose@0"');
+        BranchGraph::check('fixture.php',$expected['graphSha256'],$empty['graphSha256'],$expected['shape'],$empty['shape']);
+    }
 }

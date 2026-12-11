@@ -31,13 +31,26 @@ final class BranchGraph
         }
         ksort($shape,SORT_STRING);
         return ['graphSha256'=>hash('sha256',json_encode($shape,JSON_THROW_ON_ERROR)),
-            'branches'=>$blocks,'decisionEdges'=>$edges];
+            'branches'=>$blocks,'decisionEdges'=>$edges,'shape'=>$shape];
     }
 
-    public static function check(string $file, mixed $inventory, mixed $observed): void
+    public static function check(string $file, mixed $inventory, mixed $observed, array $expected = [], array $actual = []): void
     {
         if (!is_string($observed) || !preg_match('/^[a-f0-9]{64}$/D',$observed) || $inventory !== $observed) {
-            throw new RuntimeException("Coverage control-flow graph mismatch for $file.");
+            $message = "Coverage control-flow graph mismatch for $file.";
+            if ($expected || $actual) {
+                $detail = ['inventory'=>$inventory,'observed'=>$observed,
+                    'inventoryBlocks'=>count($expected),'observedBlocks'=>count($actual)];
+                foreach ($expected + $actual as $block=>$_) {
+                    if (($expected[$block] ?? null) !== ($actual[$block] ?? null)) {
+                        $detail += ['firstDifferentBlock'=>$block,'expected'=>$expected[$block] ?? null,
+                            'actual'=>$actual[$block] ?? null];
+                        break;
+                    }
+                }
+                $message .= ' '.json_encode($detail,JSON_THROW_ON_ERROR);
+            }
+            throw new RuntimeException($message);
         }
     }
 }

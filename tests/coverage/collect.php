@@ -32,7 +32,9 @@ $collectCoverage = static function (): void {
             foreach ($data['lines'] as $line=>$hits) {
                 if ($hits !== -2) { $lines[$line] = $hits > 0; }
             }
-            $result[$name] = ['sha256'=>hash_file('sha256',$path),'lines'=>$lines]
+            $result[$name] = ['sha256'=>hash_file('sha256',$path),'lines'=>$lines,
+                'collector'=>['sapi'=>PHP_SAPI,'entry'=>basename($_SERVER['SCRIPT_FILENAME'] ?? 'unknown'),
+                    'opcacheActive'=>(bool)opcache_get_status(false)]]
                 + \CCS\Tests\Coverage\BranchGraph::measure($data['functions']);
         }
         $file = "$output/$runId-".getmypid().'.json';

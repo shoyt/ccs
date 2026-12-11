@@ -20,6 +20,7 @@ try {
     }
     $map = [];
     $graphs = [];
+    $shapes = [];
     $interrupted = [];
     foreach ([[$inventory,false],[$runs,true]] as [$dir,$executed]) {
         foreach (glob("$dir/*.pending") ?: [] as $marker) {
@@ -34,8 +35,17 @@ try {
                 if (!isset($scope[$name]) || hash_file('sha256',"$root/$name") !== $data['sha256']) {
                     throw new RuntimeException('Coverage source mismatch.');
                 }
-                if (!$executed) {$graphs[$name] ??= $data['graphSha256'] ?? null;}
-                BranchGraph::check($name,$graphs[$name] ?? null,$data['graphSha256'] ?? null);
+                if (!$executed && !isset($graphs[$name])) {
+                    $graphs[$name] = $data['graphSha256'] ?? null;
+                    $shapes[$name] = $data['shape'] ?? [];
+                }
+                try {
+                    BranchGraph::check($name,$graphs[$name] ?? null,$data['graphSha256'] ?? null,
+                        $shapes[$name] ?? [],$data['shape'] ?? []);
+                } catch (RuntimeException $error) {
+                    throw new RuntimeException($error->getMessage().' Receipt '.basename($file).' '.
+                        json_encode($data['collector'] ?? [],JSON_THROW_ON_ERROR), previous:$error);
+                }
                 foreach (['lines','branches','decisionEdges'] as $kind) {
                     $map[$name][$kind] ??= [];
                     foreach ($data[$kind] as $id=>$hit) {
