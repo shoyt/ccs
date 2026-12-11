@@ -1,19 +1,20 @@
 # CCS
 
-CCS serves versioned JSON configuration and secrets over HTTPS. An application owner maintains a shared template. Each authorized client can read its resolved configuration, including its own overrides. Owners can apply full replacements or partial updates, inspect history and revert changes.
+CCS is a self-hosted configuration and secrets service. An application owner manages a versioned JSON template. Each client authenticates to retrieve its own resolved settings. Owners can replace the full template, merge partial changes, read history, and revert a version.
 
-The Linux/amd64 image contains the PHP-FPM API, workers and administrative commands. PostgreSQL stores encrypted snapshots and operation outcomes. RabbitMQ dispatches work. Expected versions and idempotency keys protect writes across retries. Optional signed callbacks notify callers and clients. Credentials support rotation and revocation. CCS uses ML-DSA-65 access tokens and supports encrypted backups with signed manifests and independent recovery checkpoints.
+PostgreSQL records encrypted snapshots, audit events and accepted writes. RabbitMQ distributes recoverable work references. Expected versions and idempotency keys protect updates during retries. Optional signed HTTPS callbacks notify callers and subscribers. CCS also provides ML-DSA-65 access tokens, credential rotation and revocation, encrypted backups, signed manifests and independently held recovery checkpoints.
 
-## Pull 1.0.0-rc.4
+## Evaluate 1.0.0-rc.6
+
+This Linux/amd64 image supplies the PHP API and workers. The matching source provides Compose files, migrations, the installer and examples. The PostgreSQL 18.7 production profile uses a separate database client certificate for each service.
 
 ```sh
-docker pull stevenhoyt/ccs:1.0.0-rc.4@sha256:541e02404375d5818f3ec41966f593c534bc478d4ed8b47655d25be9ee0f4322
+git clone --depth 1 --branch 1.0.0-rc.6 https://github.com/shoyt/ccs.git
+docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.6@sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788
+docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.6@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
+docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.6@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
 ```
 
-Sign in with an account that has pull access. To evaluate the full service, use the matching Compose definitions and synthetic data. [Source and quick start](https://github.com/shoyt/ccs/tree/1.0.0-rc.4) · [User guide](https://github.com/shoyt/ccs/blob/1.0.0-rc.4/docs/CCS-guide.pdf)
+Production qualification remains open. Release requires PostgreSQL 18.7 certificate-only authentication. The rc.6 qualification record identifies the exact images and their test results. The application manifest matched across the workstation and two hosted clean builds. Independent recovery, external review and the final staging soak remain open. [Qualification report](https://github.com/shoyt/ccs/blob/main/docs/qualification/rc6/README.md)
 
-## Qualification
-
-This release candidate passed 188 regression tests with 3,195 assertions. The production gates for coverage, the 24-hour strict-TLS workload, off-host recovery and independent review remain open. [Assessment and measured results](https://github.com/shoyt/ccs/blob/1.0.0-rc.4/docs/qualification/cert-recovery-edges/README.md)
-
-[Qualification and recovery procedure](https://github.com/shoyt/ccs/blob/1.0.0-rc.4/docs/qualification/reproduce-hardening.md)
+The guide covers installation, client calls, administration, the system map and asset inventory. [Tagged source and quick start](https://github.com/shoyt/ccs/tree/1.0.0-rc.6) · [PDF guide](https://github.com/shoyt/ccs/blob/1.0.0-rc.6/docs/CCS-guide.pdf)

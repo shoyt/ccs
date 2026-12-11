@@ -1,0 +1,16 @@
+{
+    "revision":  "ddb291d08445e610922507183fa6ef6f4adb4825",
+    "tree":  "e753abd78a461183be4458fec6837dc42c689548",
+    "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "scannedUtc":  "2026-12-11T03:51:44.2136551Z",
+    "scope":  "Offline scan of tracked source exported from the rc.6 tag",
+    "dependencyTargets":  [
+
+                          ],
+    "vulnerabilities":  [
+
+                        ],
+    "secrets":  [
+
+                ]
+}

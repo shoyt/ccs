@@ -10,9 +10,15 @@ The rc.6 application uses the recipe selected after three builds produced the sa
 
 ## Reproduce and verify
 
-Use the tagged checkout. Run `./scripts/verify-build.ps1 -ReferenceReceipt docs/qualification/rc6/build.json` to compare each clean image with the recorded manifest. The [package lists](packages/) give every locked name, version and Alpine checksum, including the compiler inputs. The build reads the configured Alpine repositories and rejects package drift. Long-term replay requires access to the recorded package versions. The application manifest matched on the workstation and in two clean hosted builds. The database and broker build records carry forward by exact digest. [Build receipt](build.json) · [Application build](https://github.com/shoyt/ccs/actions/runs/48678631546/job/149623236868) · [Earlier service-image evidence](../rc5/README.md#post-tag-verification-and-trust-boundaries)
+Use the rc.6 tag for installation. For a clean rebuild, use the post-tag build recipes on the qualification branch together with the [build receipt](build.json). Run `./scripts/verify-build.ps1 -ReferenceReceipt docs/qualification/rc6/build.json`. The builder compares every service manifest and checks the installed application, compiler, PostgreSQL and RabbitMQ package sets. [Locked package lists](packages/)
+
+Both recipes mount the build-only image `stevenhoyt/ccs:alpine-build-inputs-rc.6@sha256:a071e6ca65c336885edc472fd90afe6592aee8788f171306d61caa9db70a698b`. It contains 117 signature-verified Alpine v3.24 x86_64 APKs, two signed repository indexes and a repository list. The two virtual dependency packages come from the pinned service bases. Package installation and PHP extension compilation run with networking disabled. Archive this input image alongside the Dockerfile base images for disconnected rebuilding. The SHA-256 inventory covers all 120 files. [Input checksums](packages/inputs.sha256) · [Input image recipe](../../../docker/qualification-inputs.Dockerfile)
+
+The first run from the tagged source reproduced the application. PostgreSQL and RabbitMQ differed only in the day written to the locked `klogd` account in `/etc/shadow`. The build-time Alpine hook sets the original day, 20797, and the service layers again match their published digests. Local builds using the archived package inputs reproduced all three manifests. [Tagged workflow](https://github.com/shoyt/ccs/actions/runs/48708833333) · [Service date correction](https://github.com/shoyt/ccs/commit/0d54720caaf113e076495d5ee83e90d4e0d6b3f2)
 
 The packaged application passed 193 tests and 3,217 assertions against PostgreSQL 18.7. Maximum-level PHPStan reported zero diagnostics. The offline scans reported zero vulnerability or secret matches for these three runtime digests. Run `php scripts/verify-image-inventory.php docs/qualification/rc6/inventory docs/qualification/rc6/build.json docs/qualification/rc6` to verify the SBOM and scan identities. [Packaged application results](../rc5/preview/result.json) · [Inventory index](inventory/index.json)
+
+On Windows the disposable signed installer verified the three running service digests and an authenticated FastCGI read. The offline scan of the tagged source found zero secret matches and identified no dependency target. [Tagged source scan](scan-source.json)
 
 ## Remaining qualification
 
