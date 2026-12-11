@@ -1,3 +1,4 @@
 **
 !service.Dockerfile
 !rabbitmq-start.sh
+!normalize-build-date.sh
