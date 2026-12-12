@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 22 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R] >>
+<< /Type /Pages /Count 23 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R] >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -790,7 +790,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 37 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 37 0 obj
-<< /Length 5837 >>
+<< /Length 5794 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -809,234 +809,250 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 543 Tm (installation drill chec
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 528 Tm (three published manifests using the pinned Alpine package archive. All six hosted checks passed and) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 513 Tm (decision-edge coverage reached 90.09%. The rc.6 qualification record lists the archived build inputs,) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 498 Tm (results and outstanding gates.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 472 Tm (The rc.5 application passed 193 tests and 3,214 assertions against PostgreSQL 18.7. GitHub) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 457 Tm (reproduced the PostgreSQL manifest and measured 2,609 of 2,897 decision edges \(90.06%\).) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 442 Tm (Maximum-level PHPStan and integration CI passed. The signed installer verified the three published) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 427 Tm (service manifests. The 17-to-18 migration exercised interrupted promotion and fenced fallback. See the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 412 Tm (rc.5 results and final staging procedure.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 386 Tm (On December 10, the rc.4 hosted qualification branch passed the 193-test PostgreSQL suite, signed) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 371 Tm (migration and fenced fallback using the published PostgreSQL manifest. Decision-edge coverage) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 356 Tm (reached 90.09%. The clean rebuild selected a newer libffi package and failed the manifest check. The) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 341 Tm (final staging soak is pending. See the hosted qualification record.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 315 Tm (Follow-up tests on the published images passed 3,217 assertions and detected all 16 selected critical) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 300 Tm (mutations. GitHub reproduced the database and broker images. Two cached Alpine package indexes) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 285 Tm (caused the application rebuild to miss its published digest. A successor application preview produced) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 270 Tm (the same digest on the workstation and in two clean hosted builds. CCS selected this application) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 255 Tm (manifest for rc.6. The candidate evidence records the differing layer and the checks needed for) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 240 Tm (callbacks, object storage and database replicas.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 214 Tm (The December 7 to 8 staging workload ran for 24 hours on the preceding candidate. All 31,763) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 199 Tm (accepted writes committed. The read p95 upper bound was 266 ms against the 250 ms limit, so the run) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 184 Tm (failed. Run the rc.6 staging soak after the other qualification gates close. See the release criteria and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 169 Tm (status.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 143 Tm (The local notifier candidate passed tests for broker acknowledgements, signing-key retirement,) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 128 Tm (credential upgrades and stable release verification. Its coverage report includes every production PHP) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 113 Tm (file. The candidate comparison records results and open release gates.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 87 Tm (The subsequent hardening candidate passed 78 regression tests and maximum-level static analysis.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 72 Tm (The release register identifies the measured coverage shortfall and the deployment checks still open.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 472 Tm (The December 11 regression run passed 194 tests and 3,219 assertions and detected all 16 selected) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 457 Tm (critical mutations. All six qualification jobs passed on review tooling revision 5501e2e. The independent) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 442 Tm (review brief sets out the engineering, cryptographic and interoperability work for a volunteer or fully) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 427 Tm (sponsored assessment.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 401 Tm (The rc.5 application passed 193 tests and 3,214 assertions against PostgreSQL 18.7. GitHub) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 386 Tm (reproduced the PostgreSQL manifest and measured 2,609 of 2,897 decision edges \(90.06%\).) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 371 Tm (Maximum-level PHPStan and integration CI passed. The signed installer verified the three published) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 356 Tm (service manifests. The 17-to-18 migration exercised interrupted promotion and fenced fallback. See the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 341 Tm (rc.5 results and final staging procedure.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 315 Tm (On December 10, the rc.4 hosted qualification branch passed the 193-test PostgreSQL suite, signed) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 300 Tm (migration and fenced fallback using the published PostgreSQL manifest. Decision-edge coverage) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 285 Tm (reached 90.09%. The clean rebuild selected a newer libffi package and failed the manifest check. The) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 270 Tm (final staging soak is pending. See the hosted qualification record.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 244 Tm (Follow-up tests on the published images passed 3,217 assertions and detected all 16 selected critical) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 229 Tm (mutations. GitHub reproduced the database and broker images. Two cached Alpine package indexes) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 214 Tm (caused the application rebuild to miss its published digest. A successor application preview produced) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 199 Tm (the same digest on the workstation and in two clean hosted builds. CCS selected this application) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 184 Tm (manifest for rc.6. The candidate evidence records the differing layer and the checks needed for) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 169 Tm (callbacks, object storage and database replicas.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 143 Tm (The December 7 to 8 staging workload ran for 24 hours on the preceding candidate. All 31,763) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 128 Tm (accepted writes committed. The read p95 upper bound was 266 ms against the 250 ms limit, so the run) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 113 Tm (failed. Run the rc.6 staging soak after the other qualification gates close. See the release criteria and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 98 Tm (status.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 72 Tm (The local notifier candidate passed tests for broker acknowledgements, signing-key retirement,) Tj ET
 endstream
 endobj
 38 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 39 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 39 0 obj
-<< /Length 5562 >>
+<< /Length 5630 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (17) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (Before publishing test reports, run php tests/Security/report-containment.php. It checks the JSON) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (stored in Git's staging area and the publishable files in the working tree. Correct any finding and stage) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 670 Tm (the corrected file before rerunning the check.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 644 Tm (Stable signing checks the source revision and all three image digests against the release qualification) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 629 Tm (reports. The signing custodian reviews the underlying evidence. Missing reports, failed coverage) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 614 Tm (thresholds or an incomplete 24-hour workload prevent signing.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 588 Tm (To evaluate a checkout, follow the qualification instructions. The coverage report lists uncovered lines) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 573 Tm (and branches for the public API, command-line programs and application classes. The test image) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 558 Tm (includes Xdebug.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (credential upgrades and stable release verification. Its coverage report includes every production PHP) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (file. The candidate comparison records results and open release gates.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (The subsequent hardening candidate passed 78 regression tests and maximum-level static analysis.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 644 Tm (The release register identifies the measured coverage shortfall and the deployment checks still open.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 618 Tm (Before publishing test reports, run php tests/Security/report-containment.php. It checks the JSON) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 603 Tm (stored in Git's staging area and the publishable files in the working tree. Correct any finding and stage) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 588 Tm (the corrected file before rerunning the check.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 562 Tm (Stable signing checks the source revision and all three image digests against the release qualification) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 547 Tm (reports. The signing custodian reviews the underlying evidence. Missing reports, failed coverage) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 532 Tm (thresholds or an incomplete 24-hour workload prevent signing.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 506 Tm (To evaluate a checkout, follow the qualification instructions. The coverage report lists uncovered lines) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 491 Tm (and branches for the public API, command-line programs and application classes. The test image) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 476 Tm (includes Xdebug.) Tj ET
 /Span << /ActualText (Restore an approved historical backup) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 532 Tm (R) Tj /F2 11.2 Tf (ESTORE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (AN) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (APPROVED) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (HISTORICAL) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (BACKUP) Tj /F2 14 Tf () Tj ET
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 450 Tm (R) Tj /F2 11.2 Tf (ESTORE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (AN) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (APPROVED) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (HISTORICAL) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (BACKUP) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 508 Tm (The recovery custodian supplies the current checkpoint, the separately retained checkpoint for the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 493 Tm (selected signed archive and the independently trusted certificate for its signer. Use an empty, isolated) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 478 Tm (target. Supply the historical checkpoint through CCS_HISTORICAL_CHECKPOINT_FILE and run php) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 463 Tm (bin/backup.php verify BACKUP_ID --historical-signed.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 437 Tm (CCS records the selection and verifies the archive before restoring. The current checkpoint continues) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 422 Tm (to identify the latest approved backup. A successful restore adds a historical recovery event to the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 407 Tm (recovered audit log.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 381 Tm (If the recovery log records the historical selection and the database connection then fails, the selection) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 366 Tm (was authorized. Check the exit status of the restore command and verify an authenticated configuration) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 351 Tm (read before treating the database as recovered.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 325 Tm (The verifier can import the database and then discover unusable key material. Keep that target fenced.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 310 Tm (Preserve the archive and its checkpoint, correct the recovery inputs, and retry with a fresh isolated) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 295 Tm (database and key directory.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 426 Tm (The recovery custodian supplies the current checkpoint, the separately retained checkpoint for the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 411 Tm (selected signed archive and the independently trusted certificate for its signer. Use an empty, isolated) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 396 Tm (target. Supply the historical checkpoint through CCS_HISTORICAL_CHECKPOINT_FILE and run php) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 381 Tm (bin/backup.php verify BACKUP_ID --historical-signed.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 355 Tm (CCS records the selection and verifies the archive before restoring. The current checkpoint continues) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 340 Tm (to identify the latest approved backup. A successful restore adds a historical recovery event to the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 325 Tm (recovered audit log.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 299 Tm (If the recovery log records the historical selection and the database connection then fails, the selection) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 284 Tm (was authorized. Check the exit status of the restore command and verify an authenticated configuration) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 269 Tm (read before treating the database as recovered.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 243 Tm (The verifier can import the database and then discover unusable key material. Keep that target fenced.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 228 Tm (Preserve the archive and its checkpoint, correct the recovery inputs, and retry with a fresh isolated) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 213 Tm (database and key directory.) Tj ET
 /Span << /ActualText (Ubuntu staging checks) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 269 Tm (U) Tj /F2 11.2 Tf (BUNTU) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (STAGING) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (CHECKS) Tj /F2 14 Tf () Tj ET
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 187 Tm (U) Tj /F2 11.2 Tf (BUNTU) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (STAGING) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (CHECKS) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 245 Tm (The Ubuntu staging installer accepts the digest-pinned CCS image from Docker Hub or from the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 230 Tm (verified staging kit. Load the kit's PostgreSQL and RabbitMQ images as well. The installer checks all) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 215 Tm (three platform digests before creating staging credentials.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 189 Tm (The staging operator verified the archives and started CCS on Ubuntu 26.04.1 LTS. The operator) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 174 Tm (verified the existing Apache site's hostname and hybrid TLS 1.3 key exchange locally. Its ECDSA peer) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 159 Tm (signature leaves the strict post-quantum authentication gate open. A separate workstation verified the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 144 Tm (public website accepts classical-only X25519 as well as hybrid key exchange.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 118 Tm (A temporary loopback Apache listener forwarded a readiness request to CCS and returned HTTP 200) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 103 Tm (with Cache-Control: no-store.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 77 Tm (On an isolated listener the operator verified hybrid key exchange, ML-DSA-65 peer authentication and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 163 Tm (The Ubuntu staging installer accepts the digest-pinned CCS image from Docker Hub or from the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 148 Tm (verified staging kit. Load the kit's PostgreSQL and RabbitMQ images as well. The installer checks all) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 133 Tm (three platform digests before creating staging credentials.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 107 Tm (The staging operator verified the archives and started CCS on Ubuntu 26.04.1 LTS. The operator) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 92 Tm (verified the existing Apache site's hostname and hybrid TLS 1.3 key exchange locally. Its ECDSA peer) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 77 Tm (signature leaves the strict post-quantum authentication gate open. A separate workstation verified the) Tj ET
 endstream
 endobj
 40 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 41 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 41 0 obj
-<< /Length 5523 >>
+<< /Length 5123 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (18) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (CCS readiness using a disposable trust root. The test rejected a classical-only group, a classical-only) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (signature and a wrong hostname.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (A separate workstation verified the pinned disposable certificate and retrieved CCS readiness over) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 644 Tm (strict TLS through a PuTTY tunnel. Through the same private route, the workstation registered one) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 629 Tm (synthetic configuration, exchanged its owner credential for a token and read the exact version 1 value.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 614 Tm (The read without a token returned HTTP 401. The staging runbook includes the commands.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 588 Tm (The operator completed the certificate lifecycle drill on Ubuntu. After Apache rotated to a new certificate) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 573 Tm (and key, a client using the updated revocation list rejected the retired certificate and retrieved CCS) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 558 Tm (readiness with its replacement.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 532 Tm (With session resumption enabled, an existing TLS ticket remained usable after the staging client) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 517 Tm (updated its revocation list. On December 6, 2026 the operator verified the fix on a dedicated Ubuntu) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 502 Tm (Apache instance. The strict profile disables stateless tickets and the server session cache.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 476 Tm (Offering an old or newly issued ticket required a full handshake. Once the client loaded the updated) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 461 Tm (revocation list, it rejected the retired certificate without an Apache reload. CCS returned HTTP 200) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 446 Tm (through the proxy with the replacement certificate.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (public website accepts classical-only X25519 as well as hybrid key exchange.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 674 Tm (A temporary loopback Apache listener forwarded a readiness request to CCS and returned HTTP 200) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (with Cache-Control: no-store.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 633 Tm (On an isolated listener the operator verified hybrid key exchange, ML-DSA-65 peer authentication and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 618 Tm (CCS readiness using a disposable trust root. The test rejected a classical-only group, a classical-only) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 603 Tm (signature and a wrong hostname.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 577 Tm (A separate workstation verified the pinned disposable certificate and retrieved CCS readiness over) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 562 Tm (strict TLS through a PuTTY tunnel. Through the same private route, the workstation registered one) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 547 Tm (synthetic configuration, exchanged its owner credential for a token and read the exact version 1 value.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 532 Tm (The read without a token returned HTTP 401. The staging runbook includes the commands.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 506 Tm (The operator completed the certificate lifecycle drill on Ubuntu. After Apache rotated to a new certificate) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 491 Tm (and key, a client using the updated revocation list rejected the retired certificate and retrieved CCS) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 476 Tm (readiness with its replacement.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 450 Tm (With session resumption enabled, an existing TLS ticket remained usable after the staging client) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 435 Tm (updated its revocation list. On December 6, 2026 the operator verified the fix on a dedicated Ubuntu) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 420 Tm (Apache instance. The strict profile disables stateless tickets and the server session cache.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 394 Tm (Offering an old or newly issued ticket required a full handshake. Once the client loaded the updated) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 379 Tm (revocation list, it rejected the retired certificate without an Apache reload. CCS returned HTTP 200) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 364 Tm (through the proxy with the replacement certificate.) Tj ET
 /Span << /ActualText (Published evaluation image) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 420 Tm (P) Tj /F2 11.2 Tf (UBLISHED) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (EVALUATION) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (IMAGE) Tj /F2 14 Tf () Tj ET
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 338 Tm (P) Tj /F2 11.2 Tf (UBLISHED) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (EVALUATION) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (IMAGE) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 396 Tm (The previous ML-DSA-65 evaluation image passed 64 regression tests with 1,827 assertions. The tests) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 381 Tm (include access attempts by a second application with the same client name.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 355 Tm (That previous image completed a one-hour mixed workload over internal HTTP. All 50,743 checks) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 340 Tm (passed. Of 1,130 accepted writes, 1,107 committed and 23 returned expected version conflicts. The) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 325 Tm (outbox drained. The final signed deployment still requires its own 24-hour strict-TLS test. See the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 310 Tm (one-hour results.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 284 Tm (Interrupting the broker and terminating workers produced one committed version. An isolated restore) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 269 Tm (decrypted six versions, replayed two pending operations and verified restored access. The restore ran) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 254 Tm (on the same Docker host.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 228 Tm (Twenty short load profiles completed without HTTP failures. At 100 callers reading 1 MiB) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 213 Tm (configurations, the 95th percentile response took 5.09 seconds on the shared test host. The final) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 198 Tm (24-hour workload and off-host recovery exercise are still required. See the evaluation results.) Tj ET
-/Span << /ActualText (Local backup fix) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 172 Tm (L) Tj /F2 11.2 Tf (OCAL) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (BACKUP) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (FIX) Tj /F2 14 Tf () Tj ET
-EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 148 Tm (A subsequent local fix checks all three backup files before sending the first file to S3. Missing or empty) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 133 Tm (components stop the upload. The updated suite exposed this failure in the Docker Hub image.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 107 Tm (The cleanly rebuilt candidate passed all 67 tests with 1,842 assertions and restored encrypted data) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 92 Tm (through local MinIO. Two builds produced the same application digest. See the candidate verification) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 77 Tm (record.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 314 Tm (The previous ML-DSA-65 evaluation image passed 64 regression tests with 1,827 assertions. The tests) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 299 Tm (include access attempts by a second application with the same client name.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 273 Tm (That previous image completed a one-hour mixed workload over internal HTTP. All 50,743 checks) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 258 Tm (passed. Of 1,130 accepted writes, 1,107 committed and 23 returned expected version conflicts. The) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 243 Tm (outbox drained. The final signed deployment still requires its own 24-hour strict-TLS test. See the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 228 Tm (one-hour results.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 202 Tm (Interrupting the broker and terminating workers produced one committed version. An isolated restore) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 187 Tm (decrypted six versions, replayed two pending operations and verified restored access. The restore ran) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 172 Tm (on the same Docker host.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 146 Tm (Twenty short load profiles completed without HTTP failures. At 100 callers reading 1 MiB) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 131 Tm (configurations, the 95th percentile response took 5.09 seconds on the shared test host. The final) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 116 Tm (24-hour workload and off-host recovery exercise are still required. See the evaluation results.) Tj ET
 endstream
 endobj
 42 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 43 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 43 0 obj
-<< /Length 5493 >>
+<< /Length 5470 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (19) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (The beta upgrade drill preserved the existing configuration through an interrupted database password) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (change. After the upgrade, the original owner credential obtained a new token and read the original) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 670 Tm (version. The retired database password and classical token were rejected.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 644 Tm (The isolated restore database and verification completed in 5.25 seconds with the archive and recovery) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 629 Tm (key already on the same host. Production recovery time still requires a drill that includes retrieving the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 614 Tm (archive and keys on another host.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 588 Tm (The updated Compose files wait for PostgreSQL to accept TCP connections on first startup. During) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 573 Tm (initialization, both the primary database and the restore database may accept local socket connections) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 558 Tm (before CCS can connect.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 532 Tm (The staging comparison build reuses the request database connection to read wrapping-key usage.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 517 Tm (Each encryption reservation still commits separately. On Ubuntu the comparison reached 6.40 reads) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 502 Tm (per second. Its p95 read time of 286 ms and p99 write completion time of 1,828 ms exceeded the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 487 Tm (release targets.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 461 Tm (The notifier image passed the one-minute Ubuntu preflight. The subsequent 24-hour workload) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 446 Tm (completed 635,234 reads at 7.35 reads per second. Read p95 was 266 ms against the 250 ms limit. All) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 431 Tm (31,763 accepted writes committed and write completion p99 was 1,386 ms against the 1,500 ms limit.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 416 Tm (The workload failed its read latency objective. Keep the next soak for the final candidate after the other) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 401 Tm (qualification checks. See the qualification register.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 375 Tm (The local review build adds migration 011_rewrap_indexes.sql. The initializer builds indexes on the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 360 Tm (wrapping key ID in configuration versions, operation payloads and credential results. Allow time and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 345 Tm (space for index creation during a fenced upgrade. The previous signed backup format remains) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 330 Tm (readable. Notification polls load signing material when they claim a delivery. After a key-store outage,) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 315 Tm (pending deliveries can resume when their leases expire.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 289 Tm (The collector samples database counts using the configured API login. It saves the candidate) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 274 Tm (repeat-build receipt, workload exit code, service continuity, database reconciliation and combined) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 259 Tm (verdict. Inspect collector.json alongside the failedChecks list in workload/summary.json. The local) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 244 Tm (fixtures tests/load/collector-finalization.sh, tests/load/database-read.php and tests/load/rewrap-plan.sql) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 229 Tm (exercise collector outcomes, authenticated reads and the maintenance query respectively.) Tj ET
-/Span << /ActualText (Earlier staging results) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 203 Tm (E) Tj /F2 11.2 Tf (ARLIER) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (STAGING) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (RESULTS) Tj /F2 14 Tf () Tj ET
+/Span << /ActualText (Local backup fix) >> BDC
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (L) Tj /F2 11.2 Tf (OCAL) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (BACKUP) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (FIX) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 179 Tm (The later local hardening revision accepts the JWT header fields CCS issues, verifies the configured) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 164 Tm (maximum lifetime, and ties scoped tokens to one credential result. Lowering the configured token) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 149 Tm (lifetime can require a fresh credential exchange.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 123 Tm (Client callback DNS checks run before the configuration write lock. Concurrent changes still use) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 108 Tm (expectedVersion, and delivery rechecks the destination on each attempt.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 676 Tm (A subsequent local fix checks all three backup files before sending the first file to S3. Missing or empty) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 661 Tm (components stop the upload. The updated suite exposed this failure in the Docker Hub image.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 635 Tm (The cleanly rebuilt candidate passed all 67 tests with 1,842 assertions and restored encrypted data) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 620 Tm (through local MinIO. Two builds produced the same application digest. See the candidate verification) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 605 Tm (record.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 579 Tm (The beta upgrade drill preserved the existing configuration through an interrupted database password) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 564 Tm (change. After the upgrade, the original owner credential obtained a new token and read the original) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 549 Tm (version. The retired database password and classical token were rejected.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 523 Tm (The isolated restore database and verification completed in 5.25 seconds with the archive and recovery) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 508 Tm (key already on the same host. Production recovery time still requires a drill that includes retrieving the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 493 Tm (archive and keys on another host.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 467 Tm (The updated Compose files wait for PostgreSQL to accept TCP connections on first startup. During) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 452 Tm (initialization, both the primary database and the restore database may accept local socket connections) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 437 Tm (before CCS can connect.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 411 Tm (The staging comparison build reuses the request database connection to read wrapping-key usage.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 396 Tm (Each encryption reservation still commits separately. On Ubuntu the comparison reached 6.40 reads) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 381 Tm (per second. Its p95 read time of 286 ms and p99 write completion time of 1,828 ms exceeded the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 366 Tm (release targets.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 340 Tm (The notifier image passed the one-minute Ubuntu preflight. The subsequent 24-hour workload) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 325 Tm (completed 635,234 reads at 7.35 reads per second. Read p95 was 266 ms against the 250 ms limit. All) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 310 Tm (31,763 accepted writes committed and write completion p99 was 1,386 ms against the 1,500 ms limit.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 295 Tm (The workload failed its read latency objective. Keep the next soak for the final candidate after the other) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 280 Tm (qualification checks. See the qualification register.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 254 Tm (The local review build adds migration 011_rewrap_indexes.sql. The initializer builds indexes on the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 239 Tm (wrapping key ID in configuration versions, operation payloads and credential results. Allow time and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 224 Tm (space for index creation during a fenced upgrade. The previous signed backup format remains) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 209 Tm (readable. Notification polls load signing material when they claim a delivery. After a key-store outage,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 194 Tm (pending deliveries can resume when their leases expire.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 168 Tm (The collector samples database counts using the configured API login. It saves the candidate) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 153 Tm (repeat-build receipt, workload exit code, service continuity, database reconciliation and combined) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 138 Tm (verdict. Inspect collector.json alongside the failedChecks list in workload/summary.json. The local) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 123 Tm (fixtures tests/load/collector-finalization.sh, tests/load/database-read.php and tests/load/rewrap-plan.sql) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 108 Tm (exercise collector outcomes, authenticated reads and the maintenance query respectively.) Tj ET
 endstream
 endobj
 44 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 45 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 45 0 obj
-<< /Length 4463 >>
+<< /Length 5356 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (20) Tj ET
-0.92 0.96 0.95 rg 54 696 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 700 Tm (sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 675 Tm (On December 6, 2026, this CCS image passed 55 regression tests with 1,749 assertions. Four clean) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 660 Tm (builds per service produced matching Linux/amd64 manifests on one Docker host.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 634 Tm (Over one hour the mixed workload completed 23,385 iterations and passed all 51,110 checks with zero) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 619 Tm (HTTP failures. PostgreSQL accounted for all 1,140 accepted updates, including 1,119 commits and 21) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 604 Tm (expected version conflicts. The outbox drained.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 578 Tm (HTTP p95 was 86 ms and time from submission to observed commit at p95 was 348 ms. The staging) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 563 Tm (kit contains the images used for this run. See the verification record for the exact workload and image) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 548 Tm (identities.) Tj ET
-/Span << /ActualText (GitHub evaluation snapshot) >> BDC
-BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 522 Tm (G) Tj /F2 11.2 Tf (IT) Tj /F2 14 Tf (H) Tj /F2 11.2 Tf (UB) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (EVALUATION) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (SNAPSHOT) Tj /F2 14 Tf () Tj ET
+/Span << /ActualText (Earlier staging results) >> BDC
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (E) Tj /F2 11.2 Tf (ARLIER) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (STAGING) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (RESULTS) Tj /F2 14 Tf () Tj ET
 EMC
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 498 Tm (On December 6, 2026, the local CCS hardening candidate passed a one-hour mixed workload. All five) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 483 Tm (application services ran the image identified below. The original Docker Hub beta image has its own) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 468 Tm (verification report.) Tj ET
-0.92 0.96 0.95 rg 54 438 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 442 Tm (sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 417 Tm (Two simulated callers used 10 KiB configurations with a 5% target write share. All 53,801 checks) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 402 Tm (passed, with zero HTTP failures.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 376 Tm (PostgreSQL accounted for all 1,198 accepted updates. It committed 1,178 and returned 20 expected) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 361 Tm (version conflicts. The outbox drained and all five application services remained up.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 335 Tm (HTTP response time at the 95th percentile was 72 ms. Time from submission to observed commit at) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 320 Tm (that percentile was 284 ms.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 294 Tm (The regression suite passed 51 tests and 1,703 assertions. Separate exercises verified FastCGI) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 279 Tm (authentication, interrupted database-role upgrades and restored owner and client access. A notifier) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 264 Tm (interrupted after its receiver recorded an event retried with the same delivery ID. Use the receiver) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 249 Tm (deduplication procedure in this guide.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 223 Tm (The evaluation snapshot report records the original workload and review findings. The hardening report) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 208 Tm (tracks the later fixes and their tests. Production sign-off awaits staging checks of the HTTPS proxy and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 193 Tm (certificate, hybrid TLS, alert delivery and off-host recovery, along with human security review and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 178 Tm (agreed operating targets.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 676 Tm (The later local hardening revision accepts the JWT header fields CCS issues, verifies the configured) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 661 Tm (maximum lifetime, and ties scoped tokens to one credential result. Lowering the configured token) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 646 Tm (lifetime can require a fresh credential exchange.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 620 Tm (Client callback DNS checks run before the configuration write lock. Concurrent changes still use) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 605 Tm (expectedVersion, and delivery rechecks the destination on each attempt.) Tj ET
+0.92 0.96 0.95 rg 54 575 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 579 Tm (sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 554 Tm (On December 6, 2026, this CCS image passed 55 regression tests with 1,749 assertions. Four clean) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 539 Tm (builds per service produced matching Linux/amd64 manifests on one Docker host.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 513 Tm (Over one hour the mixed workload completed 23,385 iterations and passed all 51,110 checks with zero) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 498 Tm (HTTP failures. PostgreSQL accounted for all 1,140 accepted updates, including 1,119 commits and 21) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 483 Tm (expected version conflicts. The outbox drained.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 457 Tm (HTTP p95 was 86 ms and time from submission to observed commit at p95 was 348 ms. The staging) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 442 Tm (kit contains the images used for this run. See the verification record for the exact workload and image) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 427 Tm (identities.) Tj ET
+/Span << /ActualText (GitHub evaluation snapshot) >> BDC
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 401 Tm (G) Tj /F2 11.2 Tf (IT) Tj /F2 14 Tf (H) Tj /F2 11.2 Tf (UB) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (EVALUATION) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (SNAPSHOT) Tj /F2 14 Tf () Tj ET
+EMC
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 377 Tm (On December 6, 2026, the local CCS hardening candidate passed a one-hour mixed workload. All five) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 362 Tm (application services ran the image identified below. The original Docker Hub beta image has its own) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 347 Tm (verification report.) Tj ET
+0.92 0.96 0.95 rg 54 317 504 13 re f
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 321 Tm (sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 296 Tm (Two simulated callers used 10 KiB configurations with a 5% target write share. All 53,801 checks) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 281 Tm (passed, with zero HTTP failures.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 255 Tm (PostgreSQL accounted for all 1,198 accepted updates. It committed 1,178 and returned 20 expected) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 240 Tm (version conflicts. The outbox drained and all five application services remained up.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 214 Tm (HTTP response time at the 95th percentile was 72 ms. Time from submission to observed commit at) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 199 Tm (that percentile was 284 ms.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 173 Tm (The regression suite passed 51 tests and 1,703 assertions. Separate exercises verified FastCGI) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 158 Tm (authentication, interrupted database-role upgrades and restored owner and client access. A notifier) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 143 Tm (interrupted after its receiver recorded an event retried with the same delivery ID. Use the receiver) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 128 Tm (deduplication procedure in this guide.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 102 Tm (The evaluation snapshot report records the original workload and review findings. The hardening report) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 87 Tm (tracks the later fixes and their tests. Production sign-off awaits staging checks of the HTTPS proxy and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 72 Tm (certificate, hybrid TLS, alert delivery and off-host recovery, along with human security review and) Tj ET
 endstream
 endobj
 46 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 47 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 47 0 obj
-<< /Length 5783 >>
+<< /Length 364 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (21) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (agreed operating targets.) Tj ET
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 49 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+49 0 obj
+<< /Length 5783 >>
+stream
+BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
+0.60 0.75 0.72 RG 54 739 m 558 739 l S
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (22) Tj ET
 /Span << /ActualText (Asset inventory) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (A) Tj /F2 16.8 Tf (SSET) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (INVENTORY) Tj /F2 21 Tf () Tj ET
 EMC
@@ -1081,16 +1097,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 103 Tm (Broker volume. rabbitmq
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 88 Tm (and maintenance worker can restart using persistent service state.) Tj ET
 endstream
 endobj
-48 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 49 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+50 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 51 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-49 0 obj
+51 0 obj
 << /Length 4273 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (22) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (23) Tj ET
 BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 700 Tm (-) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 700 Tm (Cryptographic assets. The keys volume holds the root and key ring. The installer places) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 685 Tm (postgres-password, runtime-password, backup-password, broker-password, restore-password and) Tj ET
@@ -1124,59 +1140,61 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 283 Tm (boundaries.) Tj ET
 endstream
 endobj
 xref
-0 50
+0 52
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000262 00000 n 
-0000000332 00000 n 
-0000000407 00000 n 
-0000000475 00000 n 
-0000000621 00000 n 
-0000004304 00000 n 
-0000004450 00000 n 
-0000009773 00000 n 
-0000009921 00000 n 
-0000015336 00000 n 
-0000015484 00000 n 
-0000021211 00000 n 
-0000021359 00000 n 
-0000026448 00000 n 
-0000026596 00000 n 
-0000031472 00000 n 
-0000031620 00000 n 
-0000037164 00000 n 
-0000037312 00000 n 
-0000040033 00000 n 
-0000040181 00000 n 
-0000043212 00000 n 
-0000043360 00000 n 
-0000049542 00000 n 
-0000049690 00000 n 
-0000055991 00000 n 
-0000056139 00000 n 
-0000061067 00000 n 
-0000061215 00000 n 
-0000066751 00000 n 
-0000066899 00000 n 
-0000067506 00000 n 
-0000067654 00000 n 
-0000073092 00000 n 
-0000073240 00000 n 
-0000079129 00000 n 
-0000079277 00000 n 
-0000084891 00000 n 
-0000085039 00000 n 
-0000090614 00000 n 
-0000090762 00000 n 
-0000096307 00000 n 
-0000096455 00000 n 
-0000100970 00000 n 
-0000101118 00000 n 
-0000106953 00000 n 
-0000107101 00000 n 
+0000000269 00000 n 
+0000000339 00000 n 
+0000000414 00000 n 
+0000000482 00000 n 
+0000000628 00000 n 
+0000004311 00000 n 
+0000004457 00000 n 
+0000009780 00000 n 
+0000009928 00000 n 
+0000015343 00000 n 
+0000015491 00000 n 
+0000021218 00000 n 
+0000021366 00000 n 
+0000026455 00000 n 
+0000026603 00000 n 
+0000031479 00000 n 
+0000031627 00000 n 
+0000037171 00000 n 
+0000037319 00000 n 
+0000040040 00000 n 
+0000040188 00000 n 
+0000043219 00000 n 
+0000043367 00000 n 
+0000049549 00000 n 
+0000049697 00000 n 
+0000055998 00000 n 
+0000056146 00000 n 
+0000061074 00000 n 
+0000061222 00000 n 
+0000066758 00000 n 
+0000066906 00000 n 
+0000067513 00000 n 
+0000067661 00000 n 
+0000073099 00000 n 
+0000073247 00000 n 
+0000079093 00000 n 
+0000079241 00000 n 
+0000084923 00000 n 
+0000085071 00000 n 
+0000090246 00000 n 
+0000090394 00000 n 
+0000095916 00000 n 
+0000096064 00000 n 
+0000101472 00000 n 
+0000101620 00000 n 
+0000102035 00000 n 
+0000102183 00000 n 
+0000108018 00000 n 
+0000108166 00000 n 
 trailer
-<< /Size 50 /Root 1 0 R >>
+<< /Size 52 /Root 1 0 R >>
 startxref
-111426
+112491
 %%EOF

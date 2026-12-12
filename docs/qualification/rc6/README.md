@@ -41,6 +41,10 @@ Repeated requests to a local CLI server and a single-worker PHP-FPM pool produce
 
 ## Review and staging preparation
 
+All six qualification jobs also passed on review tooling revision `5501e2e`, including coverage, the three image rebuilds, maximum-level PHPStan and the PostgreSQL certificate-only check. Integration CI passed at the same revision. [Qualification jobs](https://github.com/shoyt/ccs/actions/runs/48784271616) · [Integration CI](https://github.com/shoyt/ccs/actions/runs/48784272830)
+
+The owner selected volunteer or fully sponsored independent review. The [reviewer brief](independent-review.md) identifies the source, evidence, roles and required report.
+
 The source references for 19 security invariants and all 345 ASVS register entries passed `php scripts/verify-invariants.php`. All three SBOMs and scan identities passed the inventory verifier above. These checks establish traceability. Assessors still decide applicability, sufficiency and scores.
 
 On December 11, the published rc.6 application passed 194 tests and 3,219 assertions on the disposable PostgreSQL 18.7 SQL compatibility stack, including the regression for rejecting an empty graph. All 16 critical mutations were detected with passing unmodified controls. The catalog results identify each source hash, mutation, test and outcome. [Regression counts](regression.json) · [Mutation results](mutations.json)

@@ -10,6 +10,8 @@ Use the three Linux/amd64 manifests below with the tagged checkout. The PostgreS
 
 The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
 
+Independent engineering and cryptographic review is open for rc.6. The reviewer brief describes the volunteer or fully sponsored scope and the evidence needed for sign-off. [Independent review brief](docs/qualification/rc6/independent-review.md)
+
 Retrieve the matching source and service images.
 
 ```sh

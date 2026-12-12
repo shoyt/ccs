@@ -17,4 +17,6 @@ docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.6@sha256:622
 
 Production qualification remains open. Release requires PostgreSQL 18.7 certificate-only authentication. The rc.6 qualification record identifies the exact images and their test results. All six hosted checks passed. GitHub reproduced all three published manifests using pinned build inputs and measured 90.09% decision-edge coverage. Independent recovery, external review and the final staging soak remain open. [Qualification report](https://github.com/shoyt/ccs/blob/main/docs/qualification/rc6/README.md)
 
-The guide covers installation, client calls, administration, the system map and asset inventory. [Tagged source and quick start](https://github.com/shoyt/ccs/tree/1.0.0-rc.6) · [PDF guide](https://github.com/shoyt/ccs/blob/1.0.0-rc.6/docs/CCS-guide.pdf)
+The independent review brief identifies the artifacts, scope and evidence for volunteer or fully sponsored reviews. All six qualification jobs passed again on review tooling revision `5501e2e`. [Reviewer brief](https://github.com/shoyt/ccs/blob/main/docs/qualification/rc6/independent-review.md) · [Qualification jobs](https://github.com/shoyt/ccs/actions/runs/48784271616)
+
+The guide covers installation, client calls, administration, the system map and asset inventory. [Tagged source and quick start](https://github.com/shoyt/ccs/tree/1.0.0-rc.6) · [Current PDF guide](https://github.com/shoyt/ccs/blob/main/docs/CCS-guide.pdf)
