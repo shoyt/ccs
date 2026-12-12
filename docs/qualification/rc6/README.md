@@ -41,7 +41,7 @@ Repeated requests to a local CLI server and a single-worker PHP-FPM pool produce
 
 ## Review and staging preparation
 
-All six qualification jobs also passed on review tooling revision `5501e2e`, including coverage, the three image rebuilds, maximum-level PHPStan and the PostgreSQL certificate-only check. Integration CI passed at the same revision. [Qualification jobs](https://github.com/shoyt/ccs/actions/runs/48784271616) · [Integration CI](https://github.com/shoyt/ccs/actions/runs/48784272830)
+All six qualification jobs also passed on review tooling revision `5501e2e`, including coverage, the three image rebuilds, maximum-level PHPStan and the PostgreSQL certificate-only check. This run covered 2,482 of 2,525 lines (98.30%), 3,165 of 3,328 basic blocks (95.10%) and 2,609 of 2,897 decision edges (90.06%). Integration CI passed at the same revision. [Coverage job](https://github.com/shoyt/ccs/actions/runs/48784271616/job/149980435728) [Qualification jobs](https://github.com/shoyt/ccs/actions/runs/48784271616) · [Integration CI](https://github.com/shoyt/ccs/actions/runs/48784272830)
 
 The owner selected volunteer or fully sponsored independent review. The [reviewer brief](independent-review.md) identifies the source, evidence, roles and required report.
 
