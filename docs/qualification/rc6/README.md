@@ -57,6 +57,22 @@ The Windows signed installer rehearsal used the three rc.6 manifests and disposa
 
 ## Remaining qualification
 
+On December 14 the seven engineering reports below were assembled for the rc.6 tag and the three manifest digests listed above. Each report identifies its source and images and carries SHA-512 hashes of its supporting files. The qualification check on the partial packet stopped at the missing mutation report and produced no qualification manifest. The stable release remains on hold. [Report hash index](engineering-reports.json) · [Verifier and report format](../reproduce-hardening.md#stable-release-evidence)
+
+| Prepared report | Evidence checked |
+| --- | --- |
+| Source | Clean tagged checkout, 157 PHP files checked, 22-page tagged guide verified. Packaged source paths match the hosted review revision. |
+| Regression | 194 tests, 3,219 assertions, zero failures, errors or skips. [Regression receipt](regression.json) |
+| Static analysis | Maximum-level PHPStan on the packaged bootstrap, source, binaries and public entry points. [Hosted run](https://github.com/shoyt/ccs/actions/runs/48784271616) |
+| Coverage | All production PHP, including child processes. The latest reviewed run reached 98.30% of lines, 95.10% of basic blocks and 90.06% of decision edges. |
+| Security tests | Passing database-role authorization, token and key integrity cases in the retained test report, plus the hosted compound-outage recovery drill. |
+| Scans | Trivy ran offline against the tagged source and all three exported images using the December 14 vulnerability database. It reported zero vulnerability and secret matches. Each scanned image configuration matched its candidate record. [Scan evidence](post-soak-scans.json) |
+| Reproducibility | The three published Linux/amd64 manifests still match the build record. GitHub reported successful independent rebuild and package checks. [Build receipt](build.json) |
+
+Six reports still need evidence. The release operator can finish the soak report by reviewing CPU, memory, process counts and I/O alongside database growth and the recorded service limits. The aggregate verdict establishes duration, performance, continuity and reconciliation. The verifier separately requires `resourcesBounded`. The original collector files needed for that review are `resources.txt`, `database.jsonl`, `limits.txt` and `platform.txt` under the run's protected `full` directory. The existing run can supply them.
+
+For **mutation**, independent reviewers must assess the scope of the 16 detected mutations and disposition any exclusions. For **provenance**, the owner must approve the source and builder protection policy and designate signing and checkpoint custodians. GitHub reported the main branch unprotected on December 14. Its public attestation lookups returned HTTP 404 for all three image subjects. For **transport**, the operator must inventory the enabled routes, trust roots and replicas and authorize revocation, failover and a test alert to a named recipient. For **recovery**, the operator must supply the independent target, approved recovery objectives, backup and custody references and a fencing window. For **independent review**, engineering and cryptographic reviewers and an independent interoperability provider or operator must deliver the assessment and scores. Release signatures and any production deployment decision follow that work.
+
 | Who | Input needed | Acceptance evidence |
 | --- | --- | --- |
 | Owner and assessors | Name independent engineering and cryptographic reviewers and the second provider or independently operated implementation. | Assess the applicable ASVS L3 controls, trust boundaries, critical mutation scope and provider interoperability. Record findings, exclusions and all 16 dimension scores, each at least 9.5/10. [Assessment mappings](../rc5/review.md) |

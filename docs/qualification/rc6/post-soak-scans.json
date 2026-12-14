@@ -1,0 +1,47 @@
+{
+    "sourceTag": "1.0.0-rc.6",
+    "sourceCommit": "ddb291d08445e610922507183fa6ef6f4adb4825",
+    "sourceTree": "e753abd78a461183be4458fec6837dc42c689548",
+    "databaseUpdatedUtc": "2026-12-14T19:30:08.290311424Z",
+    "databaseSha256": "57e6caa9dbfd6b5c7798539d93dd685660978f8952a08fa71ef52f3df7dc5033",
+    "scope": "Tagged tracked source and three exported Linux/amd64 runtime images. Local offline vulnerability and secret scans. Composer declares PHP and extensions only.",
+    "results": [
+        {
+            "subject": "source",
+            "scannedUtc": "2026-12-14T23:23:25Z",
+            "scanner": "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+            "vulnerabilities": [],
+            "secretMatches": 0
+        },
+        {
+            "subject": "app",
+            "scannedUtc": "2026-12-14T23:23:30Z",
+            "scanner": "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+            "manifest": "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+            "config": "sha256:6089bb14ff69a923fae186ec674ce28d007e58c534803c6cc97bd0037a91034c",
+            "os": "alpine 3.24.4",
+            "vulnerabilities": [],
+            "secretMatches": 0
+        },
+        {
+            "subject": "postgres",
+            "scannedUtc": "2026-12-14T23:23:46Z",
+            "scanner": "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+            "manifest": "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+            "config": "sha256:8ff9fb72ccc544b7f4a391b09957be445bd88dd62af05086d7db1add8625732a",
+            "os": "alpine 3.24.4",
+            "vulnerabilities": [],
+            "secretMatches": 0
+        },
+        {
+            "subject": "rabbitmq",
+            "scannedUtc": "2026-12-14T23:24:00Z",
+            "scanner": "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+            "manifest": "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9",
+            "config": "sha256:3cc02543f5dc22af34bdd5318274eb39a823d0135e9eacb31ce67d3b65966bd5",
+            "os": "alpine 3.24.4",
+            "vulnerabilities": [],
+            "secretMatches": 0
+        }
+    ]
+}
