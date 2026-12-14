@@ -8,6 +8,10 @@ The rc.6 application uses the recipe selected after three builds produced the sa
 | `postgres-18.7-rc.6` | `sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413` |
 | `rabbitmq-4.4.1-rc.6` | `sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9` |
 
+## December 12 staging run
+
+The rc.6 staging soak passed the 24-hour collection gate. The workload recorded 651,324 reads at 7.54 reads/s, 32,567 accepted writes and 32,567 committed writes in 86403.26 seconds. Read p95 was 212 ms (limit 250 ms) and write completion p99 was 1152 ms (limit 1,500 ms). The collector reported service continuity as true and database reconciliation as true. The preflight passed on the same staging project. The frozen minimum read rate was 5 reads/s. Independent review, recovery and release approval remain open. [Staging evidence](staging-soak-20261212.json)
+
 ## Reproduce and verify
 
 Use the rc.6 tag for installation. For a clean rebuild, check out build revision `61b1a100d10bd566133efe07d2d32671d5c155ed` and use the [build receipt](build.json). Its packaged PHP source and database scripts match the tag. Run `./scripts/verify-build.ps1 -ReferenceReceipt docs/qualification/rc6/build.json`. The builder compares every service manifest and checks the installed application, compiler, PostgreSQL and RabbitMQ package sets. [Locked package lists](packages/)
@@ -59,9 +63,9 @@ The Windows signed installer rehearsal used the three rc.6 manifests and disposa
 | Repository owner and release custodian | Select the protected source and builder policy, name custodians and provide public trust and checkpoint references. Decide the disposition of legacy credentials and external copies. | Verify authenticated build provenance for all three manifests, independent checkpoint recovery and separation of signing roles. GitHub reported `main.protected=false` on December 11. [Release criteria](../v1.md) |
 | Fleet and PKI operators | Supply the authorized staging project and route, in-scope terminators, client and service identities, replicas, callback and object-store endpoints, and public trust references. Approve synthetic writes and a test-alert window and recipient. | Verify certificate rotation, revocation and session retirement across the fleet, failover and receipt of the test alert. The [read-only staging check](../../staging.md#prepare-an-rc6-staging-handoff) covers running images and application-to-database sessions. |
 | Recovery operator and owner | Supply an independent restore host, backup identifier, protected key and checkpoint references, maximum data loss and downtime. | Fence the source, restore off-host with fresh wrapping keys, verify authorization and safe replay, then compare measured recovery point and time with the approved limits. [Recovery procedure](../../backup-restore.md) |
-| Workload and release owners | Confirm the minimum read rate, maximum read p95 and maximum write-completion p99 before preflight. | Run the 24-hour workload last. Review the workload and continuity evidence, sign the release decision and separately authorize production deployment. |
+| Workload and release owners | The operator fixed the staging thresholds before preflight. | Review the archived workload and resource trends alongside the remaining independent evidence. Obtain the release decision, signatures and separate authorization for deployment. |
 
-Use a separate certificate-only staging project after those gates close. Run the strict preflight first. Then run the 24-hour workload on the same checkout, images and staging project. Obtain the release decision and signatures and separate deployment authorization.
+To repeat the workload, use a fresh results directory on a separate certificate-only staging project. Run the strict preflight and full workload on the same checkout, images and project.
 
 ```sh
 bash scripts/ubuntu-soak.sh preflight "$HOME/ccs-rc6-soak" ccs-system-qualification-rc6

@@ -1,0 +1,44 @@
+{
+    "stagingStartedUtc": "2026-12-12T17:25:29Z",
+    "checkout": "261396c2255996d717f702e3849eeba084f73a88",
+    "applicationManifest": "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+    "policySha256": "578f6986c899948e98e332dff49ee83323742f9804a43484593e8bee0766d171",
+    "objectives": {
+        "seconds": 86400,
+        "clients": 2,
+        "bytes": 10240,
+        "minReadsPerSecond": 5,
+        "readP95Ms": 250,
+        "completionP99Ms": 1500
+    },
+    "workload": {
+        "passedWorkload": true,
+        "elapsedSeconds": 86403.257352125,
+        "readsPerSecond": 7.538188026240904,
+        "failedChecks": [],
+        "counts": {
+            "reads": 651324,
+            "accepted": 32567,
+            "committed": 32567
+        },
+        "latencyUpperBoundMs": {
+            "read": {
+                "p50": 78,
+                "p95": 212,
+                "p99": 324
+            },
+            "completion": {
+                "p50": 346,
+                "p95": 818,
+                "p99": 1152
+            }
+        }
+    },
+    "collector": {
+        "workloadExitCode": 0,
+        "serviceContinuity": true,
+        "databaseReconciled": true,
+        "passedCollection": true
+    },
+    "verdict": "passed"
+}
