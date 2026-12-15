@@ -1,0 +1,24 @@
+{
+    "platform":  "linux/amd64",
+    "sourceDateEpoch":  0,
+    "startedUtc":  "2026-12-15T22:45:37.2642182Z",
+    "images":  {
+                   "app":  {
+                               "manifests":  [
+                                                 "sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429",
+                                                 "sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429"
+                                             ],
+                               "matched":  true,
+                               "packageSet":  {
+                                                  "packages":  45,
+                                                  "sha256":  "e5540c2288c3aeebe23a24aaf65ddb0dc23f11961b0bc88d9a4cc73a5ed59a6b"
+                                              },
+                               "localImage":  "ccs-rebuild-a8c408dcc4d9406ea1199a4ea7dc198b:app-b",
+                               "compilerPackages":  {
+                                                        "packages":  93,
+                                                        "sha256":  "fcf775a6e935519cfd3d151c5e47c71584e407943710b02d8802925451b2f14c"
+                                                    }
+                           }
+               },
+    "finishedUtc":  "2026-12-15T22:54:20.1094838Z"
+}
