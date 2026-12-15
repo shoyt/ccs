@@ -78,7 +78,7 @@
       "dimension": "Performance / disaster recovery / operations",
       "standards": "Mandate §§10,12,16",
       "severity": "High",
-      "description": "Strict workload passed; resource review and complete host loss remain open",
+      "description": "Strict workload and resource review passed for rc.6; complete host loss remains open",
       "rootCause": "The rc.6 strict staging collector met the agreed throughput and latency objectives. The resource time series and independent host recovery still need review.",
       "consequence": "Unknown strict-profile capacity, latency and outage exposure.",
       "failureConditions": "High load, lost host or simultaneous live and restored deployments.",
@@ -86,7 +86,7 @@
       "remediation": "Establish workload and RPO/RTO, run exact signed image 24 hours, measure recovery and exercise incident procedures.",
       "status": "Externally blocked",
       "verificationRequirements": "Ubuntu staging facts and final local implementation; independent restore location, alert delivery, fenced failover, accepted workload and recovery measurements.",
-      "testEvidence": "Twenty short load profiles and admission measurements on the published image, with persistent work recovery and replicated-worker tests. Candidate MinIO recovery included a 601 ms first authenticated read inside the verifier and 5.25 seconds to provision and finish verification on the shared host. See evaluation-checks.json and candidate-verification.json. The rc.6 strict run recorded 651324 reads and 32567 committed writes in 86403 seconds with service continuity and database reconciliation. See rc6/staging-soak-20261212.json. Resource bounds, off-host recovery, failover and operator alert evidence remain open.",
+      "testEvidence": "Twenty short load profiles and admission measurements on the published image, with persistent work recovery and replicated-worker tests. Candidate MinIO recovery included a 601 ms first authenticated read inside the verifier and 5.25 seconds to provision and finish verification on the shared host. See evaluation-checks.json and candidate-verification.json. The rc.6 strict run recorded 651324 reads and 32567 committed writes in 86403 seconds with service continuity and database reconciliation. See rc6/staging-soak-20261212.json. The two-client resource assessment covered all seven containers in 1362 snapshots. See rc6/soak-resources-20261212.json. Off-host recovery, failover and operator alert evidence remain open.",
       "residualRisk": "A single physical host cannot demonstrate independent custody or survive its own loss.",
       "externalDependencies": "Staging operator, recovery target and sink",
       "approvalRequirements": "Approve staging drills and targets"

@@ -1,0 +1,241 @@
+{
+    "inputsSha256": {
+        "resources.txt": "69fdb4ede4550455df458a41b9c5667e4fef14bfe867039b62097fd952b31ca8",
+        "database.jsonl": "b9e59410162f5cdc30d2bbe97059585eff104b92b1c1dfe0b54d25bed1beecd0",
+        "limits.txt": "fa99065c1211bad2482b041f42950a969df004e10c65549ab8b7e9e2f9324743",
+        "platform.txt": "368d58a6433f34c449d5aecc0a21e21e8f457dffcf2f176cf4687d33e254d3d6"
+    },
+    "platform": [
+        "Linux x86_64",
+        "daemon=29.10.1 os=linux arch=x86_64 cpus=1 memoryBytes=1002725376 storageDriver=overlayfs",
+        "Docker Compose version v5.8.1"
+    ],
+    "snapshots": 1362,
+    "firstUtc": "2026-12-12T17:25:29Z",
+    "lastUtc": "2026-12-13T17:25:20Z",
+    "maxGapSeconds": 66,
+    "combinedMemoryMiB": {
+        "first": 172.822,
+        "peak": 300.251,
+        "last": 235.425
+    },
+    "combinedCpuPercent": {
+        "p95": 86.65,
+        "peak": 118.88
+    },
+    "services": {
+        "api": {
+            "image": "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+            "limitMiB": 384,
+            "firstMiB": 25.83,
+            "peakMiB": 25.83,
+            "lastMiB": 16.08,
+            "sixHourMedianMiB": [
+                13.68,
+                13.64,
+                13.81,
+                14.1
+            ],
+            "peakCpuPercent": 46.88,
+            "pidsRange": [
+                4,
+                4
+            ],
+            "blockReadBytesFirstLast": [
+                11900000,
+                58400000
+            ],
+            "blockWriteBytesFirstLast": [
+                1450000,
+                7070000
+            ]
+        },
+        "dispatcher": {
+            "image": "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+            "limitMiB": 128,
+            "firstMiB": 9.852,
+            "peakMiB": 9.852,
+            "lastMiB": 5,
+            "sixHourMedianMiB": [
+                4.844,
+                3.887,
+                4.391,
+                4.008
+            ],
+            "peakCpuPercent": 3.96,
+            "pidsRange": [
+                1,
+                2
+            ],
+            "blockReadBytesFirstLast": [
+                1850000,
+                8430000
+            ],
+            "blockWriteBytesFirstLast": [
+                1490000,
+                5800000
+            ]
+        },
+        "maintenance": {
+            "image": "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+            "limitMiB": 256,
+            "firstMiB": 7.812,
+            "peakMiB": 7.812,
+            "lastMiB": 2.902,
+            "sixHourMedianMiB": [
+                2.91,
+                2.895,
+                2.875,
+                2.902
+            ],
+            "peakCpuPercent": 1.48,
+            "pidsRange": [
+                1,
+                1
+            ],
+            "blockReadBytesFirstLast": [
+                156000,
+                385000
+            ],
+            "blockWriteBytesFirstLast": [
+                1180000,
+                5860000
+            ]
+        },
+        "notifier": {
+            "image": "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+            "limitMiB": 128,
+            "firstMiB": 8.297,
+            "peakMiB": 8.297,
+            "lastMiB": 3.203,
+            "sixHourMedianMiB": [
+                3.227,
+                3.172,
+                3.16,
+                3.16
+            ],
+            "peakCpuPercent": 2.05,
+            "pidsRange": [
+                1,
+                1
+            ],
+            "blockReadBytesFirstLast": [
+                86000,
+                160000
+            ],
+            "blockWriteBytesFirstLast": [
+                1110000,
+                5980000
+            ]
+        },
+        "postgres": {
+            "image": "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+            "limitMiB": 768,
+            "firstMiB": 51.79,
+            "peakMiB": 191.6,
+            "lastMiB": 178.2,
+            "sixHourMedianMiB": [
+                116.3,
+                175.4,
+                176.6,
+                177
+            ],
+            "peakCpuPercent": 66.46,
+            "pidsRange": [
+                13,
+                24
+            ],
+            "blockReadBytesFirstLast": [
+                31400000,
+                3890000000
+            ],
+            "blockWriteBytesFirstLast": [
+                69100000,
+                17600000000
+            ]
+        },
+        "rabbitmq": {
+            "image": "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9",
+            "limitMiB": 768,
+            "firstMiB": 60.87,
+            "peakMiB": 107.2,
+            "lastMiB": 25.95,
+            "sixHourMedianMiB": [
+                24.77,
+                21.66,
+                22.65,
+                26.57
+            ],
+            "peakCpuPercent": 47.71,
+            "pidsRange": [
+                23,
+                45
+            ],
+            "blockReadBytesFirstLast": [
+                76200000,
+                171000000
+            ],
+            "blockWriteBytesFirstLast": [
+                42000000,
+                86300000
+            ]
+        },
+        "worker": {
+            "image": "sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788",
+            "limitMiB": 256,
+            "firstMiB": 8.371,
+            "peakMiB": 8.371,
+            "lastMiB": 4.09,
+            "sixHourMedianMiB": [
+                4.613,
+                3.742,
+                3.676,
+                3.852
+            ],
+            "peakCpuPercent": 7.43,
+            "pidsRange": [
+                1,
+                2
+            ],
+            "blockReadBytesFirstLast": [
+                262000,
+                2920000
+            ],
+            "blockWriteBytesFirstLast": [
+                1070000,
+                5690000
+            ]
+        }
+    },
+    "database": {
+        "samples": 1364,
+        "maxGapSeconds": 64.94,
+        "first": {
+            "time": "2026-12-12T17:25:29.453899+00:00",
+            "connections": 5,
+            "bytes": 9852607,
+            "outbox": 0,
+            "oldestPendingSeconds": 0,
+            "pendingCallbacks": 0,
+            "operations": 24,
+            "versions": 24
+        },
+        "last": {
+            "time": "2026-12-13T17:25:33.804149+00:00",
+            "connections": 5,
+            "bytes": 525194943,
+            "outbox": 0,
+            "oldestPendingSeconds": 0,
+            "pendingCallbacks": 0,
+            "operations": 32593,
+            "versions": 32593
+        },
+        "connectionsRange": [
+            4,
+            10
+        ],
+        "peakOutbox": 2,
+        "maxPendingAgeSeconds": 1.110498,
+        "peakPendingCallbacks": 0
+    }
+}

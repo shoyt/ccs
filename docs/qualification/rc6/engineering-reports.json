@@ -25,6 +25,11 @@
         "supportingFiles": 3
     },
     {
+        "gate": "soak",
+        "reportSha512": "3ef2be726c541aeaa2329a41be5112a5d28d369a3d5295f5a61e854fa1f59d5400c34819cab5c0b8a4533a47980f436e07f1afd12dbaf53a98f1dd7de1810265",
+        "supportingFiles": 7
+    },
+    {
         "gate": "source",
         "reportSha512": "f55687131efa4bbe7c03a4ec06b438f5fef212722a3dc2193c44a924dbaa05de0dc5443ff2b69a46c94f3c9315a1eea033c6967b7b7859784ed3c12755920cd9",
         "supportingFiles": 1
