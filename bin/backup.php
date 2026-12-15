@@ -224,6 +224,7 @@ try {
         }
         \CCS\Persistence\Migrations::apply($db);
         $db->query('UPDATE registration_recovery SET commitment=NULL WHERE commitment IS NOT NULL');
+        $db->query("UPDATE configurations SET recovery_codes='{}' WHERE cardinality(recovery_codes)>0");
         $keys = backupStream('php://memory','w+b');
         try {
             $in = backupStream("$privateCopy/keys",'rb');

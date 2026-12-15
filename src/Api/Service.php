@@ -6,6 +6,7 @@ namespace CCS\Api;
 
 use CCS\Auth\Credentials;
 use CCS\Auth\RegistrationRecovery;
+use CCS\Auth\OwnerRecovery;
 use CCS\Configuration\Pointer;
 use CCS\Configuration\Template;
 use CCS\Operations\Operations;
@@ -24,6 +25,12 @@ final class Service
     {
         if ($method === 'POST' && $path === '/api/v1/auth/token') {
             return [200,$this->auth->exchange($body)];
+        }
+        if ($method === 'POST' && $path === '/api/v1/auth/recovery/enroll') {
+            return [200,OwnerRecovery::enroll($this->db,$this->auth,$body,$correlation)];
+        }
+        if ($method === 'POST' && $path === '/api/v1/auth/recovery/redeem') {
+            return [200,OwnerRecovery::redeem($this->db,$this->auth,$body,$correlation)];
         }
         if ($method === 'POST' && $path === '/api/v1/put') {
             return [202,$this->ops->accept($body, $token === null ? null : $this->auth->principal($token), $correlation)];

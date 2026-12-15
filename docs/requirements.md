@@ -1,5 +1,7 @@
 # CCS implementation and verification record
 
+The owner-recovery preview supports authenticated enrollment and single-use replacement of a lost long-lived owner credential. Migration 012 leaves existing owners unenrolled. The integration and concurrency checks cover replacement, identity binding, token invalidation and competing redemptions. [Owner procedure](operations.md#recover-an-established-owner-account) · [Integration checks](../tests/Integration/OwnerRecoveryTest.php) · [Concurrency checks](../tests/Concurrency/WritersTest.php)
+
 The supported installer uses patched PostgreSQL 18.7, TLS 1.3 and certificate-only network logins with exact role maps. Release requires a passing certificate-only transport check on the candidate. [Installer and migration evidence](qualification/postgres18-install/README.md)
 
 The [rc.6 qualification record](qualification/rc6/README.md#remaining-qualification) tracks the current reports and outstanding release gates. The [earlier hardening register](qualification/hardening-matrix.md) and receipts below describe the candidates tested at the time.

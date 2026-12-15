@@ -56,3 +56,11 @@ Provision the backup and release certificates independently, escrow the recovery
 ## Supported database profile
 
 Follow the [certificate installation and cutover runbook](postgres18-install.md) for PostgreSQL 18.7. Keep the source fenced until the signed restore, authenticated read and queue checks are complete. Admit target traffic only after the release decision.
+
+## Recover an established owner account
+
+In the owner-recovery preview, enroll after registration commits, while you still have the current owner credential. Submit JSON over HTTPS to `POST /api/v1/auth/recovery/enroll` with `appId`, `ownerId` and `credential`. Save the two returned `recoveryCodes` offline, separate from the credential. Enrolling again replaces both codes. Existing owners can enroll after migration 012 and runtime grant provisioning.
+
+If the owner credential is lost, send `appId`, `ownerId` and one `recoveryCode` to `POST /api/v1/auth/recovery/redeem`. Save the returned `ownerCredential` and `replacementRecoveryCode` immediately. Exchange the new credential at `/api/v1/auth/token`. Recovery invalidates every earlier owner credential and its tokens. Client credentials and configuration versions are preserved. If the response is lost, use the other saved code. A previously unenrolled owner who has lost their only credential cannot use this flow.
+
+The normal initializer applies migration 012 and grants the runtime role access to the verifier column. Each 256-bit random code is shown once. Only SHA-256 digests enter PostgreSQL. Redemption consumes the code, registers its replacement, rotates the owner credential and records an audit event in one transaction. Both routes use the authentication rate limit and no-store responses. Monitor `ownerRecovery` enrollments and redemptions in the audit stream. The backup restore command clears saved-code verifiers to prevent replay from an older snapshot. Reconcile owner credentials before promotion and enroll again afterward.

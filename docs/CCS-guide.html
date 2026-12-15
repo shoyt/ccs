@@ -13,7 +13,7 @@ figure{margin:1.25rem 0}figure img{display:block;width:min(100%,42rem);height:au
 <body><main>
 <header><h1>CCS user guide and specification</h1>
 <p>CCS stores versioned JSON configurations and secrets for applications. An owner maintains one shared template. Each registered client retrieves its own resolved view over HTTPS. A service can keep its configuration in memory and reload it after a version-change notification.</p></header>
-<nav aria-label="Contents"><a href="#features">Features</a><a href="#structure">System map</a><a href="#install">Install</a><a href="#create">Create</a><a href="#recovery">Registration recovery</a><a href="#modify">Modify</a><a href="#admin">Administer</a><a href="#queue">Queue recovery</a><a href="#callbacks">Callbacks</a><a href="#qualification">Release qualification</a><a href="#assets">Assets</a><a href="CCS-guide.pdf">PDF edition</a></nav>
+<nav aria-label="Contents"><a href="#features">Features</a><a href="#structure">System map</a><a href="#install">Install</a><a href="#create">Create</a><a href="#recovery">Registration recovery</a><a href="#owner-recovery">Owner recovery</a><a href="#modify">Modify</a><a href="#admin">Administer</a><a href="#queue">Queue recovery</a><a href="#callbacks">Callbacks</a><a href="#qualification">Release qualification</a><a href="#assets">Assets</a><a href="CCS-guide.pdf">PDF edition</a></nav>
 <section id="features"><h2>Features and service contract</h2>
 <ul><li>Versioned writes with asynchronous status, request idempotency, optimistic concurrency and optional write deadlines.</li>
 <li>Full replacement, recursive partial writes, historical owner reads and revert as a new version. JSON Pointer selects a value or several paths.</li>
@@ -140,6 +140,14 @@ $create['recoveryCommitment'] = hash('sha256', $bytes);</pre>
 <p>POST those fields plus a fresh UUID requestId and the returned integer expectedGeneration to operations/{operationId}/recovery/replace. Save the new ownerCredential immediately. The prior credential is revoked in the same transaction.</p>
 <p>Replaying a replacement returns its generation. If its credential was lost, read the current generation and submit a new requestId.</p>
 <p>First successful owner authentication, including pending lookup, closes recovery. The proof expires 24 hours after the original acceptance. The deadline survives replacements. The server stores credential hashes and a recovery commitment. Keep proofs out of URLs, transcripts and logs.</p></section>
+<section id="owner-recovery"><h2>Recover an established owner account</h2>
+<p>The preview adds saved codes for new and existing owners. After registration commits, enroll with your current long-lived owner credential over HTTPS. Store both returned codes offline with the appId and ownerId, separate from the credential. Enrolling again replaces both codes.</p>
+<pre>$enrolled = sendCcs 'auth/recovery/enroll' $identity
+$reset = sendCcs 'auth/recovery/redeem' @{
+    appId = $identity.appId; ownerId = $identity.ownerId
+    recoveryCode = $savedCode
+}</pre>
+<p>On redemption, store ownerCredential and replacementRecoveryCode immediately. The previous owner credentials and their tokens lose access. If the response is lost, use the other saved code. After restoring a backup, reconcile credentials and enroll again. The <a href="operations.md">operations guide</a> covers migration 012, grants and audit events.</p></section>
 <section id="modify"><h2>Read and modify a configuration</h2>
 <p>This read supplies the expected version for the next write. Use partial mode to preserve omitted keys. Objects merge recursively. Explicit null sets an existing property or creates it. An incoming array replaces the entire array.</p>
 <pre>$view = sendCcs 'get' @{appId=$app; mode='base'} $auth

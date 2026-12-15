@@ -41,6 +41,9 @@ final class Migrations
             if (!($db->row("SELECT to_regclass('ccs.configuration_versions_wrap_kid') AS id")['id'] ?? null)) {
                 $db->executeSqlFile(dirname(__DIR__,2).'/database/migrations/011_rewrap_indexes.sql');
             }
+            if (!$db->row("SELECT 1 FROM pg_attribute WHERE attrelid='ccs.configurations'::regclass AND attname='recovery_codes' AND NOT attisdropped")) {
+                $db->executeSqlFile(dirname(__DIR__,2).'/database/migrations/012_owner_recovery.sql');
+            }
         } finally {
             if ($db->pdo->inTransaction()) {
                 $db->pdo->rollBack();
