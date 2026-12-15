@@ -2,7 +2,7 @@
 
 The supported installer uses patched PostgreSQL 18.7, TLS 1.3 and certificate-only network logins with exact role maps. Release requires a passing certificate-only transport check on the candidate. [Installer and migration evidence](qualification/postgres18-install/README.md)
 
-The [current hardening register](qualification/hardening-matrix.md) records the local candidate, failed gates and remaining external exercises. Earlier receipts below retain their original scope.
+The [rc.6 qualification record](qualification/rc6/README.md#remaining-qualification) tracks the current reports and outstanding release gates. The [earlier hardening register](qualification/hardening-matrix.md) and receipts below describe the candidates tested at the time.
 
 The report containment check reads staged Git objects as well as working and untracked publishable reports. A sanitized working copy cannot mask an earlier staged credential. The regression fixture exercises that case in a disposable Git repository.
 

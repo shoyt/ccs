@@ -1,6 +1,6 @@
 # PostgreSQL 18.7 installation and cutover
 
-Use a reviewed CCS checkout that contains `compose.certificate.yaml`. The published rc.2 checkout predates this installer. The following PowerShell examples use placeholder paths and volume names.
+For rc.6, use the `1.0.0-rc.6` checkout and the three Linux/amd64 runtime manifests listed in the [candidate record](qualification/rc6/README.md). The [staging handoff](staging.md#prepare-an-rc6-staging-handoff) identifies the separate checks for running image digests and database service identities. The following PowerShell examples use placeholder paths and volume names.
 
 ## Prepare identities and storage
 

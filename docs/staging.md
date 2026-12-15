@@ -10,7 +10,7 @@ pwsh -NoProfile -File ./scripts/verify-rc6-staging.ps1 -Project ccs-system-quali
 
 The check compares each running database, broker, API, worker, dispatcher, notifier and maintenance container with the rc.6 build receipt. It opens a database session from each running application service and checks PostgreSQL 18.7, TLS 1.3, certificate authentication, the service certificate subject and the mapped runtime role. Save the output with the checkout revision. Fleet revocation, failover, backup and recovery need their own exercises.
 
-Use `scripts/prepare-staging.ps1` to record the reachable HTTPS endpoint, access route, public trust references, permission for synthetic writes, alert destination and window, off-host restore target and recovery objectives. Keep private material in the staging stores. The [review handoff](qualification/rc6/README.md#remaining-qualification) lists the additional decisions and who makes them. Run the strict preflight and the 24-hour soak after the other gates close.
+Use `scripts/prepare-staging.ps1` to record the reachable HTTPS endpoint, access route, public trust references, permission for synthetic writes, alert destination and window, off-host restore target and recovery objectives. Keep private material in the staging stores. The [review handoff](qualification/rc6/README.md#remaining-qualification) lists the additional decisions and who makes them. The December 12–13 rc.6 run completed preflight and the 24-hour workload on the same project. Use its receipts for this candidate. [Workload and continuity](qualification/rc6/staging-soak-20261212.json) · [Resource measurements](qualification/rc6/soak-resources-20261212.json)
 
 ## Earlier evaluation kits
 
