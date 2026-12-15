@@ -480,7 +480,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 25 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 25 0 obj
-<< /Length 2353 >>
+<< /Length 2520 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -505,7 +505,8 @@ BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 561 Tm (}) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 536 Tm (On redemption, store ownerCredential and replacementRecoveryCode immediately. The previous) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 521 Tm (owner credentials and their tokens lose access. If the response is lost, use the other saved code. After) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 506 Tm (restoring a backup, reconcile credentials and enroll again. The operations guide covers migration 012,) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 491 Tm (grants and audit events.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 491 Tm (grants and audit events. For staging, pull stevenhoyt/ccs:owner-recovery-preview-2 by the manifest in) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 476 Tm (the qualification record.) Tj ET
 endstream
 endobj
 26 0 obj
@@ -1211,36 +1212,36 @@ xref
 0000040486 00000 n 
 0000043517 00000 n 
 0000043665 00000 n 
-0000046070 00000 n 
-0000046218 00000 n 
-0000052400 00000 n 
-0000052548 00000 n 
-0000058849 00000 n 
-0000058997 00000 n 
-0000063925 00000 n 
-0000064073 00000 n 
-0000069609 00000 n 
-0000069757 00000 n 
-0000070364 00000 n 
-0000070512 00000 n 
-0000075950 00000 n 
-0000076098 00000 n 
-0000081967 00000 n 
-0000082115 00000 n 
-0000087834 00000 n 
-0000087982 00000 n 
-0000093619 00000 n 
-0000093767 00000 n 
-0000099303 00000 n 
-0000099451 00000 n 
-0000104697 00000 n 
-0000104845 00000 n 
-0000106352 00000 n 
-0000106500 00000 n 
-0000112335 00000 n 
-0000112483 00000 n 
+0000046237 00000 n 
+0000046385 00000 n 
+0000052567 00000 n 
+0000052715 00000 n 
+0000059016 00000 n 
+0000059164 00000 n 
+0000064092 00000 n 
+0000064240 00000 n 
+0000069776 00000 n 
+0000069924 00000 n 
+0000070531 00000 n 
+0000070679 00000 n 
+0000076117 00000 n 
+0000076265 00000 n 
+0000082134 00000 n 
+0000082282 00000 n 
+0000088001 00000 n 
+0000088149 00000 n 
+0000093786 00000 n 
+0000093934 00000 n 
+0000099470 00000 n 
+0000099618 00000 n 
+0000104864 00000 n 
+0000105012 00000 n 
+0000106519 00000 n 
+0000106667 00000 n 
+0000112502 00000 n 
+0000112650 00000 n 
 trailer
 << /Size 54 /Root 1 0 R >>
 startxref
-116808
+116975
 %%EOF

@@ -2,7 +2,7 @@
 param([Parameter(Mandatory=$true)][string]$Application,
     [Parameter(Mandatory=$true)][string]$Postgres,
     [Parameter(Mandatory=$true)][string]$Rabbitmq,
-    [switch]$VerifyRc6Staging)
+    [switch]$VerifyRc6Staging, [string]$ApplicationReceipt)
 $ErrorActionPreference='Stop'
 $repository=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 . (Join-Path $PSScriptRoot 'custody-fixture.ps1')
@@ -69,7 +69,7 @@ try {
         checkStep 'installed manifest'
         if ($actual.digest -cne $images[$role]) {throw "Unexpected platform digest for $service."}
     }
-    if ($VerifyRc6Staging) {& "$repository/scripts/verify-rc6-staging.ps1" -Project $project}
+    if ($VerifyRc6Staging -or $ApplicationReceipt) {& "$repository/scripts/verify-rc6-staging.ps1" -Project $project -ApplicationReceipt $ApplicationReceipt}
     $probe=& docker run --rm --pull never --network ($project+'_default') -v ($repository+'/tests:/app/tests:ro') $Application php tests/System/fastcgi-smoke.php
     checkStep 'authenticated read'
     if (($probe | ConvertFrom-Json).readVersion -ne 1) {throw 'Signed installation did not serve the registered configuration.'}

@@ -1,5 +1,13 @@
 # Set up a CCS staging site
 
+## Prepare the owner recovery preview
+
+Use the preview checkout and the published preview-2 application with the rc.6 database and broker. Pass the preview application build receipt to the staging verifier. It checks the running image of every service and the five PostgreSQL certificate sessions. The following example assumes a dedicated project named `ccs-system-owner-recovery`. [Preview manifests and qualification record](https://github.com/shoyt/ccs/tree/main/docs/qualification/owner-recovery)
+
+```powershell
+./scripts/verify-rc6-staging.ps1 -Project ccs-system-owner-recovery -ApplicationReceipt ./docs/qualification/owner-recovery/build.json
+```
+
 ## Prepare an rc.6 staging handoff
 
 Install the three digests in the [rc.6 candidate record](qualification/rc6/README.md) on a separate Linux/amd64 project with the PostgreSQL 18.7 certificate profile. Use the latest reviewed verification checkout for the following command. On Ubuntu, run it as an operator with access to the local Docker daemon. Substitute the actual staging project name.
