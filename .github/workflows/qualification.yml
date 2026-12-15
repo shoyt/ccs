@@ -4,7 +4,7 @@ on:
 permissions:
   contents: read
 env:
-  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:1.0.0-rc.6@sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788
+  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:owner-recovery-preview-2@sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429
   CCS_BROKER_IMAGE: stevenhoyt/ccs:rabbitmq-4.4.1-rc.6@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
   CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.6@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 
@@ -29,7 +29,14 @@ jobs:
           context=$(mktemp -d "$RUNNER_TEMP/ccs-rebuild-XXXXXXXX")
           git archive "$GITHUB_SHA" | tar -x -C "$context"
           cd "$context"
-          pwsh -NoProfile -File scripts/verify-build.ps1 -Roles "$BUILD_ROLE" -ReferenceReceipt docs/qualification/rc6/build.json -ReportPath "$RUNNER_TEMP/rebuild.json"
+          if [[ "$BUILD_ROLE" == app ]]; then
+            pwsh -NoProfile -File scripts/verify-build.ps1 -Roles app -ReportPath "$RUNNER_TEMP/rebuild.json"
+            rebuilt=$(php -r '$r=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR); echo $r["images"]["app"]["manifests"][0];' "$RUNNER_TEMP/rebuild.json")
+            echo "Two clean builds produced $rebuilt. Published reference is $CCS_CANDIDATE_IMAGE."
+            test "$rebuilt" = "${CCS_CANDIDATE_IMAGE##*@}"
+          else
+            pwsh -NoProfile -File scripts/verify-build.ps1 -Roles "$BUILD_ROLE" -ReferenceReceipt docs/qualification/rc6/build.json -ReportPath "$RUNNER_TEMP/rebuild.json"
+          fi
       - name: Locate differences in a divergent application rebuild
         if: failure() && matrix.role == 'app'
         shell: bash
@@ -170,7 +177,7 @@ jobs:
             }
             printf("* Interrupted receipts — %d\n",count($r["interruptedReceipts"]));
             printf("* Report SHA-256 — %s\n",hash_file("sha256",$argv[1]));
-          ' "$path" >> "$GITHUB_STEP_SUMMARY"
+          ' "$path" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Remove the disposable test stack
         if: always()
         run: |

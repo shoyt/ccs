@@ -12,7 +12,7 @@ final class Admission
     {
         $class = match ($path) {
             '/api/v1/put' => 'write',
-            '/api/v1/auth/token' => 'auth',
+            '/api/v1/auth/token', '/api/v1/auth/recovery/enroll', '/api/v1/auth/recovery/redeem' => 'auth',
             default => preg_match('!^/api/v1/operations/[^/]+/(?:lookup|retry|recovery/(?:status|replace))$!D', $path) ? 'auth' : 'read',
         };
         $limit = (int) (getenv('CCS_RATE_' . strtoupper($class)) ?: match ($class) {

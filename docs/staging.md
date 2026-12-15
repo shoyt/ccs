@@ -1,5 +1,20 @@
 # Set up a CCS staging site
 
+## Prepare the owner recovery preview
+
+Use the preview checkout and the published preview-2 application with the rc.6 database and broker. Pass the preview application build receipt to the staging verifier. It checks the running image of every service and the five PostgreSQL certificate sessions. The following example assumes a dedicated project named `ccs-system-owner-recovery`. [Preview manifests and qualification record](https://github.com/shoyt/ccs/tree/main/docs/qualification/owner-recovery)
+
+```powershell
+./scripts/verify-rc6-staging.ps1 -Project ccs-system-owner-recovery -ApplicationReceipt ./docs/qualification/owner-recovery/build.json
+```
+
+Once the preceding release checks are complete, run the final soak on calare.org from the reviewed checkout. Use a fresh result directory and the same isolated project in both commands. The last argument selects preview-2 and its three-image build receipt. Reuse the predeclared targets of 5 reads/s minimum, 250 ms maximum read p95 and 1,500 ms maximum write-completion p99.
+
+```sh
+bash scripts/ubuntu-soak.sh preflight "$HOME/ccs-owner-preview2-soak" ccs-system-owner-recovery owner-recovery-preview-2
+bash scripts/ubuntu-soak.sh full "$HOME/ccs-owner-preview2-soak" ccs-system-owner-recovery owner-recovery-preview-2
+```
+
 ## Prepare an rc.6 staging handoff
 
 Install the three digests in the [rc.6 candidate record](qualification/rc6/README.md) on a separate Linux/amd64 project with the PostgreSQL 18.7 certificate profile. Use the latest reviewed verification checkout for the following command. On Ubuntu, run it as an operator with access to the local Docker daemon. Substitute the actual staging project name.

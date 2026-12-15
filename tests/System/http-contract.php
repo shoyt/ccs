@@ -67,6 +67,15 @@ $identity = json_encode(['appId'=>$registration->appId,'ownerId'=>$registration-
 waitForCommit('operations/'.$registration->operationId.'/lookup',$identity);
 request($route.'status',json_encode($proof,JSON_THROW_ON_ERROR),401);
 $owner = json_decode(request('auth/token',$identity,200))->accessToken;
+$saved = json_decode(request('auth/recovery/enroll',$identity,200))->recoveryCodes;
+$account = ['appId'=>$registration->appId,'ownerId'=>$registration->ownerId];
+$redeem = json_encode($account+['recoveryCode'=>$saved[0]],JSON_THROW_ON_ERROR);
+$recovered = json_decode(request('auth/recovery/redeem',$redeem,200));
+request('auth/recovery/redeem',$redeem,401);
+request('auth/token',$identity,401);
+request('get',json_encode(['appId'=>$registration->appId],JSON_THROW_ON_ERROR),401,$owner);
+$identity = json_encode($account+['credential'=>$recovered->ownerCredential],JSON_THROW_ON_ERROR);
+$owner = json_decode(request('auth/token',$identity,200))->accessToken;
 $update = '{"appId":"'.$registration->appId.'","expectedVersion":1,"writeMode":"partial","configuration":{"db":{"host":null,"new":null},"items":[],"\u0000field":null}}';
 $op = json_decode(request('put',$update,202,$owner));
 waitForCommit('operations/'.$op->operationId,null,$owner);
