@@ -4,7 +4,7 @@ on:
 permissions:
   contents: read
 env:
-  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:owner-recovery-preview-1@sha256:2d5675f9894c010af5e252ffdad8505616414faba5223cb4f9752a2b4fe1c4bf
+  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:owner-recovery-preview-2@sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429
   CCS_BROKER_IMAGE: stevenhoyt/ccs:rabbitmq-4.4.1-rc.6@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
   CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.6@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 
@@ -177,7 +177,7 @@ jobs:
             }
             printf("* Interrupted receipts — %d\n",count($r["interruptedReceipts"]));
             printf("* Report SHA-256 — %s\n",hash_file("sha256",$argv[1]));
-          ' "$path" >> "$GITHUB_STEP_SUMMARY"
+          ' "$path" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Remove the disposable test stack
         if: always()
         run: |
