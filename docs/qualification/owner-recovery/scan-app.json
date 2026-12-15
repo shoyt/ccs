@@ -1,0 +1,10 @@
+{
+    "subject":  "app",
+    "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "scannedUtc":  "2026-12-15T22:52:13.4007080Z",
+    "config":  "sha256:eb29add03dbf7bd7d440219a5136c065b2d6c8f5dfaa030f0ec5fd8572910244",
+    "vulnerabilities":  [
+
+                        ],
+    "secretMatches":  0
+}

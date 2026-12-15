@@ -6,12 +6,12 @@ PostgreSQL records encrypted snapshots, audit events and accepted writes. Rabbit
 
 ## Owner recovery preview
 
-The Linux/amd64 application image `stevenhoyt/ccs:owner-recovery-preview-1` adds offline, single-use recovery codes. Enroll with the current owner credential before it is lost. Use the matching preview checkout for migration 012 and its database grants. The preview uses the rc.6 PostgreSQL and RabbitMQ digests below and requires its own release review. [Preview source](https://github.com/shoyt/ccs/tree/review/owner-account-recovery) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
+The Linux/amd64 application image `stevenhoyt/ccs:owner-recovery-preview-2` adds offline, single-use recovery codes. Enroll with the current owner credential before it is lost. Use the matching preview checkout for migration 012 and its database grants. The preview uses the rc.6 PostgreSQL and RabbitMQ digests below and requires its own release review. [Preview source](https://github.com/shoyt/ccs/tree/review/owner-account-recovery) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
 
-Pull the owner recovery preview by its verified Linux/amd64 manifest.
+Two clean local builds and two clean GitHub builds reproduced the preview-2 Linux/amd64 manifest. [Build and test evidence](https://github.com/shoyt/ccs/tree/main/docs/qualification/owner-recovery)
 
 ~~~sh
-docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-1@sha256:2d5675f9894c010af5e252ffdad8505616414faba5223cb4f9752a2b4fe1c4bf
+docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429
 ~~~
 
 ## Evaluate 1.0.0-rc.6
