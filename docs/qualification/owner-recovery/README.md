@@ -14,10 +14,24 @@ The application source is `1cafbf96d8c0c41ad04d87c22b88f586b124fe47`. Two clean 
 
 The packaged preview-2 runtime passed all 197 tests with 3,258 assertions against PostgreSQL 18.7. These include identity binding, credential and token invalidation, rollback and concurrent single-use redemption. [Regression receipt](regression.json)
 
-Offline Trivy checks of the exported preview-2 application and the archived source returned zero vulnerability and secret matches with the local scanner database. The CycloneDX inventory contains 46 components, including 45 Alpine packages. The scan and inventory identify the same application configuration digest. The PostgreSQL and RabbitMQ manifests retain their pinned inventories. [Application scan](scan-app.json) · [Source scan](scan-source.json) · [Application SBOM](app.cdx.json) · [Service inventories](../rc6/inventory/)
+Offline Trivy checks of the archived qualification source at commit `1496ed0` and all three exported images returned zero vulnerability and secret matches with the local scanner database. The CycloneDX inventory contains 46 components, including 45 Alpine packages. The scan and inventory identify the same application configuration digest. The PostgreSQL and RabbitMQ manifests retain their pinned inventories. [Application scan](scan-app.json) · [Source scan](scan-source.json) · [Application SBOM](app.cdx.json) · [PostgreSQL scan](scan-postgres.json) · [RabbitMQ scan](scan-rabbitmq.json) · [Service inventories](../rc6/inventory/)
 
 ## Review and staging
 
-The hosted workflow checks independent rebuilds, maximum-level PHPStan, coverage, signed PostgreSQL migration and rollback, and certificate-only installation. The operator can verify the preview before the final soak using the staging procedure. [Candidate workflow](https://github.com/shoyt/ccs/actions/runs/49668146669) · [Staging verification](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/staging.md)
+All six hosted checks passed on `1496ed0`. They covered independent reproducibility of all three manifests, maximum-level PHPStan, PostgreSQL 18.7 certificate-only installation, signed 17-to-18 migration and rollback, and coverage across production PHP including child processes. The HTTP and signed-restore fixtures exercised owner recovery on this candidate. [Hosted job receipts](hosted.json)
 
-A human reviewer must assess credential replacement, revocation, audit and restore behavior before merging. Stable release also requires independent engineering and cryptographic assessment, interoperability evidence, a source and builder protection policy with named custodians, a fleet transport exercise and an independently operated recovery target. The previous 24-hour soak applies to rc.6. The recovery application needs its own final soak after the preceding work. [Release responsibilities](../rc6/README.md#remaining-qualification)
+| Production PHP metric | Covered | Applicable | Coverage |
+| --- | ---: | ---: | ---: |
+| Lines | 2,520 | 2,566 | 98.21% |
+| Basic blocks | 3,194 | 3,361 | 95.03% |
+| Decision edges | 2,631 | 2,923 | 90.01% |
+
+The decision-edge count meets the 90% minimum. [Coverage receipt](coverage.json)
+
+The signed installer on Windows verified the seven service image digests in a disposable deployment. The API, worker, dispatcher, notifier and maintenance service authenticated to PostgreSQL 18.7 with their service certificates over TLS 1.3. An authenticated FastCGI read passed. [Installer receipt](installer.json)
+
+Seven of thirteen engineering reports are prepared for this source and image set. They record source integrity, regression, static analysis, coverage, security tests, scans and reproducibility. The archived reports and supporting files passed SHA-512 readback. [Report hashes](engineering-reports.json) · [Source comparison](source.json) · [Candidate workflow](https://github.com/shoyt/ccs/actions/runs/49668146669) · [Staging verification](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/staging.md)
+
+The PostgreSQL 18.7 fixture detected all 18 selected critical mutations. The two added cases verify the issued code count and the audit outcome recorded on redemption. Independent assessment of the catalog scope remains open. [Mutation receipt](mutations.json)
+
+A human reviewer must assess credential replacement, revocation, audit and restore behavior before merging PR #1. Review the owner and application binding, concurrent redemption of a saved code, replacement of the credential and code in one transaction, retirement of the previous tokens, and invalidation of pre-backup codes after restore. Record the reviewed commit, findings, any fixes and their retest results on the PR. The owner is seeking volunteer or fully sponsored review at $0 out of pocket. Stable release also requires independent engineering and cryptographic assessment, interoperability evidence, a source and builder protection policy with named custodians, a fleet transport exercise and an independently operated recovery target. The previous 24-hour soak applies to rc.6. The recovery application needs its own final soak after the preceding work. [Release responsibilities](../rc6/README.md#remaining-qualification)

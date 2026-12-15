@@ -1,0 +1,17 @@
+{
+    "revision":  "1496ed0f9cacd9cebae64d597e9c35af6e5c173f",
+    "scope":  "All production PHP including child processes",
+    "job":  "https://github.com/shoyt/ccs/actions/runs/49668146669/job/152984724643",
+    "lines":  {
+                  "covered":  2520,
+                  "applicable":  2566
+              },
+    "basicBlocks":  {
+                        "covered":  3194,
+                        "applicable":  3361
+                    },
+    "decisionEdges":  {
+                          "covered":  2631,
+                          "applicable":  2923
+                      }
+}

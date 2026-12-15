@@ -1,0 +1,14 @@
+{
+    "sourceCommit":  "1496ed0f9cacd9cebae64d597e9c35af6e5c173f",
+    "applicationManifest":  "sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429",
+    "cleanCheckout":  true,
+    "guidePagesVerified":  24,
+    "matchedPackagedPaths":  [
+                                 "bootstrap.php",
+                                 "composer.json",
+                                 "src",
+                                 "bin",
+                                 "public",
+                                 "database"
+                             ]
+}

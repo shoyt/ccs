@@ -1,8 +1,8 @@
 {
     "subject":  "source",
+    "sourceCommit":  "1496ed0f9cacd9cebae64d597e9c35af6e5c173f",
     "scanner":  "aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
-    "scannedUtc":  "2026-12-15T22:48:28.7082452Z",
-    "config":  null,
+    "scannedUtc":  "2026-12-15T23:00:35.0797360Z",
     "vulnerabilities":  [
 
                         ],
