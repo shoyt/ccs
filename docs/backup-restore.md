@@ -8,7 +8,15 @@ For release qualification, run `tests/Recovery/verify-backup.ps1 -ExerciseReplay
 
 On a fenced database restored outside the verification command, apply migrations as its administrator and execute
 `UPDATE ccs.registration_recovery SET commitment=NULL WHERE commitment IS NOT NULL` before exposing the API. Use the isolated verifier to provision fresh wrapping keys before any encryption.
-The isolated CCS verifier does this automatically. Review credentials and revocations issued after the backup
+For a manual restore of the owner-recovery preview, migration 012 also creates the saved-code verifier column. Clear those verifiers on the fenced target before promotion.
+
+```sql
+UPDATE ccs.configurations SET recovery_codes = '{}' WHERE cardinality(recovery_codes) > 0;
+```
+
+This prevents reuse of a code consumed after the backup was taken. Owners with a valid credential can enroll fresh codes after recovery. [Owner recovery procedure](operations.md#recover-an-established-owner-account)
+
+The isolated CCS verifier clears the recovery material automatically. Review credentials and revocations issued after the backup
 against an independent record. Run the production initializer on the promotion target to provision the two database
 logins and table grants. The dump contains table data and omits cluster logins and access grants.
 
