@@ -8,6 +8,12 @@ PostgreSQL records encrypted snapshots, audit events and accepted writes. Rabbit
 
 The Linux/amd64 application image `stevenhoyt/ccs:owner-recovery-preview-1` adds offline, single-use recovery codes. Enroll with the current owner credential before it is lost. Use the matching preview checkout for migration 012 and its database grants. The preview uses the rc.6 PostgreSQL and RabbitMQ digests below and requires its own release review. [Preview source](https://github.com/shoyt/ccs/tree/review/owner-account-recovery) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
 
+Pull the owner recovery preview by its verified Linux/amd64 manifest.
+
+~~~sh
+docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-1@sha256:2d5675f9894c010af5e252ffdad8505616414faba5223cb4f9752a2b4fe1c4bf
+~~~
+
 ## Evaluate 1.0.0-rc.6
 
 This Linux/amd64 image supplies the PHP API and workers. The matching source provides Compose files, migrations, the installer and examples. The PostgreSQL 18.7 production profile uses a separate database client certificate for each service.
