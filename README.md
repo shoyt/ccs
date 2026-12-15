@@ -4,7 +4,9 @@ CCS is a self-hosted configuration and secrets service for applications that sha
 
 PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll an operation or subscribe to optional signed HTTPS callbacks. CCS supports credential rotation and revocation, ML-DSA-65 tokens, and encrypted backups with independently verifiable signatures and recovery checkpoints.
 
-The owner-recovery preview adds offline single-use codes for established owners. Enroll while the current credential is available. [Enrollment and recovery](docs/operations.md#recover-an-established-owner-account)
+## Owner account recovery preview
+
+Owners can enroll offline recovery codes in the preview application image. The PostgreSQL 18.7 test suite passed 197 tests with 3,258 assertions on the preview, including rollback and concurrent use of a single code. Human review and release qualification are pending. [Review and installation source](https://github.com/shoyt/ccs/pull/1) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
 
 ## Evaluate 1.0.0-rc.6
 
