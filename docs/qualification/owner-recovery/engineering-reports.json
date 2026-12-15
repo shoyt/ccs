@@ -1,0 +1,37 @@
+[
+    {
+        "gate":  "source",
+        "reportSha512":  "9ff8547b3e24afdce8b002a6caa9d7e198cbfa11acfcfe891119dd023823c02c77aa4be0da218470b55cc6ee4d1bbf075e95439160691b6d289dc9a41d0600f8",
+        "supportingFiles":  2
+    },
+    {
+        "gate":  "regression",
+        "reportSha512":  "e49864b6e57af91e66215cca4303cdda674a4e47e099981fc0df83abf9c45683f31a248218b6fe7bd7cf0c2e28f9b79cb10a6435a84f45717109bedfe5076864",
+        "supportingFiles":  3
+    },
+    {
+        "gate":  "staticAnalysis",
+        "reportSha512":  "ea85cfc947ce462c3b3caf4dea769679eaec4aa9db1b69bd71a12076154ee18ada440a92df39226b6f3f9163a5271ee24587ba300c025f746d8d9d0fb995e6b3",
+        "supportingFiles":  1
+    },
+    {
+        "gate":  "security",
+        "reportSha512":  "d69fb4eee300c6501134e4749bf12314c23771daa0df810880501f2a4e4a7e27709aa3579c4d299c92ad68f10edc6a0ef2bed84329e6f1035ac347132cdff164",
+        "supportingFiles":  3
+    },
+    {
+        "gate":  "coverage",
+        "reportSha512":  "ece5680f911ba3282da1feee30b3a8a61a45ed8fb4a0ccdbe65723b353cf608e1fdc0c0c132a332c8122413d6f3e9e19b14fa31f1c78f5c8b945e32f22837a13",
+        "supportingFiles":  3
+    },
+    {
+        "gate":  "reproducibility",
+        "reportSha512":  "5bfc1758ccf25db8263920fc3cff3e38dea13bd59cf3425d3a813483fe38bd1387917a3d872d062f81372eb93043c2539dfc613e05568ac75032006ba4672cba",
+        "supportingFiles":  3
+    },
+    {
+        "gate":  "scans",
+        "reportSha512":  "0764d3dd2060f8f141d67a407b57c77d786794cca3a9d3bc59a0d8629849c2c80e6b553ded2145bbaf1e073c6d59f4ba218d424bbfb7064740b5788f1ec95aa7",
+        "supportingFiles":  5
+    }
+]

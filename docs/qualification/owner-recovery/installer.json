@@ -1,0 +1,21 @@
+{
+    "fixtureRevision":  "042e32d929f25285a140b52b209faa103e9ec3b4",
+    "scope":  "Disposable signed Windows installation",
+    "images":  {
+                   "application":  "sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429",
+                   "postgres":  "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+                   "rabbitmq":  "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9"
+               },
+    "serviceDigestChecks":  7,
+    "databaseVersion":  "18.7",
+    "databaseRole":  "ccs_runtime",
+    "tlsVersion":  "1.3",
+    "verifiedCertificateSessions":  [
+                                        "api",
+                                        "worker",
+                                        "dispatcher",
+                                        "notifier",
+                                        "maintenance"
+                                    ],
+    "authenticatedFastCgiRead":  true
+}

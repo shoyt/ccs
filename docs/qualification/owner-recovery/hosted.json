@@ -1,0 +1,97 @@
+{
+    "revision":  "1496ed0f9cacd9cebae64d597e9c35af6e5c173f",
+    "run":  "https://github.com/shoyt/ccs/actions/runs/49668146669",
+    "jobs":  [
+                 {
+                     "name":  "maximum-static-analysis",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/49668146669/job/152984724197",
+                     "conclusion":  "success",
+                     "passedSteps":  [
+                                         "Set up job",
+                                         "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Load the release images and verify packaged files against this checkout",
+                                         "Analyze the packaged production code and bootstrap at maximum level",
+                                         "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Complete job"
+                                     ]
+                 },
+                 {
+                     "name":  "runtime-rebuild (app)",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/49668146669/job/152984724635",
+                     "conclusion":  "success",
+                     "passedSteps":  [
+                                         "Set up job",
+                                         "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Compare the independent build and package set with the candidate receipt",
+                                         "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Complete job"
+                                     ]
+                 },
+                 {
+                     "name":  "coverage",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/49668146669/job/152984724643",
+                     "conclusion":  "success",
+                     "passedSteps":  [
+                                         "Set up job",
+                                         "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Prepare a private checkout for the CCS service user",
+                                         "Load the release images and verify packaged files against this checkout",
+                                         "Build the test-only coverage derivative",
+                                         "Verify compound outage recovery using the uninstrumented candidate",
+                                         "Measure executable lines and branches in a disposable test stack",
+                                         "Exercise strict STOMP transport and record application coverage",
+                                         "Fetch and verify the isolated object storage fixture",
+                                         "Exercise isolated PostgreSQL certificate logins and signed recovery",
+                                         "Include HTTP, workers, administrative commands, signed backups and restores before evaluating thresholds",
+                                         "Record coverage measurements for the reviewed source",
+                                         "Remove the disposable test stack",
+                                         "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Complete job"
+                                     ]
+                 },
+                 {
+                     "name":  "postgres18-certificate-only",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/49668146669/job/152984724745",
+                     "conclusion":  "success",
+                     "passedSteps":  [
+                                         "Set up job",
+                                         "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Prepare a private checkout for the CCS service user",
+                                         "Load the release images and verify packaged files against this checkout",
+                                         "Run docker compose build postgres",
+                                         "Prepare the supported PostgreSQL 18.7 service",
+                                         "Fetch and verify the isolated object storage fixture",
+                                         "Require PostgreSQL 18.7 certificate-only logins, role mapping, rotation and signed recovery",
+                                         "Run the SQL compatibility suite on PostgreSQL 18",
+                                         "Rehearse signed 17-to-18 recovery and fenced fallback",
+                                         "Install the supported certificate-only Compose profile and exercise FastCGI",
+                                         "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Complete job"
+                                     ]
+                 },
+                 {
+                     "name":  "postgres18-rebuild",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/49668146669/job/152984724891",
+                     "conclusion":  "success",
+                     "passedSteps":  [
+                                         "Set up job",
+                                         "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Verify a clean PostgreSQL rebuild against the qualified manifest",
+                                         "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Complete job"
+                                     ]
+                 },
+                 {
+                     "name":  "runtime-rebuild (rabbitmq)",
+                     "url":  "https://github.com/shoyt/ccs/actions/runs/49668146669/job/152984725007",
+                     "conclusion":  "success",
+                     "passedSteps":  [
+                                         "Set up job",
+                                         "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Compare the independent build and package set with the candidate receipt",
+                                         "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+                                         "Complete job"
+                                     ]
+                 }
+             ]
+}

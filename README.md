@@ -8,7 +8,7 @@ PostgreSQL stores encrypted snapshots, audit records and accepted writes. Rabbit
 
 Owners can enroll offline recovery codes in the preview application image. The PostgreSQL 18.7 test suite passed 197 tests with 3,258 assertions on the preview, including rollback and concurrent use of a single code. Human review and release qualification are pending. [Review and installation source](https://github.com/shoyt/ccs/pull/1) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
 
-Two clean local builds and two clean GitHub builds reproduced the preview-2 Linux/amd64 manifest. [Build and test evidence](https://github.com/shoyt/ccs/tree/main/docs/qualification/owner-recovery)
+All six hosted qualification checks passed for preview-2. Independent builds reproduced the three pinned manifests. Production PHP coverage reached 98.21% of lines, 95.03% of basic blocks and 90.01% of decision edges. [Build and test evidence](https://github.com/shoyt/ccs/tree/main/docs/qualification/owner-recovery)
 
 ~~~sh
 docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429
