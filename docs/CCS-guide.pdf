@@ -480,7 +480,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 25 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 25 0 obj
-<< /Length 2994 >>
+<< /Length 3066 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -508,8 +508,8 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 506 Tm (restoring a backup, rec
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 491 Tm (grants and audit events. For staging, pull stevenhoyt/ccs:owner-recovery-preview-2 by the manifest in) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 476 Tm (the qualification record. All six hosted checks passed. Production PHP reached 98.21% line, 95.03%) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 461 Tm (basic-block and 90.01% decision-edge coverage. The Windows signed installer verified all seven) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 446 Tm (service images and authenticated FastCGI access. Human review and a final soak on the recovery) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 431 Tm (image remain open.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 446 Tm (service images and authenticated FastCGI access. After human review and the preceding release) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 431 Tm (checks, select owner-recovery-preview-2 for both Ubuntu soak commands in the staging guide.) Tj ET
 endstream
 endobj
 26 0 obj
@@ -1215,36 +1215,36 @@ xref
 0000040486 00000 n 
 0000043517 00000 n 
 0000043665 00000 n 
-0000046711 00000 n 
-0000046859 00000 n 
-0000053041 00000 n 
-0000053189 00000 n 
-0000059490 00000 n 
-0000059638 00000 n 
-0000064566 00000 n 
-0000064714 00000 n 
-0000070250 00000 n 
-0000070398 00000 n 
-0000071005 00000 n 
-0000071153 00000 n 
-0000076591 00000 n 
-0000076739 00000 n 
-0000082608 00000 n 
-0000082756 00000 n 
-0000088475 00000 n 
-0000088623 00000 n 
-0000094260 00000 n 
-0000094408 00000 n 
-0000099944 00000 n 
-0000100092 00000 n 
-0000105338 00000 n 
-0000105486 00000 n 
-0000106993 00000 n 
-0000107141 00000 n 
-0000112976 00000 n 
-0000113124 00000 n 
+0000046783 00000 n 
+0000046931 00000 n 
+0000053113 00000 n 
+0000053261 00000 n 
+0000059562 00000 n 
+0000059710 00000 n 
+0000064638 00000 n 
+0000064786 00000 n 
+0000070322 00000 n 
+0000070470 00000 n 
+0000071077 00000 n 
+0000071225 00000 n 
+0000076663 00000 n 
+0000076811 00000 n 
+0000082680 00000 n 
+0000082828 00000 n 
+0000088547 00000 n 
+0000088695 00000 n 
+0000094332 00000 n 
+0000094480 00000 n 
+0000100016 00000 n 
+0000100164 00000 n 
+0000105410 00000 n 
+0000105558 00000 n 
+0000107065 00000 n 
+0000107213 00000 n 
+0000113048 00000 n 
+0000113196 00000 n 
 trailer
 << /Size 54 /Root 1 0 R >>
 startxref
-117449
+117521
 %%EOF

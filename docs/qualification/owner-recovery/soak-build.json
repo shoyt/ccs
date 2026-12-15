@@ -1,0 +1,30 @@
+{
+    "platform":  "linux/amd64",
+    "sourceReceipts":  [
+                           "docs/qualification/owner-recovery/build.json",
+                           "docs/qualification/rc6/build.json"
+                       ],
+    "images":  {
+                   "app":  {
+                               "matched":  true,
+                               "manifests":  [
+                                                 "sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429",
+                                                 "sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429"
+                                             ]
+                           },
+                   "postgres":  {
+                                    "matched":  true,
+                                    "manifests":  [
+                                                      "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+                                                      "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413"
+                                                  ]
+                                },
+                   "rabbitmq":  {
+                                    "matched":  true,
+                                    "manifests":  [
+                                                      "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9",
+                                                      "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9"
+                                                  ]
+                                }
+               }
+}
