@@ -8,6 +8,31 @@ The preview provides offline single-use recovery codes for an established CCS ow
 | PostgreSQL | `postgres-18.7-rc.6` | `sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413` |
 | RabbitMQ | `rabbitmq-4.4.1-rc.6` | `sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9` |
 
+## Windows preview installation
+
+Use Docker Desktop's Linux container engine and a fresh project name for a local preview. Check out commit `6839891e4bab5e913c880bde0ebea1762644205a`, which includes migration 012 and the matching installer. Provision the backup signing key, public trust certificate, checkpoint directory and the three external service PKI volumes before starting the installer. [Key custody](../../key-custody.md) · [Certificate configuration](https://github.com/shoyt/ccs/blob/6839891e4bab5e913c880bde0ebea1762644205a/compose.certificate.yaml)
+
+From that checkout, use Windows PowerShell to build all three images twice and compare the resulting Linux/amd64 manifests with the published candidate. Keep the generated build receipt and project secrets for subsequent starts.
+
+```powershell
+$receipt = Join-Path $PWD 'docs/test-results/desktop-build.json'
+./scripts/verify-build.ps1 -ReportPath $receipt
+$rebuilt = Get-Content -Raw $receipt | ConvertFrom-Json
+$pinned = Get-Content -Raw ./docs/qualification/owner-recovery/soak-build.json | ConvertFrom-Json
+foreach ($role in 'app','postgres','rabbitmq') {
+    $entry = $rebuilt.images.$role
+    if (!$entry.matched -or $entry.manifests.Count -ne 2 -or
+        $entry.manifests[0] -cne $pinned.images.$role.manifests[0] -or
+        $entry.manifests[1] -cne $pinned.images.$role.manifests[1]) {
+        throw "The $role image differs from the published preview."
+    }
+}
+./install.ps1 -Project ccs-system-owner-recovery -FpmPort 19000 -VerifiedBuild $receipt
+./scripts/verify-rc6-staging.ps1 -Project ccs-system-owner-recovery -ApplicationReceipt ./docs/qualification/owner-recovery/build.json
+```
+
+The Windows installer exposes a FastCGI upstream on `127.0.0.1:19000`. Use the existing TLS proxy for HTTPS access. From Docker Desktop, stop or start the installed project as a group to preserve its containers, volumes and credentials. [Staging and proxy configuration](https://github.com/shoyt/ccs/blob/6839891e4bab5e913c880bde0ebea1762644205a/docs/staging.md)
+
 ## Build and regression
 
 The application source is `1cafbf96d8c0c41ad04d87c22b88f586b124fe47`. Two clean workstation builds from an archive of `5516fa40451b01ba8589d13024e190f7ee80aef9` reproduced the preview-2 manifest with `SOURCE_DATE_EPOCH=0`. The locked runtime and compiler package sets contained 45 and 93 packages. The first hosted qualification run rejected the preview-1 digest. Its two clean builds both produced the preview-2 digest. Preview-1 remains published for reference. [Build receipt](build.json) · [Initial rebuild comparison](https://github.com/shoyt/ccs/actions/runs/49666899681/job/152980291665)

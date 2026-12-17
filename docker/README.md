@@ -8,7 +8,7 @@ PostgreSQL records encrypted snapshots, audit events and accepted writes. Rabbit
 
 The Linux/amd64 application image `stevenhoyt/ccs:owner-recovery-preview-2` adds offline, single-use recovery codes. Enroll with the current owner credential before it is lost. Use the matching preview checkout for migration 012 and its database grants. The preview uses the rc.6 PostgreSQL and RabbitMQ digests below and requires its own release review. [Preview source](https://github.com/shoyt/ccs/tree/review/owner-account-recovery) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
 
-All six hosted qualification checks passed for preview-2. Independent builds reproduced the three pinned manifests. Production PHP coverage reached 98.21% of lines, 95.03% of basic blocks and 90.01% of decision edges. [Build and test evidence](https://github.com/shoyt/ccs/tree/main/docs/qualification/owner-recovery)
+All six hosted qualification checks passed for preview-2. Independent builds reproduced the three pinned manifests. Production PHP coverage reached 98.21% of lines, 95.03% of basic blocks and 90.01% of decision edges. [Build and test evidence](https://github.com/shoyt/ccs/tree/main/docs/qualification/owner-recovery) · [Windows preview installation](https://github.com/shoyt/ccs/blob/main/docs/qualification/owner-recovery/README.md#windows-preview-installation)
 
 ~~~sh
 docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429
