@@ -16,6 +16,8 @@ docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha25
 
 ## Evaluate 1.0.0-rc.7
 
+Five of six rc.7 hosted qualification checks passed. The coverage collector rejected the same graph mismatch in both attempts. The latest rc.7 run passed 194 tests and 3,219 assertions and produced no coverage percentage. [Tagged release results](https://github.com/shoyt/ccs/releases/tag/1.0.0-rc.7)
+
 The rc.7 checkout on main uses the same three Linux/amd64 manifests as rc.6. [Candidate record](docs/qualification/rc7/README.md) The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. The rc.6 two-client 24-hour staging soak passed, including the resource review. Eight of thirteen stable-release reports are ready. [Workload results](docs/qualification/rc6/staging-soak-20261212.json) · [Resource measurements](docs/qualification/rc6/soak-resources-20261212.json) · [Five remaining release reports](docs/qualification/rc6/README.md#remaining-qualification)
 
 The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
