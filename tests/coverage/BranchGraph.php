@@ -37,6 +37,18 @@ final class BranchGraph
     public static function check(string $file, mixed $inventory, mixed $observed, array $expected = [], array $actual = []): void
     {
         if (!is_string($observed) || !preg_match('/^[a-f0-9]{64}$/D',$observed) || $inventory !== $observed) {
+            // Xdebug can attribute the final opcode of a multi-line return to either
+            // source line. Only a block whose sole successor is EXIT can use this rule.
+            if ($actual && hash('sha256',json_encode($actual,JSON_THROW_ON_ERROR)) === $observed
+                && hash('sha256',json_encode($expected,JSON_THROW_ON_ERROR)) === $inventory) {
+                $normalized = $actual;
+                foreach ($actual as $id=>$block) {
+                    if ($block[2] === ['external:2147483645'] && isset($expected[$id])) {
+                        $normalized[$id][1] = $expected[$id][1];
+                    }
+                }
+                if ($normalized === $expected) {return;}
+            }
             $message = "Coverage control-flow graph mismatch for $file.";
             if ($expected || $actual) {
                 $detail = ['inventory'=>$inventory,'observed'=>$observed,

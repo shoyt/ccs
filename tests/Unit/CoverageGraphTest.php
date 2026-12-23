@@ -49,6 +49,20 @@ final class CoverageGraphTest extends TestCase
         }
     }
 
+    public function testOnlyAnExitBlocksEndingLineMayDifferBetweenVerifiedReceipts(): void
+    {
+        $graph = $this->graph(0,4,10,0);
+        $a = BranchGraph::measure($graph);
+        $graph['choose']['branches'][4]['line_end']++;
+        $b = BranchGraph::measure($graph);
+        self::assertNotSame($a['graphSha256'],$b['graphSha256']);
+        BranchGraph::check('fixture.php',$a['graphSha256'],$b['graphSha256'],$a['shape'],$b['shape']);
+        $graph['choose']['branches'][0]['line_end']++;
+        $c = BranchGraph::measure($graph);
+        $this->expectException(RuntimeException::class);
+        BranchGraph::check('fixture.php',$a['graphSha256'],$c['graphSha256'],$a['shape'],$c['shape']);
+    }
+
     public function testEmptyRuntimeGraphReportsTheMissingBlockAndStillFails(): void
     {
         $expected = BranchGraph::measure($this->graph(0,4,10,0));
