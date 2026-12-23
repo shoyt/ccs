@@ -1,6 +1,6 @@
 # CCS release qualification, December 6, 2026
 
-For the current release decision and the completed 24-hour staging soak, see the [rc.6 qualification record](qualification/rc6/README.md#remaining-qualification). The results below apply to the December 6 images and source. The [hardening register](qualification/hardening-matrix.md) tracks the subsequent work.
+For the current release candidate see the [rc.7 record](qualification/rc7/README.md). For the completed 24-hour staging soak see the [rc.6 qualification record](qualification/rc6/README.md#remaining-qualification). The results below apply to the December 6 images and source. The [hardening register](qualification/hardening-matrix.md) tracks the subsequent work.
 
 For a 24-hour run, pass `-Hours 24` to both `tests/load/soak.ps1` and `scripts/verify-release-soak.ps1`. The default duration is one hour. The verifier checks elapsed time and recorded workload duration. The Compose harness exercises internal HTTP. Final v1 qualification also requires measured traffic through the intended strict TLS boundary, using the signed release image and agreed workload.
 

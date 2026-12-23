@@ -14,9 +14,9 @@ All six hosted qualification checks passed for preview-2. Independent builds rep
 docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha256:e612e63bbb534f4030db1a70d472f1d10058978e4e1025d576a4b66b1023e429
 ~~~
 
-## Evaluate 1.0.0-rc.6
+## Evaluate 1.0.0-rc.7
 
-Use the three Linux/amd64 manifests below with the tagged checkout. The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. The two-client 24-hour staging soak passed, including the resource review. Eight of thirteen stable-release reports are ready. [Workload results](docs/qualification/rc6/staging-soak-20261212.json) · [Resource measurements](docs/qualification/rc6/soak-resources-20261212.json) · [Five remaining release reports](docs/qualification/rc6/README.md#remaining-qualification)
+The rc.7 checkout on main uses the same three Linux/amd64 manifests as rc.6. [Candidate record](docs/qualification/rc7/README.md) The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. The rc.6 two-client 24-hour staging soak passed, including the resource review. Eight of thirteen stable-release reports are ready. [Workload results](docs/qualification/rc6/staging-soak-20261212.json) · [Resource measurements](docs/qualification/rc6/soak-resources-20261212.json) · [Five remaining release reports](docs/qualification/rc6/README.md#remaining-qualification)
 
 The Windows installer uses PostgreSQL 18.7 with a separate client certificate per service. Disposable local projects verified the signed installer, authenticated FastCGI reads, queued writes, archive promotion and fenced rollback. [Installation and migration](docs/postgres18-install.md) · [Installer evidence](docs/qualification/postgres18-install/README.md)
 
@@ -25,11 +25,11 @@ OSTIF declined the funded review and the owner closed that request. Independent 
 Retrieve the matching source and service images.
 
 ```sh
-git clone --branch 1.0.0-rc.6 --depth 1 https://github.com/shoyt/ccs.git
+git clone --branch 1.0.0-rc.7 --depth 1 https://github.com/shoyt/ccs.git
 cd ccs
-docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.6@sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788
-docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.6@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
-docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.6@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
+docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.7@sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788
+docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.7@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
+docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.7@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
 ```
 
 Use a Docker Hub account with pull access. The application image contains the PHP API and workers. The checkout includes the PostgreSQL and RabbitMQ service definitions. For a disposable evaluation, follow **Run locally for development** below. [Docker Hub](https://hub.docker.com/r/stevenhoyt/ccs)
