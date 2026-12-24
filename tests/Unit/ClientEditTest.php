@@ -39,6 +39,34 @@ final class ClientEditTest extends TestCase
         }
     }
 
+    public function testEditingAnEmptyInheritedObjectPreservesSiblingAndFutureParentChanges(): void
+    {
+        $template = DocumentJson::decode('{"group":{},"clientIds":{"dev":{},"alice":{},"bob":{}}}');
+        $graph = DocumentJson::decode('{"layers":{},"assignments":{},"clientParents":{"alice":"dev","bob":"dev"}}');
+        $desired = DocumentJson::decode('{"group":{"ports":[2,1],"limit":null}}');
+        $changed = ClientEdit::update($template, $graph, 'alice', $desired);
+        self::assertEquals($desired, $changed->clientIds->alice);
+        self::assertEquals(new stdClass(), $template->clientIds->alice);
+        $changed->clientIds->dev = DocumentJson::decode('{"group":{"timeout":5,"limit":10}}');
+        self::assertEquals(DocumentJson::decode('{"group":{"ports":[2,1],"limit":null,"timeout":5}}'),
+            Template::view($changed, 'resolved', 'alice', $graph));
+        self::assertEquals($changed->clientIds->dev, Template::view($changed, 'resolved', 'bob', $graph));
+        $cleared = ClientEdit::update($changed, $graph, 'alice', DocumentJson::decode('{"group":{}}'));
+        self::assertEquals($changed->clientIds->dev, Template::view($cleared, 'resolved', 'alice', $graph));
+    }
+
+    public function testClientEditsPreserveRootExclusionAndOwnerMetadata(): void
+    {
+        $template = DocumentJson::decode('{"internal":true,"clientIds":{"reader":{"$exclude":[""],"$callbackUri":"https://example.org/"}}}');
+        $request = DocumentJson::decode('{"clientIds":{"new":{}},"value":"local","$exclude":[],"$callbackUri":"https://other.example/"}');
+        $changed = ClientEdit::update($template, null, 'reader', $request);
+        self::assertSame(['reader'],array_keys((array)$changed->clientIds));
+        self::assertSame([''], $changed->clientIds->reader->{'$exclude'});
+        self::assertSame('https://example.org/', $changed->clientIds->reader->{'$callbackUri'});
+        self::assertFalse(property_exists($changed->clientIds->reader,'clientIds'));
+        self::assertNull(Template::view($changed, 'resolved', 'reader'));
+    }
+
     public function testClientChainDepthAndLayerInheritance(): void
     {
         $registry = new stdClass();

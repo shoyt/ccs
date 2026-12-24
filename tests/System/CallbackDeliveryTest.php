@@ -238,6 +238,20 @@ final class CallbackDeliveryTest extends TestCase
             $notice = $api->db->row("SELECT id,status,attempts FROM notification_deliveries
                 WHERE recovery_audit_id IS NOT NULL AND status='pending'");
             self::assertSame(1,$notice['attempts']);
+            foreach (['unset','missing','short','changed-destination'] as $index=>$fault) {
+                file_put_contents("$dir/recovery-notice",base64_encode($fault === 'short' ? 'short' : $noticeKey));
+                putenv(match ($fault) {
+                    'unset' => 'CCS_RECOVERY_NOTIFICATION_KEY_FILE',
+                    'missing' => "CCS_RECOVERY_NOTIFICATION_KEY_FILE=$dir/absent",
+                    default => "CCS_RECOVERY_NOTIFICATION_KEY_FILE=$dir/recovery-notice",
+                });
+                putenv('CCS_RECOVERY_NOTIFICATION_URI='.$base.($fault === 'changed-destination' ? '/other' : '/administration'));
+                $api->db->query('UPDATE notification_deliveries SET next_attempt_at=now() WHERE id=?',[$notice['id']]);
+                self::assertTrue(Delivery::once($api->db));
+                self::assertSame(['status'=>'pending','attempts'=>$index+2,'last_http_status'=>null],
+                    $api->db->row('SELECT status,attempts,last_http_status FROM notification_deliveries WHERE id=?',[$notice['id']]));
+                self::assertCount($messageCount,file("$dir/events"));
+            }
             $api->db->query("UPDATE notification_deliveries SET created_at=now()-interval '2 days',next_attempt_at=now() WHERE id=?",[$notice['id']]);
             self::assertTrue(Delivery::once($api->db));
             self::assertSame('undelivered',$api->db->row('SELECT status FROM notification_deliveries WHERE id=?',[$notice['id']])['status']);

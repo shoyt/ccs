@@ -55,6 +55,19 @@ final class OwnerRecoveryTest extends TestCase
         $call = static fn(string $action,array $fields) => $s->handle('POST','/api/v1/auth/recovery/'.$action,(object)$fields,null)[1];
         $login = $ids + ['credential'=>$op['ownerCredential']];
         $oldToken = $s->auth->exchange((object)$login)['accessToken'];
+        $this->denied(fn() => $call('enroll',['appId'=>$op['appId'],'credential'=>$op['ownerCredential']]));
+        foreach ([[], ['recoveryCode'=>false], ['recoveryCode'=>'truncated']] as $invalidProof) {
+            $this->denied(fn() => $call('redeem',$ids+$invalidProof));
+        }
+        foreach ([['appId'=>$op['appId']], ['ownerId'=>$op['ownerId']]] as $partialIdentity) {
+            try {
+                $call('redeem',$partialIdentity+['recoveryCode'=>str_repeat('0',64)]);
+                self::fail('An incomplete identity was accepted for redemption.');
+            } catch (Problem $error) {
+                self::assertSame(400,$error->status);
+                self::assertSame(isset($partialIdentity['appId']) ? 'INVALID_ID' : 'INVALID_APP_ID',$error->errors[0]['code']);
+            }
+        }
         $this->denied(fn() => $call('enroll',$ids));
         $this->denied(fn() => $call('enroll',['clientId'=>'demo']+$login));
         $this->denied(fn() => $call('redeem',$ids+['recoveryCode'=>str_repeat('0',64)]));

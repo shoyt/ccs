@@ -97,6 +97,13 @@ final class LifecycleTest extends TestCase
         $this->api->ops->process($pending['operationId']);
         self::assertSame('failed',$this->call('operations/'.$pending['operationId'],[],$owner,'GET')['status']);
         self::assertSame(4,$this->call('get',$app,$owner)['version']);
+        $queued = $this->call('client-overlay',$app+['expectedVersion'=>4,'configuration'=>null],$clients['bob']);
+        $this->apply($app+['expectedVersion'=>4,'action'=>'revoke'],$owner);
+        $this->api->ops->process($queued['operationId']);
+        $status = $this->call('operations/'.$queued['operationId'],[],$owner,'GET');
+        self::assertSame('failed',$status['status']);
+        self::assertSame('FORBIDDEN',$status['errors'][0]['code']);
+        self::assertSame(5,$this->call('history',[],$owner)['versions'][0]['version']);
     }
 
     public function testAssignedLayersFollowParentEditsAndRevertTogether(): void
@@ -255,6 +262,7 @@ final class LifecycleTest extends TestCase
             [$app+['configuration'=>null,'expectedVersion'=>'1'],$token,400,'INVALID_VERSION'],
             [$app+['configuration'=>null,'expectedVersion'=>0],$token,400,'INVALID_VERSION'],
             [$current+['configuration'=>null,'action'=>'revoke'],$token,400,'INVALID_OPERATION'],
+            [$current+['action'=>'revoke','inheritance'=>(object)[]],$token,400,'INVALID_OPERATION'],
             [$current+['action'=>'reinstate','writeMode'=>'full'],$token,400,'INVALID_OPERATION'],
             [$current+['configuration'=>null,'writeMode'=>null],$token,400,'INVALID_WRITE_MODE'],
             [$current+['revertToVersion'=>0],$token,400,'INVALID_OPERATION'],
@@ -277,6 +285,61 @@ final class LifecycleTest extends TestCase
             self::assertSame($before,$state());
         }
         self::assertEquals($view,$this->call('get',$app,$token));
+    }
+
+    public function testIncompleteLayeredHistoryIsRefusedWithoutChangingCurrentConfiguration(): void
+    {
+        $registration = $this->apply(['configuration'=>(object)['keep'=>true]]);
+        $app = ['appId'=>$registration['appId']];
+        $token = $this->call('auth/token',$app+[
+            'ownerId'=>$registration['ownerId'], 'credential'=>$registration['ownerCredential'],
+        ])['accessToken'];
+        $actor = $this->api->auth->principal($token);
+        [$crypto] = Runtime::keys()->load(budgetReader: $this->api->db);
+        foreach ([null, (object)['inheritance'=>(object)[]], (object)['configuration'=>null],
+            (object)['configuration'=>(object)[], 'inheritance'=>[]]] as $index=>$payload) {
+            $version = $index + 2;
+            $document = $crypto->seal($payload, "layered-version:{$app['appId']}:$version");
+            try {
+                $this->api->db->atomic(function () use ($actor,$version,$document,$app) {
+                    $this->api->db->query("INSERT INTO configuration_versions(configuration_id,version,document,snapshot_kind)
+                        VALUES(?,?,?,'layered-version')", [$actor['configuration_id'],$version,json_encode($document,JSON_THROW_ON_ERROR)]);
+                    $this->api->ops->snapshot($actor['configuration_id'],$app['appId'],$version);
+                    self::fail('An incomplete historical snapshot was returned.');
+                });
+            } catch (\RuntimeException $error) {
+                self::assertSame('Invalid layered snapshot.', $error->getMessage());
+            }
+        }
+        self::assertEquals((object)['keep'=>true], $this->call('get',$app,$token)['configuration']);
+    }
+
+    public function testInvalidStoredRevertPayloadIsDeadLetteredOnce(): void
+    {
+        $registration = $this->apply(['configuration'=>(object)['keep'=>true]]);
+        $app = ['appId'=>$registration['appId']];
+        $owner = $this->call('auth/token',$app+['ownerId'=>$registration['ownerId'],
+            'credential'=>$registration['ownerCredential']])['accessToken'];
+        [$crypto] = Runtime::keys()->load(budgetReader: $this->api->db);
+        $attempts = getenv('CCS_WORKER_ATTEMPTS');
+        putenv('CCS_WORKER_ATTEMPTS=1');
+        try {
+            foreach ([[], (object)[], (object)['revertToVersion'=>'1'], (object)['revertToVersion'=>1,'expiresAt'=>42]] as $payload) {
+                $id = $this->call('put',$app+['expectedVersion'=>1,'revertToVersion'=>1],$owner)['operationId'];
+                $document = $crypto->seal($payload,"operation:{$app['appId']}:$id");
+                $this->api->db->query('UPDATE operation_payloads SET document=? WHERE operation_id=?',
+                    [json_encode($document,JSON_THROW_ON_ERROR),$id]);
+                $this->api->ops->process($id);
+                $this->api->ops->process($id);
+                $status = $this->call('operations/'.$id,[],$owner,'GET');
+                self::assertSame('failed',$status['status']);
+                self::assertSame('PROCESSING_FAILED',$status['errors'][0]['code']);
+                self::assertSame(1,$this->api->db->row('SELECT count(*) AS n FROM dead_letters WHERE operation_id=?',[$id])['n']);
+            }
+            self::assertSame(1,$this->call('get',$app,$owner)['version']);
+        } finally {
+            putenv($attempts === false ? 'CCS_WORKER_ATTEMPTS' : 'CCS_WORKER_ATTEMPTS='.$attempts);
+        }
     }
 
     public function testReadValidationAndPointerErrorsIdentifyTheRequestedVersion(): void
