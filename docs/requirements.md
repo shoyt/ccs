@@ -1,5 +1,7 @@
 # CCS implementation and verification record
 
+On the configuration-layers branch, the owner's extension to requirements 2.6–2.11 versions an application's layer graph and assignments together with its template. Tests cover parent edits, sibling isolation, cycle rejection, historical reads and revert. [Decision and API example](decisions/013-configuration-layers.md) · [Integration tests](../tests/Integration/LifecycleTest.php)
+
 The supported installer uses patched PostgreSQL 18.7, TLS 1.3 and certificate-only network logins with exact role maps. Release requires a passing certificate-only transport check on the candidate. [Installer and migration evidence](qualification/postgres18-install/README.md)
 
 The [rc.6 qualification record](qualification/rc6/README.md#remaining-qualification) tracks the current reports and outstanding release gates. The [earlier hardening register](qualification/hardening-matrix.md) and receipts below describe the candidates tested at the time.

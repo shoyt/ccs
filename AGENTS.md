@@ -1,5 +1,7 @@
 # CCS project instructions
 
+The configuration-layers branch implements owner-defined reusable layers and client assignments within one application. Preserve the existing flat template contract. The API fields, graph bounds, resolution order and migration are documented in [the inheritance decision](docs/decisions/013-configuration-layers.md).
+
 CCS deliberately over-engineers a configuration service to demonstrate security-first DevSecOps. The README explains the OWASP, NIST SSDF and NICE framework roles. Keep design decisions traceable to threats, tests and release evidence.
 
 Read PROJECT_CCS_AGENT_SPEC.md in full. It is the original v2 contract. Apply the following owner amendments wherever the original differs.

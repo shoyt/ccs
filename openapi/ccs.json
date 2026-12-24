@@ -766,7 +766,7 @@
               "BODY_TOO_LARGE", "CLIENT_NOT_FOUND", "DOCUMENT_TOO_LARGE", "FORBIDDEN",
               "HTTPS_REQUIRED", "IDEMPOTENCY_CONFLICT", "INVALID_APP_ID", "INVALID_CALLBACK",
               "INVALID_CALLBACK_KEY_REQUEST", "INVALID_CLIENTS", "INVALID_EXCLUSION", "INVALID_ID",
-              "INVALID_JSON", "INVALID_MODE", "INVALID_OPERATION", "INVALID_OVERLAY",
+              "INVALID_INHERITANCE", "INVALID_JSON", "INVALID_MODE", "INVALID_OPERATION", "INVALID_OVERLAY",
               "INVALID_PATH", "INVALID_PATHS", "INVALID_REQUEST", "INVALID_VERSION",
               "INVALID_WRITE_MODE", "KEY_ALREADY_RETRIEVED", "NOT_FOUND", "OVERLOADED",
               "PATH_NOT_FOUND", "PATH_SELECTION_FAILED", "PROCESSING_FAILED", "QUERY_UNSUPPORTED",
@@ -824,6 +824,29 @@
           "credential"
         ]
       },
+      "Inheritance": {
+        "type": ["object", "null"],
+        "description": "Owner-defined graph in this application. A named layer has at most one parent. All parent names and assignments must exist, every assigned client must be registered and each acyclic chain may contain up to 32 layers. Resolve base, ancestors from root to leaf, client overlay, then client exclusions.",
+        "properties": {
+          "layers": {
+            "type": "object",
+            "maxProperties": 256,
+            "propertyNames": {"pattern": "^[A-Za-z0-9_-]{1,64}$"},
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "parent": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"},
+                "values": {"type": "object", "propertyNames": {"not": {"enum": ["clientIds", "$exclude", "$callbackUri"]}}}
+              },
+              "required": ["values"],
+              "additionalProperties": false
+            }
+          },
+          "assignments": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$"}}
+        },
+        "required": ["layers", "assignments"],
+        "additionalProperties": false
+      },
       "Put": {
         "type": "object",
         "properties": {
@@ -863,6 +886,10 @@
             "description": "Optional UTC deadline at whole-second precision. PostgreSQL checks its clock at version advancement. Expired writes finish as failed with OPERATION_EXPIRED and preserve the current version."
           },
           "configuration": {},
+          "inheritance": {
+            "$ref": "#/components/schemas/Inheritance",
+            "description": "Optional with configuration writes. Supply a complete graph to replace it, or null to clear it. Omission keeps the graph on partial writes and clears it on full replacements. A non-null graph requires an object configuration after merge."
+          },
           "revertToVersion": {
             "type": "integer",
             "minimum": 1
@@ -895,6 +922,7 @@
           "recoveryCommitment": {"required": ["idempotencyKey","configuration"], "not": {"required": ["appId"]}}
         },
         "dependentRequired": {
+          "inheritance": ["configuration"],
           "appId": [
             "expectedVersion"
           ],
@@ -956,9 +984,11 @@
             "format": "uuid"
           },
           "mode": {
+            "description": "Only the owner may request inheritance, including at a retained version. Returns the graph in configuration, or null when none is configured.",
             "enum": [
               "base",
               "template",
+              "inheritance",
               "resolved"
             ]
           },

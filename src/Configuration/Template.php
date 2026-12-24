@@ -44,8 +44,11 @@ final class Template
         return $document;
     }
 
-    public static function view(mixed $document, string $mode, ?string $client): mixed
+    public static function view(mixed $document, string $mode, ?string $client, ?stdClass $inheritance = null): mixed
     {
+        if ($mode === 'inheritance') {
+            return $inheritance;
+        }
         if ($mode === 'template') {
             return $document;
         }
@@ -64,6 +67,9 @@ final class Template
         $overlay = $registry instanceof stdClass ? ($registry->{DocumentJson::propertyName($client)} ?? null) : null;
         if (!$overlay instanceof stdClass) {
             throw new Problem(404, 'CLIENT_NOT_FOUND', 'Client is unavailable.');
+        }
+        if ($inheritance !== null) {
+            $base = ConfigurationLayers::apply($base, $inheritance, $client);
         }
         $overlay = clone $overlay;
         $exclusions = $overlay->{'$exclude'} ?? [];

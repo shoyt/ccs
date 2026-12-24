@@ -8,6 +8,10 @@ PostgreSQL stores encrypted snapshots, audit records and accepted writes. Rabbit
 
 A feature-by-feature map connects tenant isolation, encrypted snapshots, database roles, release integrity and recovery to specific framework elements and executable tests. [Functionality and standards map](docs/qualification/framework-map.md)
 
+## Reusable configuration layers (review branch)
+
+An owner can assign a client to a chain such as application → production → west → blue. Shared settings flow down the chain and the client's own overlay applies last. The feature branch includes the API, migration and examples. The published rc.7 images support the original application-to-client overlay. [Example, write semantics and upgrade procedure](docs/decisions/013-configuration-layers.md)
+
 ## Owner account recovery preview
 
 Owners can enroll offline recovery codes in the preview application image. The PostgreSQL 18.7 test suite passed 197 tests with 3,258 assertions on the preview, including rollback and concurrent use of a single code. Human review and release qualification are pending. [Review and installation source](https://github.com/shoyt/ccs/pull/1) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)

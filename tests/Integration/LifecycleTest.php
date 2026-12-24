@@ -44,6 +44,48 @@ final class LifecycleTest extends TestCase
         }
     }
 
+    public function testAssignedLayersFollowParentEditsAndRevertTogether(): void
+    {
+        $template = json_decode('{"db":{"timeout":5},"clientIds":{"reader":{"db":{"user":"reader"},"$exclude":["/internal"]},"other":{}}}');
+        $graph = json_decode('{"layers":{"prod":{"values":{"db":{"timeout":15},"ports":[1,2],"internal":true}},"west":{"parent":"prod","values":{"db":{"host":"west"}}},"blue":{"parent":"west","values":{"ports":[3],"optional":null}},"private":{"values":{"siblingSecret":"fixture"}}},"assignments":{"reader":"blue"}}');
+        $registration = $this->apply(['configuration'=>$template,'inheritance'=>$graph]);
+        $app = ['appId'=>$registration['appId']];
+        $owner = $this->call('auth/token',$app+['ownerId'=>$registration['ownerId'],'credential'=>$registration['ownerCredential']])['accessToken'];
+        $status = $this->call('operations/'.$registration['operationId'],[],$owner,'GET');
+        $ids = array_column($status['credentialResults'],'resultId','clientId');
+        $reader = $this->call('auth/token',$app+['clientId'=>'reader','credential'=>$this->call('credential-results/'.$ids['reader'],[],$owner,'GET')['credential']])['accessToken'];
+        $read = fn () => $this->call('get',$app,$reader)['configuration'];
+        $expected = json_decode('{"db":{"timeout":15,"host":"west","user":"reader"},"ports":[3],"optional":null}');
+        self::assertEquals($expected,$read());
+        self::assertEquals($graph,$this->call('get',$app+['mode'=>'inheritance'],$owner)['configuration']);
+        self::assertEquals($template,$this->call('get',$app+['mode'=>'template'],$owner)['configuration']);
+        self::assertEquals(json_decode('{"db":{"timeout":5}}'),$this->call('get',$app+['mode'=>'resolved','clientId'=>'other'],$owner)['configuration']);
+        $this->denied(fn () => $this->call('get',$app+['mode'=>'inheritance'],$reader),403);
+        $this->denied(fn () => $this->call('put',$app+['expectedVersion'=>1,'configuration'=>$template,'inheritance'=>$graph],$reader),403);
+        $graph->layers->prod->values->db->timeout = 30;
+        $patch = ['configuration'=>(object)[],'writeMode'=>'partial'];
+        $this->apply($app+$patch+['expectedVersion'=>1,'inheritance'=>$graph],$owner);
+        self::assertSame(30,$read()->db->timeout);
+        $this->apply($app+['configuration'=>(object)['revision'=>2],'writeMode'=>'partial','expectedVersion'=>2],$owner);
+        self::assertSame(30,$read()->db->timeout);
+        self::assertSame(2,$read()->revision);
+        $graph->layers->west->parent = 'blue';
+        $invalid = $this->apply($app+$patch+['expectedVersion'=>3,'inheritance'=>$graph],$owner);
+        self::assertSame('INVALID_INHERITANCE',$this->call('operations/'.$invalid['operationId'],[],$owner,'GET')['errors'][0]['code']);
+        self::assertSame(3,$this->call('get',$app,$reader)['version']);
+        $this->apply($app+['expectedVersion'=>3,'configuration'=>$template],$owner);
+        self::assertSame(5,$read()->db->timeout);
+        self::assertNull($this->call('get',$app+['mode'=>'inheritance'],$owner)['configuration']);
+        $this->apply($app+['expectedVersion'=>4,'revertToVersion'=>1],$owner);
+        self::assertEquals($expected,$read());
+        self::assertSame(30,$this->call('get',$app+['mode'=>'resolved','clientId'=>'reader','version'=>2],$owner)['configuration']->db->timeout);
+        $stale = $this->apply($app+$patch+['expectedVersion'=>4,'inheritance'=>null],$owner);
+        self::assertSame('conflict',$this->call('operations/'.$stale['operationId'],[],$owner,'GET')['status']);
+        self::assertEquals($expected,$read());
+        $this->apply($app+$patch+['expectedVersion'=>5,'inheritance'=>null],$owner);
+        self::assertSame(5,$read()->db->timeout);
+    }
+
     public function testWorkerRefusesBorrowedTransactionAndOperationRemainsProcessable(): void
     {
         $registration = $this->call('put',['configuration'=>(object)['example'=>1]]);
