@@ -117,6 +117,36 @@ final class ReleaseQualificationTest extends TestCase
         ReleaseQualification::verify($path,$subject,$this->dir);
     }
 
+    public function testRecoveryReportMustBindItsDrillToTheReleaseAndMeasuredTimings(): void
+    {
+        $manifest = $this->writeQualificationFixture();
+        $subject = ['sourceCommit'=>$manifest['sourceCommit'], 'images'=>$manifest['images']];
+        $reportPath = "$this->dir/recovery.json";
+        $drillPath = "$this->dir/recovery/tier1-drill.json";
+        $original = json_decode(file_get_contents($reportPath), true, flags: JSON_THROW_ON_ERROR);
+        $transcript = $subject + TierOneRecoveryTest::transcript();
+        foreach ([null, ['sourceCommit'=>str_repeat('d',40)], ['images'=>[]], ['writeReadBackUs'=>1800000000]] as $change) {
+            $report = $original;
+            if ($change === null) {
+                unset($report['evidence']['tier1-drill.json']);
+            } else {
+                file_put_contents($drillPath, json_encode(array_replace($transcript,$change), JSON_THROW_ON_ERROR));
+                $report['evidence']['tier1-drill.json'] = hash_file('sha512',$drillPath);
+            }
+            file_put_contents($reportPath, json_encode($report, JSON_THROW_ON_ERROR));
+            $manifest['gates']['recovery']['sha512'] = hash_file('sha512',$reportPath);
+            $path = "$this->dir/qualification.json";
+            file_put_contents($path,json_encode($manifest, JSON_THROW_ON_ERROR));
+            try {
+                ReleaseQualification::verify($path, $subject, $this->dir);
+                self::fail('Qualified a recovery report without matching measurements for this release.');
+            } catch (RuntimeException $error) {
+                self::assertSame($change === null ? 'Missing two-host recovery drill.'
+                    : 'Recovery drill subject or measurements differ from the recovery report.', $error->getMessage());
+            }
+        }
+    }
+
     public function testStableReleaseRequiresCertificateOnlyTransport(): void
     {
         $manifest = $this->writeQualificationFixture();

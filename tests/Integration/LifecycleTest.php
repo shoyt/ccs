@@ -67,7 +67,14 @@ final class LifecycleTest extends TestCase
             $this->denied(fn() => $this->call('client-overlay',$body+[$field=>$value],$alice),403);
         }
         $this->denied(fn() => $this->call('client-overlay',$body,$owner),403);
+        $this->denied(fn() => $this->call('client-overlay',['configuration'=>null],$alice),403);
+        $this->denied(fn() => $this->call('client-overlay',$app+['expectedVersion'=>1],$alice),403);
         $this->denied(fn() => $this->call('history',[],$alice),403);
+        foreach ([['beforeVersion'=>'2'], ['beforeVersion'=>0], ['query'=>[]], ['query'=>str_repeat('x',129)]] as $invalid) {
+            $this->denied(fn() => $this->call('history',$invalid,$owner),400);
+        }
+        self::assertSame([1],array_column($this->call('history',[],$owner)['versions'],'version'));
+        self::assertSame([],$this->call('history',['query'=>str_repeat('x',128)],$owner)['versions']);
         $this->denied(fn() => $this->call('get',$app+['clientId'=>'dev'],$alice),403);
         $op = $this->call('client-overlay',$body,$alice)['operationId'];
         self::assertSame($op,$this->call('client-overlay',$body,$alice)['operationId']);

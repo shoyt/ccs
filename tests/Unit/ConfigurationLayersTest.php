@@ -53,4 +53,56 @@ final class ConfigurationLayersTest extends TestCase
         $this->expectException(Problem::class);
         ConfigurationLayers::validate($graph,$template);
     }
+
+    public function testLayerCapacityIncludesUnassignedLayers(): void
+    {
+        $graph = json_decode('{"layers":{},"assignments":{}}');
+        for ($i = 0; $i < 256; ++$i) {
+            $graph->layers->{"layer$i"} = (object)['values' => (object)['index' => $i]];
+        }
+        $template = (object)['index' => 'base'];
+        ConfigurationLayers::validate($graph, $template);
+        self::assertSame($template, ConfigurationLayers::apply($template, $graph, 'unassigned'));
+        $graph->layers->extra = (object)['values' => (object)[]];
+        $this->expectException(Problem::class);
+        $this->expectExceptionMessage('up to 256');
+        ConfigurationLayers::validate($graph, $template);
+    }
+
+    public function testMalformedTemplatesAndUnusableRegistriesAreRejected(): void
+    {
+        foreach ([
+            ['{"layers":{},"assignments":{}}', '[]'],
+            ['{"layers":{"west":null},"assignments":{}}', '{}'],
+            ['{"layers":{"west":{"values":{},"extra":true}},"assignments":{}}', '{}'],
+            ['{"layers":{},"assignments":{"a":"west"}}', '{"clientIds":[]}'],
+            ['{"layers":{},"assignments":{"a":false}}', '{"clientIds":{"a":{}}}'],
+            ['{"layers":{},"assignments":{},"clientParents":{}}', '{"clientIds":[]}'],
+        ] as [$graph, $document]) {
+            try {
+                ConfigurationLayers::validate(json_decode($graph), json_decode($document));
+                self::fail('Invalid template or registry accepted.');
+            } catch (Problem $error) {
+                self::assertSame('INVALID_INHERITANCE', $error->errors[0]['code']);
+            }
+        }
+    }
+
+    public function testResolutionRejectsIncompleteStoredAssignments(): void
+    {
+        foreach ([
+            '{}', '{"assignments":[]}', '{"assignments":{"a":false}}',
+            '{"assignments":{"a":"west"},"layers":null}',
+            '{"assignments":{"a":"west"},"layers":{}}',
+            '{"assignments":{"a":"west"},"layers":{"west":{"values":null}}}',
+            '{"assignments":{"a":"west"},"layers":{"west":{"values":{},"parent":null}}}',
+        ] as $stored) {
+            try {
+                ConfigurationLayers::apply((object)[], json_decode($stored), 'a');
+                self::fail('Incomplete stored layer was used.');
+            } catch (Problem $error) {
+                self::assertSame('INVALID_INHERITANCE', $error->errors[0]['code']);
+            }
+        }
+    }
 }

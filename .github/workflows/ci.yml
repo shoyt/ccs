@@ -72,6 +72,12 @@ jobs:
           docker run --pull never --rm --network none --read-only -v "$PWD/tests:/app/tests:ro" -v "$rfc:/tmp/rfc9964.txt:ro" ccs-local:dev php tests/Security/rfc9964-vector.php /tmp/rfc9964.txt
       - name: Start application services
         run: docker compose -p ccs-system-ci up -d --no-build --wait --wait-timeout 180
+      - name: Verify the configuration and health tabs in a real browser
+        run: |
+          container=$(docker create grafana/k6:1.2.3)
+          trap 'docker rm "$container" >/dev/null' EXIT
+          docker cp "$container:/usr/bin/k6" "$RUNNER_TEMP/k6"
+          K6_BROWSER_EXECUTABLE_PATH="$(command -v google-chrome)" "$RUNNER_TEMP/k6" run --quiet tests/System/console-browser.js
       - name: Verify transaction boundaries and live broker lease replay
         shell: pwsh
         run: ./tests/Recovery/ack-boundary.ps1 -Project ccs-system-ci

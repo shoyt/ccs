@@ -49,6 +49,7 @@ final class TierOneRecoveryTest extends TestCase
         foreach ([
             ['outageUs'=>900000003,'sourceFencedUs'=>900000004,'restoredUs'=>900000005,'reconciledUs'=>900000006,'promotedUs'=>900000007],
             ['writeReadBackUs'=>1800000002],['sourceHost'=>$sample['targetHost']],
+            ['targetHost'=>'invalid fingerprint'],['historicalVersions'=>1],
             ['sourceWrapKeySha256'=>$sample['targetWrapKeySha256']],['reconciledUs'=>$sample['promotedUs']],
             ['sourceHistorySha256'=>hash('sha256','gap')],['sourceOutstandingSha256'=>hash('sha256','missing')],
             ['duplicateEffects'=>1],['oldCredentialDenied'=>false],['rotatedCredentialAccepted'=>false],
