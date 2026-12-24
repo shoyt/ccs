@@ -10,7 +10,7 @@ receipt="$repo/docs/qualification/hardening/repeat-build.json"
 if [[ $# == 4 && $4 == rc8 ]]; then
     [[ $3 =~ ^ccs-system-[a-z0-9-]*rc8[a-z0-9-]*$ ]] || { echo 'Supply the dedicated rc8 staging project.' >&2; exit 2; }
     project=$3
-    image=sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880
+    image=sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
     receipt="$repo/docs/qualification/rc8/build.json"
 elif [[ $# == 3 ]]; then
     [[ $3 =~ ^ccs-system-[a-z0-9-]+$ && $3 != "$project" ]] || { echo 'Supply the separate rc.6 staging project name.' >&2; exit 2; }

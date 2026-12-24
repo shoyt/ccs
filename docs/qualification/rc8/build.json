@@ -1,19 +1,19 @@
 {
     "platform":  "linux/amd64",
     "sourceDateEpoch":  0,
-    "startedUtc":  "2026-12-24T14:46:13.2497442Z",
+    "startedUtc":  "2026-12-24T15:20:56.6072925Z",
     "images":  {
                    "app":  {
                                "manifests":  [
-                                                 "sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880",
-                                                 "sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880"
+                                                 "sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335",
+                                                 "sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335"
                                              ],
                                "matched":  true,
                                "packageSet":  {
                                                   "packages":  45,
                                                   "sha256":  "e5540c2288c3aeebe23a24aaf65ddb0dc23f11961b0bc88d9a4cc73a5ed59a6b"
                                               },
-                               "localImage":  "ccs-rebuild:app-b",
+                               "localImage":  "ccs-rebuild-1417cc262cd24ada8de7da240e5b4b29:app-b",
                                "compilerPackages":  {
                                                         "packages":  93,
                                                         "sha256":  "fcf775a6e935519cfd3d151c5e47c71584e407943710b02d8802925451b2f14c"
@@ -46,6 +46,6 @@
                                     "receiptSource":  "ec4f8ae7aa3fffdb8fe1aecfbb594148f21b59b0"
                                 }
                },
-    "finishedUtc":  "2026-12-24T14:54:12.9195680Z",
-    "source":  "4a6fe1b8d6259d765fa900ab35b69db6c706c967"
+    "finishedUtc":  "2026-12-24T15:30:23.5093212Z",
+    "source":  "efca3f1ca1c9a113bf6aa7c4c858777e0a613537"
 }

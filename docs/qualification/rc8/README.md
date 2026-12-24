@@ -4,11 +4,19 @@ The original clean baseline was `1f346e8edb35a3f8ba41c00d51dc77bec7cb96b3` on re
 
 The hardening source revision is `4a6fe1b`. Its rebuilt development image `sha256:345344b3eb8bc95118a32794252c1f7b1106798b734158fe1356e509755b6fc7` passed 207 tests and 3,468 assertions on PostgreSQL 18.7, with no errors, failures or skips. Maximum-level PHPStan 2.1.32 reported zero diagnostics on bootstrap, src, bin and public. The source checker examined 172 PHP files with zero findings. These checks preceded any production designation.
 
+## Current image
+
+Use `stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335`. Two clean Windows-hosted Linux builds of the Git archive at `efca3f1` matched the independent Linux app rebuild. The packaged code passed 207 tests and 3,468 assertions, and all packaged application files compared byte-for-byte with the exported source. The two earlier Linux jobs for the unchanged PostgreSQL and broker images also passed. See the [current build receipt](build.json).
+
+GitHub's [original comparison](https://github.com/shoyt/ccs/actions/runs/51609732261) found Windows line endings in four GUI assets in the preceding image. The image below is retained for historical reproduction. Project text now uses LF on every platform. CI checks the index and checkout. A Windows report-generation fixture and two Git archive exports with opposite autocrlf settings verified the policy. The three byte-pinned historical receipts are identified in `scripts/check-line-endings.php`.
+
+## Earlier image
+
+The published image `stevenhoyt/ccs:1.0.0-rc.8-4a6fe1b` has the app manifest below. The packaged production code passed 207 tests and 3,468 assertions in 69.142 seconds. PHPUnit reported 31.88 MB peak memory for its own process.
+
+Two Windows-hosted Linux/amd64 application builds from the Git archive of `4a6fe1b8d6259d765fa900ab35b69db6c706c967` produced `sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880`. The recorded runtime and compiler package-set hashes match the original baseline. [Earlier build receipt](https://github.com/shoyt/ccs/blob/02b2d4b/docs/qualification/rc8/build.json) · [Measured read latency](performance.md).
+
 ## Handoff
-
-The published image `stevenhoyt/ccs:1.0.0-rc.8-4a6fe1b` has the app manifest below. The packaged production code passed 207 tests and 3,468 assertions in 69.142 seconds. PHPUnit reported 31.88 MB peak memory for its own process. This source-specific tag is available for off-host testing.
-
-Two independent normalized Linux/amd64 application builds from the Git archive of `4a6fe1b8d6259d765fa900ab35b69db6c706c967` produced `sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880`. The recorded runtime and compiler package-set hashes match the original baseline. [Build receipt](build.json) · [Measured read latency](performance.md).
 
 - [Control, implementation and test traceability, authorization and sensitive data](controls.md)
 - [Rehearsal findings and off-host procedure](recovery.md)

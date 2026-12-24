@@ -4,7 +4,7 @@ on:
 permissions:
   contents: read
 env:
-  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:1.0.0-rc.8-4a6fe1b@sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880
+  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
   CCS_BROKER_IMAGE: stevenhoyt/ccs:rabbitmq-4.4.1-rc.7@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
   CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.7@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 
