@@ -1,5 +1,8 @@
 *.sh text eol=lf
 *.php text eol=lf
+public/*.css text eol=lf
+public/*.html text eol=lf
+public/*.js text eol=lf
 *.sql text eol=lf
 composer.json text eol=lf
 docker/ccs.ini text eol=lf
