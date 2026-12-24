@@ -50,7 +50,7 @@ final class ResolverTest extends TestCase
         foreach ([
             ['{"clientIds":[]}', 'INVALID_CLIENTS'],
             ['{"clientIds":{"a":{},"b":{}}}', 'INVALID_CLIENTS'],
-            ['{"clientIds":{"a":null}}', 'INVALID_OVERLAY'],
+            ['{"clientIds":{"a":false}}', 'INVALID_OVERLAY'],
             ['{"clientIds":{"a":{"$exclude":"/x"}}}', 'INVALID_EXCLUSION'],
             ['{"clientIds":{"a":{"$exclude":[1]}}}', 'INVALID_EXCLUSION'],
         ] as [$json, $code]) {

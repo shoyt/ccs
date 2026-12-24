@@ -6,6 +6,7 @@ namespace CCS\Api;
 
 use CCS\Auth\Credentials;
 use CCS\Auth\RegistrationRecovery;
+use CCS\Auth\OwnerRecovery;
 use CCS\Configuration\Pointer;
 use CCS\Configuration\Template;
 use CCS\Operations\Operations;
@@ -24,6 +25,12 @@ final class Service
     {
         if ($method === 'POST' && $path === '/api/v1/auth/token') {
             return [200,$this->auth->exchange($body)];
+        }
+        if ($method === 'POST' && $path === '/api/v1/auth/recovery/enroll') {
+            return [200,OwnerRecovery::enroll($this->db,$this->auth,$body,$correlation)];
+        }
+        if ($method === 'POST' && $path === '/api/v1/auth/recovery/redeem') {
+            return [200,OwnerRecovery::redeem($this->db,$this->auth,$body,$correlation)];
         }
         if ($method === 'POST' && $path === '/api/v1/put') {
             return [202,$this->ops->accept($body, $token === null ? null : $this->auth->principal($token), $correlation)];
@@ -56,6 +63,24 @@ final class Service
             return [200,$this->auth->consume($id, $this->auth->principal($token ?? '', $id))];
         }
         $actor = $this->auth->principal($token ?? '');
+        if ($method === 'POST' && $path === '/api/v1/client-overlay') {
+            return [202,$this->ops->accept($body,$actor,$correlation,true)];
+        }
+        if ($method === 'POST' && $path === '/api/v1/history') {
+            if ($actor['type'] !== 'owner') {throw new Problem(403,'FORBIDDEN','Owner authentication required.');}
+            $before = $body->beforeVersion ?? PHP_INT_MAX;
+            $query = $body->query ?? '';
+            if (!is_int($before) || $before < 1 || !is_string($query) || strlen($query) > 128) {
+                throw new Problem(400,'INVALID_SEARCH','Invalid version cursor or search text.');
+            }
+            return $this->db->atomic(function () use ($actor,$before,$query) {
+                Credentials::lockAccess($this->db,$actor);
+                $rows = $this->db->query("SELECT version,committed_at FROM configuration_versions
+                    WHERE configuration_id=? AND version<? AND (strpos(version::text,?)>0 OR strpos(committed_at::text,?)>0 OR strpos(?,?)>0)
+                    ORDER BY version DESC LIMIT 50",[$actor['configuration_id'],$before,$query,$query,$actor['app_id'],$query])->fetchAll();
+                return [200,['appId'=>$actor['app_id'],'versions'=>$rows,'errors'=>[]]];
+            });
+        }
         if ($method === 'POST' && $path === '/api/v1/callback-keys') {
             return [200,\CCS\Notifications\CallbackKeys::retrieve($this->db, $this->callbackRoot, $actor, $body)];
         }
@@ -118,11 +143,15 @@ final class Service
     private function operation(string $id, array $actor): array
     {
         $op = $this->db->row('SELECT * FROM operations WHERE id=? AND configuration_id=?', [$id,$actor['configuration_id']]);
-        if (!$op || $actor['type'] !== 'owner') {
+        if (!$op || ($actor['type'] !== 'owner' && $op['client_credential'] !== $actor['id'])) {
             throw new Problem(404, 'NOT_FOUND', 'Operation unavailable.');
         }
         if (!is_string($op['errors'] ?? null)) {
             throw new \RuntimeException('Stored operation errors unavailable.');
+        }
+        if ($actor['type'] === 'client') {
+            return ['operationId'=>$id,'appId'=>$actor['app_id'],'status'=>$op['status'],'version'=>$op['result_version'],
+                'errors'=>json_decode($op['errors'],true,flags:JSON_THROW_ON_ERROR)];
         }
         $results = $this->db->query('SELECT r.id AS "resultId", c.client_id AS "clientId" FROM credential_results r JOIN credentials k ON k.id=r.credential_id JOIN clients c ON c.id=k.client_id WHERE r.operation_id=?', [$id])->fetchAll();
         $deliveries = $this->db->query("SELECT id AS \"deliveryId\",status,attempts,last_http_status AS \"lastHttpStatus\",

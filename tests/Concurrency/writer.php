@@ -10,7 +10,7 @@ $service = Runtime::service();
 if (isset($input->route)) {
     try {
         [, $response] = $service->handle('POST',$input->route,$input->body,null);
-        echo json_encode(['issued'=>isset($response['ownerCredential']),'generation'=>$response['generation']],JSON_THROW_ON_ERROR);
+        echo json_encode(['issued'=>isset($response['ownerCredential']),'generation'=>$response['generation'] ?? null],JSON_THROW_ON_ERROR);
     } catch (CCS\Api\Problem $problem) {
         echo json_encode(['error'=>$problem->errors[0]['code']],JSON_THROW_ON_ERROR);
     }

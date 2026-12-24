@@ -40,6 +40,19 @@ final class WritersTest extends TestCase
         return $results;
     }
 
+    public function testSavedOwnerCodeCanOnlyBeRedeemedOnceConcurrently(): void
+    {
+        $api = Runtime::service();
+        $op = $api->ops->accept((object)['configuration'=>null],null);
+        $api->ops->process($op['operationId']);
+        $ids = ['appId'=>$op['appId'],'ownerId'=>$op['ownerId']];
+        [, $enrolled] = $api->handle('POST','/api/v1/auth/recovery/enroll',(object)($ids+['credential'=>$op['ownerCredential']]),null);
+        $requests = array_fill(0,4,$ids+['recoveryCode'=>$enrolled['recoveryCodes'][0]]);
+        $results = $this->race($requests,null,false,'/api/v1/auth/recovery/redeem');
+        self::assertSame([true],array_values(array_column($results,'issued')));
+        self::assertSame(array_fill(0,3,'UNAUTHORIZED'),array_values(array_column($results,'error')));
+    }
+
     public function testCompetingRecoveryRequestsAtOneGenerationIssueOneCredential(): void
     {
         $api = Runtime::service();

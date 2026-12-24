@@ -77,6 +77,9 @@ function seedAccess(bool $includeDeferred = false): void
         $fixture['deferredId'] = $deferred['operationId'];
         $s->db->query("UPDATE operations SET retry_after=now()+interval '1 day' WHERE id=?", [$deferred['operationId']]);
     }
+    [, $saved] = $s->handle('POST','/api/v1/auth/recovery/enroll',$identity,null);
+    $fixture['savedCodes'] = $saved['recoveryCodes'];
+    verifyCondition(count($fixture['savedCodes']) === 2,'Saved codes missing from disposable restore fixture.');
     $fixture['audit'] = auditFingerprint($s,$app);
     $fixture['deliveries'] = $status['deliveries'];
     [$crypto] = Runtime::keys()->load();
@@ -105,6 +108,10 @@ function verifyAccess(string $backupId): void
         if ($version === 1) {
             $report['restoreToFirstAuthorizedReadMilliseconds'] = round((hrtime(true)-$started)/1e6, 3);
         }
+    }
+    foreach ($f->savedCodes as $code) {
+        $redeem = (object)['appId'=>$app,'ownerId'=>$f->identity->ownerId,'recoveryCode'=>$code];
+        denied(401,fn () => $s->handle('POST','/api/v1/auth/recovery/redeem',$redeem,null));
     }
     denied(401,fn () => $s->auth->exchange($f->client));
     denied(401,fn () => $s->auth->principal($f->oldToken));

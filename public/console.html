@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCS · Configuration console</title><link rel="stylesheet" href="/console/console.css"><script type="module" src="/console/console.js"></script></head>
+<body><header><strong>CCS</strong><span>Configuration console</span><button id="logout" hidden>Sign out</button></header>
+<main><section class="connection"><label>Server URI<input id="server" type="url" value="https://localhost:443" spellcheck="false"></label><button id="connect">Connect</button></section>
+<nav aria-label="Console views"><button id="configTab" aria-pressed="true">Configurations</button><button id="healthTab" aria-pressed="false">Health</button></nav>
+<p id="notice" role="status" aria-live="polite"></p>
+<div id="config">
+<section id="login"><h1>Open a configuration</h1><form id="loginForm" class="fields">
+<label>Identity<select id="role"><option value="owner">Application owner</option><option value="client">Client</option></select></label>
+<label>Application ID<input id="appId" required></label><label>Owner or client ID<input id="subject" required></label>
+<label>Issued secret<input id="secret" type="password" required autocomplete="off"></label><button>Sign in</button></form>
+<details><summary>Register an application</summary><label>Application master JSON<textarea id="initial" spellcheck="false">{}</textarea></label><button id="register">Save master configuration</button></details>
+<details><summary>Recover an owner credential</summary><label>Recovery code<input id="code" type="password" autocomplete="off"></label><button id="redeem">Recover using application and owner IDs</button></details></section>
+<div id="workspace" hidden><section><h1 id="heading">Configuration</h1><p id="revision"></p><label id="editorLabel" for="editor">Configuration JSON</label><textarea id="editor" spellcheck="false"></textarea>
+<div class="actions"><button id="save">Save changes</button><button id="reload">Reload current version</button><button id="clear" hidden>Clear my overrides</button></div></section>
+<div id="owner" hidden><section><h2>Environments and clients</h2><div class="fields"><label>Create<select id="kind"><option value="environment">Environment</option><option value="client">Client</option></select></label>
+<label id="envLabel">Environment<select id="environment"><option>dev</option><option>qa</option><option>prod</option></select></label><label id="clientLabel" hidden>New client ID<input id="clientName"></label>
+<label>Inherit from<select id="parent"></select></label></div><label>Overlay JSON<textarea id="overlay" spellcheck="false" placeholder="{}"></textarea></label><button id="add">Create Environment</button></section>
+<section><h2>Search saved configurations</h2><form id="searchForm" class="fields"><label>Application ID, version or UTC date<input id="query" type="search"></label><button>Search</button></form>
+<ul id="results"></ul><button id="more" hidden>More results</button><p id="previewLabel" hidden></p><pre id="preview" hidden></pre><button id="restore" hidden>Restore selected version</button></section>
+<section><h2>Application access</h2><div class="actions"><button id="revoke">Revoke configuration</button><button id="reinstate">Reinstate configuration</button></div>
+<details><summary>Recovery codes</summary><label>Confirm your current owner credential<input id="enrollSecret" type="password" autocomplete="off"></label><button id="enroll">Issue new recovery codes</button></details></section></div></div>
+<section id="secrets" hidden><h2>Issued credentials</h2><p>Save these in your credential store before dismissing.</p><pre id="receipt"></pre><button id="dismiss">Dismiss</button></section></div>
+<div id="health" hidden><section><h1>Service health</h1><label>Monitoring token for worker and backup metrics<input id="metricsToken" type="password" autocomplete="off"></label><button id="refresh">Refresh health</button><p id="checked"></p><dl id="signals"></dl></section></div></main></body></html>

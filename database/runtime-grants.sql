@@ -10,7 +10,7 @@ GRANT SELECT, INSERT ON owners, configurations, configuration_versions, clients,
     operations, operation_payloads, outbox_events, credential_results, notification_deliveries,
     audit_events, request_limits, callback_keys, dead_letters, worker_health, registration_recovery,
     recovery_receipts TO ccs_runtime;
-GRANT UPDATE (state,version,current_version_id,revoked) ON configurations TO ccs_runtime;
+GRANT UPDATE (state,version,current_version_id,revoked,recovery_codes) ON configurations TO ccs_runtime;
 GRANT UPDATE (document) ON configuration_versions, operation_payloads TO ccs_runtime;
 GRANT UPDATE (revoked,callback_uri) ON clients TO ccs_runtime;
 GRANT UPDATE (revoked,valid_until,secret_hash) ON credentials TO ccs_runtime;

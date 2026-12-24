@@ -7,6 +7,10 @@
 !bin/*.php
 !public/
 !public/*.php
+!public/console.html
+!public/console.css
+!public/console.js
+!public/json.js
 !database/
 !database/runtime-grants.sql
 !database/migrations/

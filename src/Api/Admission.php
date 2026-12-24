@@ -11,8 +11,8 @@ final class Admission
     public static function check(Database $db, string $address, string $path): void
     {
         $class = match ($path) {
-            '/api/v1/put' => 'write',
-            '/api/v1/auth/token' => 'auth',
+            '/api/v1/put', '/api/v1/client-overlay' => 'write',
+            '/api/v1/auth/token', '/api/v1/auth/recovery/enroll', '/api/v1/auth/recovery/redeem' => 'auth',
             default => preg_match('!^/api/v1/operations/[^/]+/(?:lookup|retry|recovery/(?:status|replace))$!D', $path) ? 'auth' : 'read',
         };
         $limit = (int) (getenv('CCS_RATE_' . strtoupper($class)) ?: match ($class) {

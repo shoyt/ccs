@@ -7,6 +7,7 @@ namespace CCS\Operations;
 use CCS\Api\Input;
 use CCS\Api\Problem;
 use CCS\Auth\Credentials;
+use CCS\Configuration\ClientEdit;
 use CCS\Configuration\ConfigurationLayers;
 use CCS\Configuration\ConfigurationWrite;
 use CCS\Configuration\DocumentJson;
@@ -18,7 +19,7 @@ use stdClass;
 
 /**
  * @phpstan-import-type Actor from Credentials
- * @phpstan-type Work array{id:string,app_id:string,type:string,revision:string,public_owner:string,base_version:int,configuration_id:int,expected_version:?int,processing_attempts:int,correlation_id:?string,callback_uri:?string}
+ * @phpstan-type Work array{id:string,app_id:string,type:string,revision:string,public_owner:string,base_version:int,configuration_id:int,expected_version:?int,processing_attempts:int,correlation_id:?string,callback_uri:?string,client_credential:?string,editing_client:?string}
  * @phpstan-type ConfigurationRow array{id:int,app_id:string,version:int,revoked:bool}
  */
 final class Operations
@@ -31,9 +32,13 @@ final class Operations
     /** @param Actor|null $actor
      * @return array<string,mixed>
      */
-    public function accept(stdClass $request, ?array $actor, ?string $correlation = null): array
+    public function accept(stdClass $request, ?array $actor, ?string $correlation = null,bool $clientEdit = false): array
     {
         $initial = !property_exists($request, 'appId');
+        if ($clientEdit && ($initial || ($actor['type'] ?? null) !== 'client' || !property_exists($request,'configuration') ||
+            array_diff(array_keys((array)$request),['appId','expectedVersion','configuration','idempotencyKey']))) {
+            throw new Problem(403,'FORBIDDEN','A client may edit only its own resolved configuration.');
+        }
         if (property_exists($request, 'recoveryCommitment') && (!$initial || !isset($request->idempotencyKey)
             || !is_string($request->recoveryCommitment) || !preg_match('/^[0-9a-f]{64}$/D', $request->recoveryCommitment))) {
             throw new Problem(400, 'INVALID_OPERATION', 'Recovery requires an initial registration, an idempotency key and a SHA-256 commitment.');
@@ -47,7 +52,7 @@ final class Operations
             throw new Problem(401, 'UNAUTHORIZED', 'Owner authentication required.');
         }
         if (($initial && ($actor !== null || property_exists($request, 'expectedVersion'))) ||
-            (!$initial && ($actor['type'] !== 'owner' || $actor['app_id'] !== $appId))) {
+            (!$initial && ((!$clientEdit && $actor['type'] !== 'owner') || $actor['app_id'] !== $appId))) {
             throw new Problem(403, 'FORBIDDEN', 'Operation is unavailable for this identity.');
         }
         $version = $request->expectedVersion ?? null;
@@ -64,7 +69,7 @@ final class Operations
             if (!in_array($mode, ['full','partial'], true) || ($initial && $mode !== 'full')) {
                 throw new Problem(400, 'INVALID_WRITE_MODE', 'Invalid configuration write mode.');
             }
-            $type = $initial ? 'create' : $mode;
+            $type = $clientEdit ? 'partial' : ($initial ? 'create' : $mode);
         } elseif (is_int($request->revertToVersion ?? null) && $request->revertToVersion > 0) {
             $type = 'revert';
         } elseif (!in_array($type, ['revoke','reinstate'], true)) {
@@ -86,8 +91,10 @@ final class Operations
         $canonical = clone $request;
         unset($canonical->idempotencyKey);
         $canonicalJson = DocumentJson::encode(Input::canonical($canonical));
+        $editor = $clientEdit ? ($actor['id'] ?? throw new Problem(401,'UNAUTHORIZED','Client authentication required.')) : null;
+        if ($editor !== null) {$canonicalJson = "client-edit:$editor:".$canonicalJson;}
         $digest = 'h1:' . hash_hmac('sha256', $canonicalJson, $this->digestKey);
-        return $this->db->atomic(function () use ($request,$appId,$initial,$actor,$type,$version,$key,$digest,$canonicalJson,$correlation) {
+        return $this->db->atomic(function () use ($request,$appId,$initial,$actor,$type,$version,$key,$digest,$canonicalJson,$correlation,$editor) {
             $this->db->query('SELECT pg_advisory_xact_lock(hashtextextended(?,0))', [$key]);
             if ($actor !== null) {
                 Credentials::lockAccess($this->db,$actor);
@@ -99,7 +106,8 @@ final class Operations
                 if (!hash_equals($expected, $existing['request_digest']) || (!$initial && $existing['app_id'] !== $appId)) {
                     throw new Problem(409, 'IDEMPOTENCY_CONFLICT', 'Key was already used for a different request.');
                 }
-                return ['appId'=>$existing['app_id'],'ownerId'=>$existing['public_owner'],'operationId'=>$existing['id'],'idempotencyKey'=>$key,'status'=>$existing['status'],'errors'=>[]];
+                $identity = $editor === null ? ['ownerId'=>$existing['public_owner']] : [];
+                return $identity + ['appId'=>$existing['app_id'],'operationId'=>$existing['id'],'idempotencyKey'=>$key,'status'=>$existing['status'],'errors'=>[]];
             }
             $bootstrap = [];
             if ($initial) {
@@ -121,7 +129,7 @@ final class Operations
             if ($this->db->row('SELECT id FROM outbox_events LIMIT 1 OFFSET ?::int', [$capacity - 1])) {
                 throw new Problem(503, 'OVERLOADED', 'Pending work exceeds the configured limit.');
             }
-            $this->db->query('INSERT INTO operations(id,configuration_id,idempotency_key,request_digest,type,expected_version,callback_uri,correlation_id) VALUES (?,?,?,?,?,?,?,?)', [$op,$configuration,$key,$digest,$type,$version,$request->callbackUri ?? null,$correlation ?? Input::uuid()]);
+            $this->db->query('INSERT INTO operations(id,configuration_id,idempotency_key,request_digest,type,expected_version,callback_uri,correlation_id,client_credential) VALUES (?,?,?,?,?,?,?,?,?)', [$op,$configuration,$key,$digest,$type,$version,$request->callbackUri ?? null,$correlation ?? Input::uuid(),$editor]);
             $this->db->query('INSERT INTO operation_payloads(operation_id,document) VALUES (?,?)', [$op,json_encode($payload, JSON_THROW_ON_ERROR)]);
             if (isset($request->recoveryCommitment)) {
                 $this->db->query("INSERT INTO registration_recovery(id,commitment,expires_at)
@@ -158,8 +166,9 @@ final class Operations
         if ($this->db->pdo->inTransaction()) {
             throw new \LogicException('Operation processing requires an independent transaction.');
         }
-        $op = $this->db->row("SELECT o.*,o.xmin::text AS revision,a.app_id,a.version AS base_version,p.owner_id AS public_owner
+        $op = $this->db->row("SELECT o.*,o.xmin::text AS revision,a.app_id,a.version AS base_version,p.owner_id AS public_owner,c.client_id AS editing_client
             FROM operations o JOIN configurations a ON a.id=o.configuration_id JOIN owners p ON p.id=a.owner_id
+            LEFT JOIN credentials k ON k.id=o.client_credential LEFT JOIN clients c ON c.id=k.client_id AND c.configuration_id=a.id
             WHERE o.id=? AND o.status IN ('accepted','queued','processing') AND (o.retry_after IS NULL OR o.retry_after<=clock_timestamp())", [$id]);
         if (!$op) {
             return;
@@ -168,7 +177,10 @@ final class Operations
             !is_string($op['revision']) || !is_string($op['public_owner']) || !is_int($op['base_version']) ||
             !is_int($op['configuration_id']) || ($op['expected_version'] !== null && !is_int($op['expected_version'])) ||
             !is_int($op['processing_attempts']) || ($op['correlation_id'] !== null && !is_string($op['correlation_id'])) ||
-            ($op['callback_uri'] !== null && !is_string($op['callback_uri']))) {
+            ($op['callback_uri'] !== null && !is_string($op['callback_uri'])) ||
+            ($op['client_credential'] !== null && !is_string($op['client_credential'])) ||
+            ($op['editing_client'] !== null && !is_string($op['editing_client'])) ||
+            (($op['client_credential'] === null) !== ($op['editing_client'] === null))) {
             throw new \RuntimeException('Invalid stored operation.');
         }
         $failure = null;
@@ -192,6 +204,13 @@ final class Operations
             }
             $this->db->query('SAVEPOINT apply_change');
             try {
+                if ($op['client_credential'] !== null && ($config['revoked'] ||
+                    !$this->db->row('SELECT k.id FROM credentials k JOIN clients c ON c.id=k.client_id WHERE k.id=?
+                        AND c.configuration_id=? AND NOT c.revoked AND NOT k.revoked
+                        AND (k.valid_until IS NULL OR k.valid_until>clock_timestamp()) FOR SHARE OF k,c',
+                    [$op['client_credential'],$config['id']]))) {
+                    throw new Problem(403,'FORBIDDEN','Client access is unavailable.');
+                }
                 if ($op['expected_version'] !== null && $op['expected_version'] !== $config['version']) {
                     throw new Problem(409, 'VERSION_CONFLICT', 'Configuration version changed.');
                 }
@@ -255,7 +274,8 @@ final class Operations
         }
         $document = match ($type) {
             'create','full' => $body->configuration,
-            'partial' => ConfigurationWrite::Partial->apply($previous, $body->configuration),
+            'partial' => $op['editing_client'] === null ? ConfigurationWrite::Partial->apply($previous, $body->configuration)
+                : ClientEdit::update($previous,$inheritance,$op['editing_client'],$body->configuration),
             default => $previous
         };
         if (!in_array($type, ['revoke','reinstate'], true)) {
@@ -364,7 +384,7 @@ final class Operations
         $this->db->query('UPDATE operations SET status=?, errors=?, result_version=?,terminal_at=clock_timestamp() WHERE id=?', [$status,json_encode($errors, JSON_THROW_ON_ERROR),$version,$op['id']]);
         $this->db->query('DELETE FROM outbox_events WHERE operation_id=?', [$op['id']]);
         $this->db->query("INSERT INTO audit_events(configuration_id,operation_id,action,outcome,actor_type,actor_id,correlation_id)
-            SELECT a.id,?,?,?,'owner',p.owner_id::text,?::uuid FROM configurations a JOIN owners p ON p.id=a.owner_id WHERE a.id=?", [$op['id'],$op['type'],$status,$op['correlation_id'],$op['configuration_id']]);
+            SELECT a.id,?,?,?,?,coalesce(?::text,p.owner_id::text),?::uuid FROM configurations a JOIN owners p ON p.id=a.owner_id WHERE a.id=?", [$op['id'],$op['type'],$status,$op['editing_client'] === null ? 'owner' : 'client',$op['editing_client'],$op['correlation_id'],$op['configuration_id']]);
         if ($op['callback_uri'] !== null) {
             $this->notify($op, $op['callback_uri'], 'operationFinished', $status, $errors, $version, null);
         }

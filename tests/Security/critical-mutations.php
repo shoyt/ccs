@@ -29,6 +29,8 @@ $catalog = [
     'JWT-03'=>['Crypto/KeyStore.php','$deadline <= time()','$deadline < 0','Recovery/KeyStoreIntegrityTest.php'],
     'KEK-01'=>['Crypto/Envelope.php','($this->reserveWrap)();','($this->reserveWrap)(); ($this->reserveWrap)();','Security/CriticalBoundariesTest.php'],
     'REC-01'=>['Auth/RegistrationRecovery.php','$generation = $expected + 1;','$generation = $expected + 2;','Integration/RegistrationRecoveryTest.php'],
+    'OWNER-01'=>['Auth/OwnerRecovery.php',"'recoveryCodes'=>\$codes","'recoveryCodes'=>[\$codes[0]]",'Integration/OwnerRecoveryTest.php'],
+    'OWNER-02'=>['Auth/OwnerRecovery.php',"'redeemed',\$correlation","'enrolled',\$correlation",'Integration/OwnerRecoveryTest.php'],
     'IDEM-01'=>['Operations/Operations.php',"'operationId'=>\$existing['id']","'operationId'=>\$key",'Integration/LifecycleTest.php'],
     'CAS-01'=>['Operations/Operations.php',"\$op['expected_version'] !== \$config['version']","\$op['expected_version'] !== \$config['version'] + 1",'Integration/LifecycleTest.php'],
     'WEB-01'=>['Notifications/Delivery.php','"$time\n$id\n$body"','"$id\n$time\n$body"','Security/CriticalBoundariesTest.php'],
@@ -92,7 +94,7 @@ try {
     $outcomes = array_count_values(array_column($results,'outcome'));
     $detected = $outcomes['detected'] ?? 0;
     $total = count($catalog);
-    $report = ['catalog'=>'critical-boundaries-v2','applicable'=>$total,'detected'=>$detected,'outcomes'=>$outcomes,'controls'=>$baseline,'cases'=>$results];
+    $report = ['catalog'=>'critical-boundaries-v3','applicable'=>$total,'detected'=>$detected,'outcomes'=>$outcomes,'controls'=>$baseline,'cases'=>$results];
     if (!file_put_contents("$out/summary.json",json_encode($report,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR))) {
         throw new RuntimeException('Cannot save mutation evidence.');
     }

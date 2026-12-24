@@ -24,6 +24,12 @@ final class ConfigurationLayersTest extends TestCase
             '{"layers":{"a":{"values":{"clientIds":{}}}},"assignments":{}}',
             '{"layers":{},"assignments":{"reader":"missing"}}',
             '{"layers":{"a":{"values":{}}},"assignments":{"missing":"a"}}',
+            '{"layers":{},"assignments":{},"clientParents":null}',
+            '{"layers":{},"assignments":{},"clientParents":{"missing":"reader"}}',
+            '{"layers":{},"assignments":{},"clientParents":{"reader":5}}',
+            '{"layers":{},"assignments":{},"clientParents":{"reader":"missing"}}',
+            '{"layers":{},"assignments":{},"clientParents":{"reader":"reader"}}',
+            '{"layers":{"a":{"values":{}}},"assignments":{"reader":"a"},"clientParents":{"reader":"reader"}}',
         ] as $json) {
             try {
                 ConfigurationLayers::validate(json_decode($json),$template);

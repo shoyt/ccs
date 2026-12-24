@@ -8,7 +8,11 @@ PostgreSQL stores encrypted snapshots, audit records and accepted writes. Rabbit
 
 A feature-by-feature map connects tenant isolation, encrypted snapshots, database roles, release integrity and recovery to specific framework elements and executable tests. [Functionality and standards map](docs/qualification/framework-map.md)
 
-## Reusable configuration layers (review branch)
+## Configuration console and rc.8
+
+This checkout combines owner credential recovery, recursive client inheritance and the browser console. Open `/console` on the HTTPS proxy to manage environments, search saved versions or view service health. Clients edit their own resolved configuration. Only the application owner can add clients or change their parent. [Console and permissions](docs/configuration-console.md)
+
+## Reusable configuration layers
 
 An owner can assign a client to a chain such as application → production → west → blue. Shared settings flow down the chain and the client's own overlay applies last. The feature branch includes the API, migration and examples. The published rc.7 images support the original application-to-client overlay. [Example, write semantics and upgrade procedure](docs/decisions/013-configuration-layers.md)
 

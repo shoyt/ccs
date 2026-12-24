@@ -13,7 +13,7 @@ final class ConfigurationLayers
     public static function validate(mixed $graph, mixed $document): void
     {
         if (!$graph instanceof stdClass || !($graph->layers ?? null) instanceof stdClass ||
-            !($graph->assignments ?? null) instanceof stdClass || array_diff(array_keys((array)$graph), ['layers','assignments']) ||
+            !($graph->assignments ?? null) instanceof stdClass || array_diff(array_keys((array)$graph), ['layers','assignments','clientParents']) ||
             count((array)$graph->layers) > 256 || !$document instanceof stdClass) {
             throw self::invalid('Supply an object template, up to 256 named layers and a client assignment map.');
         }
@@ -38,6 +38,37 @@ final class ConfigurationLayers
                 !is_string($name) || !property_exists($graph->layers, $name)) {
                 throw self::invalid('Each assignment must name a registered client and an existing layer.');
             }
+        }
+        if (property_exists($graph,'clientParents')) {
+            if (!$graph->clientParents instanceof stdClass || !$registry instanceof stdClass) {
+                throw self::invalid('Client parents require a registered client map.');
+            }
+            foreach (get_object_vars($graph->clientParents) as $child => $parent) {
+                if (!is_string($parent) || !property_exists($registry,(string)$child) ||
+                    !property_exists($registry,DocumentJson::propertyName($parent)) ||
+                    property_exists($graph->assignments,(string)$child)) {
+                    throw self::invalid('Attach a registered client to one existing client or layer.');
+                }
+                self::clientChain($graph,DocumentJson::wireName((string)$child));
+            }
+        }
+    }
+
+    /** @return non-empty-list<string> Client identities in inheritance order. */
+    public static function clientChain(stdClass $graph, string $client): array
+    {
+        $chain = [];
+        $parents = $graph->clientParents ?? null;
+        while (true) {
+            if (isset($chain[$client]) || count($chain) >= 32) {
+                throw self::invalid('A client chain must be acyclic and contain at most 32 clients.');
+            }
+            $chain[$client] = $client;
+            $parent = $parents instanceof stdClass ? ($parents->{DocumentJson::propertyName($client)} ?? null) : null;
+            if (!is_string($parent)) {
+                return array_reverse(array_values($chain));
+            }
+            $client = $parent;
         }
     }
 

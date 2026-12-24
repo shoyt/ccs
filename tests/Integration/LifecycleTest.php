@@ -44,6 +44,54 @@ final class LifecycleTest extends TestCase
         }
     }
 
+    public function testClientEditIsScopedToOneOverlayAndUsesLiveCredentialsAtCommit(): void
+    {
+        $template = json_decode('{"internal":"private","x":{"a":1,"b":2},"clientIds":{"dev":{"$exclude":["/internal"],"stage":"dev"},"alice":null,"bob":""}}');
+        $graph = json_decode('{"layers":{},"assignments":{},"clientParents":{"alice":"dev","bob":"dev"}}');
+        $registration = $this->apply(['configuration'=>$template,'inheritance'=>$graph]);
+        $app = ['appId'=>$registration['appId']];
+        $owner = $this->call('auth/token',$app+['ownerId'=>$registration['ownerId'],'credential'=>$registration['ownerCredential']])['accessToken'];
+        $status = $this->call('operations/'.$registration['operationId'],[],$owner,'GET');
+        $clients = [];
+        foreach ($status['credentialResults'] as $result) {
+            $secret = $this->call('credential-results/'.$result['resultId'],[],$owner,'GET')['credential'];
+            $clients[$result['clientId']] = $this->call('auth/token',$app+['clientId'=>$result['clientId'],'credential'=>$secret])['accessToken'];
+        }
+        $alice = $clients['alice'];
+        $read = fn(string $who) => $this->call('get',$app,$clients[$who])['configuration'];
+        $initial = json_decode('{"x":{"a":1,"b":2},"stage":"dev"}');
+        self::assertEquals($initial,$read('alice'));
+        $desired = json_decode('{"x":{"a":1,"b":3},"stage":"dev","nullable":null,"ports":[2,1]}');
+        $body = $app+['expectedVersion'=>1,'configuration'=>$desired,'idempotencyKey'=>Input::uuid()];
+        foreach (['inheritance'=>$graph,'clientId'=>'bob','action'=>'revoke','callbackUri'=>'invalid'] as $field=>$value) {
+            $this->denied(fn() => $this->call('client-overlay',$body+[$field=>$value],$alice),403);
+        }
+        $this->denied(fn() => $this->call('client-overlay',$body,$owner),403);
+        $this->denied(fn() => $this->call('history',[],$alice),403);
+        $this->denied(fn() => $this->call('get',$app+['clientId'=>'dev'],$alice),403);
+        $op = $this->call('client-overlay',$body,$alice)['operationId'];
+        self::assertSame($op,$this->call('client-overlay',$body,$alice)['operationId']);
+        $this->denied(fn() => $this->call('operations/'.$op,[],$clients['bob'],'GET'),404);
+        $this->api->ops->process($op);
+        self::assertSame('completed',$this->call('operations/'.$op,[],$alice,'GET')['status']);
+        self::assertEquals($desired,$read('alice'));
+        self::assertEquals($initial,$read('bob'));
+        $stored = $this->call('get',$app+['mode'=>'template'],$owner)['configuration'];
+        self::assertEquals(json_decode('{"x":{"b":3},"ports":[2,1],"nullable":null}'),$stored->clientIds->alice);
+        self::assertSame('alice',$this->api->db->row("SELECT actor_id FROM audit_events WHERE operation_id=? AND actor_type='client'",[$op])['actor_id']);
+        $this->apply($app+['expectedVersion'=>2,'writeMode'=>'partial','configuration'=>json_decode('{"x":{"a":7}}')],$owner);
+        self::assertSame(7,$read('alice')->x->a);
+        $reset = $this->call('client-overlay',$app+['expectedVersion'=>3,'configuration'=>null],$alice);
+        $this->api->ops->process($reset['operationId']);
+        self::assertEquals($read('bob'),$read('alice'));
+        self::assertSame(4,$this->call('history',['query'=>'4','beforeVersion'=>5],$owner)['versions'][0]['version']);
+        $pending = $this->call('client-overlay',$app+['expectedVersion'=>4,'configuration'=>(object)[]],$alice);
+        $this->call('credentials/revoke',$app+['clientId'=>'alice'],$owner);
+        $this->api->ops->process($pending['operationId']);
+        self::assertSame('failed',$this->call('operations/'.$pending['operationId'],[],$owner,'GET')['status']);
+        self::assertSame(4,$this->call('get',$app,$owner)['version']);
+    }
+
     public function testAssignedLayersFollowParentEditsAndRevertTogether(): void
     {
         $template = json_decode('{"db":{"timeout":5},"clientIds":{"reader":{"db":{"user":"reader"},"$exclude":["/internal"]},"other":{}}}');

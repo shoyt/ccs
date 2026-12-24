@@ -34,6 +34,19 @@ try {
         if ($_SERVER['QUERY_STRING'] ?? '') {
             throw new Problem(400, 'QUERY_UNSUPPORTED', 'Use a request body.');
         }
+        $assets = [
+            '/console'=>['console.html','text/html'], '/console/'=>['console.html','text/html'],
+            '/console/console.js'=>['console.js','text/javascript'], '/console/json.js'=>['json.js','text/javascript'],
+            '/console/console.css'=>['console.css','text/css'],
+        ];
+        if ($method === 'GET' && isset($assets[$path])) {
+            [$file,$media] = $assets[$path];
+            header('Content-Type: '.$media.'; charset=utf-8');
+            header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+            header('Referrer-Policy: no-referrer');
+            readfile(__DIR__.'/'.$file);
+            exit;
+        }
         $service = Runtime::service();
         $header = isset($_SERVER['HTTP_AUTHORIZATION']) ? $serverString('HTTP_AUTHORIZATION') : null;
         $token = null;

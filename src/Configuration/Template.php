@@ -22,7 +22,11 @@ final class Template
         $registry = clone $registry;
         unset($registry->{$owner});
         $document->clientIds = $registry;
-        foreach (get_object_vars($registry) as $overlay) {
+        foreach (get_object_vars($registry) as $identity=>$overlay) {
+            if ($overlay === null || $overlay === '') {
+                $registry->{$identity} = new stdClass();
+                continue;
+            }
             if (!$overlay instanceof stdClass) {
                 throw new Problem(400, 'INVALID_OVERLAY', 'Expected an object for each client.');
             }
@@ -64,13 +68,22 @@ final class Template
             throw new Problem(400, 'INVALID_MODE', 'Resolved views require a client identity.');
         }
         $registry = $document instanceof stdClass ? ($document->clientIds ?? null) : null;
-        $overlay = $registry instanceof stdClass ? ($registry->{DocumentJson::propertyName($client)} ?? null) : null;
-        if (!$overlay instanceof stdClass) {
-            throw new Problem(404, 'CLIENT_NOT_FOUND', 'Client is unavailable.');
-        }
+        $chain = $inheritance === null ? [$client] : ConfigurationLayers::clientChain($inheritance,$client);
         if ($inheritance !== null) {
-            $base = ConfigurationLayers::apply($base, $inheritance, $client);
+            $base = ConfigurationLayers::apply($base, $inheritance, $chain[0]);
         }
+        foreach ($chain as $identity) {
+            $overlay = $registry instanceof stdClass ? ($registry->{DocumentJson::propertyName($identity)} ?? null) : null;
+            if (!$overlay instanceof stdClass) {
+                throw new Problem(404, 'CLIENT_NOT_FOUND', 'Client is unavailable.');
+            }
+            $base = self::applyOverlay($base,$overlay);
+        }
+        return $base;
+    }
+
+    private static function applyOverlay(mixed $base,stdClass $overlay): mixed
+    {
         $overlay = clone $overlay;
         $exclusions = $overlay->{'$exclude'} ?? [];
         unset($overlay->{'$exclude'}, $overlay->{'$callbackUri'}, $overlay->clientIds);
