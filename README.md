@@ -20,6 +20,8 @@ docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha25
 
 ## Evaluate 1.0.0-rc.7
 
+The published images resolve an application base plus one client overlay. Owner-defined environment and region layers are available for source review in [PR #2](https://github.com/shoyt/ccs/pull/2).
+
 All six hosted qualification checks passed against the published rc.7 images. The suite passed 195 tests with 3,221 assertions. Coverage reached 98.30% of lines, 95.10% of basic blocks and 90.06% of decision edges (2,609 of 2,897). The rc.7 soak is pending. [Qualification run](https://github.com/shoyt/ccs/actions/runs/51467727923)
 
 The rc.7 checkout on main uses the same three Linux/amd64 manifests as rc.6. [Candidate record](docs/qualification/rc7/README.md) The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. The rc.6 two-client 24-hour staging soak passed, including the resource review. Eight of thirteen stable-release reports are ready. [Workload results](docs/qualification/rc6/staging-soak-20261212.json) · [Resource measurements](docs/qualification/rc6/soak-resources-20261212.json) · [Five remaining release reports](docs/qualification/rc6/README.md#remaining-qualification)

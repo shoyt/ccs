@@ -6,6 +6,8 @@ CCS is deliberately over-engineered for serving JSON configuration. It is a work
 
 PostgreSQL records encrypted snapshots, audit events and accepted writes. RabbitMQ distributes recoverable work references. Expected versions and idempotency keys protect updates during retries. Optional signed HTTPS callbacks notify callers and subscribers. CCS also provides ML-DSA-65 access tokens, credential rotation and revocation, encrypted backups, signed manifests and independently held recovery checkpoints.
 
+For a walk from each CCS feature to its requirement, development practice, work role and test, see the [OWASP, NIST and NICE functionality map](https://github.com/shoyt/ccs/blob/main/docs/qualification/framework-map.md). The published rc.7 application resolves a base template plus a client overlay. Reusable owner-defined layer chains are under review in [PR #2](https://github.com/shoyt/ccs/pull/2).
+
 ## Owner recovery preview
 
 The Linux/amd64 application image `stevenhoyt/ccs:owner-recovery-preview-2` adds offline, single-use recovery codes. Enroll with the current owner credential before it is lost. Use the matching preview checkout for migration 012 and its database grants. The preview uses the rc.6 PostgreSQL and RabbitMQ digests below and requires its own release review. [Preview source](https://github.com/shoyt/ccs/tree/review/owner-account-recovery) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
