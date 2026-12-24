@@ -8,12 +8,24 @@ offline "$app" tar -C /state/keys/active -cf - . |
     "${stack[@]}" "${one[@]}" init sh -ec 'test ! -e /run/ccs/keys; mkdir -m 700 /run/ccs/keys; tar -C /run/ccs/keys -xf -'
 "${stack[@]}" "${one[@]}" init
 secret=$(mktemp /dev/shm/ccs-promotion.XXXXXXXX)
-trap 'rm -f -- "$secret"; cleanup' EXIT
+services_started=false
+finish_promotion() {
+    local rc=$?
+    rm -f -- "$secret"
+    if ((rc)) && [[ $services_started == true ]]; then
+        "${stack[@]}" stop api dispatcher worker notifier maintenance >&2 || echo 'Check disposable target fencing.' >&2
+    fi
+    cleanup
+}
+trap finish_promotion EXIT
 client verifier verify ccs_restore_verify "$app" php tests/Recovery/promotion-watermark.php open \
     <"$work/exchange/watermark.sealed" >"$secret"
 php -r '$v=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
     if (!hash_equals(trim(file_get_contents($argv[2])),hash("sha256",$v["marker"]))) exit(1);' "$secret" "$work/exchange/watermark.sha256"
 : >"$work/reconciled"
+# The reconciled database is now in the operational volume. Release verifier RAM before starting the services.
+d stop "$db" >/dev/null
+services_started=true
 "${stack[@]}" up -d --no-deps --no-build --pull never api dispatcher worker maintenance notifier
 api=$("${stack[@]}" ps -q api)
 upstream=$(d port "$api" 9000/tcp)

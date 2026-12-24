@@ -167,11 +167,18 @@ ready() {
     local status
     status=$(curl --disable --noproxy '*' --silent --show-error --max-time 10 \
         --cacert ca.crt --resolve "$host:$port:127.0.0.1" "$@" \
-        --dump-header headers --output body --write-out '%{http_code}' "https://$host:$port/health/ready")
+        --dump-header headers --output body --write-out '%{http_code}' "https://$host:$port/health/ready") || return 1
     echo "CCS readiness HTTP $status"
-    [[ $status == 200 && $(cat body) == '{"status":"ready"}' ]]
+    [[ $status == 200 && $(cat body) == '{"status":"ready"}' ]] || return 1
     grep -Eiq '^Cache-Control:[[:space:]]*no-store[[:space:]]*$' headers
 }
+if [[ ${1:-} == --promotion ]]; then
+    # PHP-FPM may still be starting. All retries count toward site recovery time.
+    for attempt in {1..30}; do
+        if ready; then break; fi
+        sleep 1
+    done
+fi
 ready
 echo 'PASS: strict Apache TLS and CCS readiness on loopback'
 if [[ ${1:-} == --promotion ]]; then
