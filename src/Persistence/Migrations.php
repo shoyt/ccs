@@ -50,6 +50,9 @@ final class Migrations
             if (!$db->row("SELECT 1 FROM pg_attribute WHERE attrelid='ccs.operations'::regclass AND attname='client_credential' AND NOT attisdropped")) {
                 $db->executeSqlFile(dirname(__DIR__,2).'/database/migrations/014_client_edits.sql');
             }
+            if (!$db->row("SELECT 1 FROM pg_attribute WHERE attrelid='ccs.notification_deliveries'::regclass AND attname='recovery_audit_id' AND NOT attisdropped")) {
+                $db->executeSqlFile(dirname(__DIR__,2).'/database/migrations/015_recovery_notifications.sql');
+            }
         } finally {
             if ($db->pdo->inTransaction()) {
                 $db->pdo->rollBack();

@@ -1,0 +1,13 @@
+# Apply last to an installation with certificate-only database access.
+services:
+  api:
+    environment:
+      CCS_RECOVERY_NOTIFICATION_URI: ${CCS_RECOVERY_NOTIFICATION_URI:?set the administrative HTTPS receiver}
+  notifier:
+    environment:
+      CCS_RECOVERY_NOTIFICATION_URI: ${CCS_RECOVERY_NOTIFICATION_URI:?set the administrative HTTPS receiver}
+      CCS_RECOVERY_NOTIFICATION_KEY_FILE: /run/secrets/recovery_notice
+    secrets: [recovery_notice]
+secrets:
+  recovery_notice:
+    file: ${CCS_RECOVERY_NOTIFICATION_KEY_PATH:?set the path to the protected base64 receiver key}

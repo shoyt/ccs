@@ -30,7 +30,8 @@ final class Delivery
         // The update commits before DNS or HTTPS. next_attempt_at also marks when a claim can be reclaimed.
         $row = $db->row("WITH due AS (
             SELECT d.id,a.app_id,d.created_at+?::int*interval '1 second'<=clock_timestamp() AS expired
-            FROM notification_deliveries d JOIN operations o ON o.id=d.operation_id JOIN configurations a ON a.id=o.configuration_id
+            FROM notification_deliveries d LEFT JOIN operations o ON o.id=d.operation_id
+            LEFT JOIN audit_events e ON e.id=d.recovery_audit_id JOIN configurations a ON a.id=coalesce(o.configuration_id,e.configuration_id)
             WHERE d.status='pending' AND d.next_attempt_at<=clock_timestamp()
             ORDER BY d.next_attempt_at,d.id LIMIT 1 FOR UPDATE OF d SKIP LOCKED
         ) UPDATE notification_deliveries d SET
@@ -48,9 +49,21 @@ final class Delivery
             throw new \RuntimeException('Invalid claimed delivery record.');
         }
         // Load the current key only for a claimed delivery. The lease is rechecked before sending.
-        $root ??= Runtime::keys()->load(budgetReader: $db)[2];
         $code = 0;
         try {
+            if ($row['recovery_audit_id'] !== null) {
+                $file = getenv('CCS_RECOVERY_NOTIFICATION_KEY_FILE');
+                $encoded = $file && is_readable($file) ? file_get_contents($file) : false;
+                $key = is_string($encoded) ? base64_decode(trim($encoded),true) : false;
+                if ($row['callback_uri'] !== getenv('CCS_RECOVERY_NOTIFICATION_URI') || !is_string($key) || strlen($key) !== 32) {
+                    throw new Problem(503,'RECOVERY_RECEIVER_UNAVAILABLE','Recovery receiver unavailable.');
+                }
+                $keyId = 'recovery-v1';
+            } else {
+                $root ??= Runtime::keys()->load(budgetReader: $db)[2];
+                $key = self::signingKey($root, $row['app_id'], $row['client_id'], $row['callback_uri'], $row['key_generation']);
+                $keyId = 'v'.$row['key_generation'];
+            }
             [$host,$port,$ip] = Destination::resolve($row['callback_uri']);
             // DNS may have outlasted the lease or delivery window.
             if (!$db->row("SELECT id FROM notification_deliveries WHERE id=? AND claim_token=?
@@ -58,7 +71,6 @@ final class Delivery
                 [$row['id'],$row['claim_token'],$window])) {
                 return true;
             }
-            $key = self::signingKey($root, $row['app_id'], $row['client_id'], $row['callback_uri'], $row['key_generation']);
             $time = time();
             $signature = self::signature($key, $time, $row['id'], $row['event']);
             $curl = curl_init($row['callback_uri']);
@@ -70,7 +82,7 @@ final class Delivery
                 CURLOPT_POST=>true, CURLOPT_POSTFIELDS=>$row['event'],
                 CURLOPT_CONNECTTIMEOUT_MS=>1500, CURLOPT_TIMEOUT_MS=>3500,
                 CURLOPT_WRITEFUNCTION=>static fn ($handle,string $chunk): int => strlen($chunk),
-                CURLOPT_HTTPHEADER=>['Content-Type: application/json','X-CCS-Key-Id: v'.$row['key_generation'],
+                CURLOPT_HTTPHEADER=>['Content-Type: application/json','X-CCS-Key-Id: '.$keyId,
                     'X-CCS-Timestamp: ' . $time, 'X-CCS-Delivery-Id: ' . $row['id'], 'X-CCS-Signature: ' . $signature],
             ]);
             if ($ca = getenv('CCS_CALLBACK_CA_FILE')) {

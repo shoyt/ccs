@@ -12,7 +12,7 @@ $role = $argv[1] ?? '';
 if (!in_array($role, ['backup','verify'], true)) {
     exit(2);
 }
-$interval = $role === 'backup' ? 86400 : 604800;
+$interval = $role === 'backup' ? \CCS\Recovery\BackupSchedule::interval() : 604800;
 $state = (getenv('CCS_SCHEDULE_DIR') ?: '/schedule') . '/' . $role;
 if (!is_dir(dirname($state))) {
     throw new RuntimeException('Scheduler state volume is required.');

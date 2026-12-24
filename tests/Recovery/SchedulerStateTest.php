@@ -103,6 +103,20 @@ final class SchedulerStateTest extends TestCase
         }
     }
 
+    public function testIntradayIntervalControlsEligibilityWithoutChangingLastSuccess(): void
+    {
+        $state = json_encode(['job'=>'backup','completedAt'=>time()-120],JSON_THROW_ON_ERROR);
+        $path = "$this->dir/backup";
+        file_put_contents($path,$state);
+        self::assertSame([0,'',''],$this->runScheduler('backup',['CCS_BACKUP_INTERVAL_SECONDS'=>'300']));
+        foreach (['0','59','86401','five'] as $invalid) {
+            self::assertNotSame(0,$this->runScheduler('backup',['CCS_BACKUP_INTERVAL_SECONDS'=>$invalid])[0]);
+        }
+        self::assertSame(1,$this->runScheduler('backup',['CCS_BACKUP_INTERVAL_SECONDS'=>'60','CCS_BACKUP_DIR'=>"$this->dir/missing"])[0]);
+        self::assertFileExists($path.'.failed');
+        self::assertSame($state,file_get_contents($path));
+    }
+
     public function testFailedPendingUploadKeepsTheSameArchiveScheduledForRetry(): void
     {
         $id = '20261206T120000Z-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';

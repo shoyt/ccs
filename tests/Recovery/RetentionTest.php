@@ -41,5 +41,7 @@ final class RetentionTest extends TestCase
         ]);
         $expired = Retention::expired($ids,new DateTimeImmutable('2026-12-05T04:00:00Z'));
         self::assertEqualsCanonicalizing([$ids[1],$ids[4],$ids[5]],$expired);
+        self::assertEqualsCanonicalizing([$ids[4],$ids[5]],Retention::expired($ids,
+            new DateTimeImmutable('2026-12-05T04:00:00Z'),keepIntraday:true));
     }
 }

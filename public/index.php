@@ -64,6 +64,8 @@ try {
                 (SELECT count(*) FROM outbox_events) AS ccs_pending_operations,
                 (SELECT coalesce(extract(epoch FROM now()-min(o.accepted_at)),0) FROM operations o JOIN outbox_events e ON e.operation_id=o.id) AS ccs_oldest_pending_seconds,
                 (SELECT count(*) FROM notification_deliveries WHERE status='undelivered') AS ccs_undelivered_callbacks,
+                (SELECT count(*) FROM notification_deliveries WHERE recovery_audit_id IS NOT NULL AND status='undelivered') AS ccs_undelivered_recovery_notices,
+                (SELECT count(*) FROM notification_deliveries WHERE recovery_audit_id IS NOT NULL AND status='pending') AS ccs_pending_recovery_notices,
                 (SELECT count(*) FROM notification_deliveries WHERE status='pending') AS ccs_pending_callbacks");
             if ($row === null) {throw new RuntimeException('Metrics unavailable.');}
             $lines = [];

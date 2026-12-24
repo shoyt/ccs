@@ -101,10 +101,17 @@ try {
     $backup=client main backup ccs_backup ccs ($archives+$writer+@('--mount',(mountPart state keys /run/ccs))) @('php','bin/backup.php','create','--local-only')
     $id=($backup | ConvertFrom-Json).backupId
     if ($id -notmatch '^\d{8}T\d{6}Z-[0-9a-f-]{36}$') {throw 'Invalid backup result.'}
+    $staleId=$id
     client main backup ccs_backup ccs ($archives+$writer+@('--mount',(mountPart state keys /run/ccs))) `
         @('php','tests/System/pg-cert/scheduled-backup.php')
     dockerStep run --pull never --rm --network none --mount (mountPart state archives /backups) --mount (mountPart state recovery /recovery) `
         --mount (mountPart state checkpoint /checkpoint $false) $Image php bin/artifact.php enroll backup fixture "/backups/$id" /recovery/cert /checkpoint/latest
+    client main api ccs_runtime ccs ($keys+$exchange+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) `
+        @('sh','-ec','php tests/Recovery/restored-access.php change-owner </exchange/sealed >/exchange/changed')
+    client main backup ccs_backup ccs $exchange @('sh','-ec','php bin/recovery-witness.php capture >/exchange/witness')
+    $backup=client main backup ccs_backup ccs ($archives+$writer+@('--mount',(mountPart state keys /run/ccs))) @('php','bin/backup.php','create','--local-only')
+    $id=($backup | ConvertFrom-Json).backupId
+    if ($id -eq $staleId -or $id -notmatch '^\d{8}T\d{6}Z-[0-9a-f-]{36}$') {throw 'Expected a second signed backup.'}
     if ($MinioBinary) {
         dockerStep run --pull never --rm --network none -v $tests -v "${MinioBinary}:/fixture/minio:ro" `
             --mount (mountPart state archives /source) --mount (mountPart state download /download $false) `
@@ -116,6 +123,16 @@ try {
         '--mount',(mountPart state checkpoint /checkpoint),'-e','CCS_BACKUP_PRIVATE_FILE=/recovery/recipient/private',
         '-e','CCS_BACKUP_CERT_FILE=/recovery/cert','-e','CCS_BACKUP_CHECKPOINT_FILE=/checkpoint/latest',
         '-e','CCS_BACKUP_SCOPE=fixture','-e','CCS_RESTORE_ISOLATED=1')
+    $witness=$exchange+@('-e','CCS_RECOVERY_WITNESS_FILE=/exchange/witness')
+    client restore verifier verify postgres $recover @('createdb','ccs_restore_stale')
+    # Use the earlier checkpoint here so signature verification succeeds and the state comparison is exercised.
+    $staleRecover=$recover.Clone()
+    $staleRecover[1]=mountPart state archives /backups
+    client restore verifier verify ccs_restore_stale ($staleRecover+$witness+@('-e','CCS_KEY_DIR=/tmp/stale-keys')) `
+        @('sh','-ec','if php bin/backup.php verify "$1" --tier1 2>/tmp/result; then exit 1; fi; grep -q RecoveryStateMismatch /tmp/result && test ! -e /tmp/stale-keys','sh',$staleId)
+    Write-Output 'PASS stale signed backup refused before key provisioning and replay after post-backup owner redemption'
+    dockerStep run --pull never --rm --network none --mount (mountPart state archives /backups) --mount (mountPart state recovery /recovery) `
+        --mount (mountPart state checkpoint /checkpoint $false) $Image php bin/artifact.php advance backup fixture "/backups/$id" /recovery/cert /checkpoint/latest
     client restore verifier verify postgres $recover @('createdb','ccs_restore_missing_keys')
     try {
         $missingKeys = $recover+@('-e','CCS_KEY_DIR=/tmp/missing-parent/keys')
@@ -124,8 +141,8 @@ try {
         client restore verifier verify postgres $recover @('dropdb','ccs_restore_missing_keys')
     }
     client restore verifier verify postgres $recover @('createdb','ccs_restore_verify')
-    client restore verifier verify ccs_restore_verify ($recover+$exchange+@('-e','CCS_KEY_DIR=/tmp/restore-keys')) `
-        @('sh','-ec',"php tests/Recovery/restored-access.php verify $id </exchange/sealed")
+    client restore verifier verify ccs_restore_verify ($recover+$witness+@('-e','CCS_KEY_DIR=/tmp/restore-keys')) `
+        @('sh','-ec',"php tests/Recovery/restored-access.php verify $id --tier1 </exchange/changed")
     client restore verifier verify postgres ($recover+@('-e','CCS_FAULT_FIXTURE=disposable')) @('php','tests/System/pg-cert/verifier-retry.php')
     dockerStep run -d --pull never --name "$project-live" --network "$project-main" --env-file "$PSScriptRoot/pg-cert/client.env.example" `
         -e PGHOST=postgres -e PGDATABASE=ccs -e PGUSER=ccs_runtime -e CCS_DB_USER=ccs_runtime -e 'CCS_DSN=pgsql:host=postgres;dbname=ccs' -e CCS_FAULT_FIXTURE=disposable `

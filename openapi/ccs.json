@@ -34,7 +34,7 @@
     },
     "/api/v1/auth/recovery/enroll": {
       "post": {
-        "operationId": "enrollOwnerRecovery",
+        "operationId": "enrollOwnerRecovery", "description": "When administrative notifications are configured, enrollment and replacement queue a signed notice to the administrator-configured receiver.",
         "summary": "Replace the active owner's saved recovery codes using the current credential",
         "security": [],
         "requestBody": {
@@ -112,7 +112,7 @@
     },
     "/api/v1/auth/recovery/redeem": {
       "post": {
-        "operationId": "redeemOwnerRecovery",
+        "operationId": "redeemOwnerRecovery", "description": "Successful redemption queues an administrative notice when configured. The destination is independent of application callbacks.",
         "summary": "Consume a saved code and replace the lost owner credential",
         "security": [],
         "requestBody": {
@@ -1186,162 +1186,6 @@
             "type": "string"
           },
           "paths": {
-    "/api/v1/auth/recovery/enroll": {
-      "post": {
-        "operationId": "enrollOwnerRecovery",
-        "summary": "Replace the active owner's saved recovery codes using the current credential",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "appId",
-                  "ownerId",
-                  "credential"
-                ],
-                "properties": {
-                  "appId": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "ownerId": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "credential": {
-                    "type": "string",
-                    "writeOnly": true
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Store the returned secrets immediately.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "recoveryCodes",
-                    "errors"
-                  ],
-                  "properties": {
-                    "recoveryCodes": {
-                      "type": "array",
-                      "minItems": 2,
-                      "maxItems": 2,
-                      "items": {
-                        "type": "string",
-                        "pattern": "^[0-9a-f]{64}$"
-                      }
-                    },
-                    "errors": {
-                      "type": "array",
-                      "maxItems": 0,
-                      "items": {}
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Failure"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/auth/recovery/redeem": {
-      "post": {
-        "operationId": "redeemOwnerRecovery",
-        "summary": "Consume a saved code and replace the lost owner credential",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "appId",
-                  "ownerId",
-                  "recoveryCode"
-                ],
-                "properties": {
-                  "appId": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "ownerId": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "recoveryCode": {
-                    "type": "string",
-                    "pattern": "^[0-9a-f]{64}$",
-                    "writeOnly": true
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Store the returned secrets immediately.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "ownerCredential",
-                    "replacementRecoveryCode",
-                    "errors"
-                  ],
-                  "properties": {
-                    "ownerCredential": {
-                      "type": "string"
-                    },
-                    "replacementRecoveryCode": {
-                      "type": "string",
-                      "pattern": "^[0-9a-f]{64}$"
-                    },
-                    "errors": {
-                      "type": "array",
-                      "maxItems": 0,
-                      "items": {}
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "description": "Request failed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Failure"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
             "type": "array",
             "items": {
               "type": "string"

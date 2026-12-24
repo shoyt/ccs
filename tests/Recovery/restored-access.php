@@ -86,13 +86,36 @@ function seedAccess(bool $includeDeferred = false): void
     echo json_encode($crypto->seal($fixture,'ccs:test:restored-access'),JSON_THROW_ON_ERROR);
 }
 
-function verifyAccess(string $backupId): void
+function changeOwnerAfterBackup(): void
+{
+    verifyCondition(getenv('CCS_FAULT_FIXTURE') === 'disposable' && getenv('PGHOST') === 'postgres',
+        'Use the disposable source.');
+    [$crypto] = Runtime::keys()->load();
+    $f = $crypto->open(json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR),'ccs:test:restored-access');
+    $s = Runtime::service();
+    $f->retiredIdentity = clone $f->identity;
+    $f->retiredBearer = $s->auth->exchange($f->identity)['accessToken'];
+    [, $fresh] = $s->handle('POST','/api/v1/auth/recovery/redeem',(object)[
+        'ownerId'=>$f->identity->ownerId,'appId'=>$f->identity->appId,'recoveryCode'=>$f->savedCodes[0],
+    ],null);
+    $f->identity->credential = $fresh['ownerCredential'];
+    $f->savedCodes[] = $fresh['replacementRecoveryCode'];
+    denied(401,fn () => $s->auth->exchange($f->retiredIdentity));
+    denied(401,fn () => $s->auth->principal($f->retiredBearer));
+    $s->auth->exchange($f->identity);
+    $f->audit = auditFingerprint($s,$f->identity->appId);
+    echo json_encode($crypto->seal($f,'ccs:test:restored-access'),JSON_THROW_ON_ERROR);
+}
+
+function verifyAccess(string $backupId, bool $tierOne): void
 {
     $started = hrtime(true);
     verifyCondition(getenv('CCS_RESTORE_ISOLATED') === '1' && getenv('PGHOST') === 'restore-db' &&
         getenv('PGDATABASE') === 'ccs_restore_verify','Use a fresh isolated restore database.');
     $sealed = json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR);
-    $process = proc_open([PHP_BINARY,'bin/backup.php','verify',$backupId],[0=>STDIN,1=>['pipe','w'],2=>STDERR],$pipes);
+    $command = [PHP_BINARY,'bin/backup.php','verify',$backupId];
+    if ($tierOne) {$command[] = '--tier1';}
+    $process = proc_open($command,[0=>STDIN,1=>['pipe','w'],2=>STDERR],$pipes);
     $json = stream_get_contents($pipes[1]);
     fclose($pipes[1]);
     verifyCondition(proc_close($process) === 0,'Isolated backup verification failed.');
@@ -102,6 +125,11 @@ function verifyAccess(string $backupId): void
     $s = Runtime::service();
     $app = $f->identity->appId;
     $owner = $s->auth->exchange($f->identity)['accessToken'];
+    if ($tierOne) {
+        denied(401,fn () => $s->auth->exchange($f->retiredIdentity));
+        denied(401,fn () => $s->auth->principal($f->retiredBearer));
+        $report['postBackupOwnerReplacementVerified'] = true;
+    }
     foreach ([1,2] as $version) {
         [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'version'=>$version],$owner);
         verifyCondition($view['configuration']->marker === $version && $view['version'] === $version,'Incorrect historical configuration.');
@@ -196,6 +224,7 @@ match ($argv[1] ?? '') {
     'fallback' => verifyMigrationFallback(),
     'seed' => seedAccess(),
     'seed-deferred' => seedAccess(true),
-    'verify' => verifyAccess($argv[2]),
+    'change-owner' => changeOwnerAfterBackup(),
+    'verify' => verifyAccess($argv[2],in_array('--tier1',$argv,true)),
     default => throw new RuntimeException('Specify a restore fixture action.'),
 };

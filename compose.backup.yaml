@@ -16,6 +16,7 @@ services:
       PGUSER: ccs
       PGPASSWORD: ${CCS_DB_PASSWORD:-}
       CCS_BACKUP_PUBLIC_FILE: /run/secrets/recovery_public
+      CCS_BACKUP_INTERVAL_SECONDS: ${CCS_BACKUP_INTERVAL_SECONDS:-86400}
       CCS_BACKUP_SCOPE: ${CCS_BACKUP_SCOPE:-}
       CCS_BACKUP_CERT_FILE: /run/secrets/backup_signer_certificate
       CCS_BACKUP_SIGNER_FILE: /run/secrets/backup_signer_private

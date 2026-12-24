@@ -43,6 +43,7 @@ final class ReleaseQualificationTest extends TestCase
         foreach (ReleaseQualification::GATES as $gate) {
             if (is_dir("$this->dir/$gate")) {
                 unlink("$this->dir/$gate/receipt.txt");
+                if (is_file("$this->dir/$gate/tier1-drill.json")) {unlink("$this->dir/$gate/tier1-drill.json");}
                 rmdir("$this->dir/$gate");
             }
             if (is_file("$this->dir/$gate.json")) {
@@ -73,7 +74,7 @@ final class ReleaseQualificationTest extends TestCase
             'transport'=>['allEnabledBoundaries'=>true,'revocation'=>true,'downgradeRejection'=>true,'postgres187CertificateOnly'=>true],
             'soak'=>['lostOperations'=>0,'integrityFailures'=>0,'continuousSeconds'=>86400,'completedReads'=>1,'completedWrites'=>1,
                 'strictTransport'=>true,'predeclaredObjectivesMet'=>true,'resourcesBounded'=>true],
-            'recovery'=>['verifiedRestoredWrites'=>1,'independentHost'=>true,'sourceFenced'=>true,'freshKeys'=>true,'restoredAccess'=>true,'recoveryObjectivesMet'=>true],
+            'recovery'=>\CCS\Recovery\TierOneRecovery::measure(TierOneRecoveryTest::transcript()),
             'independentReview'=>['humanReview'=>true,'cryptographyReviewed'=>true,'findingsClosed'=>true],
         ];
         $manifest = $subject + ['format'=>1];
@@ -81,7 +82,13 @@ final class ReleaseQualificationTest extends TestCase
             mkdir("$this->dir/$gate",0700);
             $raw = "$gate synthetic fixture";
             file_put_contents("$this->dir/$gate/receipt.txt",$raw);
-            $report = json_encode($subject+['gate'=>$gate,'metrics'=>$values,'status'=>'passed','evidence'=>['receipt.txt'=>hash('sha512',$raw)]],JSON_THROW_ON_ERROR);
+            $evidence = ['receipt.txt'=>hash('sha512',$raw)];
+            if ($gate === 'recovery') {
+                $drill = json_encode($subject + TierOneRecoveryTest::transcript(),JSON_THROW_ON_ERROR);
+                file_put_contents("$this->dir/$gate/tier1-drill.json",$drill);
+                $evidence['tier1-drill.json'] = hash('sha512',$drill);
+            }
+            $report = json_encode($subject+['gate'=>$gate,'metrics'=>$values,'status'=>'passed','evidence'=>$evidence],JSON_THROW_ON_ERROR);
             file_put_contents("$this->dir/$gate.json",$report);
             $manifest['gates'][$gate] = ['sha512'=>hash('sha512',$report),'status'=>'passed','metrics'=>$values];
         }

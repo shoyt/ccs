@@ -211,7 +211,41 @@ final class CallbackDeliveryTest extends TestCase
                 $api->ops->process($interrupted['operationId']);
                 $this->verifyInterruptedDelivery($api,$dir,$fault,$interrupted['operationId'],$root);
             }
+            $noticeKey = random_bytes(32);
+            file_put_contents("$dir/recovery-notice",base64_encode($noticeKey));
+            putenv("CCS_RECOVERY_NOTIFICATION_URI=$base/administration");
+            putenv("CCS_RECOVERY_NOTIFICATION_KEY_FILE=$dir/recovery-notice");
+            $api->handle('POST','/api/v1/auth/recovery/enroll',$identity,null);
+            [, $replacement] = $api->handle('POST','/api/v1/auth/recovery/enroll',$identity,null);
+            [, $freshOwner] = $api->handle('POST','/api/v1/auth/recovery/redeem',(object)['appId'=>$identity->appId,
+                'ownerId'=>$identity->ownerId,'recoveryCode'=>$replacement['recoveryCodes'][0]],null);
+            foreach (['enrolled','replaced','redeemed'] as $event) {
+                self::assertTrue(Delivery::once($api->db));
+                $messages = file("$dir/events",FILE_IGNORE_NEW_LINES);
+                $last = json_decode(end($messages),true,flags:JSON_THROW_ON_ERROR);
+                self::assertSame('/administration',$last['path']);
+                self::assertEquals(['appId'=>$initial['appId'],'event'=>"ownerRecovery.$event"],json_decode($last['body'],true));
+                $headers = $last['headers'];
+                self::assertSame('recovery-v1',$headers['x-ccs-key-id']);
+                self::assertSame(Delivery::signature($noticeKey,(int)$headers['x-ccs-timestamp'],$headers['x-ccs-delivery-id'],$last['body']),$headers['x-ccs-signature']);
+            }
+            self::assertFalse(Delivery::once($api->db));
+            $identity->credential = $freshOwner['ownerCredential'];
+            $api->handle('POST','/api/v1/auth/recovery/enroll',$identity,null);
+            $messageCount = count(file("$dir/events"));
+            file_put_contents("$dir/recovery-notice",'invalid fixture key');
+            self::assertTrue(Delivery::once($api->db));
+            $notice = $api->db->row("SELECT id,status,attempts FROM notification_deliveries
+                WHERE recovery_audit_id IS NOT NULL AND status='pending'");
+            self::assertSame(1,$notice['attempts']);
+            $api->db->query("UPDATE notification_deliveries SET created_at=now()-interval '2 days',next_attempt_at=now() WHERE id=?",[$notice['id']]);
+            self::assertTrue(Delivery::once($api->db));
+            self::assertSame('undelivered',$api->db->row('SELECT status FROM notification_deliveries WHERE id=?',[$notice['id']])['status']);
+            self::assertCount($messageCount,file("$dir/events"));
         } finally {
+            putenv('CCS_RECOVERY_NOTIFICATION_URI');
+            putenv('CCS_RECOVERY_NOTIFICATION_KEY_FILE');
+            if (is_file("$dir/recovery-notice")) {unlink("$dir/recovery-notice");}
             fclose($pipes[0]);
             fclose($pipes[1]);
             $receiverExit = proc_close($proc);

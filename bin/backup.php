@@ -144,7 +144,9 @@ try {
     } elseif (($argv[1] ?? '') === 'retain') {
         $ids = array_values(array_filter(scandir($base), static fn ($id) => preg_match('/^\d{8}T\d{6}Z-[a-f0-9-]{36}$/D', $id)
             && !is_link("$base/$id") && is_dir("$base/$id")));
-        $expired = Retention::expired($ids, new DateTimeImmutable(), (int)(getenv('CCS_KEEP_DAYS') ?: 30), (int)(getenv('CCS_KEEP_WEEKS') ?: 12), (int)(getenv('CCS_KEEP_MONTHS') ?: 12));
+        $expired = Retention::expired($ids, new DateTimeImmutable(), (int)(getenv('CCS_KEEP_DAYS') ?: 30),
+            (int)(getenv('CCS_KEEP_WEEKS') ?: 12), (int)(getenv('CCS_KEEP_MONTHS') ?: 12),
+            keepIntraday: \CCS\Recovery\BackupSchedule::interval() < 86400);
         foreach ($expired as $id) {
             if (getenv('CCS_S3_ENDPOINT')) {
                 (new ObjectStore())->remove($id);
@@ -223,6 +225,10 @@ try {
             fclose($in);
         }
         \CCS\Persistence\Migrations::apply($db);
+        if (in_array('--tier1',$argv,true)) {
+            if ($legacyRestore) {throw new RuntimeException('Tier 1 restore requires a signed recovery point.');}
+            \CCS\Recovery\RecoveryWitness::verify($db,getenv('CCS_RECOVERY_WITNESS_FILE') ?: throw new RuntimeException('Missing independent recovery witness.'));
+        }
         $db->query('UPDATE registration_recovery SET commitment=NULL WHERE commitment IS NOT NULL');
         $db->query("UPDATE configurations SET recovery_codes='{}' WHERE cardinality(recovery_codes)>0");
         $keys = backupStream('php://memory','w+b');

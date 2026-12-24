@@ -31,6 +31,12 @@ final class ContractTest extends TestCase
     {
         $api = json_decode(file_get_contents(dirname(__DIR__,2).'/openapi/ccs.json'),flags:JSON_THROW_ON_ERROR);
         self::assertSame('3.1.0',$api->openapi);
+        $selection = $api->components->schemas->Get->properties->paths ?? null;
+        self::assertInstanceOf(stdClass::class,$selection);
+        self::assertSame('array',$selection->type);
+        foreach (array_keys((array)$selection) as $keyword) {
+            self::assertFalse(str_starts_with($keyword,'/api/'),'An endpoint was nested in the paths selector.');
+        }
         $ids = [];
         foreach ($api->paths as $path=>$methods) {
             foreach ($methods as $op) {

@@ -68,6 +68,18 @@ final class ReleaseQualification
                         throw new RuntimeException("Supporting artifact digest mismatch for $gate.");
                     }
                 }
+                if ($gate === 'recovery') {
+                    $name = 'tier1-drill.json';
+                    if (!is_string($evidence[$name] ?? null)) {
+                        throw new RuntimeException('Missing two-host recovery drill.');
+                    }
+                    $drill = self::document("$reports/$gate/$name",$evidence[$name]);
+                    if (($drill['sourceCommit'] ?? null) !== $manifest['sourceCommit'] ||
+                        ($drill['images'] ?? null) !== $metadata['images'] ||
+                        TierOneRecovery::measure($drill) !== ($report['metrics'] ?? null)) {
+                        throw new RuntimeException('Recovery drill subject or measurements differ from the recovery report.');
+                    }
+                }
                 if (($report['gate'] ?? null) !== $gate || ($report['status'] ?? null) !== 'passed' ||
                     ($report['sourceCommit'] ?? null) !== $manifest['sourceCommit'] ||
                     ($report['images'] ?? null) !== $metadata['images'] ||
@@ -102,12 +114,20 @@ final class ReleaseQualification
         $minimum = match ($gate) {
             'regression'=>['tests'=>1,'assertions'=>1],
             'soak'=>['continuousSeconds'=>86400,'completedReads'=>1,'completedWrites'=>1],
-            'recovery'=>['verifiedRestoredWrites'=>1],
+            'recovery'=>['verifiedRestoredWrites'=>1,'historicalVersions'=>2,'outstandingOperations'=>1],
             default=>[],
         };
         foreach ($minimum as $field=>$limit) {
             if (!is_int($metrics[$field] ?? null) || $metrics[$field] < $limit) {
                 throw new RuntimeException("Insufficient $gate measurement $field.");
+            }
+        }
+        if ($gate === 'recovery') {
+            foreach (['rpoUpperBoundUs','rtoUs'] as $field) {
+                $value = $metrics[$field] ?? null;
+                if (!is_int($value) || $value <= 0 || $value >= 900000000) {
+                    throw new RuntimeException("Unmet recovery criterion $field.");
+                }
             }
         }
         $ratios = match ($gate) {
@@ -135,7 +155,8 @@ final class ReleaseQualification
             'provenance'=>['protectedBuilder','sourceVerified','sbomVerified'],
             'transport'=>['allEnabledBoundaries','revocation','downgradeRejection','postgres187CertificateOnly'],
             'soak'=>['strictTransport','predeclaredObjectivesMet','resourcesBounded'],
-            'recovery'=>['independentHost','sourceFenced','freshKeys','restoredAccess','recoveryObjectivesMet'],
+            'recovery'=>['independentHost','sourceFenced','freshKeys','restoredAccess','recoveryObjectivesMet',
+                'postBackupCredentialChange','reconciledBeforePromotion','outstandingWorkRecovered'],
             'independentReview'=>['humanReview','cryptographyReviewed','findingsClosed'],
             default=>throw new RuntimeException('Unknown qualification gate.'),
         };
