@@ -171,6 +171,20 @@ jobs:
             printf("* Interrupted receipts — %d\n",count($r["interruptedReceipts"]));
             printf("* Report SHA-256 — %s\n",hash_file("sha256",$argv[1]));
           ' "$path" >> "$GITHUB_STEP_SUMMARY"
+      - name: Identify uncovered production decisions after a failed measurement
+        if: failure()
+        run: |
+          path="$CCS_FIXTURE/results/measurement/system-report/coverage.json"
+          if sudo test -s "$path"; then
+            sudo php -r '
+              $report=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
+              foreach ($report["files"] as $file=>$metrics) {
+                  foreach ($metrics["decisionEdges"]["uncovered"] as $edge) {
+                      printf("%s %s\n",$file,$edge);
+                  }
+              }
+            ' "$path"
+          fi
       - name: Remove the disposable test stack
         if: always()
         run: |

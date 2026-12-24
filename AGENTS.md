@@ -1,8 +1,8 @@
 # CCS project instructions
 
-Apply the owner’s [comprehensive engineering and production hardening mandate](docs/engineering-mandate.md) to rc.8 and subsequent qualification. Both Tier 1 recovery objectives are strictly below 15 minutes. Retain the independent two-host evidence, run the final soak last and work on the candidate branch without opening PRs.
+Apply the owner’s [comprehensive engineering and production hardening mandate](docs/engineering-mandate.md) to rc.8 and subsequent qualification. Both Tier 1 recovery objectives are strictly below 15 minutes. Retain the independent two-host evidence, run the final soak last and commit and push directly to `master`. Open a pull request only when the owner explicitly requests one.
 
-The configuration-layers branch implements owner-defined reusable layers and client assignments within one application. Preserve the existing flat template contract. The API fields, graph bounds, resolution order and migration are documented in [the inheritance decision](docs/decisions/013-configuration-layers.md).
+CCS implements owner-defined reusable layers and client assignments within one application. Preserve the existing flat template contract. The API fields, graph bounds, resolution order and migration are documented in [the inheritance decision](docs/decisions/013-configuration-layers.md).
 
 CCS deliberately over-engineers a configuration service to demonstrate security-first DevSecOps. The README explains the OWASP, NIST SSDF and NICE framework roles. Keep design decisions traceable to threats, tests and release evidence.
 
