@@ -8,7 +8,15 @@ PostgreSQL records encrypted snapshots, audit events and accepted writes. Rabbit
 
 For a walk from each CCS feature to its requirement, development practice, work role and test, see the [OWASP, NIST and NICE functionality map](https://github.com/shoyt/ccs/blob/master/docs/qualification/framework-map.md). The published rc.7 application resolves a base template plus a client overlay. The rc.8 candidate on master includes owner recovery, recursive client inheritance and the configuration console. [Current qualification](https://github.com/shoyt/ccs/tree/master/docs/qualification/rc8)
 
-## Owner recovery preview
+## Evaluate 1.0.0-rc.8
+
+The integrated Linux/amd64 candidate includes owner recovery, recursive inheritance and the configuration and health console. The separate-host promotion drill and final 24-hour soak are outstanding. [Recovery status and operator procedure](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/recovery.md)
+
+```sh
+docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
+```
+
+## Earlier owner recovery preview
 
 The Linux/amd64 application image `stevenhoyt/ccs:owner-recovery-preview-2` adds offline, single-use recovery codes. Enroll with the current owner credential before it is lost. Use the matching preview checkout for migration 012 and its database grants. The preview uses the rc.6 PostgreSQL and RabbitMQ digests below and requires its own release review. [Preview source](https://github.com/shoyt/ccs/tree/review/owner-account-recovery) · [Enrollment and redemption](https://github.com/shoyt/ccs/blob/review/owner-account-recovery/docs/operations.md#recover-an-established-owner-account)
 

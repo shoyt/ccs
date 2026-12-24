@@ -6,6 +6,16 @@ The hardening source revision is `4a6fe1b`. Its rebuilt development image `sha25
 
 ## Current image
 
+On 24 December 2026, all six hosted qualification jobs passed for `0083b29107b900aa8f7c6ab46c99a3c43ef16157` on `master`. The run compared packaged production files with the checkout, reproduced the application, broker and database images, passed PostgreSQL 18.7 certificate-only checks and maximum-level static analysis, and ran 218 tests with 3,578 assertions. Push CI also exercised registration, inheritance, client editing, history and health in Chromium. [Qualification](https://github.com/shoyt/ccs/actions/runs/51622562053) · [Integration and browser verification](https://github.com/shoyt/ccs/actions/runs/51622553234)
+
+| Production PHP measure | Covered / applicable | Coverage |
+| --- | ---: | ---: |
+| Executable lines | 2,802 / 2,854 | 98.18% |
+| Basic blocks | 3,645 / 3,838 | 94.97% |
+| Decision edges | 3,021 / 3,356 | 90.02% |
+
+The measurement includes child processes, HTTP, workers, signed backup and isolated restore. Regression tests now cover stale recovery witnesses, invalid layered history, queued client writes after revocation, malformed queued reverts, and unavailable administrative notification keys or destinations. Raw coverage stays in the job logs. Site recovery timing and the final soak remain open. [Coverage job](https://github.com/shoyt/ccs/actions/runs/51622562053/job/159561775759) · [Off-host procedure](recovery.md)
+
 Use `stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335`. Two clean Windows-hosted Linux builds of the Git archive at `efca3f1` matched the independent Linux app rebuild. The packaged code passed 207 tests and 3,468 assertions, and all packaged application files compared byte-for-byte with the exported source. The two earlier Linux jobs for the unchanged PostgreSQL and broker images also passed. See the [current build receipt](build.json).
 
 GitHub's [original comparison](https://github.com/shoyt/ccs/actions/runs/51609732261) found Windows line endings in four GUI assets in the preceding image. The image below is retained for historical reproduction. Project text now uses LF on every platform. CI checks the index and checkout. A Windows report-generation fixture and two Git archive exports with opposite autocrlf settings verified the policy. The three byte-pinned historical receipts are identified in `scripts/check-line-endings.php`.

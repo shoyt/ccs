@@ -2,7 +2,9 @@
 
 **Decision as of 24 December 2026:** keep rc.8 in qualification. A certificate-authenticated PostgreSQL installation recovered on one workstation. It rejected an obsolete signed recovery point following owner credential replacement. Off-host reconciliation, promotion and timing remain open. Both recovery objectives are strictly less than 900 seconds. No current-candidate soak result is available.
 
-The original baseline is `1f346e8`. The assessed application source is `4a6fe1b`. No category-by-category scoring rubric or historical scores exist for the baseline. Assigning numerical scores retrospectively would obscure which observations are reproducible. Each row below records a partial assessment against the owner's ten-point target. All fifteen categories currently have the classification **PARTIALLY COMPLETE - SPECIFIC BLOCKER** for their full mandate. Individual observations can be independently reproduced from the [qualification index](docs/qualification/rc8/README.md) and [control and test matrix](docs/qualification/rc8/controls.md).
+The original baseline is `1f346e8`. The current packaged application was built at `efca3f1` and verified against the checkout at `0083b29`. The local and hosted suites passed 218 tests with 3,578 assertions. The browser workflow and all six hosted qualification jobs passed. [Candidate evidence and exact image](docs/qualification/rc8/README.md)
+
+Historical category scores were not recorded. Each row below records a partial assessment against the owner's ten-point target. All fifteen categories currently have the classification **PARTIALLY COMPLETE - SPECIFIC BLOCKER** for their full mandate. [Control and test matrix](docs/qualification/rc8/controls.md)
 
 | Category | Candidate evidence and tested implementation | Evidence still required to award full credit |
 | --- | --- | --- |
@@ -16,7 +18,7 @@ The original baseline is `1f346e8`. The assessed application source is `4a6fe1b`
 | API | Corrected misplaced route definitions in OpenAPI and added structural regression coverage. | Execute all documented examples and semantic contract checks against a clean public-facing deployment. |
 | Resilience | Restore suite exercises failure, retry, competing verification and signed archive rejection. | Exact-candidate compound dependency failure, backlog and resource measurements. |
 | Disaster recovery | Stale signed restore rejected, later signed backup restored, pending work replayed and authenticated write verified in a disposable database. | Two-host evidence, independently observed reconciliation before promotion and measured RPO and RTO. |
-| Testing | Baseline 205 tests and 3,347 assertions. Hardening image 207 tests and 3,468 assertions. | Current line, block, decision-edge and mutation evidence, including subprocesses. |
+| Testing | 218 tests and 3,578 assertions. Production coverage including subprocesses was 98.18% of lines, 94.97% of basic blocks and 90.02% of decision edges. Hosted integration ran the critical mutations and the browser workflow. | The higher engineering objectives of 99% lines, 97% blocks and 95% decision edges remain open, along with the full critical-invariant and mutation scope review. |
 | Maintainability | PHPStan maximum level with zero diagnostics. Repository checker covered 172 PHP files with zero findings. | Transaction-intensive component review against the remaining concurrency and outage cases. |
 | Documentation | Updated operator guidance, control mapping, custody and recovery procedure. Archived previous candidates retain their revision labels. | Execute remaining examples and clean installation on representative infrastructure. |
 | Supply chain | Two normalized Linux/amd64 builds at the exact hardening revision produced the same manifest. | Independent protected build attestation, final release manifest and approval from the authorized signer. |

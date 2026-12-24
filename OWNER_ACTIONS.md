@@ -6,7 +6,7 @@
 
 **Completed**: The signed local rehearsal rejected a stale credential state, verified the reconciled restore and exercised historical reads, replay and a committed write. The qualification verifier checks both strict time limits.
 
-**Action and access**: Use the existing PuTTY biz session and an operator-controlled, time-limited staging session on the disposable calare.org project, or provide access to a different isolated Docker host. Identify the authorized project and its independently held trust materials. Do not transmit passwords or private keys in chat. Existing production projects are outside this authorization.
+**Action and access**: Use the existing PuTTY biz session and an operator-controlled, time-limited staging session on the disposable calare.org project, or provide access to a different isolated Docker host. The rc.8 preflight uses the prepared target recipient and transferred synthetic archives. In the private recipient directory, run the target command in the [operator handoff](docs/qualification/rc8/recovery.md) and retain its restore receipt. Do not transmit passwords or private keys in chat. Existing production projects are outside this authorization.
 
 **Evidence and verification**: A project-scoped operator can run the drill on the two distinct sites. Retain separate infrastructure identities, source-fence proof, the protected observer transcript and target receipts. Recompute the two measurements with scripts/measure-tier1.php and verify both are below 900 seconds.
 
@@ -28,7 +28,7 @@
 
 **Why**: Protected builder policy, organization-level repository settings, signing authority and independent professional judgment belong to the owners of those systems.
 
-**Completed**: Repository release verification binds the exact source, images, evidence and gate reports. The reviewer can reproduce local tests from the published candidate branch.
+**Completed**: Repository release verification binds the exact source, images, evidence and gate reports. The reviewer can reproduce local tests from the recorded master revision.
 
 **Action and access**: An authorized repository administrator verifies branch protections and builder identity. The designated signer verifies the final manifest and release approvals. The owner's decision to forego OSTIF stands. A stable release still requires an independent reviewer under the current stable contract, or a separately documented owner change to that contract. No new outreach is requested.
 

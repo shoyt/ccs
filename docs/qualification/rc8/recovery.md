@@ -19,6 +19,15 @@ The disposable two-host preflight used Windows Docker Desktop as the source and 
 
 The [two-host fixture](../../../tests/Recovery/two-host-fixture.sh) accepts a mode, a new `ccs-test-tier1-*` project name, and a private work directory. Run `source` with the target's authenticated public key in `recipient.pub`. Transfer the resulting `exchange/` files over the authenticated staging connection. Pin the signer's public certificate digest separately in `signer.sha256`, using a checksum record relative to the work directory. Supply a `fixture.tar.gz` containing this script, `tests/Recovery/restored-access.php`, `tests/System/service-pki.sh`, `tests/System/pg-cert/client.env.example` and the tracked `docker/transport/` configuration from the candidate checkout. Verify the shipment before running `target` alongside `recipient/private`. Keep the private recipient on the target. The target writes `restore-result.json` after the signed restore and authenticated application checks. The pilot uses an isolated verifier database. A timed promotion through the operational endpoint remains a separate gate.
 
+From the prepared private target directory, the staging operator can run the pilot in the terminal that can authenticate sudo:
+
+```bash
+sha256sum -c shipment.sha256 &&
+  bash tests/Recovery/two-host-fixture.sh target ccs-test-tier1-target-at3 "$PWD"
+```
+
+Require a successful command exit and a complete `restore-result.json`. Check the historical version count, immediate and deferred replay, owner credential replacement, authenticated reads and verified write. Record the timed promotion separately.
+
 On 24 December the calare staging operator verified the second host's Docker daemon, seven running rc.6 containers, 460,148 KiB available memory and 6,298,360 KiB free disk. For a disposable target, run `bash scripts/calare-drill-recipient.sh` in the staging user's terminal. This creates a mode-0600 recipient private key on the target. Transfer only the public recipient to the synthetic backup writer. The receipt proves custody preparation once generated. The site recovery clock starts at service loss.
 
 1. Use two separate staging machines, a third observer process with a monotonic clock, a disposable source and an isolated target. Record hashed machine or infrastructure identities, the exact source commit, platform and all three running image digests. Verify the inventory independently; Docker contexts or container IDs alone cannot prove physical separation. Prepare genuine certificate-only PostgreSQL mappings, broker, proxy, receiver and independent recovery custody on the target. Keep customer credentials and live production data out of this exercise.

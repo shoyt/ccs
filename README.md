@@ -14,6 +14,12 @@ A feature-by-feature map connects tenant isolation, encrypted snapshots, databas
 
 This checkout combines owner credential recovery, recursive client inheritance and the browser console. Open `/console` on the HTTPS proxy to manage environments, search saved versions or view service health. Clients edit their own resolved configuration. Only the application owner can add clients or change their parent. [Console and permissions](docs/configuration-console.md)
 
+Development updates go directly to `master`. To evaluate its current packaged application, pull the pinned rc.8 image. The evidence index identifies the matching production source, database and broker. [rc.8 qualification index](docs/qualification/rc8/README.md)
+
+```sh
+docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
+```
+
 ## Reusable configuration layers
 
 An owner can assign a client to a chain such as application → production → west → blue. Shared settings flow down the chain and the client's own overlay applies last. The integrated master branch includes the API, migration and examples. The published rc.7 images support the original application-to-client overlay. [Example, write semantics and upgrade procedure](docs/decisions/013-configuration-layers.md)
@@ -30,7 +36,7 @@ docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha25
 
 ## Evaluate 1.0.0-rc.7
 
-The published images resolve an application base plus one client overlay. Owner-defined environment and region layers are available for source review in [PR #2](https://github.com/shoyt/ccs/pull/2).
+The rc.7 images resolve an application base plus one client overlay. The rc.8 source on master adds owner-defined environment and region layers. [Inheritance and upgrade guide](docs/decisions/013-configuration-layers.md)
 
 All six hosted qualification checks passed against the published rc.7 images. The suite passed 195 tests with 3,221 assertions. Coverage reached 98.30% of lines, 95.10% of basic blocks and 90.06% of decision edges (2,609 of 2,897). The rc.7 soak is pending. [Qualification run](https://github.com/shoyt/ccs/actions/runs/51467727923)
 
