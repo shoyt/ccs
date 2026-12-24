@@ -23,10 +23,14 @@ From the prepared private target directory, the staging operator can run the pil
 
 ```bash
 sha256sum -c shipment.sha256 &&
-  bash tests/Recovery/two-host-fixture.sh target ccs-test-tier1-target-at3 "$PWD"
+  bash tests/Recovery/two-host-fixture.sh target ccs-test-tier1-target-at4 "$PWD"
 ```
 
 Require a successful command exit and a complete `restore-result.json`. Check the historical version count, immediate and deferred replay, owner credential replacement, authenticated reads and verified write. Record the timed promotion separately.
+
+The first calare attempt against the 15:37 UTC backup reached the authenticated checks at 17:47 UTC on 24 December. It stopped on a 404 while collecting a one-time client rotation result. The ten-minute delivery window had elapsed. The corrected verifier compares the original audit history before making a credential change. It requires one-time retrieval for a live result. For a confirmed expired, unconsumed result belonging to the active client, it requires denial, owner-authorized rotation, single-use collection and authenticated client access. The receipt records `clientResultDisposition`. A failure before verification finishes produces no new receipt. The source fixture defers one operation for one day; stage a fresh pilot if its retry deadline has elapsed before the restore.
+
+To exercise the expired case locally, add `-ExpiredResultFixture` to the certificate drill above. This ages the synthetic result on the disposable source before the witness and signed backup are created. The ordinary run exercises the live-result path. Both retain the original replay, reconciliation and authenticated-write checks.
 
 On 24 December the calare staging operator verified the second host's Docker daemon, seven running rc.6 containers, 460,148 KiB available memory and 6,298,360 KiB free disk. For a disposable target, run `bash scripts/calare-drill-recipient.sh` in the staging user's terminal. This creates a mode-0600 recipient private key on the target. Transfer only the public recipient to the synthetic backup writer. The receipt proves custody preparation once generated. The site recovery clock starts at service loss.
 

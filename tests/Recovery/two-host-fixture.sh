@@ -14,7 +14,8 @@ pg=stevenhoyt/ccs@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bd
 engine=(docker)
 if [[ $mode == target ]]; then
     [[ $EUID != 0 && -s $work/recipient/private && -s $work/signer.sha256 ]] || exit 2
-    (cd "$work" && sha256sum -c signer.sha256)
+    (cd "$work" && sha256sum -c shipment.sha256 && sha256sum -c signer.sha256)
+    [[ ! -s $work/restore-result.json ]] || { echo 'This shipment already has a restore receipt.' >&2; exit 1; }
     engine=(sudo -- /usr/bin/docker --host unix:///var/run/docker.sock)
 elif [[ $mode != source || ! -s $work/recipient.pub ]]; then
     exit 2
@@ -32,7 +33,9 @@ db="$project-db"
 volumes=()
 network_created=false
 db_created=false
+partial_receipt=
 cleanup() {
+    if [[ -n $partial_receipt ]]; then rm -f -- "$partial_receipt"; fi
     if [[ $db_created == true ]]; then d rm -f "$db" >/dev/null; fi
     if [[ $network_created == true ]]; then d network rm "$net" >/dev/null; fi
     if (( ${#volumes[@]} )); then d volume rm "${volumes[@]}" >/dev/null; fi
@@ -128,8 +131,11 @@ else
     # This copy is restricted to the short-lived target volume. The source never holds a recipient private key.
     offline "$app" sh -ec 'umask 077; cat >/state/private' <"$work/recipient/private"
     client verifier verify postgres "$app" createdb ccs_restore_verify
+    partial_receipt=$(mktemp "$work/.restore-result.XXXXXXXX")
     client verifier verify ccs_restore_verify -e CCS_BACKUP_PRIVATE_FILE=/state/private -e CCS_BACKUP_CERT_FILE=/state/cert \
         -e CCS_BACKUP_CHECKPOINT_FILE=/state/checkpoint/latest -e CCS_RECOVERY_WITNESS_FILE=/state/witness -e CCS_RESTORE_ISOLATED=1 \
-        "$app" php tests/Recovery/restored-access.php verify "$after" --tier1 <"$exchange/current.sealed" >"$work/restore-result.json"
+        "$app" php tests/Recovery/restored-access.php verify "$after" --tier1 <"$exchange/current.sealed" >"$partial_receipt"
+    mv -- "$partial_receipt" "$work/restore-result.json"
+    partial_receipt=
     echo "Off-host isolated restore receipt: $work/restore-result.json"
 fi

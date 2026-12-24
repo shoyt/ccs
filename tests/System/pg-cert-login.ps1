@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Image, [string]$CoverageDirectory, [switch]$MeasureReads, [string]$MinioBinary)
+param([Parameter(Mandatory=$true)][string]$Image, [string]$CoverageDirectory, [switch]$MeasureReads, [string]$MinioBinary, [switch]$ExpiredResultFixture)
 # Disposable local PostgreSQL 18 qualification. The networks have no published ports.
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path "$PSScriptRoot/../..").Path
@@ -95,6 +95,12 @@ try {
     $exchange=@('--mount',(mountPart state exchange /exchange $false))
     client main api ccs_runtime ccs ($keys+$exchange+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) `
         @('sh','-ec','php tests/Recovery/restored-access.php seed-deferred >/exchange/sealed')
+    if ($ExpiredResultFixture) {
+        # Model elapsed shipment time on synthetic source data before signing and witness capture.
+        $sql="UPDATE credential_results r SET expires_at=clock_timestamp()-interval '1 second' FROM credentials k JOIN clients c ON c.id=k.client_id WHERE r.credential_id=k.id AND c.client_id='reader' AND r.operation_id IS NULL AND r.consumed_at IS NULL RETURNING 1"
+        $count=client main init ccs ccs @() @('psql','-XAtqw','-v','ON_ERROR_STOP=1','-c',$sql)
+        if (@($count).Count -ne 1 -or $count -ne '1') {throw 'Expected exactly one pending rotation result.'}
+    }
     $archives=@('--mount',(mountPart state archives /backups $false))
     $writer=@('--mount',(mountPart state writer /writer),'-e','CCS_BACKUP_PUBLIC_FILE=/writer/public',
         '-e','CCS_BACKUP_CERT_FILE=/writer/cert','-e','CCS_BACKUP_SIGNER_FILE=/writer/key','-e','CCS_BACKUP_SCOPE=fixture')
@@ -141,8 +147,11 @@ try {
         client restore verifier verify postgres $recover @('dropdb','ccs_restore_missing_keys')
     }
     client restore verifier verify postgres $recover @('createdb','ccs_restore_verify')
-    client restore verifier verify ccs_restore_verify ($recover+$witness+@('-e','CCS_KEY_DIR=/tmp/restore-keys')) `
+    $verified=client restore verifier verify ccs_restore_verify ($recover+$witness+@('-e','CCS_KEY_DIR=/tmp/restore-keys')) `
         @('sh','-ec',"php tests/Recovery/restored-access.php verify $id --tier1 </exchange/changed")
+    $expected=if ($ExpiredResultFixture) {'expired-and-rotated'} else {'consumed'}
+    if (($verified | ConvertFrom-Json).clientResultDisposition -ne $expected) {throw "Expected client result disposition $expected."}
+    Write-Output $verified
     client restore verifier verify postgres ($recover+@('-e','CCS_FAULT_FIXTURE=disposable')) @('php','tests/System/pg-cert/verifier-retry.php')
     dockerStep run -d --pull never --name "$project-live" --network "$project-main" --env-file "$PSScriptRoot/pg-cert/client.env.example" `
         -e PGHOST=postgres -e PGDATABASE=ccs -e PGUSER=ccs_runtime -e CCS_DB_USER=ccs_runtime -e 'CCS_DSN=pgsql:host=postgres;dbname=ccs' -e CCS_FAULT_FIXTURE=disposable `

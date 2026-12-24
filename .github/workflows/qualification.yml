@@ -208,7 +208,7 @@ jobs:
       - name: Require PostgreSQL 18.7 certificate-only logins, role mapping, rotation and signed recovery
         run: |
           set -o pipefail
-          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image ccs-local:dev -MinioBinary "$CCS_FIXTURE/minio" | tee "$RUNNER_TEMP/postgres187-certificate-only.log"
+          sudo pwsh -NoProfile -File tests/System/pg-cert-login.ps1 -Image ccs-local:dev -ExpiredResultFixture -MinioBinary "$CCS_FIXTURE/minio" | tee "$RUNNER_TEMP/postgres187-certificate-only.log"
           echo 'PostgreSQL 18.7 certificate-only transport passed.' >> "$GITHUB_STEP_SUMMARY"
       - name: Run the SQL compatibility suite on PostgreSQL 18
         env:

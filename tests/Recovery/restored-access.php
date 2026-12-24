@@ -145,8 +145,33 @@ function verifyAccess(string $backupId, bool $tierOne): void
     denied(401,fn () => $s->auth->principal($f->oldToken));
     denied(404,fn () => $s->handle('GET',$f->consumed,(object)[],$owner));
     denied(401,fn () => $s->handle('POST',$f->recovery,$f->scope,null));
-    [, $new] = $s->handle('GET',$f->pending,(object)[],$owner);
-    denied(404,fn () => $s->handle('GET',$f->pending,(object)[],$owner));
+    verifyCondition(auditFingerprint($s,$app) === $f->audit,'Audit rows changed across restore.');
+    $resultPath = $f->pending;
+    $resultState = static fn () => $s->db->row('SELECT r.expires_at<=clock_timestamp() AS expired
+        FROM credential_results r JOIN credentials k ON k.id=r.credential_id
+        JOIN clients c ON c.id=k.client_id JOIN configurations a ON a.id=c.configuration_id
+        WHERE r.id=? AND r.consumed_at IS NULL AND r.document IS NOT NULL AND a.app_id=? AND c.client_id=?
+        AND NOT a.revoked AND NOT c.revoked AND NOT k.revoked AND (k.valid_until IS NULL OR k.valid_until>clock_timestamp())',
+        [basename($f->pending),$app,$f->client->clientId]);
+    $state = $resultState();
+    verifyCondition(is_bool($state['expired'] ?? null),'Expected the original unconsumed client result.');
+    try {
+        [, $new] = $s->handle('GET',$resultPath,(object)[],$owner);
+        verifyCondition(!$state['expired'],'An expired credential result was released.');
+        $report['clientResultDisposition'] = 'consumed';
+    } catch (Problem $error) {
+        if ($error->status !== 404 || $error->errors[0]['code'] !== 'RESULT_UNAVAILABLE' ||
+            ($resultState()['expired'] ?? null) !== true) {
+            throw $error;
+        }
+        [, $rotation] = $s->handle('POST','/api/v1/credentials/rotate',(object)['appId'=>$app,'clientId'=>$f->client->clientId],$owner);
+        $resultPath = '/api/v1/credential-results/'.$rotation['resultId'];
+        verifyCondition($resultPath !== $f->pending,'Rotation reused an expired result.');
+        [, $new] = $s->handle('GET',$resultPath,(object)[],$owner);
+        denied(404,fn () => $s->handle('GET',$f->pending,(object)[],$owner));
+        $report['clientResultDisposition'] = 'expired-and-rotated';
+    }
+    denied(404,fn () => $s->handle('GET',$resultPath,(object)[],$owner));
     $f->client->credential = $new['credential'];
     $token = $s->auth->exchange($f->client)['accessToken'];
     denied(403,fn () => $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'mode'=>'base'],$token));
@@ -164,7 +189,6 @@ function verifyAccess(string $backupId, bool $tierOne): void
     verifyCondition(!isset($duplicate['ownerCredential']) && $f->route === '/api/v1/operations/'.$duplicate['operationId'],'Restored idempotency mismatch.');
     [, $status] = $s->handle('GET',$f->route,(object)[],$owner);
     verifyCondition(json_encode($status['deliveries'],JSON_THROW_ON_ERROR) === json_encode($f->deliveries,JSON_THROW_ON_ERROR),'Callback state changed across restore.');
-    verifyCondition(auditFingerprint($s,$app) === $f->audit,'Audit rows changed across restore.');
     $update = $s->ops->accept((object)['appId'=>$app,'expectedVersion'=>2,'writeMode'=>'partial',
         'configuration'=>(object)['marker'=>3]],$s->auth->principal($owner));
     $s->ops->process($update['operationId']);
