@@ -26,6 +26,8 @@ The published image `stevenhoyt/ccs:1.0.0-rc.8-4a6fe1b` has the app manifest bel
 
 Two Windows-hosted Linux/amd64 application builds from the Git archive of `4a6fe1b8d6259d765fa900ab35b69db6c706c967` produced `sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880`. The recorded runtime and compiler package-set hashes match the original baseline. [Earlier build receipt](https://github.com/shoyt/ccs/blob/02b2d4b/docs/qualification/rc8/build.json) · [Measured read latency](performance.md).
 
+The corrected restore fixture at `2e44fd2` passed both [push verification](https://github.com/shoyt/ccs/actions/runs/51638334732) and [hosted release checks](https://github.com/shoyt/ccs/actions/runs/51638368368). The separate calare target also passed the isolated signed restore. The [recovery report](recovery.md) identifies the receipt and the outstanding site measurements.
+
 ## Handoff
 
 - [Control, implementation and test traceability, authorization and sensitive data](controls.md)
