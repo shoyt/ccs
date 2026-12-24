@@ -17,7 +17,8 @@ final class ConfigurationLayers
             count((array)$graph->layers) > 256 || !$document instanceof stdClass) {
             throw self::invalid('Supply an object template, up to 256 named layers and a client assignment map.');
         }
-        foreach ($graph->layers as $name => $layer) {
+        $layers = get_object_vars($graph->layers);
+        foreach ($layers as $name => $layer) {
             if (!preg_match('/^[A-Za-z0-9_-]{1,64}$/D', (string)$name) || !$layer instanceof stdClass ||
                 !($layer->values ?? null) instanceof stdClass || array_diff(array_keys((array)$layer), ['values','parent']) ||
                 (property_exists($layer, 'parent') && !is_string($layer->parent))) {
@@ -28,11 +29,11 @@ final class ConfigurationLayers
             }
         }
         // Validate unused branches too. A later client assignment must never activate an invalid chain.
-        foreach ($graph->layers as $name => $_) {
+        foreach (array_keys($layers) as $name) {
             self::ancestors($graph->layers, (string)$name);
         }
         $registry = $document->clientIds ?? new stdClass();
-        foreach ($graph->assignments as $client => $name) {
+        foreach (get_object_vars($graph->assignments) as $client => $name) {
             if (!$registry instanceof stdClass || !property_exists($registry, (string)$client) ||
                 !is_string($name) || !property_exists($graph->layers, $name)) {
                 throw self::invalid('Each assignment must name a registered client and an existing layer.');
