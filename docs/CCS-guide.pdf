@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 25 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R] >>
+<< /Type /Pages /Count 26 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R] >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -1243,66 +1243,108 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 243 Tm (production secrets in t
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 228 Tm (boundaries.) Tj ET
 endstream
 endobj
+56 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 57 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+57 0 obj
+<< /Length 3969 >>
+stream
+BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
+0.60 0.75 0.72 RG 54 739 m 558 739 l S
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (26) Tj ET
+/Span << /ActualText (Release candidate recovery) >> BDC
+BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (R) Tj /F2 16.8 Tf (ELEASE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CANDIDATE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (RECOVERY) Tj /F2 21 Tf () Tj ET
+EMC
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 669 Tm (The rc.8 candidate combines the configuration console, recursive inheritance and established-owner) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 654 Tm (recovery. Owners define clients and their parents. A client sees one resolved JSON document and can) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 639 Tm (change its own overlay. An empty overlay inherits all ancestor values.) Tj ET
+/Span << /ActualText (Administrative recovery notices) >> BDC
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 613 Tm (A) Tj /F2 11.2 Tf (DMINISTRATIVE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (RECOVERY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (NOTICES) Tj /F2 14 Tf () Tj ET
+EMC
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 589 Tm (For a separate administrative receiver, set CCS_RECOVERY_NOTIFICATION_URI and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 574 Tm (CCS_RECOVERY_NOTIFICATION_KEY_PATH, then apply compose.recovery-notifications.yaml last.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 559 Tm (Protect the base64-encoded 32-byte signing key on the notifier and receiver. Enrollment, replacement) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 544 Tm (and redemption queue notices in the credential transaction. Verify the timestamp and HMAC, record) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 529 Tm (the delivery ID once, then acknowledge. Alert on ccs_undelivered_recovery_notices. The status metrics) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 514 Tm (require the dedicated metrics credential.) Tj ET
+/Span << /ActualText (Recovery point and recovery time) >> BDC
+BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 488 Tm (R) Tj /F2 11.2 Tf (ECOVERY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (POINT) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (AND) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (RECOVERY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (TIME) Tj /F2 14 Tf () Tj ET
+EMC
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 464 Tm (Both objectives are strictly below 15 minutes. CCS_BACKUP_INTERVAL_SECONDS controls the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 449 Tm (interval after a successful backup \(60 to 86400 seconds; default 86400\). An intraday schedule keeps all) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 434 Tm (local recovery points from the preceding 24 hours before thinning older archives. Budget for export,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 419 Tm (off-host transfer, checkpoint custody and target readiness. Compare a separately held state witness) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 404 Tm (using the signed backup verifier with --tier1 before rekeying and replay. A stale credential state must) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 389 Tm (keep the target fenced.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 363 Tm (The local PostgreSQL 18.7 drill refused a stale signed backup and verified the newer owner credential,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 348 Tm (historical reads, deferred work and an authenticated write. Only a timed restore to another host through) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 333 Tm (the promoted service can establish the site's recovery objectives. See the two-host procedure and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 318 Tm (control register.) Tj ET
+endstream
+endobj
 xref
-0 56
+0 58
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000283 00000 n 
-0000000353 00000 n 
-0000000428 00000 n 
-0000000496 00000 n 
-0000000642 00000 n 
-0000004969 00000 n 
-0000005115 00000 n 
-0000007802 00000 n 
-0000007950 00000 n 
-0000013274 00000 n 
-0000013422 00000 n 
-0000018711 00000 n 
-0000018859 00000 n 
-0000024192 00000 n 
-0000024340 00000 n 
-0000029901 00000 n 
-0000030049 00000 n 
-0000035718 00000 n 
-0000035866 00000 n 
-0000041410 00000 n 
-0000041558 00000 n 
-0000044279 00000 n 
-0000044427 00000 n 
-0000047459 00000 n 
-0000047607 00000 n 
-0000052866 00000 n 
-0000053014 00000 n 
-0000057773 00000 n 
-0000057921 00000 n 
-0000064222 00000 n 
-0000064370 00000 n 
-0000069298 00000 n 
-0000069446 00000 n 
-0000074982 00000 n 
-0000075130 00000 n 
-0000075737 00000 n 
-0000075885 00000 n 
-0000081323 00000 n 
-0000081471 00000 n 
-0000087342 00000 n 
-0000087490 00000 n 
-0000093236 00000 n 
-0000093384 00000 n 
-0000098848 00000 n 
-0000098996 00000 n 
-0000104499 00000 n 
-0000104647 00000 n 
-0000109976 00000 n 
-0000110124 00000 n 
-0000112623 00000 n 
-0000112771 00000 n 
-0000118568 00000 n 
-0000118716 00000 n 
+0000000290 00000 n 
+0000000360 00000 n 
+0000000435 00000 n 
+0000000503 00000 n 
+0000000649 00000 n 
+0000004976 00000 n 
+0000005122 00000 n 
+0000007809 00000 n 
+0000007957 00000 n 
+0000013281 00000 n 
+0000013429 00000 n 
+0000018718 00000 n 
+0000018866 00000 n 
+0000024199 00000 n 
+0000024347 00000 n 
+0000029908 00000 n 
+0000030056 00000 n 
+0000035725 00000 n 
+0000035873 00000 n 
+0000041417 00000 n 
+0000041565 00000 n 
+0000044286 00000 n 
+0000044434 00000 n 
+0000047466 00000 n 
+0000047614 00000 n 
+0000052873 00000 n 
+0000053021 00000 n 
+0000057780 00000 n 
+0000057928 00000 n 
+0000064229 00000 n 
+0000064377 00000 n 
+0000069305 00000 n 
+0000069453 00000 n 
+0000074989 00000 n 
+0000075137 00000 n 
+0000075744 00000 n 
+0000075892 00000 n 
+0000081330 00000 n 
+0000081478 00000 n 
+0000087349 00000 n 
+0000087497 00000 n 
+0000093243 00000 n 
+0000093391 00000 n 
+0000098855 00000 n 
+0000099003 00000 n 
+0000104506 00000 n 
+0000104654 00000 n 
+0000109983 00000 n 
+0000110131 00000 n 
+0000112630 00000 n 
+0000112778 00000 n 
+0000118575 00000 n 
+0000118723 00000 n 
+0000123497 00000 n 
+0000123645 00000 n 
 trailer
-<< /Size 56 /Root 1 0 R >>
+<< /Size 58 /Root 1 0 R >>
 startxref
-123490
+127666
 %%EOF

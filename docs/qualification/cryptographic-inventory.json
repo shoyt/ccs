@@ -105,6 +105,16 @@
       "evidence": "Earlier broker outage and commit/ack tests. The separate local strict overlay passed TLS 1.3, hybrid key exchange, ML-DSA-65 authentication, revocation and confirmed STOMP work. See service-transport.md."
     },
     {
+      "purpose": "Administrative recovery notices",
+      "implementation": "src/Auth/OwnerRecovery.php, src/Notifications/Delivery.php, compose.recovery-notifications.yaml",
+      "algorithmsAndProtocol": "HTTPS and HMAC-SHA-256 over the delivery timestamp, stable delivery ID and JSON body",
+      "provider": "PHP hash extension and HTTPS transport",
+      "keyOriginStorageLifecycle": "Operator provisions a distinct 32-byte base64-encoded secret for the receiver and notifier. Synchronize replacement with the receiver and verify delivery before retiring the old secret.",
+      "assumptions": "Authorized receiver validates signatures and deduplicates deliveries. Application owners do not configure this destination through their configuration.",
+      "migration": "Review queued deliveries before changing the configured URI or signing material.",
+      "evidence": "CallbackDeliveryTest and OwnerRecoveryTest cover the administrative delivery path and transactional event creation."
+    },
+    {
       "purpose": "Administrative and monitoring access",
       "implementation": "bin/ccs.php, public/index.php, docs/operations.md",
       "algorithmsAndProtocol": "Docker/OS authorization, optional SSH or VPN; metrics bearer credential; operator alerting path",

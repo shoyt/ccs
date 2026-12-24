@@ -334,4 +334,11 @@ WHERE client_cache.version &lt; EXCLUDED.version;</pre>
 <p>The rebuilt candidate recovered matching archive keys when OpenSSL encapsulated for CCS and when CCS encapsulated for OpenSSL. Changing the capsule produced a different key. The signature provider also verified the published ML-DSA-65 example in RFC 9964.</p>
 <p>Review key custody, authorization, external TLS policy, backup recovery and monitoring before placing production secrets in the system. Read the <a href="threat-model.md">threat model</a> and <a href="requirements.md">verification record</a> for the review boundaries.</p>
 </section>
-</main></body></html>
+<section id="rc8-recovery"><h2>Release candidate recovery</h2>
+<p>The rc.8 candidate combines the configuration console, recursive inheritance and established-owner recovery. Owners define clients and their parents. A client sees one resolved JSON document and can change its own overlay. An empty overlay inherits all ancestor values.</p>
+<h3>Administrative recovery notices</h3>
+<p>For a separate administrative receiver, set CCS_RECOVERY_NOTIFICATION_URI and CCS_RECOVERY_NOTIFICATION_KEY_PATH, then apply compose.recovery-notifications.yaml last. Protect the base64-encoded 32-byte signing key on the notifier and receiver. Enrollment, replacement and redemption queue notices in the credential transaction. Verify the timestamp and HMAC, record the delivery ID once, then acknowledge. Alert on ccs_undelivered_recovery_notices. The status metrics require the dedicated metrics credential.</p>
+<h3>Recovery point and recovery time</h3>
+<p>Both objectives are strictly below 15 minutes. CCS_BACKUP_INTERVAL_SECONDS controls the interval after a successful backup (60 to 86400 seconds; default 86400). An intraday schedule keeps all local recovery points from the preceding 24 hours before thinning older archives. Budget for export, off-host transfer, checkpoint custody and target readiness. Compare a separately held state witness using the signed backup verifier with --tier1 before rekeying and replay. A stale credential state must keep the target fenced.</p>
+<p>The local PostgreSQL 18.7 drill refused a stale signed backup and verified the newer owner credential, historical reads, deferred work and an authenticated write. Only a timed restore to another host through the promoted service can establish the site's recovery objectives. See the <a href="qualification/rc8/recovery.md">two-host procedure</a> and <a href="qualification/rc8/controls.md">control register</a>.</p>
+</section></main></body></html>

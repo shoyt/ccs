@@ -10,6 +10,8 @@ A feature-by-feature map connects tenant isolation, encrypted snapshots, databas
 
 ## Configuration console and rc.8
 
+**Qualification is in progress.** The Tier 1 gate requires a restore on a separate staging host and measured RPO and RTO each below 15 minutes. Local regression and signed-restore results are recorded separately from site results. [Engineering assessment](FINAL_ENGINEERING_ASSESSMENT.md) · [Recovery rehearsal](docs/qualification/rc8/recovery.md) · [Owner actions](OWNER_ACTIONS.md)
+
 This checkout combines owner credential recovery, recursive client inheritance and the browser console. Open `/console` on the HTTPS proxy to manage environments, search saved versions or view service health. Clients edit their own resolved configuration. Only the application owner can add clients or change their parent. [Console and permissions](docs/configuration-console.md)
 
 ## Reusable configuration layers
