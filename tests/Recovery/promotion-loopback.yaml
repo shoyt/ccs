@@ -1,0 +1,8 @@
+services:
+  api:
+    networks: [default, probe]
+networks:
+  probe:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"

@@ -12,6 +12,21 @@ repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 app=stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
 pg=stevenhoyt/ccs@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 engine=(docker)
+timed=false
+if [[ $mode == source-timed ]]; then timed=true; mode=source; fi
+if [[ $mode == target-promote ]]; then timed=true; mode=target; fi
+if [[ $timed == true ]]; then
+    # The external observer releases each barrier only after recording its event.
+    barrier() {
+        : >"$work/$1.ready"
+        for ((waited=0;waited<900;waited++)); do
+            [[ ! -e $work/abort ]] || return 1
+            [[ ! -e $work/$1.go ]] || return 0
+            sleep 1
+        done
+        echo "Observer timeout at $1" >&2; return 1
+    }
+fi
 if [[ $mode == target ]]; then
     [[ $EUID != 0 && -s $work/recipient/private && -s $work/signer.sha256 ]] || exit 2
     (cd "$work" && sha256sum -c shipment.sha256 && sha256sum -c signer.sha256)
@@ -106,13 +121,27 @@ if [[ $mode == source ]]; then
     }
     client api ccs_runtime ccs "$app" sh -ec 'php tests/Recovery/restored-access.php seed-deferred >/state/seed.sealed'
     writebackup >"$work/exchange/before.json"
+    if [[ $timed == true ]]; then
+        before=$(php -r 'echo json_decode(stream_get_contents(STDIN),true,flags:JSON_THROW_ON_ERROR)["backupId"];' <"$work/exchange/before.json")
+        offline "$app" php bin/artifact.php enroll backup fixture "/state/archives/$before" /state/writer/cert /state/checkpoint/latest
+        barrier backup
+    fi
     client api ccs_runtime ccs "$app" sh -ec 'php tests/Recovery/restored-access.php change-owner </state/seed.sealed >/state/current.sealed'
+    if [[ $timed == true ]]; then
+        barrier credential
+        client api ccs_runtime ccs "$app" sh -ec 'php tests/Recovery/promotion-watermark.php create </state/current.sealed >/state/watermark.sealed'
+        offline "$app" cat /state/watermark.sealed >"$work/exchange/watermark.sealed"
+        offline "$app" cat /state/watermark.sha256 >"$work/exchange/watermark.sha256"
+        barrier watermark
+    fi
     client backup ccs_backup ccs "$app" php bin/recovery-witness.php capture >"$work/exchange/witness.json"
     writebackup >"$work/exchange/after.json"
     offline "$app" cat /state/current.sealed >"$work/exchange/current.sealed"
     offline "$app" tar -C /state/archives -cf - . >"$work/exchange/archives.tar"
+    if [[ $timed == true ]]; then barrier shipment; fi
     d stop "$db" >/dev/null
     [[ $(d inspect --format '{{.State.Running}}' "$db") == false ]]
+    if [[ $timed == true ]]; then : >"$work/fenced.ready"; fi
     echo 'Source database fenced. Two signed encrypted archives are ready.'
 else
     exchange="$work/exchange"
@@ -137,5 +166,9 @@ else
         "$app" php tests/Recovery/restored-access.php verify "$after" --tier1 <"$exchange/current.sealed" >"$partial_receipt"
     mv -- "$partial_receipt" "$work/restore-result.json"
     partial_receipt=
+    if [[ $timed == true ]]; then
+        # The same database and rekeyed files that passed verification feed the operational project.
+        source "$repo/tests/Recovery/promotion-import.sh"
+    fi
     echo "Off-host isolated restore receipt: $work/restore-result.json"
 fi

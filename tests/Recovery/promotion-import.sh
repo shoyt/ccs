@@ -1,0 +1,21 @@
+# Sourced only after signature, checkpoint, witness and authenticated verifier checks pass.
+source "$repo/tests/Recovery/promotion-standby-access.sh"
+[[ $project == "$operational-verify" && -e $work/fenced ]]
+check_empty
+client verifier verify ccs_restore_verify "$app" pg_dump --schema=ccs --format=custom --no-owner --no-acl |
+    "${stack[@]}" "${one[@]}" init pg_restore -h postgres -d ccs -U ccs --single-transaction --no-owner --no-acl --exit-on-error
+offline "$app" tar -C /state/keys/active -cf - . |
+    "${stack[@]}" "${one[@]}" init sh -ec 'test ! -e /run/ccs/keys; mkdir -m 700 /run/ccs/keys; tar -C /run/ccs/keys -xf -'
+"${stack[@]}" "${one[@]}" init
+secret=$(mktemp /dev/shm/ccs-promotion.XXXXXXXX)
+trap 'rm -f -- "$secret"; cleanup' EXIT
+client verifier verify ccs_restore_verify "$app" php tests/Recovery/promotion-watermark.php open \
+    <"$work/exchange/watermark.sealed" >"$secret"
+php -r '$v=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
+    if (!hash_equals(trim(file_get_contents($argv[2])),hash("sha256",$v["marker"]))) exit(1);' "$secret" "$work/exchange/watermark.sha256"
+: >"$work/reconciled"
+"${stack[@]}" up -d --no-deps --no-build --pull never api dispatcher worker maintenance notifier
+api=$("${stack[@]}" ps -q api)
+upstream=$(d port "$api" 9000/tcp)
+[[ $upstream =~ ^127\.0\.0\.1:[0-9]+$ ]]
+bash "$repo/tests/System/apache-strict-staging.sh" --promotion "$upstream" "$secret" "$work"

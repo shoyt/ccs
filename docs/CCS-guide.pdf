@@ -1247,7 +1247,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 57 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 57 0 obj
-<< /Length 4153 >>
+<< /Length 4349 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -1277,11 +1277,12 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 434 Tm (local recovery points f
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 419 Tm (off-host transfer, checkpoint custody and target readiness. Compare a separately held state witness) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 404 Tm (using the signed backup verifier with --tier1 before rekeying and replay. A stale credential state must) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 389 Tm (keep the target fenced.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 363 Tm (The local PostgreSQL 18.7 drill refused a stale signed backup. A separate calare host restored the later) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 348 Tm (signed archive, authenticated the replacement owner, read two historical versions, replayed pending) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 333 Tm (work, verified deferred redelivery and committed a write inside the verifier. Only a timed restore to) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 318 Tm (another host through the promoted service can establish the site's recovery objectives. See the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 303 Tm (two-host procedure and control register.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 363 Tm (The local PostgreSQL 18.7 drill refused a stale signed backup. Calare restored the later signed archive,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 348 Tm (authenticated the replacement owner, read two historical versions, replayed pending work, verified) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 333 Tm (deferred redelivery and committed a write inside the verifier. The separate warm standby passed its) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 318 Tm (database, broker and ingress checks on 24 December 2026. The timed drill requires a fresh source) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 303 Tm (watermark and a second authenticated write read back through the promoted HTTPS endpoint. Site) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 288 Tm (RPO and RTO remain unmeasured. See the two-host procedure and control register.) Tj ET
 endstream
 endobj
 xref
@@ -1347,5 +1348,5 @@ xref
 trailer
 << /Size 58 /Root 1 0 R >>
 startxref
-127850
+128046
 %%EOF

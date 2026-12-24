@@ -2,11 +2,16 @@
 # Run as the staging operator on the Ubuntu host with CCS on loopback FastCGI.
 set -euo pipefail
 umask 077
-case "${1:-}" in ''|--workstation|--authenticated-read|--certificate-lifecycle|--session-resumption|--strict-session-policy|--soak) ;; *) echo 'Unknown staging probe mode.' >&2; exit 2;; esac
+case "${1:-}" in ''|--workstation|--authenticated-read|--certificate-lifecycle|--session-resumption|--strict-session-policy|--soak|--promotion) ;; *) echo 'Unknown staging probe mode.' >&2; exit 2;; esac
 if [[ ${1:-} == --strict-session-policy && -z ${2:-} ]]; then
     policyFile=$(realpath "$(dirname "$0")/../../docker/apache-ccs-strict.conf")
 fi
 upstream=127.0.0.1:19000
+if [[ ${1:-} == --promotion ]]; then
+    [[ $# == 4 && $2 =~ ^127\.0\.0\.1:[0-9]+$ && -s $3 && -d $4 ]] || exit 2
+    upstream=$2
+    promotionClient=$(realpath "$(dirname "$0")/../Recovery/promotion-readback.php")
+fi
 if [[ ${1:-} == --soak ]]; then
     [[ $# == 4 || $# == 5 ]] || { echo 'Expected --soak PROJECT POLICY NEW-OUTPUT [REPEAT-BUILD-RECEIPT].' >&2; exit 2; }
     [[ $2 =~ ^ccs-system-[a-z0-9-]+$ ]] || { echo 'Expected an isolated qualification project.' >&2; exit 2; }
@@ -36,6 +41,7 @@ trap 'exit 143' TERM
 
 host=calare.org
 port=19443
+if [[ ${1:-} == --promotion ]]; then port=19448; fi
 caUsage=keyCertSign
 days=1
 if [[ ${1:-} == --soak ]]; then port=19447; caUsage=keyCertSign,cRLSign; days=2; fi
@@ -117,7 +123,7 @@ if [[ ${1:-} == --soak ]]; then
 ProxyPassMatch "^/api/v1/operations/[a-f0-9-]{36}$" "fcgi://${CcsTestUpstream}/app/public/index.php"
 EOF
 fi
-if [[ ${1:-} == --authenticated-read || ${1:-} == --soak ]]; then
+if [[ ${1:-} == --authenticated-read || ${1:-} == --soak || ${1:-} == --promotion ]]; then
     cat >> probe.conf <<'EOF'
 <LocationMatch "^/api/v1/(put|auth/token|get)$">
     <RequireAll>
@@ -168,6 +174,12 @@ ready() {
 }
 ready
 echo 'PASS: strict Apache TLS and CCS readiness on loopback'
+if [[ ${1:-} == --promotion ]]; then
+    : >"$4/promoted"
+    php "$promotionClient" "$3" "$port" >"$4/.readback.tmp"
+    mv "$4/.readback.tmp" "$4/readback.json"
+    exit 0
+fi
 
 if [[ $caUsage == keyCertSign,cRLSign ]]; then
     # A private CA database and signed list of revoked leaf serials for this run.
