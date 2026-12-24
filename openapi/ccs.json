@@ -3,7 +3,7 @@
   "info": {
     "title": "CCS",
     "version": "1.0.0",
-    "description": "POST requests require the application/json media type (case-insensitive, parameters permitted). Missing or unsupported media types return 415 UNSUPPORTED_MEDIA_TYPE. Duplicate member names at any depth, including equivalent JSON escapes, return 400 INVALID_JSON. Member names in separate objects are independent. The get endpoint preserves its error envelope."
+    "description": "CCS is a security-first DevSecOps demonstration built around a configuration service. POST requests require the application/json media type (case-insensitive, parameters permitted). Missing or unsupported media types return 415 UNSUPPORTED_MEDIA_TYPE. Duplicate member names at any depth, including equivalent JSON escapes, return 400 INVALID_JSON. Member names in separate objects are independent. The get endpoint preserves its error envelope."
   },
   "paths": {
     "/api/v1/put": {

@@ -10,12 +10,14 @@ This candidate uses the application and build inputs from main revision `1b8a04c
 
 A clean build from the archived main checkout reproduced all three rc.6 manifests and their locked Alpine package inventories. [Local rebuild receipt](rebuild.json) · [Reference receipt](../rc6/build.json)
 
-The rc.6 PostgreSQL certificate-only checks and two-client soak exercised these same manifests. The latest reviewed main-line coverage run measured 2,609 of 2,897 decision edges (90.06%). The rc.7 soak is pending. [Earlier qualification and soak evidence](../rc6/README.md)
+The rc.6 PostgreSQL certificate-only checks and two-client soak exercised these same manifests. [Earlier qualification and soak evidence](../rc6/README.md)
 
 Stable release still requires five reports covering mutation scope, protected provenance, fleet transport, off-host recovery and independent assessment. Owner account recovery and its database migration remain in the separately published preview. [Outstanding release criteria](../rc6/README.md#remaining-qualification) · [Owner recovery PR](https://github.com/shoyt/ccs/pull/1)
 
 ## Hosted verification
 
-Five of six rc.7 hosted qualification checks passed. The coverage collector rejected the same graph mismatch in both attempts. The latest rc.7 run passed 194 tests and 3,219 assertions and produced no coverage percentage. [Tagged release results](https://github.com/shoyt/ccs/releases/tag/1.0.0-rc.7)
+All six hosted qualification checks passed against the published rc.7 images. The suite passed 195 tests with 3,221 assertions. Coverage reached 98.30% of lines, 95.10% of basic blocks and 90.06% of decision edges (2,609 of 2,897). The rc.7 soak is pending. [Qualification run](https://github.com/shoyt/ccs/actions/runs/51467727923)
 
-The inventory reported lines 32–32 for block 14 of Service::handle. The PHPUnit receipt reported lines 32–33. Both reported 112 blocks, and the graph fingerprints matched across attempts. The CLI receipts show opcode caching disabled and the service file loaded after coverage started. Resolving this discrepancy is the next coverage task. [First attempt](https://github.com/shoyt/ccs/actions/runs/51463077154/job/159033077692) · [Second attempt](https://github.com/shoyt/ccs/actions/runs/51463077154/job/159037072497)
+In both attempts using the original tagged harness, the inventory reported lines 32–32 for block 14 of Service::handle. The PHPUnit receipt reported lines 32–33. Both reported 112 blocks, and the graph fingerprints matched across attempts. The CLI receipts show opcode caching disabled and the service file loaded after coverage started. [First attempt](https://github.com/shoyt/ccs/actions/runs/51463077154/job/159033077692) · [Second attempt](https://github.com/shoyt/ccs/actions/runs/51463077154/job/159037072497)
+
+Verification revision a98d08e compares receipts for the same source hash. When two graph shapes with verified fingerprints differ only in the last source line of a block whose sole successor is function exit, the collector merges their hits. It still checks the starting line, block order and every outgoing edge. The test harness changed independently of the three tagged runtime images. [Collector change](https://github.com/shoyt/ccs/commit/a98d08e1543e7c08650a134ee96494279996e540) · [Coverage job](https://github.com/shoyt/ccs/actions/runs/51467727923/job/159048799256)

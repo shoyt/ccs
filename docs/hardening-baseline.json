@@ -129,7 +129,7 @@
                              ]
               },
     "historical":  {
-                       "mixedSoakSource":  "docs/test-results/release-verification.json",
+                       "mixedSoakSource":  "https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/release-verification.json",
                        "mixedSoakSha256":  "13b0a3b94cb7fa1187b8ccaf05cb6f3822b107c5c1ab667e3308d9938bcda51e",
                        "freshOneHourSoak":  false,
                        "freshOffHostRestore":  false,

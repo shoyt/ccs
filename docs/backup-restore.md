@@ -43,7 +43,7 @@ The token-review verifier recognizes an older encrypted key ring only inside a f
 
 ## Approved restoration of a signed historical generation
 
-The PostgreSQL 18.7 certificate-only rehearsal exercises a signed archive fetched from isolated MinIO. It checks that the weekly verifier can restore that copy after an upload retry and that deferred work survives until its retry deadline. The fixture uses synthetic keys and independent primary and restore networks on one host. [Results and reproduction](qualification/cert-edge-review/README.md)
+The PostgreSQL 18.7 certificate-only rehearsal exercises a signed archive fetched from isolated MinIO. It checks that the weekly verifier can restore that copy after an upload retry and that deferred work survives until its retry deadline. The fixture uses synthetic keys and independent primary and restore networks on one host. [Results and reproduction](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/cert-edge-review/README.md)
 
 For routine restore, mount the independently enrolled current checkpoint as `CCS_BACKUP_CHECKPOINT_FILE`. To authorize an older signed archive, the recovery custodian provides its separately protected checkpoint as `CCS_HISTORICAL_CHECKPOINT_FILE`. Supply the previously trusted backup signing certificate for that generation, the recipient private key and the unchanged current checkpoint. Both checkpoints must belong to the same deployment and the current sequence must be greater.
 

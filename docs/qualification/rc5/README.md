@@ -70,4 +70,4 @@ bash scripts/ubuntu-soak.sh preflight "$HOME/ccs-rc5-soak" ccs-system-qualificat
 bash scripts/ubuntu-soak.sh full "$HOME/ccs-rc5-soak" ccs-system-qualification-rc5
 ```
 
-The December 7–8 run finished in 86,403.64 seconds. All 31,763 accepted writes committed. Read p95 reached 266 ms against a 250 ms limit. That run remains recorded against its original candidate. [Earlier workload evidence](../pre-soak-review/README.md)
+The December 7–8 run finished in 86,403.64 seconds. All 31,763 accepted writes committed. Read p95 reached 266 ms against a 250 ms limit. That run remains recorded against its original candidate. [Earlier workload evidence](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/pre-soak-review/README.md)

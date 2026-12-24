@@ -4,7 +4,7 @@ $private = @(
     'var/keys/root','custom/private','custom/ring','tls/server.pfx','pgdata/PG_VERSION',
     'rabbitmq-data/.erlang.cookie','backups/daily/database','backup.sql','pg_dump-test.sql',
     'tmp/20261205T160538Z-4291a822-3af7-445e-99df-f1a960b1d6e7/keys',
-    'docs/test-results/raw/response.json','docs/test-results/phpunit-container.xml','requests.har',
+    'docs/test-results/raw/response.json','docs/test-results/phpunit-container.xml','docs/test-results/phpunit-summary.json','requests.har',
     '.ssh/config','.kube/config','.gnupg/private-keys-v1.d/material','operator.kdbx','tls/server.ppk','service.keytab',
     'docs/test-results/failed-response.json','docs/test-results/http-headers.txt','local/.env.example',
     'mount/postgres-password','mount/postgres-password.next','mount/postgres-password.retired',
@@ -15,7 +15,7 @@ $private = @(
     'staging/revoke-rotate','staging/replacement-ticket','custody/backup.json','keys/release.passphrase',
     'mount/backup_signer_private','mount/release_signer_private'
 )
-$publishable = @('.env.example','database/migrations/001_core.sql','src/Crypto/KeyStore.php','public/index.php','docs/test-results/phpunit-summary.json')
+$publishable = @('.env.example','database/migrations/001_core.sql','src/Crypto/KeyStore.php','public/index.php','docs/test-results/hardening-build.json')
 foreach ($path in $private) {
     & git check-ignore --no-index -q -- $path
     if ($LASTEXITCODE -ne 0) {throw "Missing ignore rule for $path"}

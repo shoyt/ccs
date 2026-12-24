@@ -2,6 +2,8 @@
 
 CCS is a self-hosted configuration and secrets service. An application owner manages a versioned JSON template. Each client authenticates to retrieve its own resolved settings. Owners can replace the full template, merge partial changes, read history, and revert a version.
 
+CCS is deliberately over-engineered for serving JSON configuration. It is a working example of security-first DevSecOps. A reviewer can trace client isolation from a threat to a test, reproduce the image that passed it, or follow an operator through a signed backup restore. OWASP ASVS supplies application security requirements, the NIST Secure Software Development Framework guides development and release practices, and the NICE Workforce Framework describes the work and skills those tasks demonstrate. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [NICE Workforce Framework](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center)
+
 PostgreSQL records encrypted snapshots, audit events and accepted writes. RabbitMQ distributes recoverable work references. Expected versions and idempotency keys protect updates during retries. Optional signed HTTPS callbacks notify callers and subscribers. CCS also provides ML-DSA-65 access tokens, credential rotation and revocation, encrypted backups, signed manifests and independently held recovery checkpoints.
 
 ## Owner recovery preview
@@ -16,7 +18,7 @@ docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha25
 
 ## Evaluate 1.0.0-rc.7
 
-Five of six rc.7 hosted qualification checks passed. The coverage collector rejected the same graph mismatch in both attempts. The latest rc.7 run passed 194 tests and 3,219 assertions and produced no coverage percentage. [Tagged release results](https://github.com/shoyt/ccs/releases/tag/1.0.0-rc.7)
+All six hosted qualification checks passed against the published rc.7 images. The suite passed 195 tests with 3,221 assertions. Coverage reached 98.30% of lines, 95.10% of basic blocks and 90.06% of decision edges (2,609 of 2,897). The rc.7 soak is pending. [Qualification run](https://github.com/shoyt/ccs/actions/runs/51467727923)
 
 The rc.7 tags use the same three Linux/amd64 manifests as rc.6. [Candidate record](https://github.com/shoyt/ccs/blob/1.0.0-rc.7/docs/qualification/rc7/README.md)
 
@@ -29,7 +31,7 @@ docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.7@sha256:6f30
 docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.7@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
 ```
 
-Production qualification remains open. Release requires PostgreSQL 18.7 certificate-only authentication. The rc.6 qualification record identifies the exact images and their test results. All six hosted checks passed. GitHub reproduced all three published manifests using pinned build inputs. The latest reviewed coverage run measured 90.06% of decision edges. The two-client rc.6 staging soak completed 651,324 reads and committed all 32,567 accepted writes in 24 hours. All seven services stayed within their sampled memory limits. On December 14 the tagged source and three runtime images had zero reported offline vulnerability or secret matches. Eight of thirteen stable-release reports are prepared, including the two-client soak resource assessment. Mutation scope, provenance, fleet transport, off-host recovery and independent assessment remain open. [Qualification report](https://github.com/shoyt/ccs/blob/main/docs/qualification/rc6/README.md)
+Production qualification remains open. Release requires PostgreSQL 18.7 certificate-only authentication. The rc.6 qualification record identifies the exact images and their test results. All six hosted checks passed. GitHub reproduced all three published manifests using pinned build inputs. The two-client rc.6 staging soak completed 651,324 reads and committed all 32,567 accepted writes in 24 hours. All seven services stayed within their sampled memory limits. On December 14 the tagged source and three runtime images had zero reported offline vulnerability or secret matches. Eight of thirteen stable-release reports are prepared, including the two-client soak resource assessment. Mutation scope, provenance, fleet transport, off-host recovery and independent assessment remain open. [Qualification report](https://github.com/shoyt/ccs/blob/main/docs/qualification/rc6/README.md)
 
 OSTIF declined the funded review and the owner closed that request. The independent review brief records the outstanding assessment scope. The qualification run on review tooling revision `5501e2e` covered 2,609 of 2,897 decision edges. [Reviewer brief](https://github.com/shoyt/ccs/blob/main/docs/qualification/rc6/independent-review.md) · [Qualification jobs](https://github.com/shoyt/ccs/actions/runs/48784271616)
 

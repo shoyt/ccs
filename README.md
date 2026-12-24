@@ -2,6 +2,8 @@
 
 CCS is a self-hosted configuration and secrets service for applications that share a JSON template but need different client settings. Owners can replace a template, merge a partial update, read a historical version or revert a change. Each client receives its authorized, resolved view.
 
+CCS is deliberately over-engineered for serving JSON configuration. It is a working example of security-first DevSecOps. A reviewer can trace client isolation from a threat to a test, reproduce the image that passed it, or follow an operator through a signed backup restore. OWASP ASVS supplies application security requirements, the NIST Secure Software Development Framework guides development and release practices, and the NICE Workforce Framework describes the work and skills those tasks demonstrate. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [NICE Workforce Framework](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center)
+
 PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll an operation or subscribe to optional signed HTTPS callbacks. CCS supports credential rotation and revocation, ML-DSA-65 tokens, and encrypted backups with independently verifiable signatures and recovery checkpoints.
 
 ## Owner account recovery preview
@@ -16,7 +18,7 @@ docker pull --platform linux/amd64 stevenhoyt/ccs:owner-recovery-preview-2@sha25
 
 ## Evaluate 1.0.0-rc.7
 
-Five of six rc.7 hosted qualification checks passed. The coverage collector rejected the same graph mismatch in both attempts. The latest rc.7 run passed 194 tests and 3,219 assertions and produced no coverage percentage. [Tagged release results](https://github.com/shoyt/ccs/releases/tag/1.0.0-rc.7)
+All six hosted qualification checks passed against the published rc.7 images. The suite passed 195 tests with 3,221 assertions. Coverage reached 98.30% of lines, 95.10% of basic blocks and 90.06% of decision edges (2,609 of 2,897). The rc.7 soak is pending. [Qualification run](https://github.com/shoyt/ccs/actions/runs/51467727923)
 
 The rc.7 checkout on main uses the same three Linux/amd64 manifests as rc.6. [Candidate record](docs/qualification/rc7/README.md) The PostgreSQL 18.7 release gate requires certificate-only network authentication and exact service-to-role mapping. The rc.6 two-client 24-hour staging soak passed, including the resource review. Eight of thirteen stable-release reports are ready. [Workload results](docs/qualification/rc6/staging-soak-20261212.json) · [Resource measurements](docs/qualification/rc6/soak-resources-20261212.json) · [Five remaining release reports](docs/qualification/rc6/README.md#remaining-qualification)
 
@@ -64,7 +66,9 @@ Use an ignored `.env`, `secrets/` directory, or external mounted volume for real
 
 ## Tests
 
-Build the service image, set `CCS_TEST_PASSWORD` to a disposable password, and run `docker compose -p ccs-test -f compose.test.yaml run --rm tests`. The runner verifies the pinned PHPUnit artifact, applies migrations to the isolated database and writes JUnit results under `docs/test-results/`. The service uses PHP's bundled cryptographic extensions. The recovery command requires PHP 8.6 with ML-KEM-768 support.
+Build the service image, set `CCS_TEST_PASSWORD` to a disposable password, and run `docker compose -p ccs-test -f compose.test.yaml run --rm tests`. Generated test output stays local. For a release, add a short record with the image digest, measured totals and a link to the CI run. [Earlier test results](https://github.com/shoyt/ccs/tree/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs)
+
+The runner verifies the pinned PHPUnit artifact, applies migrations to the isolated database and writes JUnit results under `docs/test-results/`. The service uses PHP's bundled cryptographic extensions. The recovery command requires PHP 8.6 with ML-KEM-768 support.
 
 For HTTP smoke, load or soak tests, start a separate Compose project using synthetic data. Run `docker compose -p PROJECT -f compose.yaml -f compose.load.yaml run --rm k6` against that project. Select the scenario with `CCS_SCENARIO`. The soak default is one hour. All test connections target the Compose service named api. The reports include check totals, request latency, accepted writes, committed writes and version conflicts where applicable. [Load matrix](tests/load/matrix.ps1) · [Mixed soak and resource sampling](tests/load/soak.ps1)
 ## Signing candidate

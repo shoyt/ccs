@@ -1,14 +1,14 @@
 # Reproduce the release hardening checks
 
-Use a fresh checkout and disposable Docker project. Keep raw reports, fixture credentials and signing material outside Git. The qualification workflow builds the candidate, runs maximum-level PHPStan and measures coverage. Local instructions below use the same test entry points. A failing threshold returns a nonzero exit and leaves the report available for review.
+Use the checkout for the release you are reproducing and a disposable Docker project. Superseded coverage, load and inventory reports are available in the [archived evidence tree](https://github.com/shoyt/ccs/tree/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs). Keep generated run output under the ignored docs/test-results directory and link the reviewed totals and workflow run from the current candidate record. Keep raw reports, fixture credentials and signing material outside Git. The qualification workflow builds the candidate, runs maximum-level PHPStan and measures coverage. Local instructions below use the same test entry points. A failing threshold returns a nonzero exit and leaves the report available for review.
 
 ## Coverage and mutation tests
 
-For 1.0.0-rc.4, select the pinned application and coverage images and use the qualification checkout containing the measured fixtures. Run the commands below with those image names. Keep the inventory and process receipts under the same measurement directory for the final system report. [Image digests](cert-recovery-edges/profile.json) · [Measured results and fixture hashes](rc4-edge-completion/README.md)
+For 1.0.0-rc.4, select the pinned application and coverage images and use the qualification checkout containing the measured fixtures. Run the commands below with those image names. Keep the inventory and process receipts under the same measurement directory for the final system report. [Image digests](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/cert-recovery-edges/profile.json) · [Measured results and fixture hashes](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/rc4-edge-completion/README.md)
 
 Build the candidate and the test-only Xdebug derivative. The second image uses the same production PHP files. Its additional Zend extension is pinned by the SHA-256 of the Xdebug 3.6.0alpha1 source distribution. PHP 8.6 is supported in the 3.6 series. [Compatibility matrix](https://xdebug.org/docs/compat)
 
-For comparison with the local rc.3 results, select the application and test derivative identified in the evidence manifest. The commands below use Windows PowerShell, Docker Desktop, the existing local service images, and the disposable PostgreSQL 18 image prepared by `scripts/build-postgres18.ps1`. Place the approved PHPUnit 12.5.1 PHAR and MinIO fixture executable in the temporary directory under the names shown below. The test runners verify both file digests. [Measured images and fixture hashes](post-rc3-coverage/evidence.json)
+For comparison with the local rc.3 results, select the application and test derivative identified in the evidence manifest. The commands below use Windows PowerShell, Docker Desktop, the existing local service images, and the disposable PostgreSQL 18 image prepared by `scripts/build-postgres18.ps1`. Place the approved PHPUnit 12.5.1 PHAR and MinIO fixture executable in the temporary directory under the names shown below. The test runners verify both file digests. [Measured images and fixture hashes](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/post-rc3-coverage/evidence.json)
 
 ```powershell
 docker build --target extensions -f docker/Dockerfile -t ccs-coverage-compiler:local .
@@ -92,7 +92,7 @@ For the final signed candidate, pass its reviewed repeat-build JSON as the fifth
 
 Run `bash tests/load/collector-finalization.sh` for the seven synthetic collector outcomes. This uses local files and PHP. The finalizer writes `collector.json` with the caller exit code, service continuity, database reconciliation and the combined verdict. Keep that file alongside the policy, caller summary, before/after service snapshots and database samples for each actual run.
 
-The ordinary callback termination test sends SIGKILL directly. In the instrumented callback fixture, SIGUSR1 first records the live coverage counters and then sends SIGKILL before resuming application code. Both variants check the lease, exit signal, redelivery and signature. Every unexpected interruption still leaves a pending receipt and fails the coverage gate. [Local evidence](pre-soak-review/README.md)
+The ordinary callback termination test sends SIGKILL directly. In the instrumented callback fixture, SIGUSR1 first records the live coverage counters and then sends SIGKILL before resuming application code. Both variants check the lease, exit signal, redelivery and signature. Every unexpected interruption still leaves a pending receipt and fails the coverage gate. [Local evidence](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/pre-soak-review/README.md)
 
 ## Stable release evidence
 

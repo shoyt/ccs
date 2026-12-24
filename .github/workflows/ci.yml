@@ -26,7 +26,6 @@ jobs:
         run: |
           mkdir -p docs/test-results
           chmod a+rwX docs/test-results
-          chmod a+rw docs/test-results/*.json
           docker compose build api postgres rabbitmq
       - name: Verify first-start database readiness
         shell: pwsh

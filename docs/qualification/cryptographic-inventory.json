@@ -2,7 +2,7 @@
   "scope": "December 2026 Linux/amd64 evaluation and rebuilt candidate. External algorithms, provider versions and custody require operator discovery. Inventory remains open until independently reconciled.",
   "runtimeEvidence": "candidate-verification.json",
   "subsequentServiceTransportEvidence": "service-transport.md",
-  "earlierRuntimeEvidence": "../test-results/hardening-verification.json",
+  "earlierRuntimeEvidence": "https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/hardening-verification.json",
   "entries": [
     {
       "purpose": "JWT signing and verification",

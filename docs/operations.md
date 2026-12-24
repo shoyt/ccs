@@ -22,7 +22,7 @@ Configure hybrid X25519MLKEM768 key exchange in the existing proxy and check the
 
 ## Work and keys
 
-During a planned upgrade, allow the initializer to finish migration 011 before opening traffic. It builds three expression indexes on stored wrapping-key identifiers in one transaction. PostgreSQL can block writes to each indexed table during creation. Budget space and migration time for the retained version, operation and credential-result histories. A failed transaction rolls back all three indexes and the initializer can retry. The maintenance worker uses them to find older envelopes. [Local query plan and fixture](qualification/pre-soak-review/README.md)
+During a planned upgrade, allow the initializer to finish migration 011 before opening traffic. It builds three expression indexes on stored wrapping-key identifiers in one transaction. PostgreSQL can block writes to each indexed table during creation. Budget space and migration time for the retained version, operation and credential-result histories. A failed transaction rolls back all three indexes and the initializer can retry. The maintenance worker uses them to find older envelopes. [Local query plan and fixture](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/pre-soak-review/README.md)
 
 PHP authenticates the caller, checks the PostgreSQL registry and resolves an immutable version in memory. The outbox dispatcher sends an operation UUID to RabbitMQ. Consumers commit changes to PostgreSQL before acknowledgement. A notifier delivers signed events over HTTPS.
 

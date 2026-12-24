@@ -2,7 +2,7 @@
 
 **Release decision: hold.** The local candidate completed an authenticated STOMP exchange. The pinned PostgreSQL 17.12 server rejected the required TLS group during startup. The combined service profile is for disposable qualification only.
 
-The [PostgreSQL 18.7 record](pg-cert-login/README.md) covers certificate-only access and signed recovery.
+The [PostgreSQL 18.7 record](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/pg-cert-login/README.md) covers certificate-only access and signed recovery.
 
 ## Reproduce on an isolated Docker engine
 
@@ -42,7 +42,7 @@ The rotation drill provisioned fresh keys for both peers, distributed the signed
 
 ## Regression and coverage
 
-The ordinary application image and its disposable Xdebug derivative each passed 119 tests with 2,604 assertions. Maximum-level PHPStan 2.1.32 reported zero errors on the ordinary image. Regression cases cover invalid broker policies, backup retention after a clock rollback, and recovery when a worker is called inside a transaction it does not own. The callback test receiver now signals its listening port through a pipe. [Regression receipt](service-transport/regression.json) · [Transport receipt](service-transport/transport.json)
+The ordinary application image and its disposable Xdebug derivative each passed 119 tests with 2,604 assertions. Maximum-level PHPStan 2.1.32 reported zero errors on the ordinary image. Regression cases cover invalid broker policies, backup retention after a clock rollback, and recovery when a worker is called inside a transaction it does not own. The callback test receiver now signals its listening port through a pipe. [Regression receipt](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/service-transport/regression.json) · [Transport receipt](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/service-transport/transport.json)
 
 | All production PHP | Previous notifier image | Service transport candidate | Required |
 | --- | ---: | ---: | ---: |
@@ -50,4 +50,4 @@ The ordinary application image and its disposable Xdebug derivative each passed 
 | Basic blocks | 88.77% | 2,880 / 3,239 (88.92%) | 90% |
 | Decision edges | 76.90% | 2,166 / 2,815 (76.94%) | 90% |
 
-The coverage gate failed all three thresholds. The callback crash exercise deliberately terminates one PHP process before its shutdown receipt, so the measurements are lower bounds. One earlier collection was invalid because warmed HTTP requests produced empty branch graphs for previously cached classes. The test image disables opcode caching for measured requests and enables it only for the unexecuted source inventory. The final collector accepted matching graphs across the suite, broker drill, HTTP requests, workers and recovery exercise. [Per-file report](service-transport/coverage.html) · [Uncovered lines and decisions](service-transport/coverage.json) · [Qualification workflow](../../.github/workflows/qualification.yml)
+The coverage gate failed all three thresholds. The callback crash exercise deliberately terminates one PHP process before its shutdown receipt, so the measurements are lower bounds. One earlier collection was invalid because warmed HTTP requests produced empty branch graphs for previously cached classes. The test image disables opcode caching for measured requests and enables it only for the unexecuted source inventory. The final collector accepted matching graphs across the suite, broker drill, HTTP requests, workers and recovery exercise. [Per-file report](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/service-transport/coverage.html) · [Uncovered lines and decisions](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/qualification/service-transport/coverage.json) · [Qualification workflow](../../.github/workflows/qualification.yml)
