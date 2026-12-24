@@ -6,6 +6,18 @@ use CCS\Configuration\DocumentJson;
 
 require dirname(__DIR__,2) . '/bootstrap.php';
 
+foreach (['/console'=>'text/html','/console/console.css'=>'text/css','/console/json.js'=>'text/javascript',
+    '/console/console.js'=>'text/javascript'] as $path=>$media) {
+    $asset = curl_init('http://api:8080'.$path);
+    curl_setopt_array($asset,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_HEADER=>true,CURLOPT_TIMEOUT=>10,CURLOPT_PROXY=>'']);
+    $response = curl_exec($asset);
+    if (!is_string($response) || curl_getinfo($asset,CURLINFO_RESPONSE_CODE) !== 200 ||
+        !str_starts_with((string)curl_getinfo($asset,CURLINFO_CONTENT_TYPE),$media) ||
+        !str_contains($response,"frame-ancestors 'none'") || !str_contains(strtolower($response),'cache-control: no-store')) {
+        throw new RuntimeException('Console asset headers or routing failed for '.$path);
+    }
+}
+
 // Run inside the named disposable Compose network. Only aggregate assertions go to stdout.
 function request(string $route, ?string $body, int $expected, ?string $token = null, string $prefix = 'Bearer ', string $contentType = 'application/json'): string
 {

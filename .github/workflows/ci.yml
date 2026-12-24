@@ -22,6 +22,7 @@ jobs:
           php tests/Security/report-containment.php
           sh tests/Security/report-index.sh
           docker run --rm --network none -v "$PWD/tests/load:/scripts:ro" grafana/k6:1.2.3 run --quiet /scripts/report-test.js
+          docker run --rm --network none -v "$PWD/public:/app/public:ro" -v "$PWD/tests/System:/app/tests/System:ro" grafana/k6:1.2.3 run --quiet /app/tests/System/console-json.js
       - name: Build
         run: |
           mkdir -p docs/test-results

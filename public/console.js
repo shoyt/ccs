@@ -227,11 +227,16 @@ async function health() {
     catch (error) { signal("Monitoring", error.message); }
   }
   const lines = new Map(metrics.trim().split("\n").map(line => line.split(" ")));
+  const ready = {};
   for (const role of ["dispatch","consume","notify","maintain"]) {
     const stamp = Number(lines.get('ccs_worker_last_ready_unixtime{role="' + role + '"}'));
-    signal(role, stamp > 0 ? "Last ready " + new Date(stamp * 1000).toISOString() : "No heartbeat available");
+    const age = Date.now() / 1000 - stamp;
+    ready[role] = stamp > 0 && age >= -10 && age <= 90;
+    signal(role, stamp > 0 ? (ready[role] ? "Recent heartbeat · " : "Check heartbeat · ") +
+      new Date(stamp * 1000).toISOString() : "No heartbeat available");
   }
-  signal("RabbitMQ", "No direct broker probe. Dispatch and consume heartbeats are shown above.");
+  signal("RabbitMQ", ready.dispatch && ready.consume ? "Recently connected through dispatch and consume workers" :
+    "Unconfirmed · check broker and worker connectivity");
   for (const job of ["backup","verify"]) {
     const stamp = Number(lines.get('ccs_backup_last_success_unixtime{job="' + job + '"}'));
     const failed = Number(lines.get('ccs_backup_last_failure_unixtime{job="' + job + '"}'));

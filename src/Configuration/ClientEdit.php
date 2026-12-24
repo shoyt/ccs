@@ -13,12 +13,12 @@ final class ClientEdit
     public static function update(mixed $template, ?stdClass $graph, string $client, mixed $desired): mixed
     {
         $key = DocumentJson::propertyName($client);
-        if (!$template instanceof stdClass || !($template->clientIds ?? null) instanceof stdClass ||
-            !($template->clientIds->{$key} ?? null) instanceof stdClass) {
+        if (!$template instanceof stdClass || !($template->clientIds ?? null) instanceof stdClass) {
             throw new Problem(403,'FORBIDDEN','Client is unavailable.');
         }
         $registry = $template->clientIds;
-        $overlay = $registry->{$key};
+        $overlay = $registry->{$key} ?? null;
+        if (!$overlay instanceof stdClass) {throw new Problem(403,'FORBIDDEN','Client is unavailable.');}
         if ($desired !== null && !$desired instanceof stdClass) {
             throw new Problem(400,'INVALID_OVERLAY','Supply the edited resolved object or null to clear overrides.');
         }
