@@ -14,7 +14,8 @@ final class RotationTest extends TestCase
     {
         $service = Runtime::service();
         self::assertSame('ccs_test',$service->db->row('SELECT current_database() AS name')['name']);
-        $op = $service->ops->accept((object)['configuration'=>(object)['initial'=>true]],null);
+        $op = $service->ops->accept((object)['configuration'=>json_decode('{"initial":true,"clientIds":{"reader":{}}}'),
+            'inheritance'=>json_decode('{"layers":{"prod":{"values":{"workerCount":3}}},"assignments":{"reader":"prod"}}')],null);
         $service->ops->process($op['operationId']);
         $login = (object)['appId'=>$op['appId'],'ownerId'=>$op['ownerId'],'credential'=>$op['ownerCredential']];
         $beforeToken = $service->auth->exchange($login)['accessToken'];
@@ -40,5 +41,7 @@ final class RotationTest extends TestCase
         self::assertSame($kid,json_decode($after['document'])->wrap->kid);
         [, $read] = $service->handle('POST','/api/v1/get',(object)['appId'=>$op['appId'],'version'=>1],$beforeToken);
         self::assertTrue($read['configuration']->initial);
+        [, $resolved] = $service->handle('POST','/api/v1/get',(object)['appId'=>$op['appId'],'version'=>1,'mode'=>'resolved','clientId'=>'reader'],$beforeToken);
+        self::assertSame(3,$resolved['configuration']->workerCount);
     }
 }

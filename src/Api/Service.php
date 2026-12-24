@@ -100,9 +100,9 @@ final class Service
             if (!is_int($version) || $version < 1) {
                 throw new Problem(400, 'INVALID_VERSION', 'Invalid configuration version.');
             }
-            [$document,$updated] = $this->ops->snapshot($actor['configuration_id'], $appId, $version);
+            [$document,$updated,$inheritance] = $this->ops->snapshot($actor['configuration_id'], $appId, $version);
             $meta = ['appId'=>$appId,'version'=>$version,'lastUpdate'=>$updated];
-            $resolved = Template::view($document, $mode, $client);
+            $resolved = Template::view($document, $mode, $client, $inheritance);
             try {
                 $selection = Pointer::select($resolved, $body);
             } catch (Problem $e) {

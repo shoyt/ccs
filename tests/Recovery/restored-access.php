@@ -59,7 +59,11 @@ function seedAccess(bool $includeDeferred = false): void
     $oldToken = $s->auth->exchange($client)['accessToken'];
     [, $rotation] = $s->handle('POST','/api/v1/credentials/rotate',(object)['appId'=>$app,'clientId'=>'reader'],$owner);
     $pending = '/api/v1/credential-results/'.$rotation['resultId'];
-    $write = $s->ops->accept((object)['appId'=>$app,'expectedVersion'=>1,'writeMode'=>'partial','configuration'=>(object)['marker'=>2]],$s->auth->principal($owner));
+    $patch = (object)['appId'=>$app,'expectedVersion'=>1,'writeMode'=>'partial','configuration'=>(object)['marker'=>2]];
+    if ($includeDeferred) {
+        $patch->inheritance = json_decode('{"layers":{"prod":{"values":{"environment":"prod"}},"west":{"parent":"prod","values":{"region":"west"}}},"assignments":{"reader":"west"}}');
+    }
+    $write = $s->ops->accept($patch,$s->auth->principal($owner));
     $s->ops->process($write['operationId']);
     $proof = random_bytes(32);
     $enrolled = $s->ops->accept((object)['configuration'=>null,'idempotencyKey'=>Input::uuid(),'recoveryCommitment'=>hash('sha256',$proof)],null);
@@ -116,6 +120,10 @@ function verifyAccess(string $backupId): void
     denied(404,fn () => $s->handle('GET','/api/v1/absent',(object)[],$token));
     [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app],$token);
     verifyCondition($view['configuration']->marker === 2,'Restored client read failed.');
+    if (isset($f->deferredId)) {
+        verifyCondition($view['configuration']->environment === 'prod' && $view['configuration']->region === 'west',
+            'Restored assignment or parent layer was lost.');
+    }
     putenv('CCS_CALLBACK_PRIVATE_ALLOWLIST='.json_encode([$f->host.':443'=>[$f->host]],JSON_THROW_ON_ERROR));
     $duplicate = $s->ops->accept($f->request,null);
     verifyCondition(!isset($duplicate['ownerCredential']) && $f->route === '/api/v1/operations/'.$duplicate['operationId'],'Restored idempotency mismatch.');

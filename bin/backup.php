@@ -257,14 +257,14 @@ try {
         $count = 0;
         $cursor = 0;
         do {
-            $versions = $db->query('SELECT v.id,a.app_id,v.version,v.document FROM configuration_versions v
+            $versions = $db->query('SELECT v.id,a.app_id,v.version,v.snapshot_kind,v.document FROM configuration_versions v
                 JOIN configurations a ON a.id=v.configuration_id WHERE v.id>? ORDER BY v.id LIMIT 4', [$cursor])->fetchAll();
             foreach ($versions as $row) {
                 if (!is_array($row) || !is_string($row['document'] ?? null) || !is_string($row['app_id'] ?? null) ||
-                    !is_int($row['version'] ?? null) || !is_int($row['id'] ?? null)) {throw new RuntimeException('Invalid restored version.');}
+                    !is_string($row['snapshot_kind'] ?? null) || !is_int($row['version'] ?? null) || !is_int($row['id'] ?? null)) {throw new RuntimeException('Invalid restored version.');}
                 $record = json_decode($row['document'], true, flags: JSON_THROW_ON_ERROR);
                 if (!is_array($record)) {throw new RuntimeException('Invalid restored envelope.');}
-                $crypto->open($record, "version:{$row['app_id']}:{$row['version']}");
+                $crypto->open($record, "{$row['snapshot_kind']}:{$row['app_id']}:{$row['version']}");
                 $cursor = $row['id'];
                 ++$count;
             }

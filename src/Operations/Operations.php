@@ -7,6 +7,7 @@ namespace CCS\Operations;
 use CCS\Api\Input;
 use CCS\Api\Problem;
 use CCS\Auth\Credentials;
+use CCS\Configuration\ConfigurationLayers;
 use CCS\Configuration\ConfigurationWrite;
 use CCS\Configuration\DocumentJson;
 use CCS\Configuration\Template;
@@ -37,8 +38,8 @@ final class Operations
             || !is_string($request->recoveryCommitment) || !preg_match('/^[0-9a-f]{64}$/D', $request->recoveryCommitment))) {
             throw new Problem(400, 'INVALID_OPERATION', 'Recovery requires an initial registration, an idempotency key and a SHA-256 commitment.');
         }
-        if (array_diff(array_keys((array) $request), ['appId','expectedVersion','configuration','writeMode','action','revertToVersion','idempotencyKey','callbackUri','expiresAt','recoveryCommitment']) ||
-            (property_exists($request, 'writeMode') && !property_exists($request, 'configuration'))) {
+        if (array_diff(array_keys((array) $request), ['appId','expectedVersion','configuration','inheritance','writeMode','action','revertToVersion','idempotencyKey','callbackUri','expiresAt','recoveryCommitment']) ||
+            ((property_exists($request, 'writeMode') || property_exists($request, 'inheritance')) && !property_exists($request, 'configuration'))) {
             throw new Problem(400, 'INVALID_OPERATION', 'Unexpected operation field.');
         }
         $appId = $initial ? Input::uuid() : Input::identifier($request->appId, 'appId');
@@ -131,15 +132,25 @@ final class Operations
         });
     }
 
-    /** @return array{mixed,string} */
+    /** @return array{mixed,string,?stdClass} */
     public function snapshot(int $configuration, string $appId, int $version): array
     {
-        $row = $this->db->row("SELECT document, to_char(committed_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') AS updated FROM configuration_versions WHERE configuration_id=? AND version=?", [$configuration,$version]);
+        $row = $this->db->row("SELECT document,snapshot_kind, to_char(committed_at AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') AS updated FROM configuration_versions WHERE configuration_id=? AND version=?", [$configuration,$version]);
         if (!$row) {
             throw new Problem(404, 'VERSION_NOT_FOUND', 'Configuration version is unavailable.');
         }
         if (!is_string($row['updated'] ?? null)) {throw new \RuntimeException('Version timestamp unavailable.');}
-        return [$this->crypto->open(Envelope::fromJson($row['document'] ?? null), "version:$appId:$version"), $row['updated']];
+        $kind = $row['snapshot_kind'] ?? null;
+        if (!is_string($kind)) {throw new \RuntimeException('Missing snapshot kind.');}
+        $stored = $this->crypto->open(Envelope::fromJson($row['document'] ?? null), "$kind:$appId:$version");
+        if ($kind === 'version') {
+            return [$stored,$row['updated'],null];
+        }
+        if ($kind !== 'layered-version' || !$stored instanceof stdClass || !property_exists($stored,'configuration') ||
+            !($stored->inheritance ?? null) instanceof stdClass) {
+            throw new \RuntimeException('Invalid layered snapshot.');
+        }
+        return [$stored->configuration,$row['updated'],$stored->inheritance];
     }
 
     public function process(string $id): void
@@ -223,7 +234,7 @@ final class Operations
     }
 
     /** @param Work $op
-     * @return array{mixed,?int,?string}
+     * @return array{mixed,?int,?string,?stdClass}
      */
     private function prepare(array $op): array
     {
@@ -238,8 +249,9 @@ final class Operations
             throw new \RuntimeException('Invalid stored operation payload.');
         }
         $previous = null;
+        $inheritance = null;
         if (in_array($type, ['revert','partial','revoke','reinstate'], true)) {
-            [$previous] = $this->snapshot($op['configuration_id'], $op['app_id'], $source ?? $op['base_version']);
+            [$previous,,$inheritance] = $this->snapshot($op['configuration_id'], $op['app_id'], $source ?? $op['base_version']);
         }
         $document = match ($type) {
             'create','full' => $body->configuration,
@@ -248,17 +260,28 @@ final class Operations
         };
         if (!in_array($type, ['revoke','reinstate'], true)) {
             $document = Template::normalize($document, $op['public_owner'], $this->validateDestination ?? Destination::resolve(...), (int)(getenv('CCS_MAX_CLIENTS') ?: 10000));
-            if (strlen(DocumentJson::encode($document)) > (int)(getenv('CCS_MAX_DOCUMENT') ?: 2097152)) {
+            if (property_exists($body,'inheritance')) {
+                $inheritance = $body->inheritance;
+            }
+            if ($inheritance !== null) {
+                ConfigurationLayers::validate($inheritance, $document);
+            }
+            if (strlen(DocumentJson::encode(self::snapshotPayload($document, $inheritance))) > (int)(getenv('CCS_MAX_DOCUMENT') ?: 2097152)) {
                 throw new Problem(413, 'DOCUMENT_TOO_LARGE', 'Resolved template exceeds the configured size limit.');
             }
         }
-        return [$document,$source,$deadline];
+        return [$document,$source,$deadline,$inheritance];
+    }
+
+    private static function snapshotPayload(mixed $document, ?stdClass $inheritance): mixed
+    {
+        return $inheritance === null ? $document : (object)['configuration'=>$document,'inheritance'=>$inheritance];
     }
 
     /** @param Work $op
      * @param ConfigurationRow $config
      */
-    private function commit(array $op, array $config, mixed $document, ?int $source, ?string $deadline): void
+    private function commit(array $op, array $config, mixed $document, ?int $source, ?string $deadline, ?stdClass $inheritance): void
     {
         $version = $config['version'] + 1;
         $type = $op['type'];
@@ -267,8 +290,9 @@ final class Operations
             if (!$registry instanceof stdClass) {throw new \RuntimeException('Invalid stored client registry.');}
             $this->syncClients($config['id'],$op['id'],$registry);
         }
-        $sealed = $this->crypto->seal($document, "version:{$config['app_id']}:$version");
-        $row = $this->db->row('INSERT INTO configuration_versions(configuration_id,version,source_version,document) VALUES (?,?,?,?) RETURNING id', [$config['id'],$version,$source,json_encode($sealed, JSON_THROW_ON_ERROR)]);
+        $kind = $inheritance === null ? 'version' : 'layered-version';
+        $sealed = $this->crypto->seal(self::snapshotPayload($document, $inheritance), "$kind:{$config['app_id']}:$version");
+        $row = $this->db->row('INSERT INTO configuration_versions(configuration_id,version,source_version,document,snapshot_kind) VALUES (?,?,?,?,?) RETURNING id', [$config['id'],$version,$source,json_encode($sealed, JSON_THROW_ON_ERROR),$kind]);
         $revoked = match ($type) { 'revoke' => true, 'reinstate' => false, default => $config['revoked'] };
         if (!is_int($row['id'] ?? null)) {throw new \RuntimeException('Version creation failed.');}
         $changed = $this->db->query("UPDATE configurations SET current_version_id=?,version=?,revoked=?,state='active'

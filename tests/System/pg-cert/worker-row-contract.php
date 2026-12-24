@@ -112,7 +112,8 @@ $status = static fn() => $service->handle('GET',"/api/v1/operations/$id",new std
 foreach (['version'=>'1','revoked'=>'f'] as $field=>$value) {
     expectRefusal($fault,'SELECT version,revoked',$field,$value,'Authentication required.',$read);
 }
-expectRefusal($fault,'SELECT document, to_char','updated',null,'Version timestamp unavailable.',$read);
+expectRefusal($fault,'SELECT document,snapshot_kind','updated',null,'Version timestamp unavailable.',$read);
+expectRefusal($fault,'SELECT document,snapshot_kind','snapshot_kind',null,'Missing snapshot kind.',$read);
 expectRefusal($fault,'SELECT * FROM operations WHERE id=? AND configuration_id=?','errors',null,
     'Stored operation errors unavailable.',$status);
 if ($read()[1]['version'] !== 1 || $status()[1]['status'] !== 'completed') {
