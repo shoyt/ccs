@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use CCS\Recovery\ObjectStore;
+use CCS\Recovery\SignedBundle;
 
 require dirname(__DIR__,2) . '/bootstrap.php';
 
@@ -55,7 +56,15 @@ function scheduleOnce(): int
 
 // The writer checkpoint is the state left after a local backup finishes and its upload is due.
 mkdir('/tmp/schedule',0700);
-putenv('CCS_BACKUP_DIR=/source');
+// Retention runs after upload. Give the writer its own signed archive so it
+// cannot prune earlier recovery points from the read-only rehearsal input.
+mkdir("/tmp/writer/$id",0700,true);
+foreach ([...SignedBundle::BACKUP,SignedBundle::MANIFEST,SignedBundle::SIGNATURE] as $part) {
+    if (!copy("/source/$id/$part","/tmp/writer/$id/$part")) {
+        throw new RuntimeException('Could not stage the signed backup fixture.');
+    }
+}
+putenv('CCS_BACKUP_DIR=/tmp/writer');
 putenv('CCS_SCHEDULE_DIR=/tmp/schedule');
 $state = '/tmp/schedule/backup';
 file_put_contents($state, json_encode(['pendingId'=>$id], JSON_THROW_ON_ERROR));
