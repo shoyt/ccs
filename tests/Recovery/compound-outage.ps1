@@ -33,7 +33,7 @@ foreach($pair in @(@('application',$Image),@('postgres',$Postgres),@('rabbitmq',
     $images[$pair[0]]=(& docker image inspect --format '{{.Descriptor.digest}}' $pair[1])
     if ($LASTEXITCODE -or $images[$pair[0]] -notmatch '^sha256:[a-f0-9]{64}$') {throw 'Load the test image first.'}
 }
-[IO.File]::WriteAllText($override,(@{services=$services}|ConvertTo-Json -Depth 5))
+[IO.File]::WriteAllText($override,(@{services=$services}|ConvertTo-Json -Depth 5).Replace("`r`n","`n"))
 try {
     compose up -d --no-build --pull never --wait --wait-timeout 150 | Out-Null
     $base=apiAddress
@@ -79,7 +79,7 @@ try {
     if ($counts -ne '1|1') {throw 'Expected one immutable version and one operation audit record.'}
     $recovery.Stop()
     $result=[ordered]@{images=$images;unavailableWrite=503;duplicateCredentialReturned=$false;workers=2;version=1;auditEvents=1;readVerified=$true;recoveryMilliseconds=$recovery.ElapsedMilliseconds}
-    [IO.File]::WriteAllText($reportPath,($result|ConvertTo-Json -Depth 5))
+    [IO.File]::WriteAllText($reportPath,($result|ConvertTo-Json -Depth 5).Replace("`r`n","`n"))
     Write-Output 'Verified database and broker interruption, API restart, replay and recovery with two workers.'
 } finally {
     try {compose down --volumes | Out-Null} finally {Remove-Item -LiteralPath $override}

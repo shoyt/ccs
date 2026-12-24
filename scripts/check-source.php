@@ -48,5 +48,5 @@ foreach ($files as $file) {
         $previous = $token->text;
     }
 }
-echo json_encode(['php'=>PHP_VERSION,'filesChecked'=>count($files),'findings'=>$findings],JSON_THROW_ON_ERROR).PHP_EOL;
+echo json_encode(['php'=>PHP_VERSION,'filesChecked'=>count($files),'findings'=>$findings],JSON_THROW_ON_ERROR)."\n";
 exit($findings ? 1 : 0);

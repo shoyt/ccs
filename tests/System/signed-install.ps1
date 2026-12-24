@@ -56,7 +56,7 @@ try {
         [IO.File]::WriteAllText((Join-Path $bundle $name),'synthetic inventory fixture')
     }
     $meta=[ordered]@{version='1.0.0-beta.1';sourceCommit=$commit;platform='linux/amd64';images=$images}
-    [IO.File]::WriteAllText((Join-Path $root 'meta.json'),($meta | ConvertTo-Json -Depth 4))
+    [IO.File]::WriteAllText((Join-Path $root 'meta.json'),($meta | ConvertTo-Json -Depth 4).Replace("`r`n","`n"))
     $sign='openssl req -x509 -newkey ML-DSA-65 -noenc -days 1 -subj /CN=Disposable-Release -keyout /tmp/test.key -out /work/release.crt && php bin/artifact.php sign-release release evaluation /work/bundle /work/release.crt 1 /work/meta.json /tmp/test.key && php bin/artifact.php enroll release evaluation /work/bundle /work/release.crt /work/checkpoint'
     & docker run --rm --pull never --network none --tmpfs /tmp -v ("${root}:/work") $Application sh -ec $sign
     checkStep 'release fixture signing'

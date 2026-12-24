@@ -31,7 +31,7 @@ try {
         $services[$name] = @{image=$Image}
     }
     $override = Join-Path $scratch 'images.json'
-    [IO.File]::WriteAllText($override,(@{services=$services;networks=@{default=@{internal=$true}}} | ConvertTo-Json -Depth 6))
+    [IO.File]::WriteAllText($override,(@{services=$services;networks=@{default=@{internal=$true}}} | ConvertTo-Json -Depth 6).Replace("`r`n","`n"))
     foreach ($file in 'compose.yaml','compose.production.yaml','compose.backup.yaml','compose.backup.production.yaml','compose.certificate.yaml',$override) {
         $compose += @('-f',$file)
     }

@@ -54,7 +54,7 @@ function setIdentities([string]$Caller, [string]$Server, [string]$Database = 'po
     if ($BrokerImage) { $services.rabbitmq.image = $BrokerImage }
     $services.worker.tmpfs = @('/tmp')
     $model = @{services=$services;networks=@{default=@{internal=$true}}}
-    [IO.File]::WriteAllText($override, ($model | ConvertTo-Json -Depth 9))
+    [IO.File]::WriteAllText($override, ($model | ConvertTo-Json -Depth 9).Replace("`r`n","`n"))
 }
 Push-Location $repo
 try {

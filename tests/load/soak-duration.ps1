@@ -27,7 +27,7 @@ function verifyDuration([int]$hours, [long]$durationMs, [int]$fileHours, [string
             ccs_version_conflicts=@{values=@{count=1}}}
     }
     $inputPath = Join-Path $reports 'mixed-soak.json'
-    [IO.File]::WriteAllText($inputPath,($report|ConvertTo-Json -Depth 5))
+    [IO.File]::WriteAllText($inputPath,($report|ConvertTo-Json -Depth 5).Replace("`r`n","`n"))
     [IO.File]::SetLastWriteTimeUtc($inputPath,$started.UtcDateTime.AddHours($fileHours))
     try {
         & (Join-Path $scripts 'verify-release-soak.ps1') -Project ccs-system-fixture -ReleaseImage $digest -StartedAt $started -Hours $hours

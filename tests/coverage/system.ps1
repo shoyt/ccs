@@ -25,7 +25,7 @@ $services.api.volumes+=($statusDir.Replace('\','/')+':/schedule-fixture:ro')
 $services.api.volumes+=($metricsFile.Replace('\','/')+':/run/metrics-token:ro')
 $services.postgres = @{networks=@{default=@{aliases=@('ccs-callback-fixture.test')}}}
 $override=Join-Path $measurementPath ($project+'.json')
-[IO.File]::WriteAllText($override,(@{services=$services}|ConvertTo-Json -Depth 6))
+[IO.File]::WriteAllText($override,(@{services=$services}|ConvertTo-Json -Depth 6).Replace("`r`n","`n"))
 $env:COMPOSE_FILE=(Join-Path $repo 'compose.yaml')+[IO.Path]::PathSeparator+$override
 $env:CCS_DB_PASSWORD='disposable-'+[guid]::NewGuid().ToString('N')
 $env:CCS_BROKER_PASSWORD='disposable-'+[guid]::NewGuid().ToString('N')

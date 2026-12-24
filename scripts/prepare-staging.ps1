@@ -54,6 +54,6 @@ if ($address) {
 }
 
 [IO.Directory]::CreateDirectory($directory) | Out-Null
-[IO.File]::WriteAllText($file, ($data | ConvertTo-Json), [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($file, ($data | ConvertTo-Json).Replace("`r`n","`n"), [Text.UTF8Encoding]::new($false))
 Write-Host "Saved $file"
 Write-Host 'Return to the CCS chat and say: staging handoff ready.'

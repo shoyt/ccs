@@ -19,7 +19,7 @@ try {
     DocumentJson::decode($bytes,32,uniqueMembers:true);
     $drill = json_decode($bytes,true,32,JSON_THROW_ON_ERROR);
     if (!is_array($drill)) {throw new RuntimeException('Expected a recovery transcript object.');}
-    echo json_encode(TierOneRecovery::measure($drill),JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR),PHP_EOL;
+    echo json_encode(TierOneRecovery::measure($drill),JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR),"\n";
 } catch (Throwable $error) {
     fwrite(STDERR,"Recovery measurement rejected.\n");
     exit(1);

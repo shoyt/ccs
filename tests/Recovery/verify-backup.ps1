@@ -198,7 +198,7 @@ try {
                 Copy-Item -LiteralPath (Join-Path (Join-Path $verifyDir $backup.backupId) $part) -Destination $path
                 $hashes[$part]=(Get-FileHash -LiteralPath $path -Algorithm SHA512).Hash.ToLowerInvariant()
             }
-            [IO.File]::WriteAllText($inventory,([ordered]@{backupId=$backup.backupId;files=$hashes} | ConvertTo-Json))
+            [IO.File]::WriteAllText($inventory,([ordered]@{backupId=$backup.backupId;files=$hashes} | ConvertTo-Json).Replace("`r`n","`n"))
             $historicalDb='ccs_restore_historical'
             runDocker exec $run createdb -U ccs $historicalDb
             $historicalArgs=$restoreArgs + @('-e',"PGDATABASE=$historicalDb",'-e',"CCS_DSN=pgsql:host=restore-db;dbname=$historicalDb",
@@ -223,7 +223,7 @@ if (file_put_contents('/history/escrow',base64_encode($key)) === false) {exit(1)
             if ($LASTEXITCODE) {throw 'Historical test key fixture failed.'}
             [IO.File]::Delete((Join-Path $sample 'recipient'))
             $hashes.Remove('recipient')
-            [IO.File]::WriteAllText($inventory,([ordered]@{backupId=$backup.backupId;files=$hashes} | ConvertTo-Json))
+            [IO.File]::WriteAllText($inventory,([ordered]@{backupId=$backup.backupId;files=$hashes} | ConvertTo-Json).Replace("`r`n","`n"))
             $olderDb='ccs_restore_symmetric'
             runDocker exec $run createdb -U ccs $olderDb
             $olderArgs=$historicalArgs + @('-e',"PGDATABASE=$olderDb",'-e',"CCS_DSN=pgsql:host=restore-db;dbname=$olderDb",'-e','CCS_BACKUP_KEY_FILE=/history/escrow')
@@ -250,7 +250,7 @@ if (file_put_contents('/history/escrow',base64_encode($key)) === false) {exit(1)
     $report = if ($MinioBinary) {'s3-restore'} else {'restore'}
     if ($ReportFile -or $CoverageDirectory) {
         $reportPath = if ($ReportFile) {$ReportFile} else {Join-Path (Split-Path -Parent $CoverageDirectory) ($report+'.json')}
-        [IO.File]::WriteAllText($reportPath,($result | ConvertTo-Json -Depth 8))
+        [IO.File]::WriteAllText($reportPath,($result | ConvertTo-Json -Depth 8).Replace("`r`n","`n"))
     } else {
         & ./scripts/write-report.ps1 $report $result
     }

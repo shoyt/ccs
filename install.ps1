@@ -186,7 +186,7 @@ try {
             foreach ($target in $targets) {$services[$target]=@{image=$name;pull_policy='never'}}
         }
         $imageOverride = Join-Path $dir '.verified-images.json'
-        [IO.File]::WriteAllText($imageOverride,(@{services=$services} | ConvertTo-Json -Depth 5))
+        [IO.File]::WriteAllText($imageOverride,(@{services=$services} | ConvertTo-Json -Depth 5).Replace("`r`n","`n"))
         $compose += @('-f',$imageOverride)
     }
     $compose += @('--profile','backup')

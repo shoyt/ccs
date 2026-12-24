@@ -9,6 +9,7 @@ CCS deliberately over-engineers a configuration service to demonstrate security-
 Read PROJECT_CCS_AGENT_SPEC.md in full. It is the original v2 contract. Apply the following owner amendments wherever the original differs.
 
 - Name the service CCS. Use the PHP namespace CCS.
+- Use Unix LF line endings for all project text on every platform, including generated reports, shell and PowerShell scripts, and release archives. Preserve the original bytes of frozen historical evidence when verifying its digest.
 - The owner approved RFC 9964 ML-DSA-65 for application JWTs and a fenced, explicit key-ring cutover. Existing long-lived credentials exchange for new tokens. The strict verifier rejects EdDSA. The enterprise v1 release criteria and their status are tracked in docs/qualification/v1.md.
 - Use lower camelCase for project-defined PowerShell functions, including guide examples. Invoke PowerShell cmdlets by their standard names.
 - Operation callbackUri is optional on every put. An absent URI creates no operation callback delivery. Always persist the outcome for authenticated status retrieval. Per-client change subscriptions are independently optional.

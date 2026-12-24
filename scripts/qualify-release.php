@@ -39,7 +39,7 @@ try {
         throw new RuntimeException('Qualification output directory unavailable.');
     }
     try {
-        $json = json_encode($result,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR).PHP_EOL;
+        $json = json_encode($result,JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR)."\n";
         if (file_put_contents($temporary,$json) !== strlen($json)) {
             throw new RuntimeException('Cannot stage qualification report.');
         }
@@ -52,6 +52,6 @@ try {
     }
     echo "Mandatory report checks passed. Offline custodian review and signing are required.\n";
 } catch (Throwable $error) {
-    fwrite(STDERR,$error->getMessage().PHP_EOL);
+    fwrite(STDERR,$error->getMessage()."\n");
     exit(1);
 }

@@ -102,6 +102,6 @@ try {
 } finally {
     $report.finishedUtc = [datetime]::UtcNow.ToString('o')
     $destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ReportPath)
-    [IO.File]::WriteAllText($destination,($report | ConvertTo-Json -Depth 8)+[Environment]::NewLine)
+    [IO.File]::WriteAllText($destination,($report | ConvertTo-Json -Depth 8).Replace("`r`n","`n")+"`n")
     Pop-Location
 }

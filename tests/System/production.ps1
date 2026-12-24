@@ -30,7 +30,7 @@ try {
         [IO.File]::WriteAllText((Join-Path $fixture.FullName $name),[guid]::NewGuid().ToString('N'))
     }
     $monitoring = @{services=@{api=@{secrets=@('ccs_metrics');environment=@{CCS_METRICS_TOKEN_FILE='/run/secrets/ccs_metrics'}}};secrets=@{ccs_metrics=@{file=$metrics}}}
-    [IO.File]::WriteAllText($overlay,($monitoring | ConvertTo-Json -Depth 8))
+    [IO.File]::WriteAllText($overlay,($monitoring | ConvertTo-Json -Depth 8).Replace("`r`n","`n"))
     dockerStep run --rm --network none -v "$($fixture.FullName):/fixture" ccs-local:dev php bin/backup.php recipient:init /fixture/recipient
     dockerStep @base up --no-build -d
     $probe = dockerStep run --rm --network ($project+'_default') -v "${PWD}/tests:/app/tests:ro" ccs-local:dev php tests/System/fastcgi-smoke.php | ConvertFrom-Json

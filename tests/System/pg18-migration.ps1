@@ -13,7 +13,7 @@ try {
     foreach ($role in 'init','api','worker','dispatcher','notifier','maintenance') {
         $services[$role] = @{image=$Image}
     }
-    [IO.File]::WriteAllText($override, (@{services=$services;networks=@{default=@{internal=$true}}} | ConvertTo-Json -Depth 6))
+    [IO.File]::WriteAllText($override, (@{services=$services;networks=@{default=@{internal=$true}}} | ConvertTo-Json -Depth 6).Replace("`r`n","`n"))
     $env:COMPOSE_FILE = (Join-Path $repo 'compose.yaml') + [IO.Path]::PathSeparator + $override
     $env:CCS_DB_PASSWORD = [guid]::NewGuid().ToString('N')
     $env:CCS_BROKER_PASSWORD = [guid]::NewGuid().ToString('N')

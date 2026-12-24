@@ -32,4 +32,4 @@ foreach ($role in 'app','postgres','rabbitmq') {
         if ([IO.File]::Exists($archive)) { [IO.File]::Delete($archive) }
     }
 }
-[IO.File]::WriteAllText((Join-Path $out 'index.json'), ($index | ConvertTo-Json -Depth 5)+"`n",[Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $out 'index.json'), ($index | ConvertTo-Json -Depth 5).Replace("`r`n","`n")+"`n",[Text.UTF8Encoding]::new($false))
