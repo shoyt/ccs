@@ -1,16 +1,6 @@
 # External decisions and access
 
-## OA-01 · Operate the second staging host
-
-**Why**: The saved PuTTY session reaches calare.org as shoyt. The staging Docker command requires interactive sudo authentication. Both Windows Docker contexts address the same Docker Desktop daemon. A second context on this workstation cannot demonstrate host loss.
-
-**Completed**: The local rehearsal rejected a stale credential state. The separate calare host then restored a signed archive and verified historical reads, credential replacement, replay and an authenticated write. The qualification verifier checks both strict time limits.
-
-**Action and access**: Use the existing PuTTY biz session and an operator-controlled, time-limited staging session on the disposable calare.org project, or provide access to a different isolated Docker host. The isolated restore is complete. The remaining operator privilege is for the timed operational target. Retain the existing private recipient and restore receipt for verification. [Operator handoff](docs/qualification/rc8/recovery.md) Do not transmit passwords or private keys in chat. Existing production projects are outside this authorization.
-
-**Evidence and verification**: A project-scoped operator can run the drill on the two distinct sites. Retain separate infrastructure identities, source-fence proof, the protected observer transcript and target receipts. Recompute the two measurements with scripts/measure-tier1.php and verify both are below 900 seconds.
-
-**Gates and parallel work**: Two-host disaster recovery, then the final staging soak. Repository checks and local rehearsal are independent.
+The staging operator completed OA-01 on 25 December 2026. [Two-host promotion results](docs/qualification/rc8/recovery.md)
 
 ## OA-02 · Establish production custody and delivery routing
 

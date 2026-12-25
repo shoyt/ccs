@@ -1247,7 +1247,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 57 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 57 0 obj
-<< /Length 4349 >>
+<< /Length 4615 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -1280,9 +1280,11 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 389 Tm (keep the target fenced.
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 363 Tm (The local PostgreSQL 18.7 drill refused a stale signed backup. Calare restored the later signed archive,) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 348 Tm (authenticated the replacement owner, read two historical versions, replayed pending work, verified) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 333 Tm (deferred redelivery and committed a write inside the verifier. The separate warm standby passed its) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 318 Tm (database, broker and ingress checks on 24 December 2026. The timed drill requires a fresh source) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 303 Tm (watermark and a second authenticated write read back through the promoted HTTPS endpoint. Site) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 288 Tm (RPO and RTO remain unmeasured. See the two-host procedure and control register.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 318 Tm (database, broker and ingress checks on 24 December 2026. On 25 December the rc.8 warm-standby) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 303 Tm (drill recovered the source watermark and confirmed a fresh authenticated write through the promoted) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 288 Tm (HTTPS endpoint. The RPO upper bound was 26.063212 seconds and the RTO upper bound was) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 273 Tm (47.476092 seconds. Both met the 900-second limit for this staging configuration. See the two-host) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 258 Tm (procedure and control register.) Tj ET
 endstream
 endobj
 xref
@@ -1348,5 +1350,5 @@ xref
 trailer
 << /Size 58 /Root 1 0 R >>
 startxref
-128046
+128312
 %%EOF

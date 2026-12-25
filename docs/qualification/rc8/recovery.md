@@ -1,8 +1,37 @@
 # rc.8 recovery operator handoff
 
-**Off-host isolated restore passed on 24 December 2026. Timed promotion remains open.** Calare restored the signed 15:37 UTC backup with the rc.8 image at `efca3f1` and verifier fixture at `2e44fd2`. The target decrypted two versions, replayed one pending operation, verified one deferred operation and its redelivery, accepted the replacement owner, and verified an authenticated write. The expired one-time client result required a new owner-authorized rotation. The SHA-256 of the target receipt was `c0d53b330ae9a11b50eb30cf4aeb43f642a50e635c22bc1c6606dbe369dcbecf`. The verifier observed its first authorized read after 1,957.512 ms. The pilot used a private verifier database and ended before any service promotion. A fresh watermark, source outage and post-promotion endpoint write are required to measure the two site objectives.
+## Timed promotion on 25 December 2026
 
-**Earlier local preflight.** The same-daemon PostgreSQL rehearsal rejected a valid but stale signed archive after owner recovery. Advancing the independent checkpoint to a later signed archive preserved the replacement owner, rejected the retired owner credential and bearer, decrypted two historical versions, replayed one outstanding operation, preserved one deferred operation and committed a new authenticated write. The restore-to-first-owner-read interval was 855.61 ms on this small Windows Docker Desktop fixture. Both RPO and site RTO are **unmeasured**. The target ran on the same daemon and the read timer began inside the verifier.
+**Both timing objectives passed on the isolated warm standby.** Windows Docker Desktop was the source and calare ran the operational target. The drill used the rc.8 application at `efca3f1` (manifest `sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335`) and the promotion harness at `2b4e9f2`. The Windows observer recorded the following samples on one monotonic clock.
+
+| Observation | Observer time (µs) |
+| --- | ---: |
+| Watermark write started | 230464269060 |
+| Source confirmed the committed watermark | 230468110888 |
+| Outage initiated | 230490332272 |
+| Source fence confirmed | 230491826378 |
+| Isolated restore receipt observed | 230515735464 |
+| Reconciliation observed | 230530039712 |
+| Promoted HTTPS endpoint ready | 230535285034 |
+| Authenticated write read back at version 3 | 230537808364 |
+
+Subtracting watermark start from outage gives an **RPO upper bound of 26.063212 seconds**. Subtracting outage from write readback gives an **RTO upper bound of 47.476092 seconds**. The acceptance limit for each was strictly below 900 seconds.
+
+The target verified the signed 15:38:01 UTC recovery point against the source witness, including four configurations, four stored versions, two outbox entries and one pending callback. Restore decrypted four versions, accepted the replacement owner credential, replayed one operation and verified one deferred operation committed exactly once on redelivery. Through the promoted HTTPS endpoint, the caller read the original watermark at version 2, submitted an authenticated partial write and read back its new nonce at version 3 with the watermark intact. The target recorded the final readback at 15:39:07 UTC. Its receipt matched the observer's copy byte for byte.
+
+| Private receipt | SHA-256 |
+| --- | --- |
+| Target restore result | `9d7c5a955aab7d270acd52407b857bf8a8261abda39b3b674e34dfbb317c2ce9` |
+| Target and observer write readback | `59c95f6f5a3e2f80188ce13528d6780f313b229c154f6c5bb357d658dce7f4a9` |
+| Observer measurements | `0b7af706bc3c34cb35deb2e712de137da33bd363053d855d46f4c43d2ace7bb4` |
+
+The signed recovery point had reached the target before the outage. The timer includes restoring and starting the operational services and reading the committed write through the loopback TLS proxy. Cold provisioning, public traffic routing, production-scale restore, independent receiver reconciliation and a verified post-promotion backup require separate evidence. The signed Tier 1 qualification package and final rc.8 soak remain open.
+
+## Earlier restore rehearsals
+
+**Off-host isolated restore passed on 24 December 2026.** Calare restored the signed 15:37 UTC backup with the rc.8 image at `efca3f1` and verifier fixture at `2e44fd2`. The target decrypted two versions, replayed one pending operation, verified one deferred operation and its redelivery, accepted the replacement owner, and verified an authenticated write. The expired one-time client result required a new owner-authorized rotation. The SHA-256 of the target receipt was `c0d53b330ae9a11b50eb30cf4aeb43f642a50e635c22bc1c6606dbe369dcbecf`. The verifier observed its first authorized read after 1,957.512 ms. The pilot used a private verifier database and ended before any service promotion. The timed run above supplied the fresh watermark, source outage and post-promotion endpoint write.
+
+**Earlier local preflight.** The same-daemon PostgreSQL rehearsal rejected a valid but stale signed archive after owner recovery. Advancing the independent checkpoint to a later signed archive preserved the replacement owner, rejected the retired owner credential and bearer, decrypted two historical versions, replayed one outstanding operation, preserved one deferred operation and committed a new authenticated write. The restore-to-first-owner-read interval was 855.61 ms on this small Windows Docker Desktop fixture. Site RPO and RTO were outside this local preflight. The target ran on the same daemon and the read timer began inside the verifier.
 
 ## Reproduce the isolated preflight
 
@@ -17,7 +46,7 @@ The source enrolls recovery codes, creates a signed backup, redeems a code, then
 
 ## Run on independent infrastructure
 
-The calare warm-standby receipt dated **2026-12-24 18:33 UTC** records healthy PostgreSQL and RabbitMQ in `ccs-test-tier1-calare-p1` with no published ingress. Its SHA-256 is `03ec143c275322b8ecc26bcab1a6aacd198547ae586e2bea2c9d4360ba4f5fbf`. A Windows Docker Desktop source rehearsal subsequently verified the first backup signature and checkpoint, replaced the owner credential, committed and read a new watermark, created a second signed recovery point, and confirmed the disposable database had stopped. The site RPO and RTO await an operational readback on calare.
+The calare warm-standby receipt dated **2026-12-24 18:33 UTC** records healthy PostgreSQL and RabbitMQ in `ccs-test-tier1-calare-p1` with no published ingress. Its SHA-256 is `03ec143c275322b8ecc26bcab1a6aacd198547ae586e2bea2c9d4360ba4f5fbf`. A Windows Docker Desktop source rehearsal subsequently verified the first backup signature and checkpoint, replaced the owner credential, committed and read a new watermark, created a second signed recovery point, and confirmed the disposable database had stopped. The 25 December run used this standby for the operational readback.
 
 The [external observer](../../../tests/Recovery/promotion-observer.sh) runs in Git Bash on the Windows source host. Give it the PuTTY session, login, remote attempt directory, unused source project and private local work directory. Set `CCS_DRILL_SSH_HOST` to the hostname for that same SSH session. The local directory holds the authenticated recipient public key in `recipient.pub` and the pilot fixture archive described below, augmented with `tests/Recovery/promotion-watermark.php`. Stage the tracked promotion scripts, Apache probe and Compose overlay beside the warm target's original Compose files. The generated standby directory for these scripts is `target/`. Create a fresh mode-0700 attempt directory. Run the observer before starting the target.
 
@@ -27,7 +56,7 @@ The observer retains raw monotonic samples, `readback.json` and `measured.json` 
 
 The disposable two-host preflight used Windows Docker Desktop as the source and calare as the target. The target generated the recipient. The source verified its public fingerprint over the saved SSH connection, seeded three owners and configurations, and created two signed archives with an owner recovery redemption between them. The later witness counted two configuration versions, four operations, two outbox entries and one notification delivery. The source database stopped and the harness confirmed its stopped state. Calare verified seven shipment file hashes. The encrypted archive tar SHA-256 was `f9f26acb52f50c29852d480f578e7f7c0b4b44d68ccb654866e4b119433b7e33`.
 
-The [two-host fixture](../../../tests/Recovery/two-host-fixture.sh) accepts a mode, a new `ccs-test-tier1-*` project name, and a private work directory. Run `source` with the target's authenticated public key in `recipient.pub`. Transfer the resulting `exchange/` files over the authenticated staging connection. Pin the signer's public certificate digest separately in `signer.sha256`, using a checksum record relative to the work directory. Supply a `fixture.tar.gz` containing this script, `tests/Recovery/restored-access.php`, `tests/System/service-pki.sh`, `tests/System/pg-cert/client.env.example` and the tracked `docker/transport/` configuration from the candidate checkout. Verify the shipment before running `target` alongside `recipient/private`. Keep the private recipient on the target. The target writes `restore-result.json` after the signed restore and authenticated application checks. The pilot uses an isolated verifier database. A timed promotion through the operational endpoint remains a separate gate.
+The [two-host fixture](../../../tests/Recovery/two-host-fixture.sh) accepts a mode, a new `ccs-test-tier1-*` project name, and a private work directory. Run `source` with the target's authenticated public key in `recipient.pub`. Transfer the resulting `exchange/` files over the authenticated staging connection. Pin the signer's public certificate digest separately in `signer.sha256`, using a checksum record relative to the work directory. Supply a `fixture.tar.gz` containing this script, `tests/Recovery/restored-access.php`, `tests/System/service-pki.sh`, `tests/System/pg-cert/client.env.example` and the tracked `docker/transport/` configuration from the candidate checkout. Verify the shipment before running `target` alongside `recipient/private`. Keep the private recipient on the target. The target writes `restore-result.json` after the signed restore and authenticated application checks. The pilot uses an isolated verifier database. Use the separate timed promotion procedure to measure recovery through the operational endpoint.
 
 From the prepared private target directory, the staging operator can run the pilot in the terminal that can authenticate sudo:
 

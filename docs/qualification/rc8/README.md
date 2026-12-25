@@ -14,7 +14,7 @@ On 24 December 2026, all six hosted qualification jobs passed for `0083b29107b90
 | Basic blocks | 3,645 / 3,838 | 94.97% |
 | Decision edges | 3,021 / 3,356 | 90.02% |
 
-The measurement includes child processes, HTTP, workers, signed backup and isolated restore. Regression tests now cover stale recovery witnesses, invalid layered history, queued client writes after revocation, malformed queued reverts, and unavailable administrative notification keys or destinations. Raw coverage stays in the job logs. Site recovery timing and the final soak remain open. [Coverage job](https://github.com/shoyt/ccs/actions/runs/51622562053/job/159561775759) · [Off-host procedure](recovery.md)
+The measurement includes child processes, HTTP, workers, signed backup and isolated restore. Regression tests now cover stale recovery witnesses, invalid layered history, queued client writes after revocation, malformed queued reverts, and unavailable administrative notification keys or destinations. Raw coverage stays in the job logs. The two-host promotion drill met both timing objectives on 25 December 2026. The final soak remains pending. [Coverage job](https://github.com/shoyt/ccs/actions/runs/51622562053/job/159561775759) · [Off-host procedure](recovery.md)
 
 Use `stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335`. Two clean Windows-hosted Linux builds of the Git archive at `efca3f1` matched the independent Linux app rebuild. The packaged code passed 207 tests and 3,468 assertions, and all packaged application files compared byte-for-byte with the exported source. The two earlier Linux jobs for the unchanged PostgreSQL and broker images also passed. See the [current build receipt](build.json).
 
