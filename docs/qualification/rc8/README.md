@@ -6,6 +6,8 @@ The Linux/amd64 application published as `stevenhoyt/ccs:rc.8-current` has manif
 
 The runtime source is commit `b0be89d384828b3e99ab7ebbae2f4a82afdf0c4c`. A second build with layer caching disabled matched the published application manifest. Windows Docker Desktop restored the pre-upgrade backup on its isolated verifier and then upgraded the preview application in place, retaining its existing volumes, database and broker. [Push CI](https://github.com/shoyt/ccs/actions/runs/51972686544)
 
+At `5686d76`, push CI passed and seven of eight hosted qualification jobs passed. Coverage measured 2,808/2,860 executable lines (98.18%), 3,650/3,843 basic blocks (94.98%) and 3,025/3,360 decision edges (90.03%). The hosted current-rebuild job failed because the frozen input image reference was unavailable. The workstation replay verified the locked inputs and reproduced the application, PostgreSQL and RabbitMQ manifests. The separate-host promotion and the final soak still require evidence for this application digest. [Push CI](https://github.com/shoyt/ccs/actions/runs/51974070801) · [Hosted qualification](https://github.com/shoyt/ccs/actions/runs/51974220184) · [Coverage job](https://github.com/shoyt/ccs/actions/runs/51974220184/job/160695801730)
+
 To reproduce the current manifests, use the checkout containing the replay command below and the same runtime source. Use the archived inputs matching [the SHA-256 lock](refresh-inputs.sha256). Run the following command from that checkout.
 
 ```sh
