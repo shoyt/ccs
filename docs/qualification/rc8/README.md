@@ -18,6 +18,18 @@ The manual GitHub workflow downloads the exact Alpine 3.24 packages and signed r
 
 ### Final staging soak
 
+**December 26, 20:05 UTC — preflight failed.** Both synthetic clients completed their one-minute workload on Calare. The full run did not start. All 18 accepted writes committed, the database reconciled, and the seven services stayed up. Two latency objectives failed.
+
+| Preflight measure | Observed | Frozen objective |
+| --- | ---: | ---: |
+| Read throughput (358 reads) | 5.33 reads/s | ≥5 reads/s |
+| Read p95 upper bound | 484 ms | ≤250 ms |
+| Write completion p99 upper bound | 2,764 ms | ≤1,500 ms |
+
+The 67.20-second observation used application digest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb` and harness `0b84788712541b49d1886558a504aa3c1b4a513d`. The collector reported `workloadExitCode=1` and `passedCollection=false`. Its private transcript (`preflight.log`) has SHA-256 `68114a21ebfddd81f3887d43edd5303c47edcb8e4abc369a55061a55baff31d7`, and its frozen policy (`60.json`) has SHA-256 `fa5ff966333d1ced993796ef3dbe6b46666e99bfd6d190b13d2feba930399064`.
+
+Read p95 from TLS completion to first byte was 462 ms. After the test, the single-CPU host reported 164 MiB of available RAM and 511 MiB of swap in use. These later observations leave the cause of the latency unresolved. Review the collector’s run-time resource samples and container inventory before repeating preflight under the same objectives.
+
 Use a fresh `ccs-system-rc8-soak-*` project with the seven services running on Calare. The `rc8-current` profile checks every running service against the [two-builder manifest receipt](current-build.json). Supply the same performance objectives used for the earlier staging run. The one-minute preflight records the objectives, checkout revision and project before starting the workload. Run the 24-hour test only after the preflight passes.
 
 ```bash
