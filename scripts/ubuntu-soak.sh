@@ -7,7 +7,12 @@ project=ccs-system-qualification-rc2
 image=sha256:43b8f61e26cc7da0e4909eba2c2590d6df4f87786be30ec205db985517571af7
 receipt="$repo/docs/qualification/hardening/repeat-build.json"
 [[ $EUID != 0 ]] || { echo 'Run as your ordinary staging user.' >&2; exit 1; }
-if [[ $# == 4 && $4 == rc8 ]]; then
+if [[ $# == 4 && $4 == rc8-current ]]; then
+    [[ $3 =~ ^ccs-system-rc8-soak-[a-z0-9-]+$ ]] || { echo 'Supply the dedicated current rc.8 soak project.' >&2; exit 2; }
+    project=$3
+    receipt="$repo/docs/qualification/rc8/current-build.json"
+    image=$(php -r 'echo json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR)["images"]["app"]["manifests"][0];' "$receipt")
+elif [[ $# == 4 && $4 == rc8 ]]; then
     [[ $3 =~ ^ccs-system-[a-z0-9-]*rc8[a-z0-9-]*$ ]] || { echo 'Supply the dedicated rc8 staging project.' >&2; exit 2; }
     project=$3
     image=sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
@@ -18,7 +23,7 @@ elif [[ $# == 3 ]]; then
     image=sha256:c2f8a1f3cb44bd56f212f2afd4ed3768e943fa063bfcab13a9419456989e9788
     receipt="$repo/docs/qualification/rc6/build.json"
 elif [[ $# != 2 ]]; then
-    echo 'Supply preflight or full, the results directory, and for rc.8 the dedicated staging project followed by rc8.' >&2
+    echo 'Supply preflight or full, the results directory, and for the current candidate the dedicated staging project followed by rc8-current.' >&2
     exit 2
 fi
 case ${1:-} in

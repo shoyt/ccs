@@ -2,11 +2,11 @@
 
 ## Current evaluation image
 
-The Linux/amd64 application published as `stevenhoyt/ccs:rc.8-current` has manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`. This build uses `version` on reads and edits. Its packaged suite passed 219 tests with 3,596 assertions. Maximum-level PHPStan passed. The certificate-only database suite passed its role, signed restore and rotation checks. An offline Trivy 0.77.0 scan of the exported application found zero package vulnerabilities and zero secret matches using the December 26 advisory database. The disposable evaluation quickstart returned HTTP 200 from the readiness endpoint. The signed two-host Tier 1 report and final 24-hour soak are outstanding for this digest.
+The Linux/amd64 application published as `stevenhoyt/ccs:rc.8-current` has manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`. This build uses `version` on reads and edits. Its packaged suite passed 219 tests with 3,596 assertions. Maximum-level PHPStan passed. The certificate-only database suite passed its role, signed restore and rotation checks. An offline Trivy 0.77.0 scan of the exported application found zero package vulnerabilities and zero secret matches using the December 26 advisory database. The disposable evaluation quickstart returned HTTP 200 from the readiness endpoint. The current digest passed the two-host warm recovery drill. The staging witness signed the digest-bound evidence. The final 24-hour soak is pending. [Measured recovery and signed handoff](current-promotion.json)
 
 The runtime source is commit `b0be89d384828b3e99ab7ebbae2f4a82afdf0c4c`. A second build with layer caching disabled matched the published application manifest. Windows Docker Desktop restored the pre-upgrade backup on its isolated verifier and then upgraded the preview application in place, retaining its existing volumes, database and broker. [Push CI](https://github.com/shoyt/ccs/actions/runs/51972686544)
 
-At `99ea1cc`, the hosted runner fetched the locked Alpine inputs and independently reproduced the published application, PostgreSQL and RabbitMQ manifests. Push CI and all eight hosted qualification jobs passed. Coverage measured 2,808/2,860 lines (98.18%), 3,650/3,843 basic blocks (94.98%) and 3,025/3,360 decision edges (90.03%). The first Calare standby attempt for the current digest ended before arming. The timed promotion and final soak remain open. [Hosted rebuild](https://github.com/shoyt/ccs/actions/runs/51995524251/job/160763386291) · [Push CI](https://github.com/shoyt/ccs/actions/runs/51995503356) · [Coverage](https://github.com/shoyt/ccs/actions/runs/51995524251/job/160763386684) · [Recovery record](recovery.md)
+At `99ea1cc`, the hosted runner fetched the locked Alpine inputs and independently reproduced the published application, PostgreSQL and RabbitMQ manifests. Push CI and all eight hosted qualification jobs passed. Coverage measured 2,808/2,860 lines (98.18%), 3,650/3,843 basic blocks (94.98%) and 3,025/3,360 decision edges (90.03%). The third Calare attempt completed the timed promotion and post-promotion checks. [Hosted rebuild](https://github.com/shoyt/ccs/actions/runs/51995524251/job/160763386291) · [Push CI](https://github.com/shoyt/ccs/actions/runs/51995503356) · [Coverage](https://github.com/shoyt/ccs/actions/runs/51995524251/job/160763386684) · [Recovery record](recovery.md)
 
 To reproduce the current manifests, use the checkout containing the replay command below and the same runtime source. Use the archived inputs matching [the SHA-256 lock](refresh-inputs.sha256). Run the following command from that checkout.
 
@@ -15,6 +15,15 @@ bash scripts/rebuild-rc8-refresh.sh /path/to/frozen-inputs /path/to/new-output -
 ```
 
 The manual GitHub workflow downloads the exact Alpine 3.24 packages and signed repository indexes named in the lock from the distribution CDN. To repeat this step locally, create an empty directory and run `bash scripts/fetch-rc8-inputs.sh /path/to/empty-directory`. An upstream change fails the checksum check. A retained input image can also supply the original bytes. Set `CCS_RC8_BUILD_INPUT_IMAGE` to its digest-qualified reference in `stevenhoyt/ccs`. Both paths verify the lock and compare all three Linux/amd64 manifests.
+
+### Final staging soak
+
+Use a fresh `ccs-system-rc8-soak-*` project with the seven services running on Calare. The `rc8-current` profile checks every running service against the [two-builder manifest receipt](current-build.json). Supply the same performance objectives used for the earlier staging run. The one-minute preflight records the objectives, checkout revision and project before starting the workload. Run the 24-hour test only after the preflight passes.
+
+```bash
+bash scripts/ubuntu-soak.sh preflight "$results" "$project" rc8-current
+bash scripts/ubuntu-soak.sh full "$results" "$project" rc8-current
+```
 
 ## Previous rc.8 evidence
 

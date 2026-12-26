@@ -1,0 +1,48 @@
+{
+    "purpose":  "Internal staging observer attestation for the rc.8 two-host warm recovery drill",
+    "harnessCommit":  "29f265101aa500ff96d928b511fe27bee0f897db",
+    "date":  "2026-12-26",
+    "topology":  "Windows Docker Desktop source, Calare Ubuntu target, one monotonic observer clock",
+    "sourceCommit":  "b0be89d384828b3e99ab7ebbae2f4a82afdf0c4c",
+    "images":  {
+                   "application":  "sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb",
+                   "postgres":  "sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f",
+                   "rabbitmq":  "sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5"
+               },
+    "metrics":  {
+                    "verifiedRestoredWrites":  1,
+                    "historicalVersions":  5,
+                    "outstandingOperations":  2,
+                    "rpoUpperBoundUs":  28612295,
+                    "rtoUs":  62664094,
+                    "independentHost":  true,
+                    "sourceFenced":  true,
+                    "freshKeys":  true,
+                    "restoredAccess":  true,
+                    "recoveryObjectivesMet":  true,
+                    "postBackupCredentialChange":  true,
+                    "reconciledBeforePromotion":  true,
+                    "outstandingWorkRecovered":  true
+                },
+    "postRecoveryVersionsDecrypted":  9,
+    "roleChecks":  7,
+    "duplicateEffects":  0,
+    "promotedWriteVersion":  3,
+    "verifiedBackupPoints":  3,
+    "matchedTargetReceipts":  6,
+    "packageFilesVerified":  29,
+    "recoveryReportSha512":  "2a2a1b9b833342420c6a2da5272d1ec1368e16ffb413d4307be2e2233c1da6c18ebb6ca3bdc1bbc23dbd7a1f27d002c43b20798d6a5e37a5b7f4e6e544154dd7",
+    "evidenceSha512":  {
+                           "tier1-drill.json":  "902ffa0714ddd553633b22de66aadefca55b0a15eb519cb990e6cb871fb3e6a6fe00d97ab7355377138a3ee7e8ba4d6bbab82422c0d6632b6cd122969bef4d7f",
+                           "evidence-ready.tar.gz":  "858b765bc3326fb9f0bec0736d01042fc92dcf2e9fc4c3229daf545be2063db756cdf9b45de7685c3a666bb205535d424c59b39222382818797a3fadf73329c4"
+                       },
+    "signatureScope":  "Disposable staging witness. Protected release approval is outstanding.",
+    "signedHandoff":  {
+                          "file":  "signed-tier1-handoff.tar.gz",
+                          "sha512":  "99452c9d4424d2313533b74fcd634189b0e29c400584a9ce522c3d129681beea1df734f3c5d36b7ead620a89fbb5d793eb5fb4cd42d955b8e7eff4e7c337acf1",
+                          "observationSha512":  "86fd3b828f51afa5807582071290f4c553dc69c3ffb99176a7767a267dbb4d6e6963bf2c6712a2d76f8ced55e4e46a98f185730ccbb8d224a4db95ef749c7841",
+                          "witnessCertificateFileSha256":  "834a69cbf3b7b81e5fb4bcc9c824713560f4a78e428212a94dec395cdf0cf458",
+                          "detachedCmsSha256":  "cc529badc3a178b1d94ccffe88e1e126e31c4efaed573f4f51e05e266357962d",
+                          "protectedReleaseSignature":  "pending"
+                      }
+}

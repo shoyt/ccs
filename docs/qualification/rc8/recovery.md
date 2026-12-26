@@ -1,12 +1,20 @@
 # rc.8 recovery operator handoff
 
-## Current application, December 26 at 19:10 UTC
+## Current digest, successful two-host promotion on December 26
+
+The Windows observer measured **RPO ≤28.612295 seconds and RTO ≤62.664094 seconds** on the third Calare attempt. Both met the strict 900-second threshold. The warm target already held the signed shipment at source loss. RTO ended when the authenticated HTTPS caller read back its new version 3 write and the original watermark. Public traffic routing and cold provisioning were outside the clock.
+
+All six target receipts matched the observer copies. The target reconciled five historical versions and two outstanding operations before promotion. The replay probes recorded zero duplicate effects. The retired credential and bearer were denied, all seven service-role checks passed, and a new client credential authenticated after one-time collection. A separate restore of the post-promotion signed backup decrypted nine versions.
+
+The private handoff contains the subject-bound recovery gate report, transcript, signed backups, and a detached ML-DSA-65/SHA-512 CMS signature over the observation and its evidence hashes. The reviewer can verify the archive SHA-512, match the witness certificate file SHA-256, verify the detached signature and rerun `php scripts/measure-tier1.php reports/recovery/tier1-drill.json`. The witness signed in staging. The protected release signer retains final approval. [Public evidence fingerprints](current-promotion.json)
+
+### Earlier attempts for the current digest
 
 On the first attempt with application manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`, PostgreSQL became healthy and the RabbitMQ TLS listener failed its standby health check. Compose removed the disposable stack. The observer never armed, so this attempt produced no RPO, RTO or signed promotion result. Shortly after cleanup, Calare reported one CPU, 202 MiB of available memory and fully allocated swap. The broker probe output was lost during cleanup, so the cause remains unconfirmed.
 
 On the second attempt, Compose reported PostgreSQL unhealthy before arming. The diagnostic line reporting `oomKilled=false` described RabbitMQ. PostgreSQL's log was unavailable after cleanup. The public fixture had been extracted with umask 077, leaving the mounted transport directory at mode 0700 and its configuration files at 0600. With the exact candidate images, both the PostgreSQL and RabbitMQ service users reproduced the permission denial. Both could read the files after extraction with umask 022.
 
-Stage the verified, public fixture archive in a fresh mode-0700 directory. Use `(umask 022; tar -xzf "$archive")` inside that directory for the tracked source files. Keep the outer umask at 077 for generated drill material. The standby fixture checks the mounted policies as their service users, starts PostgreSQL before RabbitMQ, and saves each available container's labeled state, probe history and log if startup fails. This procedure passed a disposable Docker Desktop standby test with both services healthy, a certificate-authenticated empty database and closed ingress. The separate-host timing and signature for the current digest remain open. The measurements below belong to earlier application digests.
+Stage the verified, public fixture archive in a fresh mode-0700 directory. Use `(umask 022; tar -xzf "$archive")` inside that directory for the tracked source files. Keep the outer umask at 077 for generated drill material. The standby fixture checks the mounted policies as their service users, starts PostgreSQL before RabbitMQ, and saves each available container's labeled state, probe history and log if startup fails. This procedure passed a disposable Docker Desktop standby test with both services healthy, a certificate-authenticated empty database and closed ingress. The subsequent third attempt supplied the current results above. The measurements below belong to earlier application digests.
 
 ## December 26 refreshed warm promotion
 

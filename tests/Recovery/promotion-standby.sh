@@ -2,8 +2,8 @@
 # Prepare only the empty database and broker for an isolated, warm-target promotion drill.
 set -euo pipefail
 umask 077
-[[ $# == 2 && $1 =~ ^ccs-test-tier1-[a-z0-9-]+$ ]] || {
-    echo 'Supply a unique ccs-test-tier1-* project and a new private work directory.' >&2; exit 2;
+[[ $# == 2 && $1 =~ ^(ccs-test-tier1-|ccs-system-rc8-soak-)[a-z0-9-]+$ ]] || {
+    echo 'Supply a fresh drill or ccs-system-rc8-soak-* project and a new private work directory.' >&2; exit 2;
 }
 project=$1
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)

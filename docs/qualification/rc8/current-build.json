@@ -1,0 +1,31 @@
+{
+    "platform":  "linux/amd64",
+    "sourceCommit":  "b0be89d384828b3e99ab7ebbae2f4a82afdf0c4c",
+    "builders":  [
+                     "Windows Docker Desktop clean replay",
+                     "https://github.com/shoyt/ccs/actions/runs/51995524251/job/160763386291"
+                 ],
+    "images":  {
+                   "app":  {
+                               "matched":  true,
+                               "manifests":  [
+                                                 "sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb",
+                                                 "sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb"
+                                             ]
+                           },
+                   "postgres":  {
+                                    "matched":  true,
+                                    "manifests":  [
+                                                      "sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f",
+                                                      "sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f"
+                                                  ]
+                                },
+                   "rabbitmq":  {
+                                    "matched":  true,
+                                    "manifests":  [
+                                                      "sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5",
+                                                      "sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5"
+                                                  ]
+                                }
+               }
+}
