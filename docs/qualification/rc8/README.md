@@ -1,5 +1,7 @@
 # Integrated rc.8 engineering evidence
 
+**December 26 status.** The published images fail the current scan. Three patched local images have clean scans. Six stable-gate reports are prepared. [Engineering review and handoff](engineering-review.md) · [Digest-bound gate index](evidence-index.json)
+
 The original clean baseline was `1f346e8edb35a3f8ba41c00d51dc77bec7cb96b3` on release/1.0.0-rc.8. The working checkout also contained a draft recovery-gate change and a browser test. Baseline measurements used a separate Git archive. Two independent Linux/amd64 normalized builds produced app manifest `sha256:a10baff65538f74f9d485ef81b16de1b9464e25c09849afb26a6627d0de17bf4`. The application had 45 Alpine packages, set hash `e5540c2288c3aeebe23a24aaf65ddb0dc23f11961b0bc88d9a4cc73a5ed59a6b`. The compiler had 93, set hash `fcf775a6e935519cfd3d151c5e47c71584e407943710b02d8802925451b2f14c`. PostgreSQL 18.7 and RabbitMQ 4.4.1 retain the pinned identities in the [rc.7 inventory](../rc7/README.md). The original suite on PHP 8.6.0 and PHPUnit 12.5.1 passed 205 tests and 3,347 assertions. [Baseline CI](https://github.com/shoyt/ccs/actions/runs/51601817511)
 
 The hardening source revision is `4a6fe1b`. Its rebuilt development image `sha256:345344b3eb8bc95118a32794252c1f7b1106798b734158fe1356e509755b6fc7` passed 207 tests and 3,468 assertions on PostgreSQL 18.7, with no errors, failures or skips. Maximum-level PHPStan 2.1.32 reported zero diagnostics on bootstrap, src, bin and public. The source checker examined 172 PHP files with zero findings. These checks preceded any production designation.
@@ -26,7 +28,7 @@ The published image `stevenhoyt/ccs:1.0.0-rc.8-4a6fe1b` has the app manifest bel
 
 Two Windows-hosted Linux/amd64 application builds from the Git archive of `4a6fe1b8d6259d765fa900ab35b69db6c706c967` produced `sha256:818c02ae2b1589ae53c3ffc9ccb1ecad97d1173fa07d06880899bd7c57186880`. The recorded runtime and compiler package-set hashes match the original baseline. [Earlier build receipt](https://github.com/shoyt/ccs/blob/02b2d4b/docs/qualification/rc8/build.json) · [Measured read latency](performance.md).
 
-The corrected restore fixture at `2e44fd2` passed both [push verification](https://github.com/shoyt/ccs/actions/runs/51638334732) and [hosted release checks](https://github.com/shoyt/ccs/actions/runs/51638368368). The separate calare target also passed the isolated signed restore. The [recovery report](recovery.md) identifies the receipt and the outstanding site measurements.
+The corrected restore fixture at `2e44fd2` passed both [push verification](https://github.com/shoyt/ccs/actions/runs/51638334732) and [hosted release checks](https://github.com/shoyt/ccs/actions/runs/51638368368). The separate calare target also passed the isolated signed restore. The [recovery report](recovery.md) identifies the receipt and the verified timing results and remaining transcript requirements.
 
 ## Handoff
 

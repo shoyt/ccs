@@ -1,10 +1,10 @@
 # rc.8 engineering assessment
 
-**Decision as of 25 December 2026.** Keep rc.8 in qualification. The Windows-to-calare warm-standby promotion passed both timing objectives. RPO was at most 26.063212 seconds and RTO at most 47.476092 seconds through an authenticated HTTPS write readback. The complete signed recovery evidence package and final candidate soak remain outstanding.
+**Decision as of 26 December 2026.** The published runtime images fail the current dependency scan. Three local remediation images scan clean. The warm-standby timing result remains valid for the published images. Six gate reports and a digest-verified private recovery handoff are prepared. Formal recovery qualification and the final soak remain open. [Evidence and separate image subjects](docs/qualification/rc8/engineering-review.md)
 
 The original baseline is `1f346e8`. The current packaged application was built at `efca3f1` and verified against the checkout at `0083b29`. The local and hosted suites passed 218 tests with 3,578 assertions. The browser workflow and all six hosted qualification jobs passed. [Candidate evidence and exact image](docs/qualification/rc8/README.md)
 
-Historical category scores were not recorded. Each row below records a partial assessment against the owner's ten-point target. All fifteen categories currently have the classification **PARTIALLY COMPLETE - SPECIFIC BLOCKER** for their full mandate. [Control and test matrix](docs/qualification/rc8/controls.md)
+The owner supplied the historical external assessment for revision `0bb8081` on December 26. Overall 9.5/10. In the table’s category order the scores were 9.8, 9.8, 9.7, 9.5, 9.7, 9.5, 9.1, 9.6, 9.7, 9.6, 9.7, 9.2, 9.8, 8.9 and 9.0. Each row below records a partial assessment against the owner's ten-point target. All fifteen categories currently have the classification **PARTIALLY COMPLETE - SPECIFIC BLOCKER** for their full mandate. [Control and test matrix](docs/qualification/rc8/controls.md)
 
 | Category | Candidate evidence and tested implementation | Evidence still required to award full credit |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Historical category scores were not recorded. Each row below records a partial a
 | Secrets management | Isolated receipts and callback payload tests cover recovery secrets. Operations and custody guides describe caller responsibilities. | Verify containment over all candidate deployment artifacts and actual site custody. |
 | Cryptographic engineering | Published algorithm inventory, established providers, ML-DSA and ML-KEM interoperability checks and signed restore fixtures. | Exact-candidate full vector package and independent review for stable release. |
 | API | Corrected misplaced route definitions in OpenAPI and added structural regression coverage. | Execute all documented examples and semantic contract checks against a clean public-facing deployment. |
-| Resilience | Restore suite exercises failure, retry, competing verification and signed archive rejection. | Exact-candidate compound dependency failure, backlog and resource measurements. |
+| Resilience | Restore suite exercises failure, retry, competing verification and signed archive rejection. | Exact-image compound interruption passed in 14.503 s. Broader failure combinations, backlog and resource measurements remain open. |
 | Disaster recovery | Signed backup restored, source fenced, watermark recovered and new write verified through the promoted endpoint within both objectives. | Independent receiver receipts, post-promotion credential and backup evidence, representative scale and signed qualification transcript. |
 | Testing | 218 tests and 3,578 assertions. Production coverage including subprocesses was 98.18% of lines, 94.97% of basic blocks and 90.02% of decision edges. Hosted integration ran the critical mutations and the browser workflow. | The higher engineering objectives of 99% lines, 97% blocks and 95% decision edges remain open, along with the full critical-invariant and mutation scope review. |
 | Maintainability | PHPStan maximum level with zero diagnostics. Repository checker covered 172 PHP files with zero findings. | Transaction-intensive component review against the remaining concurrency and outage cases. |

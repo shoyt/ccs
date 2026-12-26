@@ -131,6 +131,10 @@ jobs:
           docker compose build postgres
       - name: Verify compound outage recovery using the uninstrumented candidate
         run: pwsh -NoProfile -File tests/Recovery/compound-outage.ps1 -Image ccs-qualification:local -Postgres ccs-postgres:17.12 -Rabbitmq ccs-rabbitmq:4.4.1 -Report "$RUNNER_TEMP/ccs-compound.json"
+      - name: Verify compound outage recovery with the published PostgreSQL 18.7 image
+        run: |
+          docker pull --platform linux/amd64 "$CCS_POSTGRES187_IMAGE"
+          pwsh -NoProfile -File tests/Recovery/compound-outage.ps1 -Postgres18 -Image "$CCS_CANDIDATE_IMAGE" -Postgres "$CCS_POSTGRES187_IMAGE" -Rabbitmq "$CCS_BROKER_IMAGE" -Report "$RUNNER_TEMP/ccs-compound-pg18.json"
       - name: Measure executable lines and branches in a disposable test stack
         run: |
           out="$CCS_FIXTURE/results"
@@ -171,16 +175,18 @@ jobs:
             printf("* Interrupted receipts — %d\n",count($r["interruptedReceipts"]));
             printf("* Report SHA-256 — %s\n",hash_file("sha256",$argv[1]));
           ' "$path" >> "$GITHUB_STEP_SUMMARY"
-      - name: Identify uncovered production decisions after a failed measurement
-        if: failure()
+      - name: Record uncovered production lines, blocks and decisions in the job log
+        if: always()
         run: |
           path="$CCS_FIXTURE/results/measurement/system-report/coverage.json"
           if sudo test -s "$path"; then
             sudo php -r '
               $report=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
               foreach ($report["files"] as $file=>$metrics) {
-                  foreach ($metrics["decisionEdges"]["uncovered"] as $edge) {
-                      printf("%s %s\n",$file,$edge);
+                  foreach ($metrics as $kind=>$counts) {
+                      if (!empty($counts["uncovered"])) {
+                          printf("%s %s %s\n",$file,$kind,json_encode($counts["uncovered"],JSON_THROW_ON_ERROR));
+                      }
                   }
               }
             ' "$path"

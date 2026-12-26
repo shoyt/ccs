@@ -1,0 +1,24 @@
+# CCS qualification worklist
+
+Start from `master`. The owner supplied a historical external assessment of 9.5/10 for `0bb8081`. The December 26 review uses the published application built at `efca3f1`, hosted checks at `0083b29`, and the December 25 promotion harness at `2b4e9f2`. The three local remediation images are separate subjects. [Exact subjects, metrics and gate matrix](docs/qualification/rc8/evidence-index.json)
+
+| Work | Verified | Still to demonstrate |
+| --- | --- | --- |
+| Architecture and lifecycle | Hosted clean installation, database migration, compound restart, service-specific TLS | Full interruption and rollback matrix across supported configurations |
+| Database | Fresh PostgreSQL 18.7 histories and client registries at 4, 16 and 64 entries, endpoint readback and measured SQL plans | Larger populations, maintenance contention and retained-notification growth |
+| Concurrency | Writer, revocation and subscription tests in the exact-image suite, duplicate delivery across two workers | Repeated seeded cross-operation schedules under backup and maintenance |
+| Authorization and API | Server-side owner/client regression, HTTP and browser checks, recovered client access | Exhaustive method × principal × state verification and published HTTPS example execution |
+| Owner recovery and secrets | Credential replacement, one-time result, administrative notification and certificate checks | Full receiver outage/load series and end-to-end synthetic secret containment across all sinks |
+| Cryptography | RFC 9964 published vector, OpenSSL 3.5.10 ML-KEM-768 interoperability both directions, two signed recovery points | Independent assessment and site key-custody attestation |
+| Fault tolerance | Three published digests passed combined broker/database interruption, refused writes and exactly-once business effect in the sample | Multi-service notification/maintenance interruptions with resource time series |
+| Recovery | Calare warm promotion, source fence, four versions, pending/deferred work and HTTPS write readback. Locally verified signed archive chain | Independent receiver ledger, fresh wrap fingerprints and complete post-promotion evidence from a single instrumented drill; larger/cold recovery |
+| Tests and maintainability | 218 tests, 3,578 assertions, 18/18 mutations, maximum-level static analysis | Scope review, full per-path coverage inventory, targeted tests and transaction-intensive component review |
+| Documentation | Operator procedure, synchronized guide and evidence index | All commands and public examples on clean supported deployments |
+| Supply chain | Three reproducible published manifests, SBOMs, exact-image scans, three local remediation images | Integrate matching patched packages into the canonical frozen build, independently rebuild and repeat affected gates. Protected provenance and signer approval |
+| Performance and readiness | 200 authenticated 10 KiB reads and two-host staging times | End-to-end mixed-load percentiles, resource/queue series, supported capacity and final 24-hour soak |
+
+## Evidence dependencies
+
+Changes to a runtime file, base image, package set or library invalidate image-specific regressions, coverage equivalence, performance, scanning, recovery and soak credit until reverified. A workflow or fixture change requires rerunning the affected checks. A documentation change requires link, guide and PDF verification. Keep each original receipt with its revision and signer. Archive intermediate traces privately. Commit compact numerical summaries and reproducible commands.
+
+The next two-host attempt needs a fresh signed shipment, independent receiver receipts, authenticated backup and credential evidence, and interactive staging Docker access. Run the soak only after the final runtime images have been selected and earlier candidate checks have passed. The closed staging provisioning action remains closed. [Owner-only actions](OWNER_ACTIONS.md) · [Risks](REMAINING_RISKS.md)

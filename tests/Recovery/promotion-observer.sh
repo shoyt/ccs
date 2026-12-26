@@ -74,4 +74,12 @@ php -r '
     echo json_encode(["rpoUpperBoundUs"=>$rpo,"rtoUpperBoundUs"=>$rto,"bothUnder900Seconds"=>max($rpo,$rto)<900000000],
         JSON_THROW_ON_ERROR),PHP_EOL;
     exit(max($rpo,$rto)<900000000 ? 0 : 1);' "$(cygpath -am "$work")" | tee "$work/measured.json"
+waitremote credential.json
+sshcall "cat '$remote/credential.json'" >"$work/credential.json"
+php -r '$v=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
+    if (($v["credentialRotated"]??null)!==true || ($v["oneTimeResultConsumed"]??null)!==true ||
+        ($v["authenticatedClientRead"]??null)!==true || !is_int($v["unchangedVersion"]??null)) exit(1);' \
+    "$(cygpath -am "$work/credential.json")"
+waitremote post-restore.json
+sshcall "cat '$remote/post-restore.json'" >"$work/post-restore.json"
 done_run=true

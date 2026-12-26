@@ -175,6 +175,16 @@ try {
         client main api ccs_runtime ccs ($keys+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) `
             @('php','tests/load/database-read.php','--certificate-fixture')
     }
+    client main api ccs_runtime ccs ($keys+$exchange+@('-e','CCS_RUNTIME_ROLE_REQUIRED=1','-e','CCS_FAULT_FIXTURE=disposable')) @('sh','-ec','php tests/Recovery/promoted-credential.php </exchange/changed')
+    $post=client main backup ccs_backup ccs ($archives+$writer+@('--mount',(mountPart state keys /run/ccs))) @('php','bin/backup.php','create','--local-only') | ConvertFrom-Json
+    if ($post.status -ne 'completed' -or $post.backupId -notmatch '^\d{8}T\d{6}Z-[0-9a-f-]{36}$') {throw 'Missing post-rotation archive.'}
+    dockerStep run --rm --network none --mount (mountPart state archives /backups) --mount (mountPart state recovery /recovery) --mount (mountPart state checkpoint /checkpoint $false) $Image php bin/artifact.php enroll backup fixture "/backups/$($post.backupId)" /recovery/cert /checkpoint/post
+    $postVerifier=$recover.Clone()
+    $postVerifier[1]=mountPart state archives /backups
+    client restore verifier verify postgres $postVerifier @('createdb','ccs_restore_post')
+    $verified=client restore verifier verify ccs_restore_post ($postVerifier+@('-e','CCS_KEY_DIR=/tmp/post-keys','-e','CCS_BACKUP_CHECKPOINT_FILE=/checkpoint/post')) @('php','bin/backup.php','verify',$post.backupId) | ConvertFrom-Json
+    if ($verified.status -ne 'verified' -or $verified.backupId -cne $post.backupId -or $verified.versionsDecrypted -lt 2) {throw 'Post-rotation archive failed independent database restore.'}
+    Write-Output 'PASS fresh signed backup restored after the credential exercise'
     $faultWriter=$archives+$writer+@('--mount',(mountPart state keys /run/ccs))
     $faultPrimary=$keys+@('-e','CCS_FAULT_FIXTURE=disposable')
     $fixtureId=client main init ccs ccs $faultPrimary @('php','tests/System/pg-cert/archive-record.php','seed')

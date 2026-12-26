@@ -1,0 +1,5 @@
+# PostgreSQL 18 uses a major-version subdirectory beneath this mount.
+services:
+  postgres:
+    volumes: !override
+      - postgres:/var/lib/postgresql

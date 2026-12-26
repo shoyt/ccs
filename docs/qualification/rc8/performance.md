@@ -1,5 +1,7 @@
 # rc.8 performance observations
 
+On December 26, the published rc.8 application against certificate-authenticated PostgreSQL 18.7 completed 200 authenticated 10 KiB handler reads after 10 warmups on Docker Desktop. Median latency was **37.930 ms**, p95 **58.175 ms**, and p99 **71.025 ms**. The earlier shared-host development sample had a p99 of 472.936 ms. Host activity and image revision differed, so these measurements do not isolate the cause of that difference. Both exclude public HTTPS and queue latency. [Exact image and measurements](evidence-index.json)
+
 On 24 December 2026, `tests/System/pg-cert-login.ps1 -MeasureReads` exercised the source at `4a6fe1b` with PHP 8.6 and PostgreSQL 18.7 on Docker Desktop. The development image was `sha256:345344b3eb8bc95118a32794252c1f7b1106798b734158fe1356e509755b6fc7`. Clean builds were sharing the workstation.
 
 | Measurement | Sample | Result |

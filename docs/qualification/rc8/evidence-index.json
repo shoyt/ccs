@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-26",
+  "sourceCommit": "efca3f1ca1c9a113bf6aa7c4c858777e0a613537",
+  "images": {
+    "application": "sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335",
+    "postgres": "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+    "rabbitmq": "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9"
+  },
+  "scope": "Published Linux/amd64 images",
+  "hostedRevision": "0083b29107b900aa8f7c6ab46c99a3c43ef16157",
+  "harnessRevision": "2b4e9f2",
+  "observations": {
+    "rpoUpperBoundUs": 26063212,
+    "rtoUpperBoundUs": 47476092,
+    "bothUnder900Seconds": true
+  },
+  "signedBackupCheckpoint": {
+    "role": "backup",
+    "scope": "fixture",
+    "sequence": 2,
+    "manifestSha512": "0c587ff1c52047640cc96723894ba7a947bbbc4cb1314ac8c7df41467c49464bf169cc4445a338d12642fd451f5d256aa55f1e0cd3ff70a923d3508d22b58047",
+    "artifact": "20261225T153801Z-2dc09651-dac8-4e6f-943f-1ba254d82a54"
+  },
+  "scanDatabaseUpdated": "2026-12-26T07:15:28.917557278Z",
+  "scanCounts": [
+    {
+      "role": "source",
+      "secretMatches": 0,
+      "severities": {}
+    },
+    {
+      "role": "app",
+      "secretMatches": 0,
+      "severities": {
+        "HIGH": 7,
+        "MEDIUM": 6,
+        "LOW": 3
+      }
+    },
+    {
+      "role": "postgres",
+      "secretMatches": 0,
+      "severities": {
+        "HIGH": 8,
+        "MEDIUM": 11,
+        "LOW": 3,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "role": "rabbitmq",
+      "secretMatches": 0,
+      "severities": {
+        "HIGH": 6,
+        "MEDIUM": 6,
+        "LOW": 3
+      }
+    }
+  ],
+  "localRemediation": {
+    "scope": "Local disposable remediation builds",
+    "images": {
+      "app": {
+        "manifest": "sha256:76c2649556b5f4f2f93b3c1f4f897e1549c178a29deee5b6989242ad2fc88387",
+        "packages": 45,
+        "findings": 0,
+        "secretMatches": 0,
+        "reportSha512": "b64b862acacd6125964a28b49d7ddbad13bf3c7a1ed9a4211549dd2420f5cae7247d6c6849258bec93dd03c7e8fb777c3e6e9c49a8d4a8b02d5b40518182ba7b"
+      },
+      "postgres": {
+        "manifest": "sha256:fa0623d3d38971fe0a8360848f54705ecde1a0288fb16b523c6d750ba53eb8c5",
+        "packages": 53,
+        "findings": 0,
+        "secretMatches": 0,
+        "reportSha512": "98b5aab3d2dc4f754ee2a60ea407795aede2eb517bfa63f3aba4f031bcf70bb024bea42898486c1f46b04ce35b859967f0c01e62e4ec940c7f74484e7b41bef6"
+      },
+      "rabbitmq": {
+        "manifest": "sha256:cb9a4e2db458dbc287eb99721c3618a063d170dbcad0d25ab84a9569eeb09858",
+        "packages": 30,
+        "findings": 0,
+        "secretMatches": 0,
+        "reportSha512": "daf1819bc5756f915db49413cf463c7dee750eeeaf60dcee24d53fef1eab8397e1f122ccbdeb469e265e067157dc8a7fde841e1ee6fd3a2fea4cce8fb0e2d551"
+      }
+    },
+    "regression": {
+      "php": "8.6.0",
+      "phpunit": "12.5.1",
+      "exitCode": 0,
+      "tests": 218,
+      "assertions": 3578,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "coverage": {
+    "lines": {
+      "covered": 2802,
+      "applicable": 2854
+    },
+    "branches": {
+      "covered": 3645,
+      "applicable": 3838
+    },
+    "decisionEdges": {
+      "covered": 3021,
+      "applicable": 3356
+    }
+  },
+  "regression": {
+    "php": "8.6.0",
+    "phpunit": "12.5.1",
+    "exitCode": 0,
+    "tests": 218,
+    "assertions": 3578,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "mutation": {
+    "detected": 18,
+    "applicable": 18
+  },
+  "performance": {
+    "reads": 200,
+    "p50Ms": 37.930178,
+    "p95Ms": 58.174878,
+    "p99Ms": 71.024982
+  },
+  "compound": {
+    "images": {
+      "application": "sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335",
+      "postgres": "sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413",
+      "rabbitmq": "sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9"
+    },
+    "unavailableWrite": 503,
+    "duplicateCredentialReturned": false,
+    "workers": 2,
+    "version": 1,
+    "auditEvents": 1,
+    "readVerified": true,
+    "recoveryMilliseconds": 14503
+  },
+  "gates": {
+    "source": "report prepared",
+    "regression": "report prepared",
+    "staticAnalysis": "report prepared",
+    "coverage": "report prepared",
+    "security": "report prepared",
+    "reproducibility": "report prepared",
+    "mutation": "18 of 18 detected; independent catalog scope review outstanding",
+    "scans": "failed on published images",
+    "provenance": "master reports protected=false; protected builder attestation outstanding",
+    "transport": "staging certificate profile passed; enabled production fleet boundaries unverified",
+    "recovery": "timing passed; independent receiver, complete transcript and post-promotion receipts outstanding",
+    "independentReview": "external review outstanding under stable contract",
+    "soak": "pending final candidate and preceding gates"
+  },
+  "gateReportSha512": {
+    "source": "efa96ebaef8a76804222513820f0b6134429ad263fbc601190c233223ffff6c60fdfbf2e37010ccdef52f7ef394ebe66ba2b6aa4897c9d2e6e9826d218e1ebf3",
+    "regression": "1fc88830b330359430d51b758ba4c670d2ed07b0972d003dcd64822d1d3572041e2ee6d40cb7f661304abb6214c68d2d76a71d092319824e37c1f8bbf5c5b841",
+    "staticAnalysis": "cdc4ca84d6780c462bdbaf6225dcf60b89cc2d59055dcbe6af18a4837cacfb70aa0292c9cc3a3048ffba48e48407f36c2b1475240d4caf024d955fffb6082a3d",
+    "coverage": "ae2f71b1f266142b300cede14cc42b86ffb854bc40ff3751fbe1ce15cf551fe72a9febb61788b570db3b2e53a5dc12c492e4e148429139e45975a515822c86a3",
+    "security": "96e6b7bcfad020b8f689c6226fce22abbdeeda198409b31430d162533d9b6d831661d9b8566ae0a002915258d3567dd926d3dd66763b0e511a186523d19242be",
+    "reproducibility": "e26cd6e7b3b1eaae988795fa7846a660ef751bd601d9ff08fed85096efd454cbf13d77e67ad06c9c16ab358f9bf4030ab01c0e28b0e8187129bb5dc1968efc3c"
+  },
+  "privateManifest": {
+    "file": "SHA512SUMS",
+    "sha512": "a38e41881f6b161436c1d2b20dd21a15c850b9cfa9f7aae57be7aa179608d5a441268830f4fadde54e71f44dc2253040c05ebe3a253a01dbba518b9f0ccd8def",
+    "entries": 54
+  }
+}

@@ -2,7 +2,8 @@ param(
     [Parameter(Mandatory=$true)][string]$Image,
     [Parameter(Mandatory=$true)][string]$Postgres,
     [Parameter(Mandatory=$true)][string]$Rabbitmq,
-    [Parameter(Mandatory=$true)][string]$Report
+    [Parameter(Mandatory=$true)][string]$Report,
+    [switch]$Postgres18
 )
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -15,8 +16,12 @@ foreach ($role in 'api','init','dispatcher','worker','maintenance','notifier') {
 $env:CCS_DB_PASSWORD=[guid]::NewGuid().ToString('N')
 $env:CCS_BROKER_PASSWORD=[guid]::NewGuid().ToString('N')
 $env:CCS_LOCAL_PORT='0'
+$composeFiles=@('-f',(Join-Path $repo 'compose.yaml'))
+if ($Postgres18) {
+    $composeFiles+=@('-f',(Join-Path $repo 'tests/Recovery/compound-pg18.yaml'))
+}
 function compose {
-    $value=& docker compose -p $project -f (Join-Path $repo 'compose.yaml') -f $override @args
+    $value=& docker compose -p $project @composeFiles -f $override @args
     if ($LASTEXITCODE) {throw 'Disposable compound outage command failed.'}
     return $value
 }
