@@ -9,8 +9,8 @@ mode=$1
 project=$2
 work=$(cd "$3" && pwd -P)
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
-app=stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
-pg=stevenhoyt/ccs@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
+app=stevenhoyt/ccs@sha256:60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
+pg=stevenhoyt/ccs@sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f
 engine=(docker)
 timed=false
 if [[ $mode == source-timed ]]; then timed=true; mode=source; fi

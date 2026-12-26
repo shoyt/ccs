@@ -1,5 +1,7 @@
 # CCS
 
+The December 26 rc.8 application, PostgreSQL 18.7 and RabbitMQ runtime images are published on Docker Hub. The [refresh record](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/refresh.md) lists all three tags, immutable digests, scan results and qualification limits.
+
 **Release status, 26 December 2026.** The published rc.8 met both warm-standby recovery timing objectives and fails the current dependency scan. Corrected local images passed regression and scanning. Full recovery evidence and final qualification remain open. [Exact image results and release gates](docs/qualification/rc8/engineering-review.md)
 
 CCS is a self-hosted configuration and secrets service for applications that share a JSON template but need different client settings. Owners can replace a template, merge a partial update, read a historical version or revert a change. Each client receives its authorized, resolved view.

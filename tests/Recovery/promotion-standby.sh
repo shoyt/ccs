@@ -10,9 +10,9 @@ repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 mkdir -m 700 -- "$2"
 work=$(cd "$2" && pwd -P)
 [[ $work =~ ^[a-zA-Z0-9_./:-]+$ ]] || { echo 'Use a work path without spaces or shell metacharacters.' >&2; exit 2; }
-app=stevenhoyt/ccs@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
-pg=stevenhoyt/ccs@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
-broker=stevenhoyt/ccs@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
+app=stevenhoyt/ccs@sha256:60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
+pg=stevenhoyt/ccs@sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f
+broker=stevenhoyt/ccs@sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5
 if command -v cygpath >/dev/null; then
     # Local Docker Desktop regression run. Compose resolves checkout-relative bind sources.
     engine=(docker)

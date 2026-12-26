@@ -14,7 +14,7 @@ Start from `master`. The owner supplied a historical external assessment of 9.5/
 | Recovery | Calare warm promotion, source fence, four versions, pending/deferred work and HTTPS write readback. Locally verified signed archive chain | Independent receiver ledger, fresh wrap fingerprints and complete post-promotion evidence from a single instrumented drill; larger/cold recovery |
 | Tests and maintainability | 218 tests, 3,578 assertions, 18/18 mutations, maximum-level static analysis | Scope review, full per-path coverage inventory, targeted tests and transaction-intensive component review |
 | Documentation | Operator procedure, synchronized guide and evidence index | All commands and public examples on clean supported deployments |
-| Supply chain | Three reproducible published manifests, SBOMs, exact-image scans, three local remediation images | Integrate matching patched packages into the canonical frozen build, independently rebuild and repeat affected gates. Protected provenance and signer approval |
+| Supply chain | Three reproducible published manifests, SBOMs, exact-image scans, three local remediation images | Replay on a protected builder, repeat affected gates on the refreshed digests, and obtain signer approval |
 | Performance and readiness | 200 authenticated 10 KiB reads and two-host staging times | End-to-end mixed-load percentiles, resource/queue series, supported capacity and final 24-hour soak |
 
 ## Evidence dependencies

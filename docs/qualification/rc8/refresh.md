@@ -1,6 +1,6 @@
 # December 26 runtime refresh
 
-The published rc.8 failed its December 26 dependency scan. The following local Linux/amd64 images use the application source at `efca3f1ca1c9a113bf6aa7c4c858777e0a613537` and refreshed, Alpine-signed packages. Release status is **candidate under evaluation**.
+The December 24 rc.8 images failed its December 26 dependency scan. The following Linux/amd64 images published on Docker Hub use the application source at `efca3f1ca1c9a113bf6aa7c4c858777e0a613537` and refreshed, Alpine-signed packages. Release status is **candidate under evaluation**.
 
 | Subject | Platform manifest SHA-256 | Matching clean builds | Trivy package findings / secret matches |
 | --- | --- | ---: | ---: |
@@ -19,3 +19,9 @@ The input set contains 117 APKs, two signed repository indexes and the repositor
 From the project checkout, run `bash scripts/rebuild-rc8-refresh.sh /path/to/next-inputs /path/to/new-output`. It verifies the lock before and after staging, checks out the exact source, runs the project Dockerfile recipes with the frozen packages and checks the three exported OCI descriptors. The reference host stores the input directory and scan reports under `.local/rc8-gates-20261226/`. Import the archives into an isolated Docker engine with `docker load -i /path/to/new-output/app.tar` and the corresponding PostgreSQL and RabbitMQ archives.
 
 The [published gate index](evidence-index.json) records six prepared reports. Qualification of the refreshed images requires digest-bound evidence on the refreshed subjects, an observed two-host promotion, and the final 24-hour soak. Repository protection, release signing and independent review have separate owners. [Owner actions](../../../OWNER_ACTIONS.md)
+
+## Published artifacts and private evidence
+
+Docker Hub hosts the runtime tags `1.0.0-rc.8-efca3f1-refresh-20261226`, `postgres-18.7-rc.8-refresh-20261226` and `rabbitmq-rc.8-refresh-20261226` under `stevenhoyt/ccs`. Their platform manifests appear above in the same order. The SBOMs identify 46, 54 and 31 components respectively. [Docker Hub tags](https://hub.docker.com/r/stevenhoyt/ccs/tags)
+
+The private supplemental archive `refresh-evidence.tar.gz` contains 12 verified entries. Its SHA-512 is `76d762eca8dcefdddb3b5f712910c10c00da276080ab9845b04bfbbf65bebcc7104b6785e03b025c4671bf6f73e10aab94df616ad1727b87db3f9bd2287e3f02`. Its inner SHA512SUMS digest is `9db3bd09ba6d484bc38d2411d12847b4e41be3a72f375620ae948edfadd91bc6ca150a82827471fb4bcc376c8c8027937fd18a16870f0354817d5f033b326137`. Every hash was checked after reopening the archive. Frozen Alpine package inputs and raw scan data remain on the build workstation.

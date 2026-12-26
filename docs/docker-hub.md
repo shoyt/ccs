@@ -1,5 +1,7 @@
 # CCS
 
+The December 26 rc.8 application, PostgreSQL 18.7 and RabbitMQ runtime images are published on Docker Hub. The [refresh record](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/refresh.md) lists all three tags, immutable digests, scan results and qualification limits.
+
 CCS is a self-hosted configuration and secrets service. An application owner manages a versioned JSON template. Each client authenticates to retrieve its own resolved settings. Owners can replace the full template, merge partial changes, read history, and revert a version.
 
 CCS is deliberately over-engineered for serving JSON configuration. It is a working example of security-first DevSecOps. A reviewer can trace client isolation from a threat to a test, reproduce the image that passed it, or follow an operator through a signed backup restore. OWASP ASVS supplies application security requirements, the NIST Secure Software Development Framework guides development and release practices, and the NICE Workforce Framework describes the work and skills those tasks demonstrate. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [NICE Workforce Framework](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center)

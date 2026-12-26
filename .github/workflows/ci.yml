@@ -87,8 +87,8 @@ jobs:
         run: php tests/Security/report-containment.php docs/test-results/smoke.json
       - name: Verify HTTP document round trips and limits
         run: docker run --rm --network ccs-system-ci_default -v "$PWD/tests:/app/tests:ro" ccs-local:dev php tests/System/http-contract.php
-        - name: Check public route authentication declarations and HTTP bearer rejections
-          run: docker run --rm --network ccs-system-ci_default -v "$PWD/tests:/app/tests:ro" -v "$PWD/openapi:/app/openapi:ro" ccs-local:dev php tests/System/route-access.php
+      - name: Check public route authentication declarations and HTTP bearer rejections
+        run: docker run --rm --network ccs-system-ci_default -v "$PWD/tests:/app/tests:ro" -v "$PWD/openapi:/app/openapi:ro" ccs-local:dev php tests/System/route-access.php
       - name: Broker outage recovery
         shell: pwsh
         run: ./tests/Recovery/broker-outage.ps1 -Project ccs-system-ci

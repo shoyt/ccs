@@ -1,6 +1,6 @@
 # Integrated rc.8 engineering evidence
 
-The [December 26 refresh](refresh.md) gives the three scan-clean local rebuild digests, regression totals, outage timing and frozen-input replay procedure. The release gate index below applies to the earlier published digests.
+The [December 26 refresh](refresh.md) gives the three scan-clean published runtime digests, regression totals, outage timing and frozen-input replay procedure. The release gate index below applies to the earlier published digests.
 
 **December 26 status.** The published images fail the current scan. Three patched local images have clean scans. Six stable-gate reports are prepared. [Engineering review and handoff](engineering-review.md) · [Digest-bound gate index](evidence-index.json)
 

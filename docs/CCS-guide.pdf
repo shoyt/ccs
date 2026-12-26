@@ -1247,7 +1247,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 57 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 57 0 obj
-<< /Length 5306 >>
+<< /Length 5308 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -1284,7 +1284,7 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 318 Tm (database, broker and in
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 303 Tm (drill recovered the source watermark and confirmed a fresh authenticated write through the promoted) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 288 Tm (HTTPS endpoint. The RPO upper bound was 26.063212 seconds and the RTO upper bound was) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 273 Tm (47.476092 seconds. Both met the 900-second limit for this staging configuration. Two signed recovery) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 258 Tm (points were reverified on 26 December. The published images failed the current dependency scan.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 258 Tm (points were reverified on 26 December. The December 24 images failed the current dependency scan.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 243 Tm (Three clean builds reproduced each refreshed runtime image. All three images passed local scans. The) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 228 Tm (refreshed application and database passed 219 tests with 3,589 assertions. See the refresh record and) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 213 Tm (replay procedure. The complete signed recovery transcript and final candidate soak remain open. See) Tj ET
@@ -1354,5 +1354,5 @@ xref
 trailer
 << /Size 58 /Root 1 0 R >>
 startxref
-129003
+129005
 %%EOF

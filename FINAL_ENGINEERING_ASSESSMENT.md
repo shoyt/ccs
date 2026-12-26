@@ -17,12 +17,12 @@
 | Testing | 9.7 | 9.7 | 9.0 | 9.0 | Review remaining coverage paths and critical mutations | Independent mutation scope |
 | Maintainability | 9.2 | 9.2 | 8.5 | 8.5 | Finish component-level transactional review | — |
 | Documentation | 9.8 | 9.8 | 9.0 | 9.0 | Verify all deployment examples from a clean site | Site-specific operating details |
-| Supply chain | 8.9 | 8.9 | 7.0 | 7.0 | Requalify and distribute refreshed image set | Protected builder and release signer |
+| Supply chain | 8.9 | 8.9 | 7.0 | 7.0 | Qualify the refreshed images on a protected builder | Protected builder and release signer |
 | Production readiness | 9.0 | 9.0 | 7.0 | 7.0 | Final capacity evidence and 24-hour soak | Staging access and production approval |
 
 The [refreshed build record](docs/qualification/rc8/refresh.md) identifies the exact separately tested remediation manifests. The [gate index](docs/qualification/rc8/evidence-index.json) refers to the published December 24 candidate.
 
-**Decision as of 26 December 2026.** The published runtime images fail the current dependency scan. Three local remediation images scan clean. The warm-standby timing result remains valid for the published images. Six gate reports and a digest-verified private recovery handoff are prepared. Formal recovery qualification and the final soak remain open. [Evidence and separate image subjects](docs/qualification/rc8/engineering-review.md)
+**Decision as of 26 December 2026.** The December 24 runtime images fail the current dependency scan. Each refreshed runtime image reproduced in three clean builds and passed its local scan. The refreshed app/database passed 219 tests with 3,589 assertions. The warm-standby timing result remains valid for the December 24 images. Six gate reports and a digest-verified private recovery handoff are prepared. Formal recovery qualification and the final soak remain open. [Evidence and separate image subjects](docs/qualification/rc8/engineering-review.md)
 
 The original baseline is `1f346e8`. The current packaged application was built at `efca3f1` and verified against the checkout at `0083b29`. The local and hosted suites passed 218 tests with 3,578 assertions. The browser workflow and all six hosted qualification jobs passed. [Candidate evidence and exact image](docs/qualification/rc8/README.md)
 
