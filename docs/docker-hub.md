@@ -1,10 +1,10 @@
 # CCS
 
+CCS is a DevSecOps reference implementation and security showcase. It uses a self-hosted JSON configuration and secrets service to demonstrate controls that reviewers can verify. Follow selected NIST SSDF and OWASP ASVS elements from requirement to test, compare image digests across rebuilds, check how mTLS certificates isolate service roles, and inspect measured recovery on a second host. [About CCS](https://github.com/shoyt/ccs/blob/master/ABOUT.md)
+
+An application owner manages a versioned JSON template. Each client authenticates to retrieve its own resolved settings. Owners can replace the full template, merge partial changes, read history, and revert a version. PHP-FPM integrates with the operator’s existing FastCGI and TLS proxy.
+
 The December 26 rc.8 application, PostgreSQL 18.7 and RabbitMQ runtime images are published on Docker Hub. The [refresh record](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/refresh.md) lists all three tags, immutable digests, scan results and qualification limits.
-
-CCS is a self-hosted configuration and secrets service. An application owner manages a versioned JSON template. Each client authenticates to retrieve its own resolved settings. Owners can replace the full template, merge partial changes, read history, and revert a version.
-
-CCS is a DevSecOps reference implementation and security showcase. PHP-FPM serves a high-assurance JSON configuration and secrets testbed behind the existing proxy. Reviewers can trace selected NIST SSDF and OWASP ASVS elements to tests, compare reproducible image digests, verify mTLS service roles and inspect measured two-host disaster recovery. [About CCS](https://github.com/shoyt/ccs/blob/master/ABOUT.md)
 
 PostgreSQL records encrypted snapshots, audit events and accepted writes. RabbitMQ distributes recoverable work references. Expected versions and idempotency keys protect updates during retries. Optional signed HTTPS callbacks notify callers and subscribers. CCS also provides ML-DSA-65 access tokens, credential rotation and revocation, encrypted backups, signed manifests and independently held recovery checkpoints.
 
@@ -15,7 +15,7 @@ For a walk from each CCS feature to its requirement, development practice, work 
 The integrated Linux/amd64 candidate includes owner recovery, recursive inheritance and the configuration and health console. The refreshed separate-host warm promotion met both 15-minute objectives. The final 24-hour soak remains outstanding. [Recovery status and operator procedure](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/recovery.md)
 
 ```sh
-docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
+docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.8-efca3f1-refresh-20261226@sha256:60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
 ```
 
 ## Earlier owner recovery preview
