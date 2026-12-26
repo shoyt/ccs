@@ -24,8 +24,11 @@ cleanup() {
 }
 [[ ! -e $work/exchange && ! -e $work/abort ]]
 echo 'Waiting for the target operator.'
-status=$(sshcall "timeout 82800 sh -c 'until test -e $remote/armed; do test ! -e $remote/failed || exit 1; sleep 2; done; echo armed'")
-[[ $status == armed ]] || { echo 'Target was never armed.' >&2; exit 1; }
+if ! status=$(sshcall "timeout 82800 sh -c 'until test -e $remote/armed; do test ! -e $remote/failed || exit 1; sleep 2; done; echo armed'") || [[ $status != armed ]]; then
+    : >"$work/abort"
+    echo 'Target did not arm. No recovery clock started.' >&2
+    exit 1
+fi
 trap cleanup EXIT
 bash "$repo/tests/Recovery/two-host-fixture.sh" source-timed "$project" "$work" >"$work/source.log" 2>&1 &
 child=$!

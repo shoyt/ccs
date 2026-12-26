@@ -29,6 +29,21 @@ for ref in "$app" "$pg" "$broker"; do
     d image inspect "$ref" >/dev/null 2>&1 || d pull --platform linux/amd64 "$ref"
     [[ $(d image inspect --format '{{.Os}}/{{.Architecture}} {{.Descriptor.digest}}' "$ref") == "linux/amd64 ${ref##*@}" ]]
 done
+# Docker binds the public policy files with their host permissions. A private
+# extraction umask can make them unreadable to the services inside the mount.
+policy_dir="$repo/docker"
+if command -v cygpath >/dev/null; then policy_dir=$(cygpath -am "$policy_dir"); fi
+for service in postgres rabbitmq; do
+    case $service in
+        postgres) image=$pg; files=(transport/postgres18.conf transport/main.hba transport/main.ident transport/restore.hba transport/restore.ident transport/openssl.cnf);;
+        rabbitmq) image=$broker; files=(enabled_plugins transport/rabbitmq.conf transport/advanced.config transport/openssl.cnf);;
+    esac
+    d run --rm --pull never --network none --read-only --cap-drop ALL --user "$service" --entrypoint sh \
+        --mount "type=bind,source=$policy_dir,target=/policy,readonly" "$image" -ec '
+        for file do
+            test -s "/policy/$file" && test -r "/policy/$file" || { echo "Unreadable service policy: $file" >&2; exit 1; }
+        done' sh "${files[@]}"
+done
 label="label=com.docker.compose.project=$project"
 [[ -z $(d ps -aq --filter "$label") && -z $(d volume ls -q --filter "$label") && -z $(d network ls -q --filter "$label") ]] || {
     echo 'Use a fresh project. Existing project resources found.' >&2; exit 1;
@@ -80,17 +95,21 @@ stack=("${engine[@]}" compose --env-file "$workpath/standby.env" -p "$project" -
     -f deploy/compose.backup.yaml -f deploy/compose.backup.production.yaml -f deploy/compose.certificate.yaml -f "$workpath/standby.yaml" --profile backup)
 "${stack[@]}" config --quiet
 stack_started=true
-if ! "${stack[@]}" up -d --no-deps --no-build --pull never --wait --wait-timeout 300 postgres rabbitmq; then
-    # Preserve probe output in the operator's private directory before cleanup removes the container.
-    broker_id=$("${stack[@]}" ps --all --quiet rabbitmq)
-    if [[ -n $broker_id ]]; then
-        d inspect --format '{{json .State.Health}}' "$broker_id" >"$work/broker-health.json"
-        d inspect --format 'oomKilled={{.State.OOMKilled}} exit={{.State.ExitCode}}' "$broker_id" >&2
-        d logs --tail 150 "$broker_id" >"$work/broker-startup.log" 2>&1
+# Serialize cold starts on the single-CPU rehearsal target. Both services
+# must still be simultaneously healthy before publishing a standby receipt.
+for service in postgres rabbitmq; do
+    if ! "${stack[@]}" up -d --no-deps --no-build --pull never --wait --wait-timeout 300 "$service"; then
+        for component in postgres rabbitmq; do
+            id=$("${stack[@]}" ps --all --quiet "$component")
+            [[ -n $id ]] || continue
+            d inspect --format '{{json .State.Health}}' "$id" >"$work/$component-health.json"
+            d inspect --format "$component status={{.State.Status}} oomKilled={{.State.OOMKilled}} exit={{.State.ExitCode}}" "$id" >&2
+            d logs --tail 150 "$id" >"$work/$component-startup.log" 2>&1
+        done
+        echo "Standby failed while starting $service. See private diagnostics in $work." >&2
+        exit 1
     fi
-    echo "Standby failed before arming. See private diagnostics in $work." >&2
-    exit 1
-fi
+done
 [[ $("${stack[@]}" ps --services --status running | sort) == $'postgres\nrabbitmq' ]]
 for service in postgres rabbitmq; do
     id=$("${stack[@]}" ps -q "$service")

@@ -4,7 +4,9 @@
 
 On the first attempt with application manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`, PostgreSQL became healthy and the RabbitMQ TLS listener failed its standby health check. Compose removed the disposable stack. The observer never armed, so this attempt produced no RPO, RTO or signed promotion result. Shortly after cleanup, Calare reported one CPU, 202 MiB of available memory and fully allocated swap. The broker probe output was lost during cleanup, so the cause remains unconfirmed.
 
-The retry gives the cold broker a three-minute startup grace period and retains its health history and startup log in the private standby directory on failure. Arming still requires a healthy listener on port 61614, a verified empty database and closed ingress. The 900-second recovery limits apply after source loss. The measurements below belong to earlier application digests.
+On the second attempt, Compose reported PostgreSQL unhealthy before arming. The diagnostic line reporting `oomKilled=false` described RabbitMQ. PostgreSQL's log was unavailable after cleanup. The public fixture had been extracted with umask 077, leaving the mounted transport directory at mode 0700 and its configuration files at 0600. With the exact candidate images, both the PostgreSQL and RabbitMQ service users reproduced the permission denial. Both could read the files after extraction with umask 022.
+
+Stage the verified, public fixture archive in a fresh mode-0700 directory. Use `(umask 022; tar -xzf "$archive")` inside that directory for the tracked source files. Keep the outer umask at 077 for generated drill material. The standby fixture checks the mounted policies as their service users, starts PostgreSQL before RabbitMQ, and saves each available container's labeled state, probe history and log if startup fails. This procedure passed a disposable Docker Desktop standby test with both services healthy, a certificate-authenticated empty database and closed ingress. The separate-host timing and signature for the current digest remain open. The measurements below belong to earlier application digests.
 
 ## December 26 refreshed warm promotion
 
