@@ -1,6 +1,6 @@
 # External decisions and access
 
-The staging operator completed OA-01 on December 25 and OA-04 on December 26. Both warm promotions finished. [Two-host promotion results](../../docs/qualification/rc8/recovery.md)
+The staging operator completed OA-01 on December 25 and OA-04 on December 26. Both warm promotions finished. [Two-host promotion results](../qualification/rc8/recovery.md)
 
 ## OA-02 · Establish production custody and delivery routing
 

@@ -2,12 +2,19 @@
 # Rebuild the December 26 Linux/amd64 subjects from the archived APK input directory.
 set -euo pipefail
 umask 077
-[[ $# == 2 ]] || { echo 'Usage: rebuild-rc8-refresh.sh FROZEN_INPUT_DIRECTORY NEW_OUTPUT_DIRECTORY' >&2; exit 2; }
+[[ $# == 2 || ( $# == 3 && $3 == --current ) ]] || {
+    echo 'Usage: rebuild-rc8-refresh.sh FROZEN_INPUT_DIRECTORY NEW_OUTPUT_DIRECTORY [--current]' >&2; exit 2;
+}
 root=$(git rev-parse --show-toplevel)
 inputs=$(cd "$1" && pwd -P)
 mkdir -- "$2"
 out=$(cd "$2" && pwd -P)
 source_commit=efca3f1ca1c9a113bf6aa7c4c858777e0a613537
+app_manifest=60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
+if [[ ${3:-} == --current ]]; then
+    source_commit=$(git -C "$root" rev-parse HEAD)
+    app_manifest=705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb
+fi
 lock=$root/docs/qualification/rc8/refresh-inputs.sha256
 (cd "$inputs" && sha256sum --strict -c "$lock" >/dev/null)
 mkdir "$out/source" "$out/frozen"
@@ -27,7 +34,7 @@ for role in app postgres rabbitmq; do
         app)
             context=$out/source
             spec=$context/docker/Dockerfile
-            expected=60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
+            expected=$app_manifest
             ;;
         postgres|rabbitmq)
             context=$out/source/docker

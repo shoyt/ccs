@@ -45,7 +45,30 @@ jobs:
       - name: Verify combined database and broker interruption
         shell: pwsh
         run: ./tests/Recovery/compound-outage.ps1 -Postgres18 -Image $env:CCS_RELEASE_IMAGE -Postgres $env:CCS_REFRESH_PG -Rabbitmq $env:CCS_REFRESH_MQ -Report "$env:RUNNER_TEMP/refresh-outage.json"
+  current-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the current three platform manifests from independently supplied inputs
+        env:
+          INPUT_IMAGE: ${{ vars.CCS_RC8_BUILD_INPUT_IMAGE }}
+        run: |
+          set -euo pipefail
+          if [[ ! $INPUT_IMAGE =~ ^stevenhoyt/ccs@sha256:[0-9a-f]{64}$ ]]; then
+            echo 'Supply the approved frozen build input image digest in CCS_RC8_BUILD_INPUT_IMAGE.' >&2
+            exit 1
+          fi
+          docker pull --platform linux/amd64 "$INPUT_IMAGE"
+          carrier=$(docker create --network none "$INPUT_IMAGE" /unused)
+          trap 'docker rm "$carrier" >/dev/null' EXIT
+          inputs=$(mktemp -d "$RUNNER_TEMP/rc8-inputs-XXXXXXXX")
+          for item in main community repositories; do docker cp "$carrier:/$item" "$inputs/"; done
+          bash scripts/rebuild-rc8-refresh.sh "$inputs" "$RUNNER_TEMP/current-rebuild" --current
   runtime-rebuild:
+    name: Previous published build receipt (${{ matrix.role }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -63,20 +86,25 @@ jobs:
         run: |
           set -euo pipefail
           context=$(mktemp -d "$RUNNER_TEMP/ccs-rebuild-XXXXXXXX")
-          git archive "$GITHUB_SHA" | tar -x -C "$context"
+          # This regression covers the older published package set and its original source.
+          source_commit=$(php -r 'echo json_decode(file_get_contents("docs/qualification/rc8/build.json"),true,flags:JSON_THROW_ON_ERROR)["source"];')
+          git fetch --depth=1 origin "$source_commit"
+          git archive "$source_commit" | tar -x -C "$context"
           cd "$context"
-          pwsh -NoProfile -File scripts/verify-build.ps1 -Roles "$BUILD_ROLE" -ReferenceReceipt docs/qualification/rc8/build.json -ReportPath "$RUNNER_TEMP/rebuild.json"
+          pwsh -NoProfile -File scripts/verify-build.ps1 -Roles "$BUILD_ROLE" -ReferenceReceipt "$GITHUB_WORKSPACE/docs/qualification/rc8/build.json" -ReportPath "$RUNNER_TEMP/rebuild.json"
       - name: Locate differences in a divergent application rebuild
         if: failure() && matrix.role == 'app'
         shell: bash
         run: |
           set -euo pipefail
           rebuilt=$(php -r '$r=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR); echo $r["images"]["app"]["localImage"];' "$RUNNER_TEMP/rebuild.json")
-          docker pull --platform linux/amd64 "$CCS_CANDIDATE_IMAGE"
+          prior_manifest=$(php -r 'echo json_decode(file_get_contents("docs/qualification/rc8/build.json"),true,flags:JSON_THROW_ON_ERROR)["images"]["app"]["manifests"][0];')
+          prior_ref="stevenhoyt/ccs@$prior_manifest"
+          docker pull --platform linux/amd64 "$prior_ref"
           cd "$RUNNER_TEMP"
           for variant in published rebuilt; do
             ref=$rebuilt
-            if [[ $variant == published ]]; then ref=$CCS_CANDIDATE_IMAGE; fi
+            if [[ $variant == published ]]; then ref=$prior_ref; fi
             docker image inspect --format '{{json .RootFS.Layers}}' "$ref"
             docker save "$ref" -o "$variant.tar"
             tar -xOf "$variant.tar" manifest.json > "$variant.json"

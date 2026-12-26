@@ -4,6 +4,16 @@
 
 The Linux/amd64 application published as `stevenhoyt/ccs:rc.8-current` has manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`. This build uses `version` on reads and edits. Its packaged suite passed 219 tests with 3,596 assertions. Maximum-level PHPStan passed. The certificate-only database suite passed its role, signed restore and rotation checks. An offline Trivy 0.77.0 scan of the exported application found zero package vulnerabilities and zero secret matches using the December 26 advisory database. The disposable evaluation quickstart returned HTTP 200 from the readiness endpoint. The signed two-host Tier 1 report and final 24-hour soak are outstanding for this digest.
 
+The runtime source is commit `b0be89d384828b3e99ab7ebbae2f4a82afdf0c4c`. A second build with layer caching disabled matched the published application manifest. Windows Docker Desktop restored the pre-upgrade backup on its isolated verifier and then upgraded the preview application in place, retaining its existing volumes, database and broker. [Push CI](https://github.com/shoyt/ccs/actions/runs/51972686544)
+
+To reproduce the current manifests, use the checkout containing the replay command below and the same runtime source. Use the archived inputs matching [the SHA-256 lock](refresh-inputs.sha256). Run the following command from that checkout.
+
+```sh
+bash scripts/rebuild-rc8-refresh.sh /path/to/frozen-inputs /path/to/new-output --current
+```
+
+The manual GitHub qualification workflow can repeat this check when its runner can pull the approved frozen inputs. Set the repository variable `CCS_RC8_BUILD_INPUT_IMAGE` to the digest-qualified builder input image containing `/main`, `/community` and `/repositories`. The replay verifies the files against the lock before building and compares all three platform manifests. The hosted rebuild of the earlier package set uses the source recorded in its original receipt.
+
 ## Previous rc.8 evidence
 
 The [December 26 refresh](refresh.md) gives the three scan-clean published runtime digests, regression totals, outage timing and frozen-input replay procedure. The release gate index below applies to the earlier published digests.
