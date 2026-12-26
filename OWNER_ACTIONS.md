@@ -1,6 +1,6 @@
 # External decisions and access
 
-The staging operator completed OA-01 on 25 December 2026. [Two-host promotion results](docs/qualification/rc8/recovery.md)
+The staging operator completed OA-01 on December 25 and OA-04 on December 26. Both warm promotions finished. [Two-host promotion results](docs/qualification/rc8/recovery.md)
 
 ## OA-02 · Establish production custody and delivery routing
 
@@ -25,7 +25,3 @@ The staging operator completed OA-01 on 25 December 2026. [Two-host promotion re
 **Evidence and verification**: Protected build attestation, signed release with independently enrolled pin, and applicable review disposition. Verify the manifest with the existing release verifier and compare the immutable digests.
 
 **Gates and parallel work**: Stable provenance, independent review and production authorization. An internally tested release candidate can proceed without a stable designation.
-
-## OA-04 · Authorize the refreshed staging drill on Calare
-
-The December 25 drill used the December 24 manifests. An ordinary SSH session can stage and observe the new drill. Calare requires an interactive sudo authentication to create its isolated Docker target. The staging operator runs the supplied command once in a terminal on Calare. The observer measures the two bounds and collects receiver, credential and backup receipts. Check the target log and compare the measured image digests with the [refresh record](docs/qualification/rc8/refresh.md). This blocks refreshed off-host qualification and the final soak. Repository and hosted checks can proceed.

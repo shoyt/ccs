@@ -1,6 +1,13 @@
 # rc.8 recovery operator handoff
 
-## Signer handoff on 26 December 2026
+## December 26 refreshed warm promotion
+
+The refreshed application, PostgreSQL and RabbitMQ ran on two hosts. Calare accepted the signed shipment after the post-backup owner credential change. The isolated verifier compared the restored database with the source witness before replay. It decrypted five versions, replayed one operation, retained one deferred operation, checked the receiver acknowledgement and observed distinct wrapping keys. The fenced source refused the write probe. After reconciliation the promoted HTTPS endpoint accepted a new write and returned version 3 with the original watermark. The observer measured **RPO ≤30.147332 seconds and RTO ≤62.106185 seconds**. Both were below 900 seconds. The target then rotated a client credential, verified single-use collection and authenticated client access, and created a third signed backup. A separate target database restored that backup and decrypted nine versions.
+
+The workstation reverified the backup signatures and checkpoints at sequences 2 and 3 and reopened all 35 entries of the private recovery package. The timed observation qualifies this warm staging scenario. The forwarded source witness and target restore receipt establish that comparison succeeded. The target did not emit its pre-replay table hash values as separate observations. The role and duplicate-effect checks also lack individual formal-report receipts. The complete release transcript and its independent signature remain open. [Compact evidence and SHA-512 checksums](warm-promotion-20261226.json)
+
+
+## December 25 run reviewed on December 26
 
 The target receipts match the retained observer copies. The pinned app enrolled the earlier signed backup, advanced to the later backup and verified the signed bytes at sequence 2. The private handoff manifest binds the artifacts to the public index. Both clock bounds passed. Independent receiver reconciliation, separate wrap-key evidence and post-promotion credential/backup receipts are still required from a single observed drill. The new target harness exercises credential rotation, one-time result retrieval and a signed backup restored in a fresh isolated database after the timed readback. Keep its receipts with that attempt. [Handoff](engineering-review.md)
 

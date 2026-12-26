@@ -1,27 +1,23 @@
 # CCS
 
-The December 26 rc.8 application, PostgreSQL 18.7 and RabbitMQ runtime images are published on Docker Hub. The [refresh record](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/refresh.md) lists all three tags, immutable digests, scan results and qualification limits.
+**CCS is a DevSecOps reference implementation and security showcase.** It uses a self-hosted JSON configuration and secrets service as a testbed for high-assurance engineering. Owners manage versioned configurations and inherited overlays. Each client receives its own authorized view.
 
-**Release status, 26 December 2026.** The published rc.8 met both warm-standby recovery timing objectives and fails the current dependency scan. Corrected local images passed regression and scanning. Full recovery evidence and final qualification remain open. [Exact image results and release gates](docs/qualification/rc8/engineering-review.md)
+PHP-FPM integrates with the operator’s existing FastCGI/TLS proxy. The deployment is deliberately more involved than a basic JSON service. A reviewer can trace selected NIST SSDF practices and OWASP ASVS requirements to code and tests, rebuild a pinned image and compare digests, test mutual TLS (mTLS) service-to-role isolation, and inspect a two-host disaster recovery drill timed through the first successful authenticated write and readback. [About CCS](ABOUT.md) · [Control-to-test map](docs/qualification/framework-map.md) · [Reproducible builds](docs/qualification/rc8/refresh.md) · [Recovery measurements](docs/qualification/rc8/recovery.md)
 
-CCS is a self-hosted configuration and secrets service for applications that share a JSON template but need different client settings. Owners can replace a template, merge a partial update, read a historical version or revert a change. Each client receives its authorized, resolved view.
+PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll operations or subscribe to signed HTTPS callbacks.
 
-CCS is deliberately over-engineered for serving JSON configuration. It is a working example of security-first DevSecOps. A reviewer can trace client isolation from a threat to a test, reproduce the image that passed it, or follow an operator through a signed backup restore. OWASP ASVS supplies application security requirements, the NIST Secure Software Development Framework guides development and release practices, and the NICE Workforce Framework describes the work and skills those tasks demonstrate. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [NICE Workforce Framework](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center)
-
-PostgreSQL stores encrypted snapshots, audit records and accepted writes. RabbitMQ carries work references. Version checks and idempotency keys protect concurrent updates and retries. Callers can poll an operation or subscribe to optional signed HTTPS callbacks. CCS supports credential rotation and revocation, ML-DSA-65 tokens, and encrypted backups with independently verifiable signatures and recovery checkpoints.
-
-A feature-by-feature map connects tenant isolation, encrypted snapshots, database roles, release integrity and recovery to specific framework elements and executable tests. [Functionality and standards map](docs/qualification/framework-map.md)
+**Release status, December 26, 2026.** The three rc.8 refresh images are on Docker Hub. They passed the recorded offline scans, and GitHub verified the published images. Full production qualification remains open. [Exact digests and qualification results](docs/qualification/rc8/refresh.md)
 
 ## Configuration console and rc.8
 
-**Qualification is in progress.** The rc.8 warm-standby drill restored onto calare and met both 15-minute objectives. The measured upper bounds were 26.06 seconds for RPO and 47.48 seconds for RTO. The signed recovery evidence package and final soak remain open. [Engineering assessment](FINAL_ENGINEERING_ASSESSMENT.md) · [Recovery rehearsal](docs/qualification/rc8/recovery.md) · [Owner actions](OWNER_ACTIONS.md)
+**Qualification is in progress.** The December 26 Windows-to-Calare warm promotion met both 15-minute objectives. RPO was at most 30.147332 seconds and RTO was at most 62.106185 seconds through authenticated write readback. The formal release transcript and final soak remain open. [Engineering assessment](FINAL_ENGINEERING_ASSESSMENT.md) · [Recovery rehearsal](docs/qualification/rc8/recovery.md) · [Owner actions](OWNER_ACTIONS.md)
 
 This checkout combines owner credential recovery, recursive client inheritance and the browser console. Open `/console` on the HTTPS proxy to manage environments, search saved versions or view service health. Clients edit their own resolved configuration. Only the application owner can add clients or change their parent. [Console and permissions](docs/configuration-console.md)
 
 Development updates go directly to `master`. To evaluate its current packaged application, pull the pinned rc.8 image. The evidence index identifies the matching production source, database and broker. [rc.8 qualification index](docs/qualification/rc8/README.md)
 
 ```sh
-docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
+docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.8-efca3f1-refresh-20261226@sha256:60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
 ```
 
 ## Reusable configuration layers

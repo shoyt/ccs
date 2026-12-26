@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 26 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R] >>
+<< /Type /Pages /Count 27 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R 58 0 R] >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -18,7 +18,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 7 0 obj
-<< /Length 4276 >>
+<< /Length 1716 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -28,46 +28,60 @@ BT /F2 26 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (CCS user guide and spec
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 664 Tm (CCS stores versioned JSON configurations and secrets for applications. An owner maintains one) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 649 Tm (shared template. Each registered client retrieves its own resolved view over HTTPS. A service can) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 634 Tm (keep its configuration in memory and reload it after a version-change notification.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 608 Tm (CCS is deliberately over-engineered for serving JSON configuration. It demonstrates security-first) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 593 Tm (DevSecOps through client isolation tests, reproducible builds and signed restore drills. OWASP ASVS) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 578 Tm (guides application verification, NIST SSDF guides development and release, and the NICE Workforce) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 563 Tm (Framework describes the tasks and skills exercised by developers, reviewers and operators.) Tj ET
-/Span << /ActualText (Features and service contract) >> BDC
-BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 537 Tm (F) Tj /F2 16.8 Tf (EATURES) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (AND) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (SERVICE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CONTRACT) Tj /F2 21 Tf () Tj ET
-EMC
-BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 506 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 506 Tm (Versioned writes with asynchronous status, request idempotency, optimistic concurrency and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 491 Tm (optional write deadlines.) Tj ET
-BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 471 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 471 Tm (Full replacement, recursive partial writes, historical owner reads and revert as a new version. JSON) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 456 Tm (Pointer selects a value or several paths.) Tj ET
-BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 436 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 436 Tm (Per-client overlays and exclusions, one-time credential retrieval, rotation and revocation. An) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 421 Tm (authenticated client sees only its own current resolved view.) Tj ET
-BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 401 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 401 Tm (Optional signed callbacks for operation outcomes and independent client change subscriptions.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 386 Tm (Owners can always retrieve the outcome directly.) Tj ET
-BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 366 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 366 Tm (Encrypted snapshots, pending requests and outstanding credentials. Daily encrypted backups and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 351 Tm (weekly isolated restore checks are included in the installer.) Tj ET
-BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 331 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 331 Tm (Bounded write admission, protected metrics and durable replay after broker or worker interruption.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 311 Tm (The API prefix is /api/v1. HTTP 202 means CCS persisted the operation. Retrieve its status to learn) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 296 Tm (whether it completed, conflicted or failed. A successful read returns appId, version, lastUpdate,) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 281 Tm (configuration and errors. The PHP namespace is CCS. The machine-readable endpoint and schema) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 266 Tm (reference lives in openapi/ccs.json.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 608 Tm (CCS is a DevSecOps reference implementation and security showcase. The JSON configuration and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 593 Tm (secrets service provides a high-assurance testbed. PHP-FPM fits the existing FastCGI/TLS proxy. The) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 578 Tm (extra deployment steps let a reviewer verify mTLS service roles, reproduce the tested images, trace) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 563 Tm (selected NIST SSDF and OWASP ASVS elements to tests, and measure recovery on a second host) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 548 Tm (through an authenticated write. NICE describes the work roles involved. See About CCS and the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 533 Tm (framework map.) Tj ET
 endstream
 endobj
 8 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 9 0 obj
-<< /Length 2636 >>
+<< /Length 3067 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (2) Tj ET
+/Span << /ActualText (Features and service contract) >> BDC
+BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (F) Tj /F2 16.8 Tf (EATURES) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (AND) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (SERVICE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CONTRACT) Tj /F2 21 Tf () Tj ET
+EMC
+BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 669 Tm (-) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 669 Tm (Versioned writes with asynchronous status, request idempotency, optimistic concurrency and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 654 Tm (optional write deadlines.) Tj ET
+BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 634 Tm (-) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 634 Tm (Full replacement, recursive partial writes, historical owner reads and revert as a new version. JSON) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 619 Tm (Pointer selects a value or several paths.) Tj ET
+BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 599 Tm (-) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 599 Tm (Per-client overlays and exclusions, one-time credential retrieval, rotation and revocation. An) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 584 Tm (authenticated client sees only its own current resolved view.) Tj ET
+BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 564 Tm (-) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 564 Tm (Optional signed callbacks for operation outcomes and independent client change subscriptions.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 549 Tm (Owners can always retrieve the outcome directly.) Tj ET
+BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 529 Tm (-) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 529 Tm (Encrypted snapshots, pending requests and outstanding credentials. Daily encrypted backups and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 514 Tm (weekly isolated restore checks are included in the installer.) Tj ET
+BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 494 Tm (-) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 494 Tm (Bounded write admission, protected metrics and durable replay after broker or worker interruption.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 474 Tm (The API prefix is /api/v1. HTTP 202 means CCS persisted the operation. Retrieve its status to learn) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 459 Tm (whether it completed, conflicted or failed. A successful read returns appId, version, lastUpdate,) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 444 Tm (configuration and errors. The PHP namespace is CCS. The machine-readable endpoint and schema) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 429 Tm (reference lives in openapi/ccs.json.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+endobj
+11 0 obj
+<< /Length 2636 >>
+stream
+BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
+0.60 0.75 0.72 RG 54 739 m 558 739 l S
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (3) Tj ET
 /Span << /ActualText (Configuration console) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (C) Tj /F2 16.8 Tf (ONFIGURATION) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CONSOLE) Tj /F2 21 Tf () Tj ET
 EMC
@@ -87,16 +101,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 467 Tm (version change requires
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 452 Tm (their order. See the console instructions.) Tj ET
 endstream
 endobj
-10 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-11 0 obj
+13 0 obj
 << /Length 5272 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (3) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (4) Tj ET
 /Span << /ActualText (System map) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (S) Tj /F2 16.8 Tf (YSTEM) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (MAP) Tj /F2 21 Tf () Tj ET
 EMC
@@ -153,16 +167,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 151 Tm (housekeeping. The separ
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 136 Tm (inventory.) Tj ET
 endstream
 endobj
-12 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-13 0 obj
+15 0 obj
 << /Length 5237 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (4) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (5) Tj ET
 /Span << /ActualText (Install CCS) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (I) Tj /F2 16.8 Tf (NSTALL) Tj /F2 21 Tf ( CCS) Tj ET
 EMC
@@ -203,16 +217,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 138 Tm (extracting the source Z
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 123 Tm (parent directory.) Tj ET
 endstream
 endobj
-14 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 15 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-15 0 obj
+17 0 obj
 << /Length 5281 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (5) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (6) Tj ET
 0.92 0.96 0.95 rg 54 696 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 700 Tm (docker load --input ..\\ccs-staging-images.tar) Tj ET
 0.92 0.96 0.95 rg 54 683 504 13 re f
@@ -252,16 +266,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 151 Tm (Follow the key custody 
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 136 Tm (during an authorized deployment.) Tj ET
 endstream
 endobj
-16 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 17 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-17 0 obj
+19 0 obj
 << /Length 5509 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (6) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (7) Tj ET
 /Span << /ActualText (Installing from source) >> BDC
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (I) Tj /F2 11.2 Tf (NSTALLING) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (FROM) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (SOURCE) Tj /F2 14 Tf () Tj ET
 EMC
@@ -305,16 +319,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 104 Tm (and digest below to ret
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 89 Tm (RabbitMQ definitions.) Tj ET
 endstream
 endobj
-18 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-19 0 obj
+21 0 obj
 << /Length 5617 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (7) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (8) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (Sign in to Docker Hub with an account that can pull from stevenhoyt/ccs. On Windows, run docker) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (login. If you use sudo for Docker on Ubuntu, run sudo -H docker login in PuTTY and use sudo -H) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 670 Tm (docker pull for the command below. Open the displayed activation URL on your workstation and enter) Tj ET
@@ -361,16 +375,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 105 Tm (Replace the example hos
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 90 Tm (store. Confirm that the dispatcher and consumer can complete a write using the next section.) Tj ET
 endstream
 endobj
-20 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 21 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 23 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-21 0 obj
+23 0 obj
 << /Length 5492 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (8) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (9) Tj ET
 /Span << /ActualText (Create a configuration) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (C) Tj /F2 16.8 Tf (REATE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (A) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CONFIGURATION) Tj /F2 21 Tf () Tj ET
 EMC
@@ -434,16 +448,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 147 Tm (lost response requires 
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 132 Tm (HTTP 409.) Tj ET
 endstream
 endobj
-22 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 23 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 25 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-23 0 obj
-<< /Length 2669 >>
+25 0 obj
+<< /Length 2670 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (9) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (10) Tj ET
 0.92 0.96 0.95 rg 54 696 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 700 Tm (function waitCcs\($poll\) {) Tj ET
 0.92 0.96 0.95 rg 54 683 504 13 re f
@@ -478,16 +492,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 493 Tm (The lookup works before
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 478 Tm (token. Refresh the token by exchanging the credential again when needed.) Tj ET
 endstream
 endobj
-24 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 25 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 27 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-25 0 obj
+27 0 obj
 << /Length 2980 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (10) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (11) Tj ET
 /Span << /ActualText (Recover a lost registration response) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (R) Tj /F2 16.8 Tf (ECOVER) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (A) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (LOST) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (REGISTRATION) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (RESPONSE) Tj /F2 21 Tf () Tj ET
 EMC
@@ -512,16 +526,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 409 Tm (hours after the origina
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 394 Tm (hashes and a recovery commitment. Keep proofs out of URLs, transcripts and logs.) Tj ET
 endstream
 endobj
-26 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 27 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 29 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-27 0 obj
+29 0 obj
 << /Length 5207 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (11) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (12) Tj ET
 /Span << /ActualText (Read and modify a configuration) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (R) Tj /F2 16.8 Tf (EAD) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (AND) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (MODIFY) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (A) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CONFIGURATION) Tj /F2 21 Tf () Tj ET
 EMC
@@ -573,16 +587,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 212 Tm (the application setting
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 197 Tm (followed by its exclusions. A client without an assignment sees the application and its own overlay.) Tj ET
 endstream
 endobj
-28 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 29 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 31 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-29 0 obj
+31 0 obj
 << /Length 4707 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (12) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (13) Tj ET
 0.92 0.96 0.95 rg 54 696 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 700 Tm ($graph = @{) Tj ET
 0.92 0.96 0.95 rg 54 683 504 13 re f
@@ -633,16 +647,16 @@ BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 299 Tm (}) Tj ET
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 286 Tm ($mine = sendCcs 'get' @{appId=$app} @{Authorization="Bearer $\($client.accessToken\)"}) Tj ET
 endstream
 endobj
-30 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 31 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 33 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-31 0 obj
+33 0 obj
 << /Length 6249 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (13) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (14) Tj ET
 /Span << /ActualText (Administer an installation) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (A) Tj /F2 16.8 Tf (DMINISTER) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (AN) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (INSTALLATION) Tj /F2 21 Tf () Tj ET
 EMC
@@ -704,16 +718,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 90 Tm (Use the recovery runbook
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 75 Tm (backup before promoting a restored system. See operations.md and backup-restore.md.) Tj ET
 endstream
 endobj
-32 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 33 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 35 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-33 0 obj
+35 0 obj
 << /Length 4876 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (14) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (15) Tj ET
 /Span << /ActualText (Queue recovery and stale writes) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (Q) Tj /F2 16.8 Tf (UEUE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (RECOVERY) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (AND) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (STALE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (WRITES) Tj /F2 21 Tf () Tj ET
 EMC
@@ -752,16 +766,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 231 Tm (reads and coordinate a 
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 216 Tm (version numbers from the lost interval.) Tj ET
 endstream
 endobj
-34 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 35 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 37 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-35 0 obj
+37 0 obj
 << /Length 5484 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (15) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (16) Tj ET
 /Span << /ActualText (Receive optional callbacks) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (R) Tj /F2 16.8 Tf (ECEIVE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (OPTIONAL) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CALLBACKS) Tj /F2 21 Tf () Tj ET
 EMC
@@ -806,30 +820,30 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 88 Tm (seconds. In the release 
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 73 Tm (recipient. A replacement notifier can resend the same delivery ID after that lease expires.) Tj ET
 endstream
 endobj
-36 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 37 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 39 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-37 0 obj
+39 0 obj
 << /Length 556 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (16) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (17) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (The attempts field counts outcomes CCS recorded. Check the owner operation status and fetch the) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (latest authorized view to reconcile missed notifications.) Tj ET
 endstream
 endobj
-38 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 39 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 41 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-39 0 obj
+41 0 obj
 << /Length 5386 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (17) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (18) Tj ET
 /Span << /ActualText (Release qualification) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (R) Tj /F2 16.8 Tf (ELEASE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (QUALIFICATION) Tj /F2 21 Tf () Tj ET
 EMC
@@ -871,16 +885,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 102 Tm (authorized write. The P
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 87 Tm (describes source fencing, cutover and rollback.) Tj ET
 endstream
 endobj
-40 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 41 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 43 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-41 0 obj
+43 0 obj
 << /Length 5819 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (18) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (19) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (The updated release verifier requires certificate-only evidence for PostgreSQL 18.7. Both local) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (candidate images passed 193 tests and 3,214 assertions each. See the release-gate results, signed) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 670 Tm (installation and migration receipt.) Tj ET
@@ -920,16 +934,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 98 Tm (Maximum-level PHPStan an
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 83 Tm (service manifests. The 17-to-18 migration exercised interrupted promotion and fenced fallback. See the) Tj ET
 endstream
 endobj
-42 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 43 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 45 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-43 0 obj
+45 0 obj
 << /Length 5694 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (19) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (20) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (rc.5 results and final staging procedure.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 674 Tm (On December 10, the rc.4 hosted qualification branch passed the 193-test PostgreSQL suite, signed) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (migration and fenced fallback using the published PostgreSQL manifest. Decision-edge coverage) Tj ET
@@ -969,16 +983,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 97 Tm (bin/backup.php verify BA
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 71 Tm (CCS records the selection and verifies the archive before restoring. The current checkpoint continues) Tj ET
 endstream
 endobj
-44 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 45 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 47 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-45 0 obj
+47 0 obj
 << /Length 5412 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (20) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (21) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (to identify the latest approved backup. A successful restore adds a historical recovery event to the) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (recovered audit log.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 659 Tm (If the recovery log records the historical selection and the database connection then fails, the selection) Tj ET
@@ -1017,16 +1031,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 101 Tm (revocation list, it rej
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 86 Tm (through the proxy with the replacement certificate.) Tj ET
 endstream
 endobj
-46 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 47 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 49 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-47 0 obj
+49 0 obj
 << /Length 5451 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (21) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (22) Tj ET
 /Span << /ActualText (Published evaluation image) >> BDC
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (P) Tj /F2 11.2 Tf (UBLISHED) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (EVALUATION) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (IMAGE) Tj /F2 14 Tf () Tj ET
 EMC
@@ -1067,16 +1081,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 92 Tm (The notifier image passe
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 77 Tm (completed 635,234 reads at 7.35 reads per second. Read p95 was 266 ms against the 250 ms limit. All) Tj ET
 endstream
 endobj
-48 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 49 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+50 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 51 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-49 0 obj
+51 0 obj
 << /Length 5277 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (22) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (23) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 700 Tm (31,763 accepted writes committed and write completion p99 was 1,386 ms against the 1,500 ms limit.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 685 Tm (The workload failed its read latency objective. The later rc.6 run passed the latency objective. See the) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 670 Tm (qualification register.) Tj ET
@@ -1116,16 +1130,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 134 Tm (application services ra
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 119 Tm (verification report.) Tj ET
 endstream
 endobj
-50 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 51 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+52 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 53 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-51 0 obj
+53 0 obj
 << /Length 2447 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (23) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (24) Tj ET
 0.92 0.96 0.95 rg 54 696 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 700 Tm (sha256:c86656b7fdffb5a36fa3b0b7bbd1b107a555fd03736f559ddc406eabf0689bee) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 675 Tm (Two simulated callers used 10 KiB configurations with a 5% target write share. All 53,801 checks) Tj ET
@@ -1144,16 +1158,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 451 Tm (certificate, hybrid TLS
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 436 Tm (agreed operating targets.) Tj ET
 endstream
 endobj
-52 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 53 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+54 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 55 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-53 0 obj
+55 0 obj
 << /Length 5745 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (24) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (25) Tj ET
 /Span << /ActualText (Asset inventory) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (A) Tj /F2 16.8 Tf (SSET) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (INVENTORY) Tj /F2 21 Tf () Tj ET
 EMC
@@ -1197,16 +1211,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 97 Tm (Persistent PostgreSQL vo
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 82 Tm (access metadata, operation status, audit, outbox and callback records. database/migrations/) Tj ET
 endstream
 endobj
-54 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 55 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+56 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 57 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-55 0 obj
+57 0 obj
 << /Length 4722 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (25) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (26) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 700 Tm (contains schema history.) Tj ET
 BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 680 Tm (-) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 680 Tm (Broker volume. rabbitmq holds broker state and work references. The dispatcher, consumer, notifier) Tj ET
@@ -1243,16 +1257,16 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 243 Tm (production secrets in t
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 228 Tm (boundaries.) Tj ET
 endstream
 endobj
-56 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 57 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
+58 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 59 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
-57 0 obj
-<< /Length 5308 >>
+59 0 obj
+<< /Length 5814 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
 BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 35 Tm (CCS) Tj ET
-BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (26) Tj ET
+BT /F1 9 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 527 35 Tm (27) Tj ET
 /Span << /ActualText (Release candidate recovery) >> BDC
 BT /F2 21 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 700 Tm (R) Tj /F2 16.8 Tf (ELEASE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (CANDIDATE) Tj /F2 21 Tf ( ) Tj /F2 16.8 Tf (RECOVERY) Tj /F2 21 Tf () Tj ET
 EMC
@@ -1287,72 +1301,77 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 273 Tm (47.476092 seconds. Both
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 258 Tm (points were reverified on 26 December. The December 24 images failed the current dependency scan.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 243 Tm (Three clean builds reproduced each refreshed runtime image. All three images passed local scans. The) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 228 Tm (refreshed application and database passed 219 tests with 3,589 assertions. See the refresh record and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 213 Tm (replay procedure. The complete signed recovery transcript and final candidate soak remain open. See) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 198 Tm (the engineering review, two-host procedure and control register.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 213 Tm (replay procedure. On December 26 the refreshed Windows-to-Calare warm promotion measured an) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 198 Tm (RPO upper bound of 30.147332 seconds and an RTO upper bound of 62.106185 seconds. The) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 183 Tm (promoted site rotated a client credential and produced a third signed backup that restored in a separate) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 168 Tm (database. The full release-signed recovery transcript and final candidate soak remain open. See the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 153 Tm (timing and custody record. See the engineering review, two-host procedure and control register.) Tj ET
 endstream
 endobj
 xref
-0 58
+0 60
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000290 00000 n 
-0000000360 00000 n 
-0000000435 00000 n 
-0000000503 00000 n 
-0000000649 00000 n 
-0000004976 00000 n 
-0000005122 00000 n 
-0000007809 00000 n 
-0000007957 00000 n 
-0000013281 00000 n 
-0000013429 00000 n 
-0000018718 00000 n 
-0000018866 00000 n 
-0000024199 00000 n 
-0000024347 00000 n 
-0000029908 00000 n 
-0000030056 00000 n 
-0000035725 00000 n 
-0000035873 00000 n 
-0000041417 00000 n 
-0000041565 00000 n 
-0000044286 00000 n 
-0000044434 00000 n 
-0000047466 00000 n 
-0000047614 00000 n 
-0000052873 00000 n 
-0000053021 00000 n 
-0000057780 00000 n 
-0000057928 00000 n 
-0000064229 00000 n 
-0000064377 00000 n 
-0000069305 00000 n 
-0000069453 00000 n 
-0000074989 00000 n 
-0000075137 00000 n 
-0000075744 00000 n 
-0000075892 00000 n 
-0000081330 00000 n 
-0000081478 00000 n 
-0000087349 00000 n 
-0000087497 00000 n 
-0000093243 00000 n 
-0000093391 00000 n 
-0000098855 00000 n 
-0000099003 00000 n 
-0000104506 00000 n 
-0000104654 00000 n 
-0000109983 00000 n 
-0000110131 00000 n 
-0000112630 00000 n 
-0000112778 00000 n 
-0000118575 00000 n 
-0000118723 00000 n 
-0000123497 00000 n 
-0000123645 00000 n 
+0000000297 00000 n 
+0000000367 00000 n 
+0000000442 00000 n 
+0000000510 00000 n 
+0000000656 00000 n 
+0000002423 00000 n 
+0000002569 00000 n 
+0000005687 00000 n 
+0000005835 00000 n 
+0000008523 00000 n 
+0000008671 00000 n 
+0000013995 00000 n 
+0000014143 00000 n 
+0000019432 00000 n 
+0000019580 00000 n 
+0000024913 00000 n 
+0000025061 00000 n 
+0000030622 00000 n 
+0000030770 00000 n 
+0000036439 00000 n 
+0000036587 00000 n 
+0000042131 00000 n 
+0000042279 00000 n 
+0000045001 00000 n 
+0000045149 00000 n 
+0000048181 00000 n 
+0000048329 00000 n 
+0000053588 00000 n 
+0000053736 00000 n 
+0000058495 00000 n 
+0000058643 00000 n 
+0000064944 00000 n 
+0000065092 00000 n 
+0000070020 00000 n 
+0000070168 00000 n 
+0000075704 00000 n 
+0000075852 00000 n 
+0000076459 00000 n 
+0000076607 00000 n 
+0000082045 00000 n 
+0000082193 00000 n 
+0000088064 00000 n 
+0000088212 00000 n 
+0000093958 00000 n 
+0000094106 00000 n 
+0000099570 00000 n 
+0000099718 00000 n 
+0000105221 00000 n 
+0000105369 00000 n 
+0000110698 00000 n 
+0000110846 00000 n 
+0000113345 00000 n 
+0000113493 00000 n 
+0000119290 00000 n 
+0000119438 00000 n 
+0000124212 00000 n 
+0000124360 00000 n 
 trailer
-<< /Size 58 /Root 1 0 R >>
+<< /Size 60 /Root 1 0 R >>
 startxref
-129005
+130226
 %%EOF

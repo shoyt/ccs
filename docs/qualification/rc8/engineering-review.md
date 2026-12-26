@@ -1,6 +1,6 @@
 # December 26 engineering review
 
-**The published rc.8 fails its current dependency scan.** Six of the thirteen stable-gate reports have been assembled with SHA-512 hashes of their evidence. The machine-readable index identifies each prepared report, its immutable subject and the disposition of every other gate. The two recovery points have verified backup signatures. The offline release signer still needs a complete recovery transcript and the remaining mandatory reports. [Evidence index](evidence-index.json)
+**The December 24 rc.8 images failed the December 26 dependency scan.** The published refresh passed its scans and the [warm two-host drill](recovery.md). Six of the thirteen stable-gate reports have been assembled with SHA-512 hashes of their evidence. The machine-readable index identifies each prepared report, its immutable subject and the disposition of every other gate. The two recovery points have verified backup signatures. The offline release signer still needs a complete recovery transcript and the remaining mandatory reports. [Evidence index](evidence-index.json)
 
 | Exact-image check | Result |
 | --- | --- |

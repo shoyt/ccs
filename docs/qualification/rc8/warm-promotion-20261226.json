@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-26",
+  "harnessCommit": "de08404e75fa47aac3aa701cfd3d3d01f425412b",
+  "productionSource": "efca3f1ca1c9a113bf6aa7c4c858777e0a613537",
+  "platform": "linux/amd64",
+  "images": {
+    "application": "sha256:60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956",
+    "postgres": "sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f",
+    "rabbitmq": "sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5"
+  },
+  "topology": "Windows Docker Desktop source, Calare Ubuntu warm standby, one monotonic observer clock",
+  "observer": {
+    "rpoUpperBoundUs": 30147332,
+    "rtoUpperBoundUs": 62106185,
+    "bothUnder900Seconds": true
+  },
+  "observed": {
+    "owners": 5,
+    "applications": 5,
+    "versionsDecryptedBeforeReplay": 5,
+    "outboxAtCapture": 2,
+    "replayed": 1,
+    "deferredVerified": 1,
+    "sourceWriteProbeExit": 1,
+    "promotedWriteVersion": 3,
+    "receiverAcknowledgementReconciled": true,
+    "postPromotionClientRotationVerified": true,
+    "postRecoveryVersionsDecrypted": 9,
+    "backupSequences": [
+      1,
+      2,
+      3
+    ]
+  },
+  "archive": {
+    "file": "rc8-warm-recovery.tar.gz",
+    "verifiedEntries": 35,
+    "sha512": "ea524c32978f276116a78a73489128e31804420769e5913244375f760224ad91c4548ade5b678e18bdc76c5401320fcb0d49a5c07d90874c83c7e7f36deebfa9",
+    "innerManifestSha512": "06f5e7c192ecedaa22505e487d308c9f2181d578b0f5725f0eca093b5e79d2ad0bdfe34d1f699aad4eaa516dd3e87fe72af52c33eaaecbb2392fc570658280cc",
+    "signatures": "Backup-role CMS signatures on the three encrypted backups. Observer records are unsigned."
+  },
+  "qualification": {
+    "warmTiming": "passed",
+    "completeReleaseTranscript": "open",
+    "stableReleaseSignature": "pending",
+    "finalSoak": "pending"
+  }
+}

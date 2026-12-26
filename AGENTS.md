@@ -1,10 +1,10 @@
 # CCS project instructions
 
+CCS is a DevSecOps reference implementation and security showcase built around a high-assurance JSON configuration and secrets service. Review PHP-FPM in the context of the existing FastCGI/TLS deployment. Evaluate each additional operational step by the property it verifies. Trace selected NIST SSDF and OWASP ASVS elements to implementation and tests. Check reproducible builds against exact digests, mTLS identities against database roles, and disaster recovery against observed off-host RPO and RTO. Record the limits of each result and challenge complexity that serves no documented control. [Project purpose](ABOUT.md) · [Framework map](docs/qualification/framework-map.md) · [Qualification evidence](docs/qualification/rc8/refresh.md)
+
 Apply the owner’s [comprehensive engineering and production hardening mandate](docs/engineering-mandate.md) to rc.8 and subsequent qualification. Both Tier 1 recovery objectives are strictly below 15 minutes. Retain the independent two-host evidence, run the final soak last and commit and push directly to `master`. Open a pull request only when the owner explicitly requests one.
 
 CCS implements owner-defined reusable layers and client assignments within one application. Preserve the existing flat template contract. The API fields, graph bounds, resolution order and migration are documented in [the inheritance decision](docs/decisions/013-configuration-layers.md).
-
-CCS deliberately over-engineers a configuration service to demonstrate security-first DevSecOps. The README explains the OWASP, NIST SSDF and NICE framework roles. Keep design decisions traceable to threats, tests and release evidence.
 
 Read PROJECT_CCS_AGENT_SPEC.md in full. It is the original v2 contract. Apply the following owner amendments wherever the original differs.
 

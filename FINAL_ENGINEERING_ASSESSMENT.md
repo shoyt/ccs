@@ -13,7 +13,7 @@
 | Cryptographic assurance | 9.1 | 9.1 | 9.0 | 9.0 | Catalog vector and lifecycle evidence by provider | Independent assessment |
 | API | 9.6 | 9.6 | 8.5 | 8.5 | Execute remaining documented examples through HTTPS | — |
 | Resilience | 9.7 | 9.7 | 8.5 | 8.5 | Combined notifier and maintenance outage under load | — |
-| Disaster recovery | 9.6 | 9.6 | 8.5 | 8.5 | Collect all receipts together on refreshed images | Calare Docker access |
+| Disaster recovery | 9.6 | 9.6 | 8.5 | 8.5 | Export formal per-control receipts and verify deployment-scale recovery | Site custody and independent signer |
 | Testing | 9.7 | 9.7 | 9.0 | 9.0 | Review remaining coverage paths and critical mutations | Independent mutation scope |
 | Maintainability | 9.2 | 9.2 | 8.5 | 8.5 | Finish component-level transactional review | — |
 | Documentation | 9.8 | 9.8 | 9.0 | 9.0 | Verify all deployment examples from a clean site | Site-specific operating details |
@@ -22,7 +22,7 @@
 
 The [refreshed build record](docs/qualification/rc8/refresh.md) identifies the exact separately tested remediation manifests. The [gate index](docs/qualification/rc8/evidence-index.json) refers to the published December 24 candidate.
 
-**Decision as of 26 December 2026.** The December 24 runtime images fail the current dependency scan. Each refreshed runtime image reproduced in three clean builds and passed its local scan. The refreshed app/database passed 219 tests with 3,589 assertions. The warm-standby timing result remains valid for the December 24 images. Six gate reports and a digest-verified private recovery handoff are prepared. Formal recovery qualification and the final soak remain open. [Evidence and separate image subjects](docs/qualification/rc8/engineering-review.md)
+**Decision as of 26 December 2026.** The December 24 runtime images fail the current dependency scan. Each refreshed runtime image reproduced in three clean builds and passed its local scan. The refreshed app/database passed 219 tests with 3,589 assertions. The refreshed warm standby met both timing targets (RPO ≤30.147332 s, RTO ≤62.106185 s). Three signed backups and a 35-entry recovery handoff were independently rechecked on the workstation. [Warm promotion](docs/qualification/rc8/warm-promotion-20261226.json) Six gate reports and a digest-verified private recovery handoff are prepared. Formal recovery qualification and the final soak remain open. [Evidence and separate image subjects](docs/qualification/rc8/engineering-review.md)
 
 The original baseline is `1f346e8`. The current packaged application was built at `efca3f1` and verified against the checkout at `0083b29`. The local and hosted suites passed 218 tests with 3,578 assertions. The browser workflow and all six hosted qualification jobs passed. [Candidate evidence and exact image](docs/qualification/rc8/README.md)
 

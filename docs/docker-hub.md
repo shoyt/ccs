@@ -4,7 +4,7 @@ The December 26 rc.8 application, PostgreSQL 18.7 and RabbitMQ runtime images ar
 
 CCS is a self-hosted configuration and secrets service. An application owner manages a versioned JSON template. Each client authenticates to retrieve its own resolved settings. Owners can replace the full template, merge partial changes, read history, and revert a version.
 
-CCS is deliberately over-engineered for serving JSON configuration. It is a working example of security-first DevSecOps. A reviewer can trace client isolation from a threat to a test, reproduce the image that passed it, or follow an operator through a signed backup restore. OWASP ASVS supplies application security requirements, the NIST Secure Software Development Framework guides development and release practices, and the NICE Workforce Framework describes the work and skills those tasks demonstrate. [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [NIST SSDF](https://csrc.nist.gov/projects/ssdf) · [NICE Workforce Framework](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center)
+CCS is a DevSecOps reference implementation and security showcase. PHP-FPM serves a high-assurance JSON configuration and secrets testbed behind the existing proxy. Reviewers can trace selected NIST SSDF and OWASP ASVS elements to tests, compare reproducible image digests, verify mTLS service roles and inspect measured two-host disaster recovery. [About CCS](https://github.com/shoyt/ccs/blob/master/ABOUT.md)
 
 PostgreSQL records encrypted snapshots, audit events and accepted writes. RabbitMQ distributes recoverable work references. Expected versions and idempotency keys protect updates during retries. Optional signed HTTPS callbacks notify callers and subscribers. CCS also provides ML-DSA-65 access tokens, credential rotation and revocation, encrypted backups, signed manifests and independently held recovery checkpoints.
 
@@ -12,7 +12,7 @@ For a walk from each CCS feature to its requirement, development practice, work 
 
 ## Evaluate 1.0.0-rc.8
 
-The integrated Linux/amd64 candidate includes owner recovery, recursive inheritance and the configuration and health console. The separate-host promotion drill and final 24-hour soak are outstanding. [Recovery status and operator procedure](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/recovery.md)
+The integrated Linux/amd64 candidate includes owner recovery, recursive inheritance and the configuration and health console. The refreshed separate-host warm promotion met both 15-minute objectives. The final 24-hour soak remains outstanding. [Recovery status and operator procedure](https://github.com/shoyt/ccs/blob/master/docs/qualification/rc8/recovery.md)
 
 ```sh
 docker pull --platform linux/amd64 stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
