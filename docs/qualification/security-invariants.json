@@ -180,7 +180,7 @@
       "threat": "A credential issued to one service grants the privileges of another",
       "asvs": "V12.1.3",
       "nist": "AC-3",
-      "implementation": "compose.certificate.yaml",
+      "implementation": "deploy/compose.certificate.yaml",
       "positive": "tests/System/pg-cert-login.ps1",
       "negative": "tests/System/pg-cert/check.php"
     },

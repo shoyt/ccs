@@ -6,7 +6,7 @@ Use the rows below with [the original verification matrix](../../requirements.md
 
 | Invariant | Enforcement | Automated exercise | Operational implication |
 | --- | --- | --- | --- |
-| Only a version-checked snapshot becomes current | Operations.php, Template.php, PostgreSQL transaction and history uniqueness | WritersTest, ConfigurationWriteTest, LifecycleTest | Conflicting writes require a fresh read and expectedVersion. |
+| Only a version-checked snapshot becomes current | Operations.php, Template.php, PostgreSQL transaction and history uniqueness | WritersTest, ConfigurationWriteTest, LifecycleTest | Conflicting writes require a fresh read and version. |
 | Clients resolve one tenant-scoped view; owners define the graph | Service.php, snapshot lookup, client overlay derivation, migration 014 | ConfigurationLayersTest, ClientEditTest, http-contract.php | Empty overlay inherits the full ancestor chain. GUI permissions are secondary to server checks. |
 | Accepted work survives message redelivery | Operations.php, operation and transactional outbox rows | WritersTest, ack-boundary.ps1, broker-outage.ps1 | Poll operation status and reuse the idempotency key when retrying submissions. |
 | A saved code replaces owner credentials once | OwnerRecovery.php holds the application lock; redemption, retirement, audit and notices share a transaction | OwnerRecoveryTest, CallbackDeliveryTest, pg-cert-login.ps1 | Keep the second code offline for a lost response. Re-enroll after restore. |

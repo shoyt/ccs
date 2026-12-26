@@ -1,5 +1,10 @@
 # CCS implementation and verification record
 
+## Write precondition
+
+The owner selected `version` for reads and writes. After a read at version 7, an owner or client editing its configuration sends `"version": 7`. CCS assigns version 8 at commit. Omit the field on initial registration. When upgrading from the December 26 refresh, update callers and the console together. Older callers using the superseded write field receive an error. Stored history, pending operations and idempotency records retain their existing encoding.
+
+
 On the configuration-layers branch, the owner's extension to requirements 2.6–2.11 versions an application's layer graph and assignments together with its template. Tests cover parent edits, sibling isolation, cycle rejection, historical reads and revert. [Decision and API example](decisions/013-configuration-layers.md) · [Integration tests](../tests/Integration/LifecycleTest.php)
 
 The supported installer uses patched PostgreSQL 18.7, TLS 1.3 and certificate-only network logins with exact role maps. Release requires a passing certificate-only transport check on the candidate. [Installer and migration evidence](qualification/postgres18-install/README.md)
@@ -28,7 +33,7 @@ This record follows section 2 of the [v2 contract](../PROJECT_CCS_AGENT_SPEC.md)
 | --- | --- | --- |
 | 1–3. Owner and asynchronous registration | `Operations::accept` reserves the two public identities, hashes the one-time bootstrap credential and durably records work before HTTP 202. Status and authenticated retry use the original operation. | [Lifecycle](../tests/Integration/LifecycleTest.php), [HTTP smoke](../tests/System/http-contract.php), [API and database restart](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/restart.json) |
 | 4. Idempotency | PostgreSQL serializes a supplied key, checks the digest of a sorted request and returns the original operation. Duplicate registration never reissues the credential. | [2, 10 and 100 duplicate submissions and 100 competing updates](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/races.json) |
-| 5–6. Integrity and versions | Migrations enforce keys, relations, current-version consistency, uniqueness and immutable payloads. A configuration lock covers expectedVersion, registry reconciliation, snapshot, audit and delivery creation. Revert appends a version. | [Schema](../tests/Integration/SchemaTest.php), [migration round trip](../tests/Integration/MigrationsTest.php), [concurrent writers](../tests/Concurrency/WritersTest.php) |
+| 5–6. Integrity and versions | Migrations enforce keys, relations, current-version consistency, uniqueness and immutable payloads. A configuration lock covers version, registry reconciliation, snapshot, audit and delivery creation. Revert appends a version. | [Schema](../tests/Integration/SchemaTest.php), [migration round trip](../tests/Integration/MigrationsTest.php), [concurrent writers](../tests/Concurrency/WritersTest.php) |
 | 7–8. Template and overlays | Full writes replace. Partial writes merge before normalization. Missing keys survive, null creates or replaces a value, and arrays replace whole. Normalization removes the exact owner ID from the registry. Resolution applies exclusions after merging. Exact JSON numbers survive encryption and response encoding. | [Merge properties](../tests/Unit/ConfigurationWriteTest.php), [resolver](../tests/Unit/ResolverTest.php), [number fidelity](../tests/Unit/DocumentJsonTest.php), [HTTP round trip](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/http-contract.json) |
 | 9–10. Registry and revocation | Full replacement reconciles the complete registry. Partial updates preserve omitted clients. Individual removal followed by reintroduction issues fresh credentials. Configuration revoke and reinstate preserve client and owner credentials. | [Lifecycle](../tests/Integration/LifecycleTest.php), [in-flight requests during revocation](../tests/Concurrency/RevocationTest.php) |
 | 11–13. Reads and pointers | Owner views include template, base, client resolution and retained history. Live client reads select only the current authorized view. Multi-path reads collect all errors before returning. JSON null and a missing path have distinct outcomes. | [Resolver](../tests/Unit/ResolverTest.php), [200 seeded pointer cases](../tests/Unit/PointerPropertyTest.php), [mixed read/write workload](../tests/load/workload.js) |
@@ -86,7 +91,7 @@ The release run retained 378 CPU, memory and process samples across six containe
 
 ## Reproducing the local checks
 
-After the queue changes, a 60-second mixed workload with four callers passed 3,881 checks across 1,519 iterations. All 316 accepted writes reached a terminal outcome, with 173 commits and 143 expected version conflicts. A subsequent database query found zero pending outbox rows. Run `tests/load/workload.js` through `compose.load.yaml` with CCS_SCENARIO=mixed, CCS_SECONDS=60, CCS_VUS=4, CCS_WRITE_PERCENT=20 and CCS_REPORT=queue-mixed to repeat it. The one-hour mixed soak above covers the subsequent callback and audit release. [Queue workload report](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/queue-mixed.json)
+After the queue changes, a 60-second mixed workload with four callers passed 3,881 checks across 1,519 iterations. All 316 accepted writes reached a terminal outcome, with 173 commits and 143 expected version conflicts. A subsequent database query found zero pending outbox rows. Run `tests/load/workload.js` through `deploy/compose.load.yaml` with CCS_SCENARIO=mixed, CCS_SECONDS=60, CCS_VUS=4, CCS_WRITE_PERCENT=20 and CCS_REPORT=queue-mixed to repeat it. The one-hour mixed soak above covers the subsequent callback and audit release. [Queue workload report](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/queue-mixed.json)
 
 Run from the repository root in PowerShell with Docker Compose. Use a fresh project name for each independent system and synthetic passwords. The fault scripts intentionally stop services in the selected disposable project. The test database is separate from the system database.
 
@@ -97,12 +102,12 @@ $env:CCS_TEST_PASSWORD = [guid]::NewGuid().ToString('N')
 $env:CCS_LOCAL_PORT = '18435'
 $project = 'ccs-system-verify'
 docker compose build api postgres rabbitmq
-docker compose -p ccs-test-verify -f compose.test.yaml run --rm tests
+docker compose --project-directory . -p ccs-test-verify -f deploy/compose.test.yaml run --rm tests
 docker run --rm --network none -v "${PWD}:/app:ro" ccs-local:dev php scripts/check-source.php
 ./tests/Security/gitignore.ps1
 docker compose -p $project up --no-build -d
 docker run --rm --network "${project}_default" -v "${PWD}/tests:/app/tests:ro" ccs-local:dev php tests/System/http-contract.php
-docker compose -p $project -f compose.yaml -f compose.load.yaml run --rm k6 run --quiet /scripts/races.js
+docker compose -p $project -f compose.yaml -f deploy/compose.load.yaml run --rm k6 run --quiet /scripts/races.js
 ./tests/load/matrix.ps1 -Project $project
 ./tests/load/scale.ps1 -Project $project
 ./tests/load/soak.ps1 -Project $project
@@ -114,12 +119,12 @@ docker compose -p $project -f compose.yaml -f compose.load.yaml run --rm k6 run 
 ./tests/load/burst.ps1
 ./tests/System/production.ps1
 docker compose -p $project down
-docker compose -p ccs-test-verify -f compose.test.yaml down
+docker compose --project-directory . -p ccs-test-verify -f deploy/compose.test.yaml down
 ```
 
 The runner verifies the pinned PHPUnit 12.5.1 PHAR. To use an existing copy offline, bind-mount it read-only at `/tmp/phpunit-12.5.1.phar` on the tests service. For the S3 fixture, pass `-MinioBinary` and the path to the Linux MinIO release binary to the backup test. The script verifies its digest and runs it with loopback HTTPS in a container with external networking disabled. [Restore fixture](../tests/Recovery/verify-backup.ps1)
 
-For release verification, set CCS_RELEASE_IMAGE to the local immutable image reference and add `-f compose.release-test.yaml` after `-f compose.test.yaml` in the PHPUnit command. This mounts the test harness and OpenAPI contract while using the application's PHP code and migrations from the image. Confirm the API and worker container image IDs match the release image before and after the soak.
+For release verification, set CCS_RELEASE_IMAGE to the local immutable image reference and add `-f deploy/compose.release-test.yaml` after `-f deploy/compose.test.yaml` in the PHPUnit command. This mounts the test harness and OpenAPI contract while using the application's PHP code and migrations from the image. Confirm the API and worker container image IDs match the release image before and after the soak.
 
 For static analysis, run PHPStan 2.1.32 at level 5 on `src bin public` using `--autoload-file=bootstrap.php`. Composer validated the manifest, warned that it declares no license, and reported that there were no installed dependency packages to audit. PHP extensions and OS packages are covered separately by the image scans. The OpenAPI contract test resolves local references and checks routes, parameters and operation IDs. External interoperability certification is outside the evidence of that test. [PHPStan report](https://github.com/shoyt/ccs/blob/2793a7729d2b40fe1cc73d6f5279fe4ab9820eec/docs/test-results/phpstan.json) · [OpenAPI checks](../tests/Unit/ContractTest.php)
 

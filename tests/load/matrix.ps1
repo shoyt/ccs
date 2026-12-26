@@ -7,7 +7,7 @@ function runLoad([string]$Scenario,[int]$Vus,[int]$Bytes,[int]$WritePercent,[str
     $env:CCS_SECONDS='10'
     $env:CCS_WRITE_PERCENT="$WritePercent"
     $env:CCS_REPORT=$Report
-    & docker compose -p $Project -f compose.yaml -f compose.load.yaml run --rm -T --no-deps k6
+    & docker compose -p $Project -f compose.yaml -f deploy/compose.load.yaml run --rm -T --no-deps k6
     if ($LASTEXITCODE) {throw "Load scenario failed: $Report"}
 }
 foreach ($bytes in 1024,10240,102400,1048576) {

@@ -2,7 +2,7 @@
 
 The owner can share a set of defaults among selected clients in one application. A layer has one optional parent. An assignment names a registered client and its deepest layer. Parents and assignments resolve only inside the same application's version. The owner controls writes and can inspect the graph using `mode: "inheritance"`.
 
-For example, send this body with an initial registration. A subsequent update also needs the owner's token, `appId` and `expectedVersion`.
+For example, send this body with an initial registration. A subsequent update also needs the owner's token, `appId` and `version`.
 
 ```json
 {

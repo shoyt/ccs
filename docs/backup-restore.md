@@ -24,14 +24,14 @@ The [Windows installer](../install.ps1) provisions the writer, verifier and reco
 
 Run `php bin/backup.php recipient:init /protected/new-recipient` in the built CCS image with a private volume. The generated public ML-KEM-768 key goes to the backup writer. The private key goes to the isolated verifier. Keep an offline recovery copy and retain the matching recipient key for the lifetime of its backups.
 
-Set CCS_RECIPIENT_DIR and a distinct CCS_RESTORE_PASSWORD. Start daily backups and weekly verification with `docker compose -f compose.yaml -f compose.backup.yaml --profile backup up -d`. The writer captures a PostgreSQL dump, then the matching key store, encrypts both streams with backup identity binding and publishes the directory atomically. The verifier restores into a fresh database on an internal Docker network, decrypts historical versions and replays pending work. Callback workers are absent from the verification network. Failures produce structured alert events on stderr. Route those events to the deployment's alert receiver.
+Set CCS_RECIPIENT_DIR and a distinct CCS_RESTORE_PASSWORD. Start daily backups and weekly verification with `docker compose -f compose.yaml -f deploy/compose.backup.yaml --profile backup up -d`. The writer captures a PostgreSQL dump, then the matching key store, encrypts both streams with backup identity binding and publishes the directory atomically. The verifier restores into a fresh database on an internal Docker network, decrypts historical versions and replays pending work. Callback workers are absent from the verification network. Failures produce structured alert events on stderr. Route those events to the deployment's alert receiver.
 
 Default retention keeps daily, weekly and monthly representatives over 30 days, 12 weeks and 12 months. Set CCS_KEEP_DAYS, CCS_KEEP_WEEKS and CCS_KEEP_MONTHS in the writer's environment to override these intervals. PostgreSQL configuration history and backup retention are separate.
 
 For production backups, provide the isolated restore password in `secrets/restore-password` or set `CCS_RESTORE_SECRET_PATH`. Set `CCS_RECIPIENT_DIR` to the protected directory containing the public and private recipient files. Apply the production and backup overrides from the same source revision as the running image. The ccs_backup login reads the snapshot and advances the backup sequence. The verifier uses its separate restore cluster.
 
 ```powershell
-docker compose -f compose.yaml -f compose.production.yaml -f compose.backup.yaml -f compose.backup.production.yaml --profile backup up -d
+docker compose -f compose.yaml -f deploy/compose.production.yaml -f deploy/compose.backup.yaml -f deploy/compose.backup.production.yaml --profile backup up -d
 ```
 
 An S3 outage leaves the current archive ID pending in the writer's checkpoint. Each retry uploads the same local archive. The verifier authenticates pending encrypted payloads and reports work deferred by a future retry deadline separately from the work replayed immediately. [Production-mode verification](../tests/System/production.ps1)

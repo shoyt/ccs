@@ -36,14 +36,14 @@ final class Operations
     {
         $initial = !property_exists($request, 'appId');
         if ($clientEdit && ($initial || ($actor['type'] ?? null) !== 'client' || !property_exists($request,'configuration') ||
-            array_diff(array_keys((array)$request),['appId','expectedVersion','configuration','idempotencyKey']))) {
+            array_diff(array_keys((array)$request),['appId','version','configuration','idempotencyKey']))) {
             throw new Problem(403,'FORBIDDEN','A client may edit only its own resolved configuration.');
         }
         if (property_exists($request, 'recoveryCommitment') && (!$initial || !isset($request->idempotencyKey)
             || !is_string($request->recoveryCommitment) || !preg_match('/^[0-9a-f]{64}$/D', $request->recoveryCommitment))) {
             throw new Problem(400, 'INVALID_OPERATION', 'Recovery requires an initial registration, an idempotency key and a SHA-256 commitment.');
         }
-        if (array_diff(array_keys((array) $request), ['appId','expectedVersion','configuration','inheritance','writeMode','action','revertToVersion','idempotencyKey','callbackUri','expiresAt','recoveryCommitment']) ||
+        if (array_diff(array_keys((array) $request), ['appId','version','configuration','inheritance','writeMode','action','revertToVersion','idempotencyKey','callbackUri','expiresAt','recoveryCommitment']) ||
             ((property_exists($request, 'writeMode') || property_exists($request, 'inheritance')) && !property_exists($request, 'configuration'))) {
             throw new Problem(400, 'INVALID_OPERATION', 'Unexpected operation field.');
         }
@@ -51,13 +51,13 @@ final class Operations
         if (!$initial && !$actor) {
             throw new Problem(401, 'UNAUTHORIZED', 'Owner authentication required.');
         }
-        if (($initial && ($actor !== null || property_exists($request, 'expectedVersion'))) ||
+        if (($initial && ($actor !== null || property_exists($request, 'version'))) ||
             (!$initial && ((!$clientEdit && $actor['type'] !== 'owner') || $actor['app_id'] !== $appId))) {
             throw new Problem(403, 'FORBIDDEN', 'Operation is unavailable for this identity.');
         }
-        $version = $request->expectedVersion ?? null;
+        $version = $request->version ?? null;
         if (!$initial && (!is_int($version) || $version < 1)) {
-            throw new Problem(400, 'INVALID_VERSION', 'Supply a positive expectedVersion.');
+            throw new Problem(400, 'INVALID_VERSION', 'Supply a positive version.');
         }
         $fields = array_intersect(array_keys((array) $request), ['configuration','revertToVersion','action']);
         if (count($fields) !== 1 || ($initial && !in_array('configuration', $fields, true))) {
@@ -90,6 +90,11 @@ final class Operations
         $key = property_exists($request, 'idempotencyKey') ? Input::identifier($request->idempotencyKey, 'idempotencyKey') : Input::uuid();
         $canonical = clone $request;
         unset($canonical->idempotencyKey);
+        // Preserve the stored request digest for retries across the public field rename.
+        if (!$initial) {
+            $canonical->expectedVersion = $version;
+            unset($canonical->version);
+        }
         $canonicalJson = DocumentJson::encode(Input::canonical($canonical));
         $editor = $clientEdit ? ($actor['id'] ?? throw new Problem(401,'UNAUTHORIZED','Client authentication required.')) : null;
         if ($editor !== null) {$canonicalJson = "client-edit:$editor:".$canonicalJson;}

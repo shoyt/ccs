@@ -105,7 +105,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 13 0 obj
-<< /Length 5272 >>
+<< /Length 5738 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -117,7 +117,10 @@ EMC
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 669 Tm (Follow a request down the center to PostgreSQL. A write returns HTTP 202 after its operation and) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 654 Tm (outbox record are durable. The branches show how the write completes and where optional callbacks) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 639 Tm (go.) Tj ET
-q 1 0 0 1 54 613 cm
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 613 Tm (In the certificate deployment the proxy terminates HTTPS and forwards private FastCGI to PHP-FPM.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 598 Tm (Runtime services authenticate separately to PostgreSQL. Dispatcher and worker connections to) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 583 Tm (RabbitMQ use mutual TLS. See the production trust-boundary diagram and threat model.) Tj ET
+q 1 0 0 1 54 557 cm
 0.2706 0.4078 0.4706 RG 0.2706 0.4078 0.4706 rg 1.4 w 252 -44 m 252 -73 l S 252 -73 m 248 -65 l 256 -65 l h f
 0.2706 0.4078 0.4706 RG 0.2706 0.4078 0.4706 rg 1.4 w 252 -112 m 252 -141 l S 252 -141 m 248 -133 l 256 -133 l h f
 0.2706 0.4078 0.4706 RG 0.2706 0.4078 0.4706 rg 1.4 w 252 -180 m 252 -214 l S 252 -214 m 248 -206 l 256 -206 l h f
@@ -160,11 +163,11 @@ BT /F1 10 Tf 100 Tz 0.2039 0.3294 0.4078 rg 1 0 0 1 327 -226 Tm (Delivery) Tj ET
 BT /F1 10 Tf 100 Tz 0.2039 0.3294 0.4078 rg 1 0 0 1 177 -310 Tm (Commit version) Tj ET
 BT /F1 10 Tf 100 Tz 0.2039 0.3294 0.4078 rg 1 0 0 1 443 -285 Tm (HTTPS) Tj ET
 Q
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 207 Tm (The worker checks the operation in PostgreSQL before committing. Pending outbox rows allow the) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 192 Tm (dispatcher to recover after broker loss. The notifier retries each callback using its stable delivery ID.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 166 Tm (The API and workers use mounted key material for their roles. Maintenance handles rotation and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 151 Tm (housekeeping. The separate backup and restore services and their volumes appear in the asset) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 136 Tm (inventory.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 151 Tm (The worker checks the operation in PostgreSQL before committing. Pending outbox rows allow the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 136 Tm (dispatcher to recover after broker loss. The notifier retries each callback using its stable delivery ID.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 110 Tm (The API and workers use mounted key material for their roles. Maintenance handles rotation and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 95 Tm (housekeeping. The separate backup and restore services and their volumes appear in the asset) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 80 Tm (inventory.) Tj ET
 endstream
 endobj
 14 0 obj
@@ -270,7 +273,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 19 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 19 0 obj
-<< /Length 5509 >>
+<< /Length 5516 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -288,9 +291,9 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 590 Tm (The first build needs a
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 575 Tm (port for PHP-FPM.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 549 Tm (Use the installer and guide from the same revision of the shoyt/ccs repository on GitHub. Provision the) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 534 Tm (backup signing key, verification certificate and checkpoint directory before running the installer.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 508 Tm (For the PostgreSQL 18.7 profile, obtain the reviewed checkout containing compose.certificate.yaml.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 493 Tm (Have the PKI custodian provision separate Docker volumes for the main database, recovery cluster) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 478 Tm (and broker. Set the three names in the installer session.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 508 Tm (For the PostgreSQL 18.7 profile, obtain the reviewed checkout containing) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 493 Tm (deploy/compose.certificate.yaml. Have the PKI custodian provision separate Docker volumes for the) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 478 Tm (main database, recovery cluster and broker. Set the three names in the installer session.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 452 Tm (Load the PostgreSQL and RabbitMQ service images for rc.7 by their Linux/amd64 manifest digests.) Tj ET
 0.92 0.96 0.95 rg 54 422 504 13 re f
 BT /F3 9 Tf 64 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 426 Tm (docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.7@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413) Tj ET
@@ -530,7 +533,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 29 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 29 0 obj
-<< /Length 5207 >>
+<< /Length 5191 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -547,7 +550,7 @@ BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 613 Tm ($view = sendCcs 'get' @{
 0.92 0.96 0.95 rg 54 596 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 600 Tm ($change = @{) Tj ET
 0.92 0.96 0.95 rg 54 583 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 587 Tm (    appId = $app; expectedVersion = $view.version; writeMode = 'partial') Tj ET
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 587 Tm (    appId = $app; version = $view.version; writeMode = 'partial') Tj ET
 0.92 0.96 0.95 rg 54 570 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 574 Tm (    idempotencyKey = [guid]::NewGuid\(\).ToString\(\)) Tj ET
 0.92 0.96 0.95 rg 54 557 504 13 re f
@@ -574,8 +577,8 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 419 Tm (The new base has databa
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 404 Tm (regions equal to ["central"]. The reports client still sees replica.internal. Use path='/database/port' for) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 389 Tm (one value or paths=@\('/database/port','/regions'\) for a map keyed by pointer.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 363 Tm (For a full write, read mode='template' as the owner so the client registry is included. Send the complete) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 348 Tm (intended template and latest expectedVersion. Full is the default. A client omitted from a full template) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 333 Tm (loses access. A partial write that omits clientIds preserves the registry.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 348 Tm (intended template and latest version. Full is the default. A client omitted from a full template loses) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 333 Tm (access. A partial write that omits clientIds preserves the registry.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 307 Tm (Read the current version and reconsider your intended change after VERSION_CONFLICT. Choose a) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 292 Tm (fresh idempotency key for a revised write.) Tj ET
 /Span << /ActualText (Assign reusable configuration layers) >> BDC
@@ -591,7 +594,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 31 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 31 0 obj
-<< /Length 4707 >>
+<< /Length 4699 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -612,7 +615,7 @@ BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 635 Tm (    assignments = @{repo
 0.92 0.96 0.95 rg 54 618 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 622 Tm (}) Tj ET
 0.92 0.96 0.95 rg 54 605 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 609 Tm ($request = @{appId=$app; expectedVersion=$view.version; writeMode='partial') Tj ET
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 609 Tm ($request = @{appId=$app; version=$view.version; writeMode='partial') Tj ET
 0.92 0.96 0.95 rg 54 592 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 596 Tm (    configuration=@{}; inheritance=$graph}) Tj ET
 0.92 0.96 0.95 rg 54 579 504 13 re f
@@ -651,7 +654,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 33 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 33 0 obj
-<< /Length 6249 >>
+<< /Length 6262 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -671,7 +674,7 @@ BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 589 Tm ($current = sendCcs 'get'
 0.92 0.96 0.95 rg 54 572 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 576 Tm ($job = sendCcs 'put' @{) Tj ET
 0.92 0.96 0.95 rg 54 559 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 563 Tm (    appId=$app; expectedVersion=$current.version; revertToVersion=1) Tj ET
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 563 Tm (    appId=$app; version=$current.version; revertToVersion=1) Tj ET
 0.92 0.96 0.95 rg 54 546 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 550 Tm (    idempotencyKey=[guid]::NewGuid\(\).ToString\(\)) Tj ET
 0.92 0.96 0.95 rg 54 533 504 13 re f
@@ -702,9 +705,9 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 273 Tm (at most 1,048,576 encry
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 247 Tm (I) Tj /F2 11.2 Tf (NSPECT) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (SERVICES) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (AND) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (KEYS) Tj /F2 14 Tf () Tj ET
 EMC
 0.92 0.96 0.95 rg 54 219 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 223 Tm ($files = @\('-f','compose.yaml','-f','compose.production.yaml',) Tj ET
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 223 Tm ($files = @\('-f','compose.yaml','-f','deploy/compose.production.yaml',) Tj ET
 0.92 0.96 0.95 rg 54 206 504 13 re f
-BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 210 Tm (           '-f','compose.backup.yaml','-f','compose.backup.production.yaml'\)) Tj ET
+BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 210 Tm (           '-f','deploy/compose.backup.yaml','-f','deploy/compose.backup.production.yaml'\)) Tj ET
 0.92 0.96 0.95 rg 54 193 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 197 Tm (docker compose -p ccs @files --profile backup ps) Tj ET
 0.92 0.96 0.95 rg 54 180 504 13 re f
@@ -722,7 +725,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 35 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 35 0 obj
-<< /Length 4876 >>
+<< /Length 4868 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -748,8 +751,8 @@ BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 493 Tm (-) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 493 Tm (Worker dies after commit and before ACK. Redelivery sees a terminal operation. The worker) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 478 Tm (acknowledges it without creating another version, credential or audit outcome.) Tj ET
 BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 458 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 458 Tm (Late or simultaneous edits. After locking the configuration, the worker checks expectedVersion. A) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 443 Tm (mismatch ends in conflict. Arrival order does not establish which competing write succeeds.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 458 Tm (Late or simultaneous edits. After locking the configuration, the worker checks version. A mismatch) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 443 Tm (ends in conflict. Arrival order does not establish which competing write succeeds.) Tj ET
 BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 423 Tm (-) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 423 Tm (Time-sensitive edits. Optionally send expiresAt as a UTC timestamp in whole seconds. PostgreSQL) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 408 Tm (checks its clock when advancing the version. An expired, otherwise valid write fails with) Tj ET
@@ -1085,7 +1088,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 51 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 51 0 obj
-<< /Length 5277 >>
+<< /Length 5269 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -1111,7 +1114,7 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 448 Tm (The later local hardeni
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 433 Tm (maximum lifetime, and ties scoped tokens to one credential result. Lowering the configured token) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 418 Tm (lifetime can require a fresh credential exchange.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 392 Tm (Client callback DNS checks run before the configuration write lock. Concurrent changes still use) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 377 Tm (expectedVersion, and delivery rechecks the destination on each attempt.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 377 Tm (version, and delivery rechecks the destination on each attempt.) Tj ET
 0.92 0.96 0.95 rg 54 347 504 13 re f
 BT /F3 9 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 61 351 Tm (sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 326 Tm (On December 6, 2026, this CCS image passed 55 regression tests with 1,749 assertions. Four clean) Tj ET
@@ -1162,7 +1165,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 55 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 55 0 obj
-<< /Length 5745 >>
+<< /Length 5759 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -1179,7 +1182,7 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 598 Tm (The postgres18 and post
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 583 Tm (libpq19.Dockerfile builds the test-only PHP client. pg18-tests.compose.yaml provisions the separate) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 568 Tm (SQL regression database. The pg-cert-login.ps1 test and pg-cert directory contain the certificate-only) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 553 Tm (clients, role maps, server policies and synthetic custody fixture.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 527 Tm (The local transport candidate adds compose.transport.yaml, docker/transport/ and) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 527 Tm (The local transport candidate adds deploy/compose.transport.yaml, docker/transport/ and) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 512 Tm (tests/System/service-transport.ps1. These define the strict service connections, TLS policies and) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 497 Tm (disposable compatibility checks.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 471 Tm (Ubuntu qualification uses scripts/ubuntu-qualification.sh for image checks, capture, fencing and isolated) Tj ET
@@ -1202,8 +1205,8 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 212 Tm (Application. src/, publ
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 197 Tm (workers, key maintenance and scheduled recovery. docker/Dockerfile builds the PHP-FPM and CLI) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 182 Tm (runtime.) Tj ET
 BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 162 Tm (-) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 162 Tm (Deployment. install.ps1 selects compose.certificate.yaml. The role maps, connection rules and TLS) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 147 Tm (policies are in docker/transport. scripts/database-cutover.ps1 promotes verified restores.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 162 Tm (Deployment. install.ps1 selects deploy/compose.certificate.yaml. The role maps, connection rules) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 147 Tm (and TLS policies are in docker/transport. scripts/database-cutover.ps1 promotes verified restores.) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 132 Tm (database/runtime-grants.sql lists service permissions. The operator supplies the TLS proxy, service) Tj ET
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 68 117 Tm (certificates, revocation lists and trust anchors.) Tj ET
 BT /F2 11 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 55 97 Tm (-) Tj ET
@@ -1261,7 +1264,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 59 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> >>
 endobj
 59 0 obj
-<< /Length 5814 >>
+<< /Length 5821 >>
 stream
 BT /F2 10 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 751 Tm (CCS   /   USER GUIDE AND SPECIFICATION) Tj ET
 0.60 0.75 0.72 RG 54 739 m 558 739 l S
@@ -1277,11 +1280,11 @@ BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 639 Tm (change its own overlay.
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 613 Tm (A) Tj /F2 11.2 Tf (DMINISTRATIVE) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (RECOVERY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (NOTICES) Tj /F2 14 Tf () Tj ET
 EMC
 BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 589 Tm (For a separate administrative receiver, set CCS_RECOVERY_NOTIFICATION_URI and) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 574 Tm (CCS_RECOVERY_NOTIFICATION_KEY_PATH, then apply compose.recovery-notifications.yaml last.) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 559 Tm (Protect the base64-encoded 32-byte signing key on the notifier and receiver. Enrollment, replacement) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 544 Tm (and redemption queue notices in the credential transaction. Verify the timestamp and HMAC, record) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 529 Tm (the delivery ID once, then acknowledge. Alert on ccs_undelivered_recovery_notices. The status metrics) Tj ET
-BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 514 Tm (require the dedicated metrics credential.) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 574 Tm (CCS_RECOVERY_NOTIFICATION_KEY_PATH, then apply) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 559 Tm (deploy/compose.recovery-notifications.yaml last. Protect the base64-encoded 32-byte signing key on) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 544 Tm (the notifier and receiver. Enrollment, replacement and redemption queue notices in the credential) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 529 Tm (transaction. Verify the timestamp and HMAC, record the delivery ID once, then acknowledge. Alert on) Tj ET
+BT /F1 11 Tf 100 Tz 0.09 0.20 0.27 rg 1 0 0 1 54 514 Tm (ccs_undelivered_recovery_notices. The status metrics require the dedicated metrics credential.) Tj ET
 /Span << /ActualText (Recovery point and recovery time) >> BDC
 BT /F2 14 Tf 100 Tz 0.06 0.34 0.31 rg 1 0 0 1 54 488 Tm (R) Tj /F2 11.2 Tf (ECOVERY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (POINT) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (AND) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (RECOVERY) Tj /F2 14 Tf ( ) Tj /F2 11.2 Tf (TIME) Tj /F2 14 Tf () Tj ET
 EMC
@@ -1324,54 +1327,54 @@ xref
 0000005835 00000 n 
 0000008523 00000 n 
 0000008671 00000 n 
-0000013995 00000 n 
-0000014143 00000 n 
-0000019432 00000 n 
-0000019580 00000 n 
-0000024913 00000 n 
-0000025061 00000 n 
-0000030622 00000 n 
-0000030770 00000 n 
-0000036439 00000 n 
-0000036587 00000 n 
-0000042131 00000 n 
-0000042279 00000 n 
-0000045001 00000 n 
-0000045149 00000 n 
-0000048181 00000 n 
-0000048329 00000 n 
-0000053588 00000 n 
-0000053736 00000 n 
-0000058495 00000 n 
-0000058643 00000 n 
-0000064944 00000 n 
-0000065092 00000 n 
-0000070020 00000 n 
-0000070168 00000 n 
-0000075704 00000 n 
-0000075852 00000 n 
-0000076459 00000 n 
-0000076607 00000 n 
-0000082045 00000 n 
-0000082193 00000 n 
-0000088064 00000 n 
-0000088212 00000 n 
-0000093958 00000 n 
-0000094106 00000 n 
-0000099570 00000 n 
-0000099718 00000 n 
-0000105221 00000 n 
-0000105369 00000 n 
-0000110698 00000 n 
-0000110846 00000 n 
-0000113345 00000 n 
-0000113493 00000 n 
-0000119290 00000 n 
-0000119438 00000 n 
-0000124212 00000 n 
-0000124360 00000 n 
+0000014461 00000 n 
+0000014609 00000 n 
+0000019898 00000 n 
+0000020046 00000 n 
+0000025379 00000 n 
+0000025527 00000 n 
+0000031095 00000 n 
+0000031243 00000 n 
+0000036912 00000 n 
+0000037060 00000 n 
+0000042604 00000 n 
+0000042752 00000 n 
+0000045474 00000 n 
+0000045622 00000 n 
+0000048654 00000 n 
+0000048802 00000 n 
+0000054045 00000 n 
+0000054193 00000 n 
+0000058944 00000 n 
+0000059092 00000 n 
+0000065406 00000 n 
+0000065554 00000 n 
+0000070474 00000 n 
+0000070622 00000 n 
+0000076158 00000 n 
+0000076306 00000 n 
+0000076913 00000 n 
+0000077061 00000 n 
+0000082499 00000 n 
+0000082647 00000 n 
+0000088518 00000 n 
+0000088666 00000 n 
+0000094412 00000 n 
+0000094560 00000 n 
+0000100024 00000 n 
+0000100172 00000 n 
+0000105675 00000 n 
+0000105823 00000 n 
+0000111144 00000 n 
+0000111292 00000 n 
+0000113791 00000 n 
+0000113939 00000 n 
+0000119750 00000 n 
+0000119898 00000 n 
+0000124672 00000 n 
+0000124820 00000 n 
 trailer
 << /Size 60 /Root 1 0 R >>
 startxref
-130226
+130693
 %%EOF

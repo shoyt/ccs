@@ -12,8 +12,8 @@
         "summary": "Save changes to the authenticated client's overlay",
         "security": [{"bearer": []}],
         "requestBody": {"required": true, "content": {"application/json": {"schema": {
-          "type": "object", "additionalProperties": false, "required": ["appId","expectedVersion","configuration"],
-          "properties": {"appId": {"type": "string","format": "uuid"}, "expectedVersion": {"type": "integer","minimum": 1},
+          "type": "object", "additionalProperties": false, "required": ["appId","version","configuration"],
+          "properties": {"appId": {"type": "string","format": "uuid"}, "version": {"type": "integer","minimum": 1},
             "configuration": {"type": ["object","null"], "description": "Edited current resolved view. Unchanged inherited members stay inherited. Remove a member to clear its local override. An empty object or null clears all local values. Owner directives are preserved."},
             "idempotencyKey": {"type": "string","format": "uuid"}}
         }}}},
@@ -1037,7 +1037,7 @@
             "type": "string",
             "format": "uuid"
           },
-          "expectedVersion": {
+          "version": {
             "type": "integer",
             "minimum": 1
           },
@@ -1107,9 +1107,9 @@
         "dependentRequired": {
           "inheritance": ["configuration"],
           "appId": [
-            "expectedVersion"
+            "version"
           ],
-          "expectedVersion": [
+          "version": [
             "appId"
           ],
           "writeMode": [

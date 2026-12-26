@@ -47,7 +47,7 @@ final class RecoveryWitnessTest extends TestCase
         $path = tempnam(sys_get_temp_dir(), 'ccs-witness-');
         try {
             file_put_contents($path, json_encode($proof, JSON_THROW_ON_ERROR));
-            RecoveryWitness::verify($db, $path);
+            self::assertSame($proof, RecoveryWitness::verify($db, $path));
             foreach ([
                 [null, 'owners'],
                 [[], 'owners'],

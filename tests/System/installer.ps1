@@ -70,7 +70,7 @@ try {
     & ./scripts/write-report.ps1 installer @{installs=2;fastcgiReads=2;preservedSecretFiles=$mounts.Count;preservedVersions=1;missingSecretRejected=$true;imageDigest=$imageDigest;verifiedServiceImages=8}
 } finally {
     # This random project and directory are exclusively owned by this invocation.
-    & docker compose -p $project -f compose.yaml -f compose.production.yaml -f compose.backup.yaml -f compose.backup.production.yaml --profile backup down --volumes | Out-Null
+    & docker compose -p $project -f compose.yaml -f deploy/compose.production.yaml -f deploy/compose.backup.yaml -f deploy/compose.backup.production.yaml --profile backup down --volumes | Out-Null
     if ($LASTEXITCODE) {throw 'Disposable installer project teardown failed.'}
     foreach ($name in ($mounts + @('broker-password.saved','.install.lock','.roles-v1'))) {
         $path = Join-Path $fixture $name

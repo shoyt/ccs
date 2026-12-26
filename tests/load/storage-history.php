@@ -30,7 +30,7 @@ for ($app=0; $app<$applications; ++$app) {
     $token = $service->auth->exchange((object)['appId'=>$op['appId'],'ownerId'=>$op['ownerId'],'credential'=>$op['ownerCredential']]);
     $actor = $service->auth->principal($token['accessToken']);
     for ($version=2; $version<=$versions+1; ++$version) {
-        $body = (object)['appId'=>$op['appId'],'idempotencyKey'=>Input::uuid(),'expectedVersion'=>$version-1,
+        $body = (object)['appId'=>$op['appId'],'idempotencyKey'=>Input::uuid(),'version'=>$version-1,
             'writeMode'=>'partial','configuration'=>(object)['version'=>$version]];
         if ($version % 8 === 0) {
             $body->callbackUri = 'https://10.0.0.2/fixture';

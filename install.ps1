@@ -154,8 +154,8 @@ try {
     }
     if ((Test-Path -LiteralPath $env:CCS_RECIPIENT_DIR) -and
         (!(Test-Path -LiteralPath $pair[0]) -or !(Test-Path -LiteralPath $pair[1]))) {throw 'Recovery key pair is incomplete.'}
-    $compose = @('compose','-p',$Project,'-f','compose.yaml','-f','compose.production.yaml','-f','compose.backup.yaml','-f','compose.backup.production.yaml')
-    if ($certificate) {$compose += @('-f','compose.certificate.yaml')}
+    $compose = @('compose','-p',$Project,'-f','compose.yaml','-f','deploy/compose.production.yaml','-f','deploy/compose.backup.yaml','-f','deploy/compose.backup.production.yaml')
+    if ($certificate) {$compose += @('-f','deploy/compose.certificate.yaml')}
     if ($VerifiedBuild -or $ReleaseImages) {
         if ($BuildFromSource) {throw 'Choose source build or a verified image receipt.'}
         if ($VerifiedBuild) {$receipt = Get-Content -LiteralPath $VerifiedBuild -Raw | ConvertFrom-Json}

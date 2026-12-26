@@ -45,7 +45,7 @@ The final offline Trivy secret scan covered all 208 files in the intended releas
 ## Repeating the checks
 
 1. Use a clean disposable checkout, local Docker images and fresh synthetic passwords. Record the Git base, working-tree differences, image reference, platform and package inventory. A source build produces a new candidate that needs its own qualification.
-2. Set `CCS_RELEASE_IMAGE` to the exact local immutable reference. Run PHPUnit with `compose.test.yaml` and `compose.release-test.yaml`. Mount the pinned PHPUnit PHAR for an offline run. Use a unique test project and its disposable `ccs_test` database for every independent repetition.
+2. Set `CCS_RELEASE_IMAGE` to the exact local immutable reference. Run PHPUnit with `deploy/compose.test.yaml` and `deploy/compose.release-test.yaml`. Mount the pinned PHPUnit PHAR for an offline run. Use a unique test project and its disposable `ccs_test` database for every independent repetition.
 3. For the development-topology fixtures, use a disposable copy of the Compose files with the application image reference set to that digest. Run Compose with `--no-build --pull never`. Mount only the tests where a standalone probe needs the harness. Use a distinct project per destructive fault test. The [verification instructions](requirements.md) list the HTTP, queue, recovery, scan, installer and performance commands.
 4. Start a dedicated production-profile project with fresh protected administrator, runtime, backup and broker files. Expose the k6 HTTP listener only on the disposable test network and exercise production FastCGI independently. Record the start time immediately before running `tests/load/soak.ps1`. Run `tests/load/query-plans.ps1` during the sustained workload. Run `scripts/verify-release-soak.ps1` against the same live project, image and start time before teardown. It reconciles the load-generator and database outcomes, checks image identities and rejects service restarts.
 5. Use `tests/Recovery/verify-backup.ps1 -ExerciseReplay` for restored access. Add `-MinioBinary` with the approved, digest-checked local fixture to exercise storage interruption. Use `tests/System/installer.ps1` and `tests/System/database-upgrade.ps1 -BetaCheckout` with a trusted checkout of the published beta for installer and upgrade evidence.
@@ -53,7 +53,7 @@ The final offline Trivy secret scan covered all 208 files in the intended releas
 
 ### Exact-image soak on Windows
 
-Run the block in Windows PowerShell from a **fresh disposable copy of this revision** with no `.env` or `secrets` directory. It writes the standard soak reports in that copy. Docker must already contain the candidate by its immutable reference, the PostgreSQL and RabbitMQ images listed in the package inventory, and the k6 image named in `compose.load.yaml`. The local name `ccs-review` is available on the qualification host. Supply your own immutable reference for a different build.
+Run the block in Windows PowerShell from a **fresh disposable copy of this revision** with no `.env` or `secrets` directory. It writes the standard soak reports in that copy. Docker must already contain the candidate by its immutable reference, the PostgreSQL and RabbitMQ images listed in the package inventory, and the k6 image named in `deploy/compose.load.yaml`. The local name `ccs-review` is available on the qualification host. Supply your own immutable reference for a different build.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
@@ -72,7 +72,7 @@ $services.api.environment = @{CCS_INTERNAL_HTTP='1'}
 $services.api.command = @('php','-S','0.0.0.0:8080','-t','public','public/index.php')
 $root = (Get-Location).Path
 $overlay = Join-Path $root 'qualification.json'
-$stack = @('compose','-p',$project,'-f','compose.yaml','-f','compose.production.yaml','-f',$overlay)
+$stack = @('compose','-p',$project,'-f','compose.yaml','-f','deploy/compose.production.yaml','-f',$overlay)
 $dir = New-Item -ItemType Directory -Path (Join-Path $root 'secrets')
 try {
     foreach ($file in $files) {

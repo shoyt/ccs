@@ -62,13 +62,13 @@ final class LifecycleTest extends TestCase
         $initial = json_decode('{"x":{"a":1,"b":2},"stage":"dev"}');
         self::assertEquals($initial,$read('alice'));
         $desired = json_decode('{"x":{"a":1,"b":3},"stage":"dev","nullable":null,"ports":[2,1]}');
-        $body = $app+['expectedVersion'=>1,'configuration'=>$desired,'idempotencyKey'=>Input::uuid()];
+        $body = $app+['version'=>1,'configuration'=>$desired,'idempotencyKey'=>Input::uuid()];
         foreach (['inheritance'=>$graph,'clientId'=>'bob','action'=>'revoke','callbackUri'=>'invalid'] as $field=>$value) {
             $this->denied(fn() => $this->call('client-overlay',$body+[$field=>$value],$alice),403);
         }
         $this->denied(fn() => $this->call('client-overlay',$body,$owner),403);
         $this->denied(fn() => $this->call('client-overlay',['configuration'=>null],$alice),403);
-        $this->denied(fn() => $this->call('client-overlay',$app+['expectedVersion'=>1],$alice),403);
+        $this->denied(fn() => $this->call('client-overlay',$app+['version'=>1],$alice),403);
         $this->denied(fn() => $this->call('history',[],$alice),403);
         foreach ([['beforeVersion'=>'2'], ['beforeVersion'=>0], ['query'=>[]], ['query'=>str_repeat('x',129)]] as $invalid) {
             $this->denied(fn() => $this->call('history',$invalid,$owner),400);
@@ -86,19 +86,19 @@ final class LifecycleTest extends TestCase
         $stored = $this->call('get',$app+['mode'=>'template'],$owner)['configuration'];
         self::assertEquals(json_decode('{"x":{"b":3},"ports":[2,1],"nullable":null}'),$stored->clientIds->alice);
         self::assertSame('alice',$this->api->db->row("SELECT actor_id FROM audit_events WHERE operation_id=? AND actor_type='client'",[$op])['actor_id']);
-        $this->apply($app+['expectedVersion'=>2,'writeMode'=>'partial','configuration'=>json_decode('{"x":{"a":7}}')],$owner);
+        $this->apply($app+['version'=>2,'writeMode'=>'partial','configuration'=>json_decode('{"x":{"a":7}}')],$owner);
         self::assertSame(7,$read('alice')->x->a);
-        $reset = $this->call('client-overlay',$app+['expectedVersion'=>3,'configuration'=>null],$alice);
+        $reset = $this->call('client-overlay',$app+['version'=>3,'configuration'=>null],$alice);
         $this->api->ops->process($reset['operationId']);
         self::assertEquals($read('bob'),$read('alice'));
         self::assertSame(4,$this->call('history',['query'=>'4','beforeVersion'=>5],$owner)['versions'][0]['version']);
-        $pending = $this->call('client-overlay',$app+['expectedVersion'=>4,'configuration'=>(object)[]],$alice);
+        $pending = $this->call('client-overlay',$app+['version'=>4,'configuration'=>(object)[]],$alice);
         $this->call('credentials/revoke',$app+['clientId'=>'alice'],$owner);
         $this->api->ops->process($pending['operationId']);
         self::assertSame('failed',$this->call('operations/'.$pending['operationId'],[],$owner,'GET')['status']);
         self::assertSame(4,$this->call('get',$app,$owner)['version']);
-        $queued = $this->call('client-overlay',$app+['expectedVersion'=>4,'configuration'=>null],$clients['bob']);
-        $this->apply($app+['expectedVersion'=>4,'action'=>'revoke'],$owner);
+        $queued = $this->call('client-overlay',$app+['version'=>4,'configuration'=>null],$clients['bob']);
+        $this->apply($app+['version'=>4,'action'=>'revoke'],$owner);
         $this->api->ops->process($queued['operationId']);
         $status = $this->call('operations/'.$queued['operationId'],[],$owner,'GET');
         self::assertSame('failed',$status['status']);
@@ -123,28 +123,28 @@ final class LifecycleTest extends TestCase
         self::assertEquals($template,$this->call('get',$app+['mode'=>'template'],$owner)['configuration']);
         self::assertEquals(json_decode('{"db":{"timeout":5}}'),$this->call('get',$app+['mode'=>'resolved','clientId'=>'other'],$owner)['configuration']);
         $this->denied(fn () => $this->call('get',$app+['mode'=>'inheritance'],$reader),403);
-        $this->denied(fn () => $this->call('put',$app+['expectedVersion'=>1,'configuration'=>$template,'inheritance'=>$graph],$reader),403);
+        $this->denied(fn () => $this->call('put',$app+['version'=>1,'configuration'=>$template,'inheritance'=>$graph],$reader),403);
         $graph->layers->prod->values->db->timeout = 30;
         $patch = ['configuration'=>(object)[],'writeMode'=>'partial'];
-        $this->apply($app+$patch+['expectedVersion'=>1,'inheritance'=>$graph],$owner);
+        $this->apply($app+$patch+['version'=>1,'inheritance'=>$graph],$owner);
         self::assertSame(30,$read()->db->timeout);
-        $this->apply($app+['configuration'=>(object)['revision'=>2],'writeMode'=>'partial','expectedVersion'=>2],$owner);
+        $this->apply($app+['configuration'=>(object)['revision'=>2],'writeMode'=>'partial','version'=>2],$owner);
         self::assertSame(30,$read()->db->timeout);
         self::assertSame(2,$read()->revision);
         $graph->layers->west->parent = 'blue';
-        $invalid = $this->apply($app+$patch+['expectedVersion'=>3,'inheritance'=>$graph],$owner);
+        $invalid = $this->apply($app+$patch+['version'=>3,'inheritance'=>$graph],$owner);
         self::assertSame('INVALID_INHERITANCE',$this->call('operations/'.$invalid['operationId'],[],$owner,'GET')['errors'][0]['code']);
         self::assertSame(3,$this->call('get',$app,$reader)['version']);
-        $this->apply($app+['expectedVersion'=>3,'configuration'=>$template],$owner);
+        $this->apply($app+['version'=>3,'configuration'=>$template],$owner);
         self::assertSame(5,$read()->db->timeout);
         self::assertNull($this->call('get',$app+['mode'=>'inheritance'],$owner)['configuration']);
-        $this->apply($app+['expectedVersion'=>4,'revertToVersion'=>1],$owner);
+        $this->apply($app+['version'=>4,'revertToVersion'=>1],$owner);
         self::assertEquals($expected,$read());
         self::assertSame(30,$this->call('get',$app+['mode'=>'resolved','clientId'=>'reader','version'=>2],$owner)['configuration']->db->timeout);
-        $stale = $this->apply($app+$patch+['expectedVersion'=>4,'inheritance'=>null],$owner);
+        $stale = $this->apply($app+$patch+['version'=>4,'inheritance'=>null],$owner);
         self::assertSame('conflict',$this->call('operations/'.$stale['operationId'],[],$owner,'GET')['status']);
         self::assertEquals($expected,$read());
-        $this->apply($app+$patch+['expectedVersion'=>5,'inheritance'=>null],$owner);
+        $this->apply($app+$patch+['version'=>5,'inheritance'=>null],$owner);
         self::assertSame(5,$read()->db->timeout);
     }
 
@@ -190,7 +190,7 @@ final class LifecycleTest extends TestCase
                 [['configuration'=>(object)['b'=>str_repeat('b',32)],'writeMode'=>'partial'],'DOCUMENT_TOO_LARGE'],
                 [['revertToVersion'=>8],'VERSION_NOT_FOUND'],
             ] as [$body,$code]) {
-                $operation = $this->apply($app+['expectedVersion'=>1]+$body,$owner);
+                $operation = $this->apply($app+['version'=>1]+$body,$owner);
                 $status = $this->call('operations/'.$operation['operationId'],[],$owner,'GET');
                 self::assertSame('failed',$status['status']);
                 self::assertSame($code,$status['errors'][0]['code']);
@@ -207,7 +207,7 @@ final class LifecycleTest extends TestCase
         $registration = $this->apply(['configuration'=>(object)['clientIds'=>(object)['first'=>(object)[]]]]);
         $app = ['appId'=>$registration['appId']];
         $owner = $this->call('auth/token',$app+['ownerId'=>$registration['ownerId'],'credential'=>$registration['ownerCredential']])['accessToken'];
-        $change = $this->call('put',$app+['expectedVersion'=>1,'configuration'=>(object)['clientIds'=>(object)['next'=>(object)[]]]],$owner);
+        $change = $this->call('put',$app+['version'=>1,'configuration'=>(object)['clientIds'=>(object)['next'=>(object)[]]]],$owner);
         $id = $change['operationId'];
         $db = $this->api->db;
         $configuration = $db->row('SELECT configuration_id FROM operations WHERE id=?',[$id])['configuration_id'];
@@ -244,7 +244,7 @@ final class LifecycleTest extends TestCase
         $op = $this->apply(['configuration'=>(object)['marker'=>1]]);
         $app = ['appId'=>$op['appId']];
         $token = $this->call('auth/token',$app+['ownerId'=>$op['ownerId'],'credential'=>$op['ownerCredential']])['accessToken'];
-        $current = $app+['expectedVersion'=>1];
+        $current = $app+['version'=>1];
         $view = $this->call('get',$app,$token);
         $state = fn () => $this->api->db->row('SELECT (SELECT count(*) FROM operations) AS ops,
             (SELECT count(*) FROM outbox_events) AS events,(SELECT count(*) FROM configurations) AS configs,
@@ -255,12 +255,14 @@ final class LifecycleTest extends TestCase
             [['configuration'=>null,'typo'=>true],null,400,'INVALID_OPERATION'],
             [['action'=>'revoke'],null,400,'INVALID_OPERATION'],
             [['configuration'=>null,'writeMode'=>'partial'],null,400,'INVALID_WRITE_MODE'],
-            [['configuration'=>null,'expectedVersion'=>1],null,403,'FORBIDDEN'],
+            [['configuration'=>null,'version'=>1],null,403,'FORBIDDEN'],
             [['configuration'=>null],$token,403,'FORBIDDEN'],
             [$current+['configuration'=>null],null,401,'UNAUTHORIZED'],
             [$app+['configuration'=>null],$token,400,'INVALID_VERSION'],
-            [$app+['configuration'=>null,'expectedVersion'=>'1'],$token,400,'INVALID_VERSION'],
-            [$app+['configuration'=>null,'expectedVersion'=>0],$token,400,'INVALID_VERSION'],
+            [$app+['configuration'=>null,'expectedVersion'=>1],$token,400,'INVALID_OPERATION'],
+            [$current+['configuration'=>null,'expectedVersion'=>1],$token,400,'INVALID_OPERATION'],
+            [$app+['configuration'=>null,'version'=>'1'],$token,400,'INVALID_VERSION'],
+            [$app+['configuration'=>null,'version'=>0],$token,400,'INVALID_VERSION'],
             [$current+['configuration'=>null,'action'=>'revoke'],$token,400,'INVALID_OPERATION'],
             [$current+['action'=>'revoke','inheritance'=>(object)[]],$token,400,'INVALID_OPERATION'],
             [$current+['action'=>'reinstate','writeMode'=>'full'],$token,400,'INVALID_OPERATION'],
@@ -325,7 +327,7 @@ final class LifecycleTest extends TestCase
         putenv('CCS_WORKER_ATTEMPTS=1');
         try {
             foreach ([[], (object)[], (object)['revertToVersion'=>'1'], (object)['revertToVersion'=>1,'expiresAt'=>42]] as $payload) {
-                $id = $this->call('put',$app+['expectedVersion'=>1,'revertToVersion'=>1],$owner)['operationId'];
+                $id = $this->call('put',$app+['version'=>1,'revertToVersion'=>1],$owner)['operationId'];
                 $document = $crypto->seal($payload,"operation:{$app['appId']}:$id");
                 $this->api->db->query('UPDATE operation_payloads SET document=? WHERE operation_id=?',
                     [json_encode($document,JSON_THROW_ON_ERROR),$id]);
@@ -348,7 +350,7 @@ final class LifecycleTest extends TestCase
         $app = ['appId'=>$op['appId']];
         $token = $this->call('auth/token',$app+['ownerId'=>$op['ownerId'],'credential'=>$op['ownerCredential']])['accessToken'];
         $original = $this->call('get',$app,$token);
-        $this->apply($app+['expectedVersion'=>1,'configuration'=>(object)['marker'=>2]],$token);
+        $this->apply($app+['version'=>1,'configuration'=>(object)['marker'=>2]],$token);
         foreach ([['mode',false,'INVALID_MODE'],['clientId',1,'INVALID_MODE'],['version','2','INVALID_VERSION'],
             ['version',0,'INVALID_VERSION']] as [$field,$value,$code]) {
             try {
@@ -394,7 +396,7 @@ final class LifecycleTest extends TestCase
             foreach ([[], ['version'=>1], ['mode'=>'resolved','clientId'=>'reader']] as $selection) {
                 $this->denied(fn () => $this->call('get', $second+$selection, $principal), 404);
             }
-            $this->denied(fn () => $this->call('put', $second+['expectedVersion'=>1,'action'=>'revoke'], $principal), 403);
+            $this->denied(fn () => $this->call('put', $second+['version'=>1,'action'=>'revoke'], $principal), 403);
             foreach (['credentials','credentials/rotate','credentials/revoke'] as $route) {
                 $this->denied(fn () => $this->call($route, $second+['clientId'=>'reader'], $principal), 403);
             }
@@ -451,21 +453,21 @@ final class LifecycleTest extends TestCase
         $this->denied(fn () => $this->call('get', $app + ['version'=>1], $qa), 403);
         $this->denied(fn () => $this->call('get', $app + ['clientId'=>'other'], $qa), 403);
         $this->denied(fn () => $this->call('get', ['appId'=>Input::uuid()], $owner), 404);
-        $updated = $this->apply($app + ['expectedVersion'=>1,'writeMode'=>'partial','configuration'=>json_decode('{"db":{"host":null,"new":null}}')], $owner);
+        $updated = $this->apply($app + ['version'=>1,'writeMode'=>'partial','configuration'=>json_decode('{"db":{"host":null,"new":null}}')], $owner);
         self::assertSame('completed', $this->call('operations/' . $updated['operationId'], [], $owner, 'GET')['status']);
         $paths = $this->call('get', $app + ['paths'=>['/db/host','/db/new','/db/port']], $owner);
         self::assertSame('{"/db/host":null,"/db/new":null,"/db/port":5432}', json_encode($paths['configuration'], JSON_UNESCAPED_SLASHES));
-        $stale = $this->apply($app + ['expectedVersion'=>1,'action'=>'revoke'], $owner);
+        $stale = $this->apply($app + ['version'=>1,'action'=>'revoke'], $owner);
         self::assertSame('conflict', $this->call('operations/' . $stale['operationId'], [], $owner, 'GET')['status']);
-        $this->apply($app + ['expectedVersion'=>2,'action'=>'revoke'], $owner);
+        $this->apply($app + ['version'=>2,'action'=>'revoke'], $owner);
         $this->denied(fn () => $this->call('get', $app, $qa), 401);
         self::assertSame(1, $this->call('get', $app + ['version'=>1], $owner)['version']);
-        $this->apply($app + ['expectedVersion'=>3,'action'=>'reinstate'], $owner);
+        $this->apply($app + ['version'=>3,'action'=>'reinstate'], $owner);
         self::assertSame(4, $this->call('get', $app, $qa)['version']);
-        $this->apply($app + ['expectedVersion'=>4,'configuration'=>null], $owner);
+        $this->apply($app + ['version'=>4,'configuration'=>null], $owner);
         $this->denied(fn () => $this->call('get', $app, $qa), 401);
         self::assertNull($this->call('get', $app, $owner)['configuration']);
-        $restored = $this->apply($app + ['expectedVersion'=>5,'revertToVersion'=>1], $owner);
+        $restored = $this->apply($app + ['version'=>5,'revertToVersion'=>1], $owner);
         $this->denied(fn () => $this->call('auth/token', $qaLogin), 401);
         self::assertCount(2, $this->call('operations/' . $restored['operationId'], [], $owner, 'GET')['credentialResults']);
         self::assertSame('base', $this->call('get', $app + ['path'=>'/db/host'], $owner)['configuration']);
@@ -483,7 +485,7 @@ final class LifecycleTest extends TestCase
         self::assertSame($registration['operationId'], $this->call('put', $body)['operationId']);
         $body['configuration'] = DocumentJson::decode('{"id":92233720368547758081,"n":1e999}');
         $this->denied(fn () => $this->call('put', $body), 409);
-        $this->apply($app + ['expectedVersion'=>1, 'writeMode'=>'partial', 'configuration'=>DocumentJson::decode('{"n":null,"decimal":0.123456789012345678901}')], $owner);
+        $this->apply($app + ['version'=>1, 'writeMode'=>'partial', 'configuration'=>DocumentJson::decode('{"n":null,"decimal":0.123456789012345678901}')], $owner);
         $current = $this->call('get', $app, $owner);
         self::assertSame('{"id":92233720368547758080,"n":null,"decimal":0.123456789012345678901}', DocumentJson::encode($current['configuration']));
         self::assertSame('1e999', DocumentJson::encode($this->call('get', $app + ['version'=>1, 'path'=>'/n'], $owner)['configuration']));
@@ -494,7 +496,7 @@ final class LifecycleTest extends TestCase
         $initial = $this->apply(['configuration'=>(object)['value'=>1]]);
         $app = ['appId'=>$initial['appId']];
         $owner = $this->call('auth/token', $app + ['ownerId'=>$initial['ownerId'],'credential'=>$initial['ownerCredential']])['accessToken'];
-        $body = $app + ['expectedVersion'=>1,'configuration'=>json_decode('{"clientIds":{"waiting":{}}}'),'idempotencyKey'=>Input::uuid()];
+        $body = $app + ['version'=>1,'configuration'=>json_decode('{"clientIds":{"waiting":{}}}'),'idempotencyKey'=>Input::uuid()];
         foreach ([null,'2027-02-29T12:00:00Z','2027-01-01T24:00:00Z',1234] as $invalid) {
             $this->denied(fn () => $this->call('put',$body + ['expiresAt'=>$invalid],$owner),400);
         }

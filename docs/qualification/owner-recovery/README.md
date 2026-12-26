@@ -10,7 +10,7 @@ The preview provides offline single-use recovery codes for an established CCS ow
 
 ## Windows preview installation
 
-Use Docker Desktop's Linux container engine and a fresh project name for a local preview. Check out commit `6839891e4bab5e913c880bde0ebea1762644205a`, which includes migration 012 and the matching installer. Provision the backup signing key, public trust certificate, checkpoint directory and the three external service PKI volumes before starting the installer. [Key custody](../../key-custody.md) · [Certificate configuration](https://github.com/shoyt/ccs/blob/6839891e4bab5e913c880bde0ebea1762644205a/compose.certificate.yaml)
+Use Docker Desktop's Linux container engine and a fresh project name for a local preview. Check out commit `6839891e4bab5e913c880bde0ebea1762644205a`, which includes migration 012 and the matching installer. Provision the backup signing key, public trust certificate, checkpoint directory and the three external service PKI volumes before starting the installer. [Key custody](../../key-custody.md) · [Certificate configuration](https://github.com/shoyt/ccs/blob/6839891e4bab5e913c880bde0ebea1762644205a/deploy/compose.certificate.yaml)
 
 From that checkout, use Windows PowerShell to build all three images twice and compare the resulting Linux/amd64 manifests with the published candidate. Keep the generated build receipt and project secrets for subsequent starts.
 

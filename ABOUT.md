@@ -11,4 +11,4 @@ PHP serves the API through PHP-FPM behind the operator’s existing FastCGI/TLS 
 | Can the tested binaries be identified and rebuilt? | The [rc.8 refresh record](docs/qualification/rc8/refresh.md) lists immutable image digests, frozen inputs, build comparisons and scan results. |
 | Can a second host recover accepted work and serve a new authenticated write? | The [two-host recovery record](docs/qualification/rc8/recovery.md) identifies the recovery point, source fence, reconciliation, promoted write and measured recovery times. |
 
-Evaluate assurance against the revision, image digests and environment named in each record. The [engineering assessment](FINAL_ENGINEERING_ASSESSMENT.md) distinguishes measured results, open release gates and independently controlled approvals.
+Evaluate assurance against the revision, image digests and environment named in each record. The [engineering assessment](docs/assessments/FINAL_ENGINEERING_ASSESSMENT.md) distinguishes measured results, open release gates and independently controlled approvals.

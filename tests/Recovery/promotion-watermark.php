@@ -18,7 +18,7 @@ if (($argv[1] ?? '') === 'create' && getenv('PGHOST') === 'postgres') {
     $identity = (object)['appId'=>$reg['appId'], 'ownerId'=>$reg['ownerId'], 'credential'=>$reg['ownerCredential']];
     $token = $s->auth->exchange($identity)['accessToken'];
     $marker = bin2hex(random_bytes(32));
-    $write = $s->ops->accept((object)['appId'=>$reg['appId'], 'expectedVersion'=>1, 'writeMode'=>'partial',
+    $write = $s->ops->accept((object)['appId'=>$reg['appId'], 'version'=>1, 'writeMode'=>'partial',
         'configuration'=>(object)['watermark'=>$marker]], $s->auth->principal($token));
     $s->ops->process($write['operationId']);
     [, $view] = $s->handle('POST', '/api/v1/get', (object)['appId'=>$reg['appId'],'mode'=>'base'], $token);

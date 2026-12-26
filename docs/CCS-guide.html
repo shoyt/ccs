@@ -28,6 +28,7 @@ figure{margin:1.25rem 0}figure img{display:block;width:min(100%,42rem);height:au
 <p>When Alice inherits from dev and dev inherits from the master, Alice sees one resolved document. Blank, null and empty overlays inherit everything visible from dev. Saving changes edits only Alice's overlay. Removing an override resumes inheritance. Explicit null field values are retained. A concurrent version change requires a reload. Object keys appear alphabetically at every depth, while arrays retain their order. See the <a href="configuration-console.md">console instructions</a>.</p></section>
 <section id="structure"><h2>System map</h2>
 <p>Follow a request down the center to PostgreSQL. A write returns HTTP 202 after its operation and outbox record are durable. The branches show how the write completes and where optional callbacks go.</p>
+<p>In the certificate deployment the proxy terminates HTTPS and forwards private FastCGI to PHP-FPM. Runtime services authenticate separately to PostgreSQL. Dispatcher and worker connections to RabbitMQ use mutual TLS. See the <a href="ccs-trust-boundaries.svg">production trust-boundary diagram</a> and <a href="threat-model.md">threat model</a>.</p>
 <figure><img src="ccs-structure.svg" alt="Owners and clients reach the CCS API through the TLS proxy. The dispatcher sends work references from PostgreSQL through RabbitMQ to a worker, which commits versions in PostgreSQL. The notifier delivers optional HTTPS callbacks."></figure>
 <p>The worker checks the operation in PostgreSQL before committing. Pending outbox rows allow the dispatcher to recover after broker loss. The notifier retries each callback using its stable delivery ID.</p>
 <p>The API and workers use mounted key material for their roles. Maintenance handles rotation and housekeeping. The separate backup and restore services and their volumes appear in the asset inventory.</p></section>
@@ -62,7 +63,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Pro
 <p>For a local owner recovery preview on Docker Desktop, follow the <a href="qualification/owner-recovery/README.md">Windows preview installation</a>. It identifies the checkout for migration 012, compares all three rebuilt images with their published digests, and verifies the running database certificate sessions.</p>
 <p>Use Windows PowerShell 5.1, a running Docker Engine supporting Linux/amd64 containers, a current Compose v2 supporting !override and --wait, and the existing HTTPS proxy with a FastCGI upstream. The first build needs access to Docker Hub and the Alpine package repositories. Reserve a loopback port for PHP-FPM.</p>
 <p>Use the installer and guide from the same revision of the <a href="https://github.com/shoyt/ccs">shoyt/ccs repository on GitHub</a>. Provision the backup signing key, verification certificate and checkpoint directory before running the installer.</p>
-<p>For the PostgreSQL 18.7 profile, obtain the reviewed checkout containing compose.certificate.yaml. Have the PKI custodian provision separate Docker volumes for the main database, recovery cluster and broker. Set the three names in the installer session.</p>
+<p>For the PostgreSQL 18.7 profile, obtain the reviewed checkout containing deploy/compose.certificate.yaml. Have the PKI custodian provision separate Docker volumes for the main database, recovery cluster and broker. Set the three names in the installer session.</p>
 <p>Load the PostgreSQL and RabbitMQ service images for rc.7 by their Linux/amd64 manifest digests.</p>
 <pre>docker pull --platform linux/amd64 stevenhoyt/ccs:postgres-18.7-rc.7@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 docker pull --platform linux/amd64 stevenhoyt/ccs:rabbitmq-4.4.1-rc.7@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9</pre>
@@ -149,7 +150,7 @@ $create['recoveryCommitment'] = hash('sha256', $bytes);</pre>
 <p>This read supplies the expected version for the next write. Use partial mode to preserve omitted keys. Objects merge recursively. Explicit null sets an existing property or creates it. An incoming array replaces the entire array.</p>
 <pre>$view = sendCcs 'get' @{appId=$app; mode='base'} $auth
 $change = @{
-    appId = $app; expectedVersion = $view.version; writeMode = 'partial'
+    appId = $app; version = $view.version; writeMode = 'partial'
     idempotencyKey = [guid]::NewGuid().ToString()
     expiresAt = [DateTime]::UtcNow.AddMinutes(5).ToString('yyyy-MM-ddTHH:mm:ssZ')
     configuration = @{
@@ -162,7 +163,7 @@ $id = $write.operationId
 $status = waitCcs { Invoke-RestMethod "$api/operations/$id" -Headers $auth }
 $view = sendCcs 'get' @{appId=$app; mode='base'} $auth</pre>
 <p>The new base has database.host and database.standby set to null, database.port equal to 5432 and regions equal to ["central"]. The reports client still sees replica.internal. Use path='/database/port' for one value or paths=@('/database/port','/regions') for a map keyed by pointer.</p>
-<p>For a full write, read mode='template' as the owner so the client registry is included. Send the complete intended template and latest expectedVersion. Full is the default. A client omitted from a full template loses access. A partial write that omits clientIds preserves the registry.</p>
+<p>For a full write, read mode='template' as the owner so the client registry is included. Send the complete intended template and latest version. Full is the default. A client omitted from a full template loses access. A partial write that omits clientIds preserves the registry.</p>
 <p>Read the current version and reconsider your intended change after VERSION_CONFLICT. Choose a fresh idempotency key for a revised write.</p>
 <h3>Assign reusable configuration layers</h3>
 <p>The configuration-layers review branch adds inheritance within one application. The owner registers clients in clientIds and assigns each client to at most one named layer. For example, reports can inherit the application settings, then production defaults, then the west region. Its own overlay wins last, followed by its exclusions. A client without an assignment sees the application and its own overlay.</p>
@@ -173,7 +174,7 @@ $view = sendCcs 'get' @{appId=$app; mode='base'} $auth</pre>
     }
     assignments = @{reports='west'}
 }
-$request = @{appId=$app; expectedVersion=$view.version; writeMode='partial'
+$request = @{appId=$app; version=$view.version; writeMode='partial'
     configuration=@{}; inheritance=$graph}
 $write = sendCcs 'put' $request $auth
 $status = waitCcs { Invoke-RestMethod "$api/operations/$($write.operationId)" -Headers $auth }</pre>
@@ -192,7 +193,7 @@ $mine = sendCcs 'get' @{appId=$app} @{Authorization="Bearer $($client.accessToke
 <p>Read the current version first. Reverting to version 1 creates another version and reconciles client access to the restored template. Poll the operation before relying on the result. Use action='revoke' or action='reinstate' in place of revertToVersion to change application access.</p>
 <pre>$current = sendCcs 'get' @{appId=$app} $auth
 $job = sendCcs 'put' @{
-    appId=$app; expectedVersion=$current.version; revertToVersion=1
+    appId=$app; version=$current.version; revertToVersion=1
     idempotencyKey=[guid]::NewGuid().ToString()
 } $auth
 $id = $job.operationId
@@ -205,8 +206,8 @@ $secret = Invoke-RestMethod "$api/credential-results/$($rotated.resultId)" -Head
 <p>The backup writer signs the encrypted database, key ring and recipient capsule. On a separately protected host, the recovery custodian verifies each selected backup and advances its checkpoint. Mount that checkpoint and the trusted certificate read-only for the verifier.</p>
 <p>Store the ML-KEM recipient private key offline. Fence old writers before promotion. The verifier retires restored wrapping keys before replay, preserving old keys for reads. Each active wrapping key permits at most 1,048,576 encryption attempts.</p>
 <h3>Inspect services and keys</h3>
-<pre>$files = @('-f','compose.yaml','-f','compose.production.yaml',
-           '-f','compose.backup.yaml','-f','compose.backup.production.yaml')
+<pre>$files = @('-f','compose.yaml','-f','deploy/compose.production.yaml',
+           '-f','deploy/compose.backup.yaml','-f','deploy/compose.backup.production.yaml')
 docker compose -p ccs @files --profile backup ps
 docker compose -p ccs @files exec api php bin/ccs.php keys:rotate
 docker compose -p ccs @files exec api php bin/ccs.php keys:rewrap</pre>
@@ -218,7 +219,7 @@ docker compose -p ccs @files exec api php bin/ccs.php keys:rewrap</pre>
 <li>Consumers offline. Each work reference has a 60-second queue lifetime. PostgreSQL retains the operation and can reissue a fresh reference while the work remains pending.</li>
 <li>Worker dies before commit. PostgreSQL rolls back the transaction. Another consumer can apply the operation.</li>
 <li>Worker dies after commit and before ACK. Redelivery sees a terminal operation. The worker acknowledges it without creating another version, credential or audit outcome.</li>
-<li>Late or simultaneous edits. After locking the configuration, the worker checks expectedVersion. A mismatch ends in conflict. Arrival order does not establish which competing write succeeds.</li>
+<li>Late or simultaneous edits. After locking the configuration, the worker checks version. A mismatch ends in conflict. Arrival order does not establish which competing write succeeds.</li>
 <li>Time-sensitive edits. Optionally send expiresAt as a UTC timestamp in whole seconds. PostgreSQL checks its clock when advancing the version. An expired, otherwise valid write fails with OPERATION_EXPIRED. Staged changes roll back. Omitting the deadline allows work to finish after an extended outage.</li></ul>
 <p>An expired write requires a fresh decision and a new request key to extend the deadline. An identical retry preserves the original result.</p>
 <p>During an outage, poll the operation ID and check readiness, worker heartbeats, oldest pending age, broker health and free database space. Keep the existing volumes. Never purge the outbox to clear an alert.</p>
@@ -301,7 +302,7 @@ WHERE client_cache.version &lt; EXCLUDED.version;</pre>
 <p>The collector samples database counts using the configured API login. It saves the candidate repeat-build receipt, workload exit code, service continuity, database reconciliation and combined verdict. Inspect collector.json alongside the failedChecks list in workload/summary.json. The local fixtures tests/load/collector-finalization.sh, tests/load/database-read.php and tests/load/rewrap-plan.sql exercise collector outcomes, authenticated reads and the maintenance query respectively.</p>
 <h3>Earlier staging results</h3>
 <p>The later local hardening revision accepts the JWT header fields CCS issues, verifies the configured maximum lifetime, and ties scoped tokens to one credential result. Lowering the configured token lifetime can require a fresh credential exchange.</p>
-<p>Client callback DNS checks run before the configuration write lock. Concurrent changes still use expectedVersion, and delivery rechecks the destination on each attempt.</p>
+<p>Client callback DNS checks run before the configuration write lock. Concurrent changes still use version, and delivery rechecks the destination on each attempt.</p>
 <pre>sha256:1a06ff0d1271d370b8da9c0be4f259c927b43deb4cff234b9688aefea7bcaa5a</pre>
 <p>On December 6, 2026, this CCS image passed 55 regression tests with 1,749 assertions. Four clean builds per service produced matching Linux/amd64 manifests on one Docker host.</p>
 <p>Over one hour the mixed workload completed 23,385 iterations and passed all 51,110 checks with zero HTTP failures. PostgreSQL accounted for all 1,140 accepted updates, including 1,119 commits and 21 expected version conflicts. The outbox drained.</p>
@@ -317,13 +318,13 @@ WHERE client_cache.version &lt; EXCLUDED.version;</pre>
 <section id="assets"><h2>Asset inventory</h2>
 <p>The configuration-layers branch adds ConfigurationLayers.php and migration 013_layered_snapshots.sql. The <a href="qualification/framework-map.md">framework map</a> ties CCS functionality and tests to specific OWASP requirements, NIST practices and NICE work roles.</p>
 <p>For database upgrade evaluation, tests/System/pg18-migration.ps1 runs signed recovery and fallback. The postgres18 and postgres19 Compose overlays under tests/System provision strict test servers. libpq19.Dockerfile builds the test-only PHP client. pg18-tests.compose.yaml provisions the separate SQL regression database. The pg-cert-login.ps1 test and pg-cert directory contain the certificate-only clients, role maps, server policies and synthetic custody fixture.</p>
-<p>The local transport candidate adds compose.transport.yaml, docker/transport/ and tests/System/service-transport.ps1. These define the strict service connections, TLS policies and disposable compatibility checks.</p>
+<p>The local transport candidate adds deploy/compose.transport.yaml, docker/transport/ and tests/System/service-transport.ps1. These define the strict service connections, TLS policies and disposable compatibility checks.</p>
 <p>Ubuntu qualification uses scripts/ubuntu-qualification.sh for image checks, capture, fencing and isolated restore. The workload wrapper, scripts/ubuntu-soak.sh, records the policy before starting the private Apache listener. The operator retains receipts and synthetic custody material outside the checkout.</p>
 <p>The signing candidate includes bin/artifact.php, scripts/verify-release.ps1 and migration 010_wrap_usage.sql. These implement signed manifests, independent checkpoints and durable wrapping-key counters. These assets are included in 1.0.0-rc.2.</p>
 <p>The local qualification files include the three CycloneDX image inventories, cryptographic inventory, findings register and Ubuntu staging installer. The qualification record identifies their scope and the signing and verification work still required.</p>
 <p>The staging kit contains ccs-staging-source.zip and ccs-staging-images.tar. The source includes docs/staging.md, docker/qualification-packages.json, scripts/verify-build.ps1 and docs/test-results/hardening-build.json. The image archive contains CCS, PostgreSQL and RabbitMQ. Verify the two archive checksums before installing.</p>
 <ul><li><strong>Architecture map.</strong> <a href="ccs-structure.svg">ccs-structure.svg</a> supplies the diagram in both guide editions.</li><li><strong>Application.</strong> src/, public/index.php, bootstrap.php and bin/ implement the API, credential service, workers, key maintenance and scheduled recovery. docker/Dockerfile builds the PHP-FPM and CLI runtime.</li>
-<li><strong>Deployment.</strong> install.ps1 selects compose.certificate.yaml. The role maps, connection rules and TLS policies are in docker/transport. scripts/database-cutover.ps1 promotes verified restores. database/runtime-grants.sql lists service permissions. The operator supplies the TLS proxy, service certificates, revocation lists and trust anchors.</li>
+<li><strong>Deployment.</strong> install.ps1 selects deploy/compose.certificate.yaml. The role maps, connection rules and TLS policies are in docker/transport. scripts/database-cutover.ps1 promotes verified restores. database/runtime-grants.sql lists service permissions. The operator supplies the TLS proxy, service certificates, revocation lists and trust anchors.</li>
 <li><strong>Persistent PostgreSQL volume.</strong> postgres holds encrypted snapshots and requests, version and access metadata, operation status, audit, outbox and callback records. database/migrations/ contains schema history.</li>
 <li><strong>Broker volume.</strong> rabbitmq holds broker state and work references. The dispatcher, consumer, notifier and maintenance worker can restart using persistent service state.</li>
 <li><strong>Cryptographic assets.</strong> The keys volume holds the root and key ring. The installer places postgres-password, runtime-password, backup-password, broker-password, restore-password and the recipient directory under secrets/ for the selected project. The backup writer receives the public ML-KEM-768 key. The isolated verifier receives the private key. Keep independent, protected offline recovery material.</li>
@@ -337,7 +338,7 @@ WHERE client_cache.version &lt; EXCLUDED.version;</pre>
 <section id="rc8-recovery"><h2>Release candidate recovery</h2>
 <p>The rc.8 candidate combines the configuration console, recursive inheritance and established-owner recovery. Owners define clients and their parents. A client sees one resolved JSON document and can change its own overlay. An empty overlay inherits all ancestor values.</p>
 <h3>Administrative recovery notices</h3>
-<p>For a separate administrative receiver, set CCS_RECOVERY_NOTIFICATION_URI and CCS_RECOVERY_NOTIFICATION_KEY_PATH, then apply compose.recovery-notifications.yaml last. Protect the base64-encoded 32-byte signing key on the notifier and receiver. Enrollment, replacement and redemption queue notices in the credential transaction. Verify the timestamp and HMAC, record the delivery ID once, then acknowledge. Alert on ccs_undelivered_recovery_notices. The status metrics require the dedicated metrics credential.</p>
+<p>For a separate administrative receiver, set CCS_RECOVERY_NOTIFICATION_URI and CCS_RECOVERY_NOTIFICATION_KEY_PATH, then apply deploy/compose.recovery-notifications.yaml last. Protect the base64-encoded 32-byte signing key on the notifier and receiver. Enrollment, replacement and redemption queue notices in the credential transaction. Verify the timestamp and HMAC, record the delivery ID once, then acknowledge. Alert on ccs_undelivered_recovery_notices. The status metrics require the dedicated metrics credential.</p>
 <h3>Recovery point and recovery time</h3>
 <p>Both objectives are strictly below 15 minutes. CCS_BACKUP_INTERVAL_SECONDS controls the interval after a successful backup (60 to 86400 seconds; default 86400). An intraday schedule keeps all local recovery points from the preceding 24 hours before thinning older archives. Budget for export, off-host transfer, checkpoint custody and target readiness. Compare a separately held state witness using the signed backup verifier with --tier1 before rekeying and replay. A stale credential state must keep the target fenced.</p>
 <p>The local PostgreSQL 18.7 drill refused a stale signed backup. Calare restored the later signed archive, authenticated the replacement owner, read two historical versions, replayed pending work, verified deferred redelivery and committed a write inside the verifier. The separate warm standby passed its database, broker and ingress checks on 24 December 2026. On 25 December the rc.8 warm-standby drill recovered the source watermark and confirmed a fresh authenticated write through the promoted HTTPS endpoint. The RPO upper bound was 26.063212 seconds and the RTO upper bound was 47.476092 seconds. Both met the 900-second limit for this staging configuration. Two signed recovery points were reverified on 26 December. The December 24 images failed the current dependency scan. Three clean builds reproduced each refreshed runtime image. All three images passed local scans. The refreshed application and database passed 219 tests with 3,589 assertions. See the <a href="qualification/rc8/refresh.md">refresh record and replay procedure</a>. On December 26 the refreshed Windows-to-Calare warm promotion measured an RPO upper bound of 30.147332 seconds and an RTO upper bound of 62.106185 seconds. The promoted site rotated a client credential and produced a third signed backup that restored in a separate database. The full release-signed recovery transcript and final candidate soak remain open. See the <a href="qualification/rc8/warm-promotion-20261226.json">timing and custody record</a>. See the <a href="qualification/rc8/engineering-review.md">engineering review</a>, <a href="qualification/rc8/recovery.md">two-host procedure</a> and <a href="qualification/rc8/controls.md">control register</a>.</p>

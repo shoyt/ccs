@@ -19,7 +19,16 @@ foreach ($kind in 'container','volume','network') {
     if (dockerStep $kind @list --filter "label=com.docker.compose.project=$Project") {throw 'Test project must be new.'}
 }
 function copyInstaller($source) {
-    foreach ($file in 'install.ps1','compose.yaml','compose.production.yaml','compose.backup.yaml','compose.backup.production.yaml','compose.release.yaml') {
+    $files = @('install.ps1','compose.yaml')
+    $prefix = ''
+    if (Test-Path -LiteralPath (Join-Path $source 'deploy/compose.production.yaml')) {
+        $prefix = 'deploy/'
+        [void][IO.Directory]::CreateDirectory((Join-Path $fixture 'deploy'))
+    }
+    foreach ($overlay in 'production','backup','backup.production','release') {
+        $files += "${prefix}compose.$overlay.yaml"
+    }
+    foreach ($file in $files) {
         Copy-Item -LiteralPath (Join-Path $source $file) -Destination (Join-Path $fixture $file) -Force
     }
 }
@@ -52,7 +61,7 @@ try {
     }
     Copy-Item -Path (Join-Path $candidate 'docker/*') -Destination (Join-Path $fixture 'docker') -Recurse -Force
     # Isolate the development tag from other local CCS installations.
-    foreach ($file in 'compose.yaml','compose.backup.yaml') {
+    foreach ($file in 'compose.yaml','deploy/compose.backup.yaml') {
         $path = Join-Path $fixture $file
         [IO.File]::WriteAllText($path,[IO.File]::ReadAllText($path).Replace('ccs-local:dev',($Project+':candidate')))
     }
@@ -98,8 +107,9 @@ try {new PDO($dsn,'ccs',file_get_contents('/run/secrets/beta')); exit(3);} catch
     Write-Output 'Verified beta upgrade, interrupted password promotion, original version, retired password and authenticated FastCGI access.'
 } finally {
     try {
-        if (Test-Path -LiteralPath 'compose.backup.production.yaml') {
-            dockerStep compose -p $Project -f compose.yaml -f compose.production.yaml -f compose.backup.yaml -f compose.backup.production.yaml --profile backup down --volumes | Out-Null
+        $prefix = if (Test-Path -LiteralPath 'deploy/compose.backup.production.yaml') {'deploy/'} else {''}
+        if (Test-Path -LiteralPath "${prefix}compose.backup.production.yaml") {
+            dockerStep compose -p $Project -f compose.yaml -f "${prefix}compose.production.yaml" -f "${prefix}compose.backup.yaml" -f "${prefix}compose.backup.production.yaml" --profile backup down --volumes | Out-Null
         }
     } finally {Pop-Location}
     $resolved = (Resolve-Path -LiteralPath $fixture).Path

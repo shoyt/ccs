@@ -168,9 +168,9 @@ $unit = Join-Path $env:TEMP 'ccs-phpunit-12.5.1.phar'
 $stan = Join-Path $env:TEMP 'ccs-phpstan-2.1.32.phar'
 $runtime = 'sha256:015e4cc7882dd16f1f06ad2c2ccace75f41965cd2a408ada2fda0aadf8827e45'
 try {
-    docker compose -p $project -f compose.test.yaml run --rm --pull never -v "${unit}:/tmp/phpunit-12.5.1.phar:ro" tests
+    docker compose --project-directory . -p $project -f deploy/compose.test.yaml run --rm --pull never -v "${unit}:/tmp/phpunit-12.5.1.phar:ro" tests
 } finally {
-    docker compose -p $project -f compose.test.yaml --profile tests down --volumes
+    docker compose --project-directory . -p $project -f deploy/compose.test.yaml --profile tests down --volumes
 }
 docker run --rm --network none -v "${PWD}:/app:ro" $runtime php scripts/check-source.php
 php scripts/build-guide.php --check
@@ -187,10 +187,10 @@ $env:CCS_DB_PASSWORD = [guid]::NewGuid().ToString('N')
 $env:CCS_BROKER_PASSWORD = [guid]::NewGuid().ToString('N')
 $env:CCS_REPORT = 'review-smoke'
 try {
-    docker compose -p $project -f compose.yaml -f compose.release.yaml up --no-build --pull never -d --wait --wait-timeout 120 rabbitmq api worker dispatcher notifier maintenance
+    docker compose -p $project -f compose.yaml -f deploy/compose.release.yaml up --no-build --pull never -d --wait --wait-timeout 120 rabbitmq api worker dispatcher notifier maintenance
     docker run --rm --network "${project}_default" -v "${PWD}:/app:ro" $runtime php tests/System/http-contract.php
     docker compose -p $project exec -T postgres psql -U ccs -d ccs -Atc 'SELECT current_user,rolsuper FROM pg_roles WHERE rolname=current_user'
-    docker compose -p $project -f compose.yaml -f compose.load.yaml run --rm --pull never k6
+    docker compose -p $project -f compose.yaml -f deploy/compose.load.yaml run --rm --pull never k6
     powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File tests/Security/plaintext.ps1 -Project $project
 } finally {
     docker compose -p $project down --volumes

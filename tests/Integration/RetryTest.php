@@ -53,7 +53,7 @@ final class RetryTest extends TestCase
             foreach ([null,(object)['expiresAt'=>123],(object)[],(object)['revertToVersion'=>'1']] as $index=>$badBody) {
                 $repair = $index === 3;
                 putenv('CCS_WORKER_ATTEMPTS='.($repair ? '2' : '1'));
-                $op = $service->ops->accept((object)['appId'=>$app,'expectedVersion'=>1,'revertToVersion'=>1],$actor);
+                $op = $service->ops->accept((object)['appId'=>$app,'version'=>1,'revertToVersion'=>1],$actor);
                 $id = $op['operationId'];
                 $original = $db->row('SELECT document FROM operation_payloads WHERE operation_id=?',[$id])['document'];
                 $invalid = $crypto->seal($badBody,"operation:$app:$id");

@@ -102,7 +102,7 @@ function client(int $slot, string $out): void
             ++$reads;
             if ($iteration % $policy['writeEvery'] === 0) {
                 $writeStart = hrtime(true);
-                $op = requireHttp(exchange('put',['appId'=>$claim['appId'],'expectedVersion'=>$version,
+                $op = requireHttp(exchange('put',['appId'=>$claim['appId'],'version'=>$version,
                     'writeMode'=>'partial','configuration'=>['n'=>$version+1]],$login['accessToken'],'accept'),202);
                 ++$accepted;
                 $acceptDone = hrtime(true);

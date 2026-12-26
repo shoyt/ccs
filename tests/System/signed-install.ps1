@@ -36,7 +36,7 @@ try {
     newCustodyFixture $root $Application
     newTransportFixture $project $Application $repository
     # Only the installer and its public templates are needed for this end-to-end fixture.
-    foreach ($file in 'install.ps1','compose.yaml','compose.production.yaml','compose.backup.yaml','compose.backup.production.yaml','compose.certificate.yaml','docker') {
+    foreach ($file in 'install.ps1','compose.yaml','deploy','docker') {
         Copy-Item -LiteralPath (Join-Path $repository $file) -Destination $src -Recurse
     }
     & git -C $src init -q -b main
@@ -79,7 +79,7 @@ try {
     if (Test-Path -LiteralPath (Join-Path $source 'compose.yaml')) {
         Push-Location $source
         try {
-            & docker compose -p $project -f compose.yaml -f compose.production.yaml -f compose.backup.yaml -f compose.backup.production.yaml -f compose.certificate.yaml --profile backup down --volumes
+            & docker compose -p $project -f compose.yaml -f deploy/compose.production.yaml -f deploy/compose.backup.yaml -f deploy/compose.backup.production.yaml -f deploy/compose.certificate.yaml --profile backup down --volumes
             checkStep 'disposable teardown'
         } finally {Pop-Location}
     }

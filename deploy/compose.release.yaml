@@ -1,6 +1,6 @@
 # Apply last to run the published application in the production and recovery stack.
 x-release: &release
-  image: stevenhoyt/ccs@sha256:3ed1a64da990cdb5cdde347279ad04db982aee9db59cea4f2ca7bbb979227d8a
+  image: stevenhoyt/ccs@sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb
   build: !reset null
 services:
   init: *release
@@ -9,5 +9,9 @@ services:
   dispatcher: *release
   notifier: *release
   maintenance: *release
-  backup: *release
-  verifier: *release
+  backup:
+    <<: *release
+    profiles: [backup]
+  verifier:
+    <<: *release
+    profiles: [backup]

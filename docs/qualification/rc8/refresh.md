@@ -18,7 +18,7 @@ The input set contains 117 APKs, two signed repository indexes and the repositor
 
 From the project checkout, run `bash scripts/rebuild-rc8-refresh.sh /path/to/next-inputs /path/to/new-output`. It verifies the lock before and after staging, checks out the exact source, runs the project Dockerfile recipes with the frozen packages and checks the three exported OCI descriptors. The reference host stores the input directory and scan reports under `.local/rc8-gates-20261226/`. Import the archives into an isolated Docker engine with `docker load -i /path/to/new-output/app.tar` and the corresponding PostgreSQL and RabbitMQ archives.
 
-The [published gate index](evidence-index.json) records six prepared reports. Qualification of the refreshed images requires digest-bound evidence on the refreshed subjects, a complete release transcript and the final 24-hour soak. Repository protection, release signing and independent review have separate owners. [Owner actions](../../../OWNER_ACTIONS.md)
+The [published gate index](evidence-index.json) records six prepared reports. Qualification of the refreshed images requires digest-bound evidence on the refreshed subjects, a complete release transcript and the final 24-hour soak. Repository protection, release signing and independent review have separate owners. [Owner actions](../../assessments/OWNER_ACTIONS.md)
 
 ## Published artifacts and private evidence
 

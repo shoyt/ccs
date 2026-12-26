@@ -6,21 +6,11 @@ The local hardening revision checks duplicate JSON members at ingress, restricts
 
 Application owners and clients are separate principals scoped to a single appId. A signed JWT identifies the credential that minted it. Live checks enforce credential, client and configuration revocation. The encrypted template includes every client's overrides, so trusted PHP processes must authorize the caller before returning the selected view. Raw bodies, authorization headers and credentials belong outside logs and traces.
 
-```mermaid
-flowchart LR
-    Caller -->|HTTPS| Proxy[Existing TLS proxy]
-    Proxy -->|FastCGI| API
-    API --> Database[(PostgreSQL)]
-    Dispatcher --> Database
-    Dispatcher -->|Operation UUID| Broker[RabbitMQ]
-    Broker --> Worker
-    Worker --> Database
-    Worker --> Keys[Protected external keys]
-    API --> Keys
-    Notifier -->|Signed minimal event| Recipient
-    Writer -->|Encrypted archive| Storage[Local volume or S3]
-    Storage --> Verifier[Isolated restore]
-```
+## Production trust boundaries
+
+![CCS ingress, application services, and certificate-authenticated database and broker connections](ccs-trust-boundaries.svg)
+
+The operator's proxy terminates HTTPS and forwards FastCGI to a private PHP-FPM listener. The API and background services each present a service certificate to PostgreSQL. Its role map assigns the runtime services a restricted login, the backup writer read-only access, and the initializer provisioning access. The dispatcher publishes operation IDs over broker mTLS. The worker consumes them and commits the outcome in PostgreSQL. The notifier delivers signed HTTPS callbacks to configured recipients. [Role map](../docker/transport/main.ident) · [Service transport tests](qualification/service-transport.md)
 
 ## Registration recovery and service credentials
 

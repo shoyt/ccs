@@ -10,7 +10,7 @@ $env:CCS_BYTES='10240'
 $env:CCS_WRITE_PERCENT='5'
 $env:CCS_REPORT='mixed-soak'
 $job = 'ccs-soak-'+[guid]::NewGuid().ToString('N')
-$compose = @('compose','-p',$Project,'-f','compose.yaml','-f','compose.load.yaml')
+$compose = @('compose','-p',$Project,'-f','compose.yaml','-f','deploy/compose.load.yaml')
 & docker @compose run -d --no-deps --name $job k6 | Out-Null
 if ($LASTEXITCODE) {throw 'Could not start k6.'}
 $samples = [Collections.Generic.List[object]]::new()

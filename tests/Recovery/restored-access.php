@@ -81,7 +81,7 @@ function seedAccess(bool $includeDeferred = false): void
     $oldToken = $s->auth->exchange($client)['accessToken'];
     [, $rotation] = $s->handle('POST','/api/v1/credentials/rotate',(object)['appId'=>$app,'clientId'=>'reader'],$owner);
     $pending = '/api/v1/credential-results/'.$rotation['resultId'];
-    $patch = (object)['appId'=>$app,'expectedVersion'=>1,'writeMode'=>'partial','configuration'=>(object)['marker'=>2]];
+    $patch = (object)['appId'=>$app,'version'=>1,'writeMode'=>'partial','configuration'=>(object)['marker'=>2]];
     if ($includeDeferred) {
         $patch->inheritance = json_decode('{"layers":{"prod":{"values":{"environment":"prod"}},"west":{"parent":"prod","values":{"region":"west"}}},"assignments":{"reader":"west"}}');
     }
@@ -158,6 +158,8 @@ function verifyAccess(string $backupId, bool $tierOne): void
         denied(401,fn () => $s->auth->exchange($f->retiredIdentity));
         denied(401,fn () => $s->auth->principal($f->retiredBearer));
         $report['postBackupOwnerReplacementVerified'] = true;
+        $report['retiredCredentialHttpStatus'] = 401;
+        $report['retiredBearerHttpStatus'] = 401;
     }
     foreach ([1,2] as $version) {
         [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'version'=>$version],$owner);
@@ -218,7 +220,7 @@ function verifyAccess(string $backupId, bool $tierOne): void
     verifyCondition(!isset($duplicate['ownerCredential']) && $f->route === '/api/v1/operations/'.$duplicate['operationId'],'Restored idempotency mismatch.');
     [, $status] = $s->handle('GET',$f->route,(object)[],$owner);
     verifyCondition(json_encode($status['deliveries'],JSON_THROW_ON_ERROR) === json_encode($f->deliveries,JSON_THROW_ON_ERROR),'Callback state changed across restore.');
-    $update = $s->ops->accept((object)['appId'=>$app,'expectedVersion'=>2,'writeMode'=>'partial',
+    $update = $s->ops->accept((object)['appId'=>$app,'version'=>2,'writeMode'=>'partial',
         'configuration'=>(object)['marker'=>3]],$s->auth->principal($owner));
     $s->ops->process($update['operationId']);
     [, $view] = $s->handle('POST','/api/v1/get',(object)['appId'=>$app,'mode'=>'base'],$owner);
@@ -237,6 +239,30 @@ function verifyAccess(string $backupId, bool $tierOne): void
         $s->ops->process($id);
         verifyCondition($state() === ['version'=>1,'pending'=>false], 'Deferred redelivery did not commit exactly once.');
         $report['deferredRedeliveryVerified'] = true;
+    }
+    if ($tierOne) {
+        $report['replayedOperations'] = [];
+        $outstandingIds = [explode('/', $f->recovery)[4], $f->deferredId];
+        verifyCondition(count(array_unique($outstandingIds)) === $report['preReplay']['tables']['outbox_events']['rows'],
+            'Fixture does not account for every captured outbox entry.');
+        foreach ($outstandingIds as $id) {
+            $effects = static fn () => $s->db->row("SELECT o.status, o.result_version,
+                (SELECT count(*) FROM configuration_versions WHERE configuration_id=o.configuration_id) AS versions,
+                (SELECT count(*) FROM audit_events WHERE operation_id=o.id) AS audits,
+                (SELECT count(*) FROM notification_deliveries WHERE operation_id=o.id) AS deliveries,
+                (SELECT count(*) FROM outbox_events WHERE operation_id=o.id) AS outbox
+                FROM operations o WHERE o.id=?", [$id]);
+            $before = $effects();
+            verifyCondition($before && $before['status'] === 'completed' && $before['result_version'] === 1 &&
+                $before['versions'] === 1 && $before['audits'] === 1 && $before['outbox'] === 0,
+                'Outstanding registration did not reach a single committed version and audit.');
+            $s->ops->process($id);
+            $after = $effects();
+            verifyCondition($before === $after, 'Redelivery changed a committed business effect.');
+            $report['replayedOperations'][$id] = ['beforeRedelivery'=>$before, 'afterRedelivery'=>$after];
+        }
+        $report['retiredSavedCodesDenied'] = count($f->savedCodes);
+        $report['ownerHistoryVersionsRead'] = [1, 2];
     }
     $report['restoredAccessVerified'] = true;
     echo json_encode($report,JSON_THROW_ON_ERROR).PHP_EOL;
@@ -265,7 +291,7 @@ function verifyMigrationFallback(): void
     $request = (object)['appId'=>$f->identity->appId,'mode'=>'base'];
     [, $view] = $s->handle('POST','/api/v1/get',$request,$owner);
     verifyCondition($view['version'] === 2 && $view['configuration']->marker === 2, 'Source snapshot changed during rehearsal.');
-    $write = $s->ops->accept((object)['appId'=>$request->appId,'expectedVersion'=>2,'writeMode'=>'partial',
+    $write = $s->ops->accept((object)['appId'=>$request->appId,'version'=>2,'writeMode'=>'partial',
         'configuration'=>(object)['marker'=>17]],$s->auth->principal($owner));
     $s->ops->process($write['operationId']);
     [, $view] = $s->handle('POST','/api/v1/get',$request,$owner);

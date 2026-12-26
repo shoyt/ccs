@@ -22,7 +22,7 @@ foreach ($image in 'ccs-hardening-q:review',$instrumented) {
     $output = [IO.Directory]::CreateDirectory((Join-Path $PWD ('.local/' + $project))).FullName
     $env:CCS_RELEASE_IMAGE = $image
     $env:CCS_TEST_PASSWORD = [guid]::NewGuid().ToString('N')
-    $stack = @('compose','-p',$project,'--profile','tests','-f','compose.test.yaml','-f','compose.release-test.yaml','-f','tests/System/pg18-tests.compose.yaml')
+    $stack = @('compose','--project-directory','.','-p',$project,'--profile','tests','-f','deploy/compose.test.yaml','-f','deploy/compose.release-test.yaml','-f','tests/System/pg18-tests.compose.yaml')
     $command = @('php','tests/run.php')
     if ($image -eq $instrumented) {
         $command = @('sh','tests/coverage/run.sh','/app/docs/test-results/measurement','--collect')

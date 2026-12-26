@@ -20,7 +20,7 @@ final class RevocationTest extends TestCase
         $api->ops->process($reg['operationId']);
         $login = $api->auth->exchange((object)['appId'=>$reg['appId'],'ownerId'=>$reg['ownerId'],'credential'=>$reg['ownerCredential']]);
         $actor = $api->auth->principal($login['accessToken']);
-        $request = (object)['appId'=>$reg['appId'],'expectedVersion'=>1,'configuration'=>(object)['n'=>2],
+        $request = (object)['appId'=>$reg['appId'],'version'=>1,'configuration'=>(object)['n'=>2],
             'idempotencyKey'=>\CCS\Api\Input::uuid()];
         $accepted = $api->ops->accept($request,$actor);
         $api->db->query('UPDATE credentials SET revoked=true WHERE id=?',[$actor['id']]);

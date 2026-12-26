@@ -42,7 +42,8 @@ final class RecoveryWitness
         });
     }
 
-    public static function verify(Database $db, string $path): void
+    /** @return array<string,array{rows:int,sha256:string}> Target-side measurements, after comparison. */
+    public static function verify(Database $db, string $path): array
     {
         $bytes = is_file($path) ? file_get_contents($path,length:16385) : false;
         if (!is_string($bytes) || strlen($bytes) > 16384) {throw new RuntimeException('Missing independent recovery witness.');}
@@ -55,5 +56,6 @@ final class RecoveryWitness
                 throw new RecoveryStateMismatch("Recovery state differs in $table. Keep the target fenced.");
             }
         }
+        return $observed;
     }
 }

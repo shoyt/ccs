@@ -9,7 +9,7 @@ The [ASVS 5.0.0 register](../asvs-review.csv) indexes 345 requirements. The [sec
 | OWASP Top 10 (2025) | Candidate evidence | Question for the assessor |
 | --- | --- | --- |
 | A01 · Access control | [Tenant and revocation invariants](../security-invariants.json), [callback destinations](../../../src/Notifications/Destination.php) | Do tenant boundaries and outbound routes match the approved deployment? |
-| A02 · Configuration | [Certificate deployment configuration](../../../compose.certificate.yaml), [installation drill](../../../tests/System/signed-install.ps1) | Do the deployed settings, mounts and role mappings match the reviewed ones? |
+| A02 · Configuration | [Certificate deployment configuration](../../../deploy/compose.certificate.yaml), [installation drill](../../../tests/System/signed-install.ps1) | Do the deployed settings, mounts and role mappings match the reviewed ones? |
 | A03 · Supply chain | [Build receipt](build.json), [image inventories](inventory/index.json) | Can an independent verifier authenticate the builder, source and all three published subjects? |
 | A04 · Cryptography | [Cryptographic inventory](../cryptographic-inventory.json), [key custody](../../key-custody.md) | Have independent implementations and the production custodians verified interoperability and recovery? |
 | A05 · Injection | [Prepared database queries and SQL-file execution](../../../src/Persistence/Database.php) | Does each caller bind untrusted values and restrict executable SQL files to trusted migration inputs? |

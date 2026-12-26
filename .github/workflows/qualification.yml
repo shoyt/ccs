@@ -4,7 +4,7 @@ on:
 permissions:
   contents: read
 env:
-  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:1.0.0-rc.8-efca3f1@sha256:d1ea4ab267741f4667f198e8eaea6af508c306ffab6831b0cab557cf46313335
+  CCS_CANDIDATE_IMAGE: stevenhoyt/ccs:rc.8-current@sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb
   CCS_BROKER_IMAGE: stevenhoyt/ccs:rabbitmq-4.4.1-rc.7@sha256:622a631ebcac6368ccde2ad29de69c95fd53ec4a8ac0973b2a7a63fd955b19f9
   CCS_POSTGRES187_IMAGE: stevenhoyt/ccs:postgres-18.7-rc.7@sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413
 
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      CCS_RELEASE_IMAGE: stevenhoyt/ccs@sha256:60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
+      CCS_RELEASE_IMAGE: stevenhoyt/ccs@sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb
       CCS_REFRESH_PG: stevenhoyt/ccs@sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f
       CCS_REFRESH_MQ: stevenhoyt/ccs@sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5
       CCS_TEST_PASSWORD: disposable-refresh-ci
@@ -32,7 +32,7 @@ jobs:
           mkdir -p docs/test-results
           chmod a+rwX docs/test-results
           printf 'services:\n  postgres:\n    image: "%s"\n' "$CCS_REFRESH_PG" >"$RUNNER_TEMP/refresh.yaml"
-          suite=(docker compose -p ccs-test-refresh-ci -f compose.test.yaml -f compose.release-test.yaml -f tests/System/pg18-tests.compose.yaml -f "$RUNNER_TEMP/refresh.yaml" --profile tests)
+          suite=(docker compose --project-directory . -p ccs-test-refresh-ci -f deploy/compose.test.yaml -f deploy/compose.release-test.yaml -f tests/System/pg18-tests.compose.yaml -f "$RUNNER_TEMP/refresh.yaml" --profile tests)
           trap '"${suite[@]}" down --volumes' EXIT
           "${suite[@]}" up -d --no-build --wait postgres
           "${suite[@]}" run --rm --no-deps -T -v "$RUNNER_TEMP/phpunit.phar:/tmp/phpunit-12.5.1.phar:ro" tests php tests/run.php
@@ -174,7 +174,7 @@ jobs:
       - name: Measure executable lines and branches in a disposable test stack
         run: |
           out="$CCS_FIXTURE/results"
-          docker compose -p ccs-test-coverage -f compose.test.yaml -f compose.release-test.yaml run --rm -T \
+          docker compose --project-directory . -p ccs-test-coverage -f deploy/compose.test.yaml -f deploy/compose.release-test.yaml run --rm -T \
             -v "$out:/app/docs/test-results" tests sh tests/coverage/run.sh /app/docs/test-results/measurement --collect
       - name: Exercise strict STOMP transport and record application coverage
         run: sudo pwsh -NoProfile -File tests/System/service-transport.ps1 -Image "$CCS_RELEASE_IMAGE" -Service rabbitmq -CoverageDirectory "$CCS_FIXTURE/results/measurement/runs"
@@ -230,7 +230,7 @@ jobs:
       - name: Remove the disposable test stack
         if: always()
         run: |
-          docker compose -p ccs-test-coverage --profile tests -f compose.test.yaml down --volumes
+          docker compose --project-directory . -p ccs-test-coverage --profile tests -f deploy/compose.test.yaml down --volumes
           docker volume ls -q --filter label=com.docker.compose.project=ccs-test-coverage > "$RUNNER_TEMP/ccs-coverage-volumes"
           test ! -s "$RUNNER_TEMP/ccs-coverage-volumes"
   postgres18-certificate-only:
@@ -262,7 +262,7 @@ jobs:
           echo "21f4c1d4cb06d9f5dd3e4bebe53d99ae78f6529581d763c11bb7011d1f1c5953  $phar" | sha256sum -c -
           out="$RUNNER_TEMP/pg18-regression"
           sudo install -d -o 10001 -m 700 "$out"
-          stack=(docker compose -p ccs-test-pg18-ci --profile tests -f compose.test.yaml -f compose.release-test.yaml -f tests/System/pg18-tests.compose.yaml)
+          stack=(docker compose --project-directory . -p ccs-test-pg18-ci --profile tests -f deploy/compose.test.yaml -f deploy/compose.release-test.yaml -f tests/System/pg18-tests.compose.yaml)
           trap '"${stack[@]}" down --volumes' EXIT
           "${stack[@]}" run --rm -T --pull never -e CCS_PHPUNIT=/tools/phpunit.phar -v "$phar:/tools/phpunit.phar:ro" -v "$PWD/scripts:/app/scripts:ro" -v "$out:/app/docs/test-results" tests php tests/run.php
           sudo cat "$out/phpunit-summary.json" >> "$GITHUB_STEP_SUMMARY"

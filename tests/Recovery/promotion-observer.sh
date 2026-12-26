@@ -72,6 +72,7 @@ php -r '$v=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERRO
     if ($v["sourceWrapKeySha256"]===$v["targetWrapKeySha256"]) exit(1);' \
     "$(cygpath -am "$work/restore-result.json")"
 sshcall "cat '$remote/receiver-reconciled.json'" >"$work/receiver-reconciled.json"
+sshcall "cat '$remote/service-grants.txt'" >"$work/service-grants.txt"
 php -r '$v=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
     if (($v["deliveredAcknowledgementReconciled"]??null)!==true) exit(1);' \
     "$(cygpath -am "$work/receiver-reconciled.json")"

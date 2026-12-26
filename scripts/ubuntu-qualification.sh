@@ -95,7 +95,7 @@ fi
 rabbit=$(serviceImage rabbitmq)
 export CCS_FPM_PORT=0 CCS_DB_SECRET_PATH="$dir/admin" CCS_RUNTIME_SECRET_PATH="$dir/runtime"
 export CCS_BACKUP_SECRET_PATH="$dir/backup" CCS_BROKER_SECRET_PATH="$dir/broker"
-stack=(docker compose --env-file /dev/null -p "$project" -f compose.yaml -f compose.production.yaml -f "$state/images.yaml")
+stack=(docker compose --env-file /dev/null -p "$project" -f compose.yaml -f deploy/compose.production.yaml -f "$state/images.yaml")
 if [[ $1 == prepare ]]; then
     if [[ ! -e $dir ]]; then
         [[ -z $(docker volume ls -q --filter "label=com.docker.compose.project=$project") &&

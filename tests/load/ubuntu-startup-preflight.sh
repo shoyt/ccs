@@ -17,7 +17,7 @@ kit=$(realpath "$(dirname "$0")/../..")
 repo=$(realpath "$repo")
 roles=(api worker dispatcher maintenance notifier)
 [[ $EUID != 0 && $(git -C "$repo" rev-parse HEAD) == a8d7682dd252edbb438bdf07f96329f628635481 ]]
-git -C "$repo" diff --quiet HEAD -- compose.yaml compose.production.yaml
+git -C "$repo" diff --quiet HEAD -- compose.yaml deploy/compose.production.yaml
 [[ $(sudo docker context inspect --format '{{.Endpoints.docker.Host}}') == unix:///* ]]
 sudo test -f "$state/images.yaml"
 if sudo test -e "$state/fenced"; then echo 'Staging is fenced.' >&2; exit 1; fi
@@ -78,7 +78,7 @@ composeUp() {
     sudo flock -n "$state/operator.lock" env CCS_FPM_PORT=0 CCS_DB_SECRET_PATH="$state/secrets/admin" \
         CCS_RUNTIME_SECRET_PATH="$state/secrets/runtime" CCS_BACKUP_SECRET_PATH="$state/secrets/backup" \
         CCS_BROKER_SECRET_PATH="$state/secrets/broker" docker compose --env-file /dev/null -p "$project" \
-        -f "$repo/compose.yaml" -f "$repo/compose.production.yaml" -f "$state/images.yaml" "$@" \
+        -f "$repo/compose.yaml" -f "$repo/deploy/compose.production.yaml" -f "$state/images.yaml" "$@" \
         up --no-build --pull never --no-deps -d --wait --wait-timeout 180 "${roles[@]}"
 }
 restore() {

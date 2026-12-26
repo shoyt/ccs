@@ -32,7 +32,7 @@ try {
     }
     $override = Join-Path $scratch 'images.json'
     [IO.File]::WriteAllText($override,(@{services=$services;networks=@{default=@{internal=$true}}} | ConvertTo-Json -Depth 6).Replace("`r`n","`n"))
-    foreach ($file in 'compose.yaml','compose.production.yaml','compose.backup.yaml','compose.backup.production.yaml','compose.certificate.yaml',$override) {
+    foreach ($file in 'compose.yaml','deploy/compose.production.yaml','deploy/compose.backup.yaml','deploy/compose.backup.production.yaml','deploy/compose.certificate.yaml',$override) {
         $compose += @('-f',$file)
     }
     if ($WindowsInstaller) {

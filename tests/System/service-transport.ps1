@@ -63,7 +63,7 @@ try {
     $env:CCS_BROKER_PASSWORD = [guid]::NewGuid().ToString('N')
     if ($Image -notmatch '^[a-zA-Z0-9./_:@-]+$') { throw 'Invalid image reference.' }
     setIdentities worker rabbitmq
-    $stack = @('compose','-p',$project,'-f','compose.yaml','-f','compose.backup.yaml','-f','compose.transport.yaml')
+    $stack = @('compose','-p',$project,'-f','compose.yaml','-f','deploy/compose.backup.yaml','-f','deploy/compose.transport.yaml')
     if ($PostgresMajor -ge 18) { $stack += @('-f',"tests/System/postgres$PostgresMajor.compose.yaml") }
     $stack += @('-f',$override)
     dockerStep volume create $volume

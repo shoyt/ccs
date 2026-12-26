@@ -22,8 +22,8 @@ function dockerStep {
     if ($LASTEXITCODE) {throw "Disposable production check failed ($LASTEXITCODE)."}
     return $output
 }
-$base = @('compose','-p',$project,'-f','compose.yaml','-f','compose.production.yaml','-f',$overlay)
-$recovery = $base + @('-f','compose.backup.yaml','-f','compose.backup.production.yaml','--profile','backup')
+$base = @('compose','-p',$project,'-f','compose.yaml','-f','deploy/compose.production.yaml','-f',$overlay)
+$recovery = $base + @('-f','deploy/compose.backup.yaml','-f','deploy/compose.backup.production.yaml','--profile','backup')
 try {
     newCustodyFixture $fixture.FullName 'ccs-local:dev'
     foreach ($name in 'db','runtime','backup','broker','restore','metrics') {

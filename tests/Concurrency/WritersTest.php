@@ -81,7 +81,7 @@ final class WritersTest extends TestCase
         $op = $api->ops->accept((object)['configuration'=>null], null);
         $api->ops->process($op['operationId']);
         $token = $api->auth->exchange((object)['appId'=>$op['appId'],'ownerId'=>$op['ownerId'],'credential'=>$op['ownerCredential']])['accessToken'];
-        $this->race(array_fill(0,10,['appId'=>$op['appId'],'expectedVersion'=>1,'configuration'=>null]), $token);
+        $this->race(array_fill(0,10,['appId'=>$op['appId'],'version'=>1,'configuration'=>null]), $token);
         $counts = $api->db->query("SELECT status,count(*) AS n FROM operations WHERE configuration_id=(SELECT id FROM configurations WHERE app_id=?) AND expected_version=1 GROUP BY status", [$op['appId']])->fetchAll();
         self::assertEquals(['completed'=>1,'conflict'=>9], array_column($counts,'n','status'));
     }
@@ -96,7 +96,7 @@ final class WritersTest extends TestCase
         $identity = (object)['appId'=>$created['appId'],'ownerId'=>$created['ownerId'],'credential'=>$created['ownerCredential']];
         $actor = $api->auth->principal($api->auth->exchange($identity)['accessToken']);
         $deadline = $db->row("SELECT to_char((clock_timestamp()+interval '4 seconds') AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') AS stamp")['stamp'];
-        $op = $api->ops->accept((object)['configuration'=>'late','appId'=>$created['appId'],'expectedVersion'=>1,'expiresAt'=>$deadline],$actor);
+        $op = $api->ops->accept((object)['configuration'=>'late','appId'=>$created['appId'],'version'=>1,'expiresAt'=>$deadline],$actor);
         $db->pdo->beginTransaction();
         try {
             $db->row('SELECT id FROM configurations WHERE app_id=? FOR UPDATE',[$created['appId']]);
@@ -157,7 +157,7 @@ final class WritersTest extends TestCase
         $login = $api->auth->exchange((object)['appId'=>$app,'ownerId'=>$registration['ownerId'],
             'credential'=>$registration['ownerCredential']]);
         $actor = $api->auth->principal($login['accessToken']);
-        $write = fn(int $version,array $patch)=>$api->ops->accept((object)['appId'=>$app,'expectedVersion'=>$version,
+        $write = fn(int $version,array $patch)=>$api->ops->accept((object)['appId'=>$app,'version'=>$version,
             'writeMode'=>'partial','configuration'=>(object)$patch],$actor)['operationId'];
         $first = $write(1,['prerequisite'=>2]);
         $second = $write(2,['final'=>3]);

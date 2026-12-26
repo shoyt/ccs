@@ -66,7 +66,7 @@
     },
     {
       "purpose": "Object storage upload and restore",
-      "implementation": "src/Recovery/ObjectStore.php, compose.backup.yaml",
+      "implementation": "src/Recovery/ObjectStore.php, deploy/compose.backup.yaml",
       "algorithmsAndProtocol": "S3 AWS SigV4, SHA-256 content digest and HTTPS",
       "provider": "libcurl and external S3 service",
       "keyOriginStorageLifecycle": "Operator supplies scoped credentials and trust roots. Service operator controls certificates and retention.",
@@ -76,7 +76,7 @@
     },
     {
       "purpose": "Client-to-proxy TLS and FastCGI",
-      "implementation": "compose.production.yaml, public/index.php",
+      "implementation": "deploy/compose.production.yaml, public/index.php",
       "algorithmsAndProtocol": "Operator TLS; same-host FastCGI on 127.0.0.1",
       "provider": "Ubuntu staging: Apache 2.4.66 and OpenSSL 3.5.5 with a disposable ML-DSA-65 CA for strict TLS tests. Production CA and custody remain open. Provider fixture: OpenSSL 3.5.10.",
       "keyOriginStorageLifecycle": "Proxy operator provisions private key, leaf and CA chain; clients must establish trust anchors independently.",
@@ -86,7 +86,7 @@
     },
     {
       "purpose": "PostgreSQL connections, WAL and recovery",
-      "implementation": "src/Persistence/Database.php, compose.yaml, compose.backup.yaml",
+      "implementation": "src/Persistence/Database.php, compose.yaml, deploy/compose.backup.yaml",
       "algorithmsAndProtocol": "libpq password authentication; configuration does not enforce PQ TLS; application envelope encryption covers selected fields",
       "provider": "libpq and PostgreSQL service image",
       "keyOriginStorageLifecycle": "Installation provisions distinct roles and mounts password files; backup verifier uses its own database. Host controls volumes and WAL.",
@@ -96,7 +96,7 @@
     },
     {
       "purpose": "Queue transport and worker identity",
-      "implementation": "src/Messaging/Broker.php, compose.production.yaml",
+      "implementation": "src/Messaging/Broker.php, deploy/compose.production.yaml",
       "algorithmsAndProtocol": "STOMP over socket and broker credential; no required PQ-authenticated transport",
       "provider": "PHP streams and RabbitMQ service image",
       "keyOriginStorageLifecycle": "Installer creates broker password. Mounted only where needed. Broker messages carry references.",
@@ -106,7 +106,7 @@
     },
     {
       "purpose": "Administrative recovery notices",
-      "implementation": "src/Auth/OwnerRecovery.php, src/Notifications/Delivery.php, compose.recovery-notifications.yaml",
+      "implementation": "src/Auth/OwnerRecovery.php, src/Notifications/Delivery.php, deploy/compose.recovery-notifications.yaml",
       "algorithmsAndProtocol": "HTTPS and HMAC-SHA-256 over the delivery timestamp, stable delivery ID and JSON body",
       "provider": "PHP hash extension and HTTPS transport",
       "keyOriginStorageLifecycle": "Operator provisions a distinct 32-byte base64-encoded secret for the receiver and notifier. Synchronize replacement with the receiver and verify delivery before retiring the old secret.",

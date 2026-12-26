@@ -22,7 +22,7 @@ final class RotationTest extends TestCase
         $actor = $service->auth->principal($beforeToken);
         $snapshot = $service->db->row('SELECT document,committed_at FROM configuration_versions WHERE configuration_id=? AND version=1',[$actor['configuration_id']]);
         for ($v=1;$v<=52;++$v) {
-            $change = $service->ops->accept((object)['appId'=>$op['appId'],'expectedVersion'=>$v,'configuration'=>$v],$actor);
+            $change = $service->ops->accept((object)['appId'=>$op['appId'],'version'=>$v,'configuration'=>$v],$actor);
             $service->ops->process($change['operationId']);
         }
         [$crypto,,,$kid] = Runtime::keys()->load(true);

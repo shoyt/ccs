@@ -51,7 +51,7 @@ final class SubscriptionValidationTest extends TestCase
         $api->ops->process($created['operationId']);
         $identity = (object)['appId'=>$created['appId'],'ownerId'=>$created['ownerId'],'credential'=>$created['ownerCredential']];
         $actor = $api->auth->principal($api->auth->exchange($identity)['accessToken']);
-        $write = ['appId'=>$created['appId'],'expectedVersion'=>1,'writeMode'=>'partial'];
+        $write = ['appId'=>$created['appId'],'version'=>1,'writeMode'=>'partial'];
         $winner = $peer->ops->accept((object)($write+['configuration'=>(object)['v'=>2]]),$actor);
         $registry = (object)['client'=>(object)['$callbackUri'=>'https://fixture.example/notify']];
         $pending = $api->ops->accept((object)($write+['configuration'=>(object)['clientIds'=>$registry]]),$actor);

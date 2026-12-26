@@ -36,7 +36,7 @@ jobs:
       - name: Test PHP and PostgreSQL
         env:
           CCS_RELEASE_IMAGE: ccs-local:dev
-        run: docker compose -p ccs-test-ci -f compose.test.yaml -f compose.release-test.yaml run --rm tests sh -ec 'php tests/run.php && sh tests/Unit/configuration-mutations.sh && php tests/Security/critical-mutations.php /tmp/ccs-mutation-evidence'
+        run: docker compose --project-directory . -p ccs-test-ci -f deploy/compose.test.yaml -f deploy/compose.release-test.yaml run --rm tests sh -ec 'php tests/run.php && sh tests/Unit/configuration-mutations.sh && php tests/Security/critical-mutations.php /tmp/ccs-mutation-evidence'
       - name: Verify soak duration gates
         shell: pwsh
         run: ./tests/load/soak-duration.ps1
@@ -82,7 +82,7 @@ jobs:
         shell: pwsh
         run: ./tests/Recovery/ack-boundary.ps1 -Project ccs-system-ci
       - name: Run HTTP smoke workload
-        run: docker compose -p ccs-system-ci -f compose.yaml -f compose.load.yaml run --rm k6
+        run: docker compose -p ccs-system-ci -f compose.yaml -f deploy/compose.load.yaml run --rm k6
       - name: Verify generated smoke report
         run: php tests/Security/report-containment.php docs/test-results/smoke.json
       - name: Verify HTTP document round trips and limits
@@ -96,6 +96,6 @@ jobs:
         if: always()
         run: |
           docker compose -p ccs-system-ci down --volumes
-          docker compose -p ccs-test-ci --profile tests -f compose.test.yaml down --volumes
+          docker compose --project-directory . -p ccs-test-ci --profile tests -f deploy/compose.test.yaml down --volumes
           docker volume ls -q --filter label=com.docker.compose.project=ccs-test-ci > "$RUNNER_TEMP/ccs-test-volumes"
           test ! -s "$RUNNER_TEMP/ccs-test-volumes"

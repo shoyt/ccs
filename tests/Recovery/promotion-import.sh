@@ -7,6 +7,15 @@ client verifier verify ccs_restore_verify "$app" pg_dump --schema=ccs --format=c
 offline "$app" tar -C /state/keys/active -cf - . |
     "${stack[@]}" "${one[@]}" init sh -ec 'test ! -e /run/ccs/keys; mkdir -m 700 /run/ccs/keys; tar -C /run/ccs/keys -xf -'
 "${stack[@]}" "${one[@]}" init
+# Exercise every mapped certificate against the imported schema while ingress is still fenced.
+for service in init api worker dispatcher notifier maintenance backup; do
+    case "$service" in init) role=ccs;; backup) role=ccs_backup;; *) role=ccs_runtime;; esac
+    d run --rm --pull never --network "${operational}_default" --env-file "$envfile" "${mounts[@]}" \
+        --mount "type=volume,source=$operational-db-pki,volume-subpath=$service,target=/run/ccs-tls,readonly" \
+        -e PGDATABASE=ccs -e PGHOST=postgres -e 'CCS_DSN=pgsql:host=postgres;dbname=ccs' \
+        "$app" php /app/tests/System/pg-cert/check.php "$service" "$role"
+done >"$work/.service-grants.tmp"
+mv "$work/.service-grants.tmp" "$work/service-grants.txt"
 secret=$(mktemp /dev/shm/ccs-promotion.XXXXXXXX)
 services_started=false
 finish_promotion() {

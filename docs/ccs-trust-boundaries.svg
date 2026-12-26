@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" role="img" aria-labelledby="title description">
+  <title id="title">CCS production trust boundaries</title>
+  <desc id="description">Owners and clients reach the operator's TLS proxy over HTTPS. The proxy forwards FastCGI to the private PHP-FPM listener. PHP services connect to PostgreSQL using individually mapped certificates. Dispatcher and worker connect to RabbitMQ over mutually authenticated TLS to publish and consume operation IDs.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#235065"/></marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #163648 }
+      .zone { fill: #f3f7f9; stroke: #748d99; stroke-dasharray: 5 4 }
+      .node { fill: #fff; stroke: #376572; stroke-width: 1.5 }
+      .edge { fill: none; stroke: #235065; stroke-width: 2; marker-end: url(#arrow) }
+      .head { font-size: 15px; font-weight: 700 }
+      .note { font-size: 13px }
+    </style>
+  </defs>
+  <rect width="820" height="480" fill="white"/>
+  <rect class="zone" x="14" y="16" width="792" height="88" rx="9"/>
+  <rect class="zone" x="14" y="138" width="372" height="326" rx="9"/>
+  <rect class="zone" x="532" y="138" width="274" height="326" rx="9"/>
+  <g class="head">
+    <text x="30" y="41">Public ingress</text>
+    <text x="32" y="169">Private application services</text>
+    <text x="548" y="169">Database and broker</text>
+  </g>
+  <g class="node">
+    <rect x="36" y="53" width="171" height="37" rx="5"/>
+    <rect x="266" y="53" width="233" height="37" rx="5"/>
+    <rect x="36" y="192" width="330" height="48" rx="5"/>
+    <rect x="36" y="261" width="330" height="66" rx="5"/>
+    <rect x="36" y="353" width="330" height="88" rx="5"/>
+    <rect x="552" y="205" width="236" height="108" rx="5"/>
+    <rect x="552" y="353" width="236" height="88" rx="5"/>
+  </g>
+  <g class="edge">
+    <path d="M208 72h56"/><path d="M346 91v99"/>
+    <path d="M367 216h183"/><path d="M367 293h183"/>
+    <path d="M367 370h47v-58h136"/><path d="M367 402h183"/>
+  </g>
+  <g text-anchor="middle">
+    <g class="head">
+      <text x="121" y="77">Owner or client</text><text x="382" y="77">Operator's TLS proxy</text>
+      <text x="201" y="221">PHP-FPM API</text><text x="201" y="288">Notifier · maintenance · backup · init</text>
+      <text x="201" y="381">Dispatcher and worker</text>
+      <text x="670" y="237">PostgreSQL 18.7</text><text x="670" y="381">RabbitMQ</text>
+    </g>
+    <g class="note">
+      <text x="237" y="59">HTTPS</text><text x="425" y="123">Private FastCGI</text>
+      <text x="201" y="311">Separate service certificates</text>
+      <text x="201" y="410">Publish and consume operation IDs</text>
+      <text x="458" y="207">mTLS</text><text x="458" y="284">mTLS</text><text x="457" y="338">SQL / mTLS</text>
+      <text x="458" y="393">STOMP / mTLS</text>
+      <text x="670" y="265">Certificate → database role</text><text x="670" y="288">Encrypted history and outbox</text>
+      <text x="670" y="409">Queue of work references</text>
+    </g>
+  </g>
+</svg>

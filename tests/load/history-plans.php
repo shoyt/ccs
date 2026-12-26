@@ -34,7 +34,7 @@ foreach ([4,16,64] as $depth) {
     $token = $service->auth->exchange((object)['appId'=>$app,'ownerId'=>$registered['ownerId'],'credential'=>$registered['ownerCredential']])['accessToken'];
     $actor = $service->auth->principal($token);
     for ($version=2;$version<=$depth;++$version) {
-        $accepted = $service->ops->accept((object)['appId'=>$app,'expectedVersion'=>$version-1,'writeMode'=>'partial',
+        $accepted = $service->ops->accept((object)['appId'=>$app,'version'=>$version-1,'writeMode'=>'partial',
             'configuration'=>(object)['generation'=>$version]],$actor);
         $service->ops->process($accepted['operationId']);
     }
@@ -45,7 +45,7 @@ foreach ([4,16,64] as $depth) {
         }
     }
     // Keep one accepted write pending during the queue lookup, then drain it before the next sample.
-    $pending = $service->ops->accept((object)['appId'=>$app,'expectedVersion'=>$depth,'writeMode'=>'partial',
+    $pending = $service->ops->accept((object)['appId'=>$app,'version'=>$depth,'writeMode'=>'partial',
         'configuration'=>(object)['generation'=>$depth+1]],$actor);
     $populationMs = (hrtime(true)-$started)/1e6;
     foreach (['configuration_versions','clients','outbox_events'] as $table) {$db->query('ANALYZE '.$table);}

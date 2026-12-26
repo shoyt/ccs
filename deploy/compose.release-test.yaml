@@ -1,4 +1,4 @@
-# Use with compose.test.yaml to test the code baked into a specific local image.
+# Use with deploy/compose.test.yaml to test the code baked into a specific local image.
 services:
   tests:
     image: ${CCS_RELEASE_IMAGE:?set the local release image ID or immutable digest}

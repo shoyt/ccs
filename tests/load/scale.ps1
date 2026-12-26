@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][ValidatePattern('^ccs-system-[a-z0-9-]+$')][string]$Project)
 $ErrorActionPreference = 'Stop'
-$scaled = @('compose','-p',$Project,'-f','compose.yaml','-f','compose.scale.yaml')
+$scaled = @('compose','-p',$Project,'-f','compose.yaml','-f','deploy/compose.scale.yaml')
 function runDocker {
     & docker @args
     if ($LASTEXITCODE) {throw 'Replica comparison failed.'}
@@ -18,7 +18,7 @@ try {
             $env:CCS_SCENARIO=$scenario
             $env:CCS_VUS=if ($scenario -eq 'read') {'10'} else {'5'}
             $env:CCS_REPORT=if ($scenario -eq 'read') {"scale-$replicas"} else {"scale-write-$replicas"}
-            runDocker @scaled -f compose.load.yaml run --rm -T --no-deps k6
+            runDocker @scaled -f deploy/compose.load.yaml run --rm -T --no-deps k6
         }
     }
 } finally {

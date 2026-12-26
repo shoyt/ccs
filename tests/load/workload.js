@@ -84,7 +84,7 @@ export default function (shared) {
     if (!check(view, {'consistent envelope': v => v.appId === appId && v.version === marker && v.errors.length === 0})) fail('invalid read');
     if (['write','smoke','contention'].includes(mode) || (['mixed','soak'].includes(mode) && Math.random()*100 < writePercent)) {
         const start = Date.now();
-        const res = checked(post('put', {appId, expectedVersion:view.version, writeMode:'partial', configuration:{n:view.version+1}}, token), 202, 'update accepted');
+        const res = checked(post('put', {appId, version:view.version, writeMode:'partial', configuration:{n:view.version+1}}, token), 202, 'update accepted');
         accepted.add(1);
         acceptance.add(Date.now()-start);
         for (let i=0; i<200; i++) {

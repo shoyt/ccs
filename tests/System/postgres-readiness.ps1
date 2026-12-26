@@ -26,8 +26,8 @@ try {
     [IO.File]::WriteAllText($emptyEnv,'')
     $env:CCS_TEST_PASSWORD = [guid]::NewGuid().ToString('N')
     $env:POSTGRES_PASSWORD = [guid]::NewGuid().ToString('N')
-    $dbs = composeModel -f (Join-Path $root 'compose.yaml') -f (Join-Path $root 'compose.backup.yaml') --profile backup
-    $tests = composeModel -f (Join-Path $root 'compose.test.yaml') --profile tests
+    $dbs = composeModel -f (Join-Path $root 'compose.yaml') -f (Join-Path $root 'deploy/compose.backup.yaml') --profile backup
+    $tests = composeModel -f (Join-Path $root 'deploy/compose.test.yaml') --profile tests
     $probes = [ordered]@{primary=$dbs.services.postgres.healthcheck; restore=$dbs.services.'restore-db'.healthcheck; test=$tests.services.postgres.healthcheck}
     # The official entry point executes this hook with its temporary socket-only server running.
     $lines = @('touch /tmp/ccs-initializing','for i in $(seq 1 90); do',

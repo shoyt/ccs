@@ -88,7 +88,7 @@ request('auth/token',$identity,401);
 request('get',json_encode(['appId'=>$registration->appId],JSON_THROW_ON_ERROR),401,$owner);
 $identity = json_encode($account+['credential'=>$recovered->ownerCredential],JSON_THROW_ON_ERROR);
 $owner = json_decode(request('auth/token',$identity,200))->accessToken;
-$update = '{"appId":"'.$registration->appId.'","expectedVersion":1,"writeMode":"partial","configuration":{"db":{"host":null,"new":null},"items":[],"\u0000field":null}}';
+$update = '{"appId":"'.$registration->appId.'","version":1,"writeMode":"partial","configuration":{"db":{"host":null,"new":null},"items":[],"\u0000field":null}}';
 $op = json_decode(request('put',$update,202,$owner));
 waitForCommit('operations/'.$op->operationId,null,$owner);
 $read = json_encode(['appId'=>$registration->appId], JSON_THROW_ON_ERROR);
@@ -132,7 +132,7 @@ if (json_decode($deep)->errors[0]->code !== 'INVALID_JSON') {
     throw new RuntimeException('Expected ingress depth rejection.');
 }
 request('put','{"configuration":"'.str_repeat('x',2097152).'"}',413);
-$invalidRegistry = '{"appId":"'.$registration->appId.'","expectedVersion":2,"writeMode":"partial",'
+$invalidRegistry = '{"appId":"'.$registration->appId.'","version":2,"writeMode":"partial",'
     .'"configuration":{"clientIds":{"fixture-first":{},"bad\u0000id":{}}}}';
 $pending = json_decode(request('put',$invalidRegistry,202,$owner),flags:JSON_THROW_ON_ERROR);
 for ($attempt=0;$attempt<100;++$attempt) {
@@ -148,7 +148,7 @@ $after = DocumentJson::decode(request('get',$read,200,$owner));
 if ($after->version !== 2 || DocumentJson::encode($after->configuration) !== $expected) {
     throw new RuntimeException('A failed client registry update changed the stored configuration.');
 }
-$repair = json_encode(['appId'=>$registration->appId,'expectedVersion'=>2,'writeMode'=>'partial',
+$repair = json_encode(['appId'=>$registration->appId,'version'=>2,'writeMode'=>'partial',
     'configuration'=>['clientIds'=>['fixture-first'=>(object)[]]]],JSON_THROW_ON_ERROR);
 $pending = json_decode(request('put',$repair,202,$owner),flags:JSON_THROW_ON_ERROR);
 waitForCommit('operations/'.$pending->operationId,null,$owner);

@@ -18,7 +18,7 @@ Each invocation creates a uniquely named internal network and test volumes. The 
 
 ## Strict profile
 
-`compose.transport.yaml` configures the primary database, restore database, broker and their callers. The existing installer still uses the earlier single-host service connections. Use the reproduction commands above for the local qualification profile.
+`deploy/compose.transport.yaml` configures the primary database, restore database, broker and their callers. The existing installer still uses the earlier single-host service connections. Use the reproduction commands above for the local qualification profile.
 
 The profile expects an external volume named by `CCS_SERVICE_PKI_VOLUME`. Each process sees a read-only subdirectory named for its Compose service, with its own leaf certificate and private key, the issuing CA, and its current signed CRL. The broker and libpq clients also need the CRL at `crls/<issuer-hash>.r0`. Keep the issuing key outside the service volume. Preserve the existing database roles and broker password controls.
 

@@ -154,7 +154,7 @@ async function finishWrite() {
 async function write(fields) {
   if (pending) { await finishWrite(); return; }
   pending = {route: session.role === "client" ? "client-overlay" : "put",
-    body: {appId: session.appId, expectedVersion: version, idempotencyKey: crypto.randomUUID(), ...fields}};
+    body: {appId: session.appId, version, idempotencyKey: crypto.randomUUID(), ...fields}};
   await finishWrite();
 }
 action("reload", () => pending ? finishWrite() : load());

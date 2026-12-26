@@ -227,7 +227,11 @@ try {
         \CCS\Persistence\Migrations::apply($db);
         if (in_array('--tier1',$argv,true)) {
             if ($legacyRestore) {throw new RuntimeException('Tier 1 restore requires a signed recovery point.');}
-            \CCS\Recovery\RecoveryWitness::verify($db,getenv('CCS_RECOVERY_WITNESS_FILE') ?: throw new RuntimeException('Missing independent recovery witness.'));
+            $preReplay = [
+                'tables'=>\CCS\Recovery\RecoveryWitness::verify($db,getenv('CCS_RECOVERY_WITNESS_FILE') ?: throw new RuntimeException('Missing independent recovery witness.')),
+                'pending'=>$db->row("SELECT (SELECT count(*) FROM configurations WHERE state='pending') AS registrations,
+                    (SELECT count(*) FROM notification_deliveries WHERE status='pending') AS callbacks"),
+            ];
         }
         $db->query('UPDATE registration_recovery SET commitment=NULL WHERE commitment IS NOT NULL');
         $db->query("UPDATE configurations SET recovery_codes='{}' WHERE cardinality(recovery_codes)>0");
@@ -308,7 +312,8 @@ try {
             $db->query("INSERT INTO audit_events(action,outcome,actor_type,actor_id) VALUES ('historicalRestore','verified','system',?)",[$id]);
         }
         echo json_encode(['backupId'=>$id,'status'=>'verified','versionsDecrypted'=>$count,'operationsReplayed'=>$replayed,
-            'deferredOperationsVerified'=>$deferred,'legacySigningMigrated'=>$legacySigning], JSON_THROW_ON_ERROR) . PHP_EOL;
+            'deferredOperationsVerified'=>$deferred,'legacySigningMigrated'=>$legacySigning] +
+            (isset($preReplay) ? ['preReplay'=>$preReplay] : []), JSON_THROW_ON_ERROR) . PHP_EOL;
     } else {
         throw new RuntimeException('Specify create or verify.');
     }

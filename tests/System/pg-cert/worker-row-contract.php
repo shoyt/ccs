@@ -185,7 +185,7 @@ $cases = [
     ['SELECT id,callback_uri FROM clients','callback_uri',false],
 ];
 foreach ($cases as [$prefix,$field,$value]) {
-    $change = (object)['appId'=>$login->appId,'expectedVersion'=>$version,'idempotencyKey'=>Input::uuid(),
+    $change = (object)['appId'=>$login->appId,'version'=>$version,'idempotencyKey'=>Input::uuid(),
         'configuration'=>(object)['revision'=>$version+1,'clientIds'=>$registry]];
     $write = $service->ops->accept($change,$actor)['operationId'];
     $fault->prefix = $prefix;
@@ -250,7 +250,7 @@ echo "PASS maintenance rollback and single-issue registration recovery\n";
 
 // A restored queue may contain an authenticated document written with a different schema.
 // Keep the operation and its existing version intact until the saved payload is recovered.
-$revert = $service->ops->accept((object)['appId'=>$login->appId,'expectedVersion'=>$version,
+$revert = $service->ops->accept((object)['appId'=>$login->appId,'version'=>$version,
     'revertToVersion'=>1,'idempotencyKey'=>Input::uuid()],$actor)['operationId'];
 $original = $observer->row('SELECT document FROM operation_payloads WHERE operation_id=?',[$revert])['document'];
 foreach ([null,(object)['revertToVersion'=>1,'expiresAt'=>true],new stdClass(),(object)['revertToVersion'=>'1']] as $index=>$shape) {

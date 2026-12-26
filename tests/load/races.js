@@ -41,7 +41,7 @@ export default function () {
     ok(login.status===200,'owner can authenticate');
     token=login.json('accessToken');
     const writes=http.batch(Array.from({length:100},(_,n)=>['POST',api+'put',JSON.stringify({
-        appId:identity.appId,expectedVersion:1,writeMode:'partial',configuration:{n}
+        appId:identity.appId,version:1,writeMode:'partial',configuration:{n}
     }),params(token,'competing put')]));
     ok(writes.every(r=>r.status===202),'100 competing writes accepted');
     const ids=writes.map(r=>r.json('operationId'));

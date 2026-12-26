@@ -1,6 +1,6 @@
 # CCS qualification worklist
 
-Start from `master`. The owner supplied a historical external assessment of 9.5/10 for `0bb8081`. The December 26 review uses the published application built at `efca3f1`, hosted checks at `0083b29`, and the December 25 promotion harness at `2b4e9f2`. The three local remediation images are separate subjects. [Exact subjects, metrics and gate matrix](docs/qualification/rc8/evidence-index.json)
+Start from `master`. The owner supplied a historical external assessment of 9.5/10 for `0bb8081`. The December 26 review uses the published application built at `efca3f1`, hosted checks at `0083b29`, and the December 25 promotion harness at `2b4e9f2`. The three local remediation images are separate subjects. [Exact subjects, metrics and gate matrix](../../docs/qualification/rc8/evidence-index.json)
 
 | Work | Verified | Still to demonstrate |
 | --- | --- | --- |
@@ -19,8 +19,8 @@ Start from `master`. The owner supplied a historical external assessment of 9.5/
 
 ## Evidence dependencies
 
-**December 26 follow-up.** The [refreshed subjects](docs/qualification/rc8/refresh.md) each reproduced three times and passed offline scans. The refreshed PostgreSQL/application suite passed 219 tests and 3,589 assertions. Route classification and bearer rejection now run in CI. The hosted coverage log identifies every remaining gap. Local instrumentation captures observed source and target wrap reservations and checks the receiver's acknowledgement against restored state. An off-host repeat must use one complete set of these receipts and the selected immutable images.
+**December 26 follow-up.** The [refreshed subjects](../../docs/qualification/rc8/refresh.md) each reproduced three times and passed offline scans. The refreshed PostgreSQL/application suite passed 219 tests and 3,589 assertions. Route classification and bearer rejection now run in CI. The hosted coverage log identifies every remaining gap. Local instrumentation captures observed source and target wrap reservations and checks the receiver's acknowledgement against restored state. An off-host repeat must use one complete set of these receipts and the selected immutable images.
 
 Changes to a runtime file, base image, package set or library invalidate image-specific regressions, coverage equivalence, performance, scanning, recovery and soak credit until reverified. A workflow or fixture change requires rerunning the affected checks. A documentation change requires link, guide and PDF verification. Keep each original receipt with its revision and signer. Archive intermediate traces privately. Commit compact numerical summaries and reproducible commands.
 
-The December 26 two-host run produced the refreshed timing, signed backups, receiver and credential receipts. A protected signer still needs formal per-control observations, including separately emitted target database hashes. [Warm promotion](docs/qualification/rc8/warm-promotion-20261226.json) Run the soak only after the final runtime images have been selected and earlier candidate checks have passed. The closed staging provisioning action remains closed. [Owner-only actions](OWNER_ACTIONS.md) · [Risks](REMAINING_RISKS.md)
+The December 26 two-host run produced the refreshed timing, signed backups, receiver and credential receipts. A protected signer still needs formal per-control observations, including separately emitted target database hashes. [Warm promotion](../../docs/qualification/rc8/warm-promotion-20261226.json) Run the soak only after the final runtime images have been selected and earlier candidate checks have passed. The closed staging provisioning action remains closed. [Owner-only actions](OWNER_ACTIONS.md) · [Risks](REMAINING_RISKS.md)

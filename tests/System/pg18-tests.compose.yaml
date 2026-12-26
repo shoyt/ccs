@@ -1,4 +1,4 @@
-# Use with compose.test.yaml and compose.release-test.yaml for SQL compatibility only.
+# Use with deploy/compose.test.yaml and deploy/compose.release-test.yaml for SQL compatibility only.
 services:
   postgres:
     image: sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413

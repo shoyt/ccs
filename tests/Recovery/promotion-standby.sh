@@ -10,7 +10,7 @@ repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 mkdir -m 700 -- "$2"
 work=$(cd "$2" && pwd -P)
 [[ $work =~ ^[a-zA-Z0-9_./:-]+$ ]] || { echo 'Use a work path without spaces or shell metacharacters.' >&2; exit 2; }
-app=stevenhoyt/ccs@sha256:60612986c14bf2a9354a6f1537a359b401521a68be034142c7460ede44f78956
+app=stevenhoyt/ccs@sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb
 pg=stevenhoyt/ccs@sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f
 broker=stevenhoyt/ccs@sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5
 if command -v cygpath >/dev/null; then
@@ -72,8 +72,8 @@ EOF
     # All application traffic remains private during rehearsal.
     printf 'networks:\n  default:\n    internal: true\n'
 } >"$work/standby.yaml"
-stack=("${engine[@]}" compose --env-file "$workpath/standby.env" -p "$project" -f compose.yaml -f compose.production.yaml
-    -f compose.backup.yaml -f compose.backup.production.yaml -f compose.certificate.yaml -f "$workpath/standby.yaml" --profile backup)
+stack=("${engine[@]}" compose --env-file "$workpath/standby.env" -p "$project" -f compose.yaml -f deploy/compose.production.yaml
+    -f deploy/compose.backup.yaml -f deploy/compose.backup.production.yaml -f deploy/compose.certificate.yaml -f "$workpath/standby.yaml" --profile backup)
 "${stack[@]}" config --quiet
 stack_started=true
 if ! "${stack[@]}" up -d --no-deps --no-build --pull never --wait --wait-timeout 150 postgres rabbitmq; then

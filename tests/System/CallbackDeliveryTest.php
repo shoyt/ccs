@@ -123,7 +123,7 @@ final class CallbackDeliveryTest extends TestCase
             self::assertSame('v2',$rotated['keyId']);
             $actor = $api->auth->principal($token);
             foreach (['redirect'=>'undelivered','gone'=>'undelivered','fail'=>'pending','timeout'=>'pending'] as $path=>$expected) {
-                $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/$path"],$actor);
+                $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','version'=>99,'callbackUri'=>"$base/$path"],$actor);
                 $api->ops->process($op['operationId']);
                 self::assertTrue(Delivery::once($api->db,$root));
                 $status = $api->db->row('SELECT status,event FROM notification_deliveries WHERE operation_id=?',[$op['operationId']]);
@@ -150,7 +150,7 @@ final class CallbackDeliveryTest extends TestCase
             self::assertStringNotContainsString('/redirect-target',file_get_contents("$dir/events"));
             foreach (['completed'=>null,'failed'=>(object)['clientIds'=>null]] as $expected=>$template) {
                 $op = $api->ops->accept((object)[
-                    'appId'=>$initial['appId'],'expectedVersion'=>$expected === 'completed' ? 1 : 2,
+                    'appId'=>$initial['appId'],'version'=>$expected === 'completed' ? 1 : 2,
                     'configuration'=>$template,'callbackUri'=>"$base/outcome",
                 ],$actor);
                 $api->ops->process($op['operationId']);
@@ -169,7 +169,7 @@ final class CallbackDeliveryTest extends TestCase
             for ($i=0;$i<8;++$i) {
                 $subscribers->{'fixture-'.$i} = (object)['$callbackUri'=>"$base/change"];
             }
-            $fanout = $api->ops->accept((object)['appId'=>$initial['appId'],'expectedVersion'=>2,
+            $fanout = $api->ops->accept((object)['appId'=>$initial['appId'],'version'=>2,
                 'configuration'=>(object)['clientIds'=>$subscribers],'callbackUri'=>"$base/outcome"],$actor);
             $api->ops->process($fanout['operationId']);
             for ($i=0;$i<9;++$i) {
@@ -183,7 +183,7 @@ final class CallbackDeliveryTest extends TestCase
             file_put_contents(dirname(__DIR__,2).'/docs/test-results/callback-latency.json',
                 json_encode(['clientSubscriptions'=>8,'operationCallbacks'=>1,'delivered'=>$timing['delivered'],
                     'medianMs'=>(float)$timing['median'],'p95Ms'=>(float)$timing['p95']],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR).PHP_EOL);
-            $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/lease"],$actor);
+            $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','version'=>99,'callbackUri'=>"$base/lease"],$actor);
             $api->ops->process($op['operationId']);
             self::assertTrue(Delivery::once($api->db,$root));
             self::assertFileExists("$dir/abandoned");
@@ -195,7 +195,7 @@ final class CallbackDeliveryTest extends TestCase
             self::assertCount(2,$replayed);
             self::assertSame($replayed[0]['body'],$replayed[1]['body']);
             self::assertSame($replayed[0]['headers']['x-ccs-delivery-id'],$replayed[1]['headers']['x-ccs-delivery-id']);
-            $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/fenced"],$actor);
+            $op = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','version'=>99,'callbackUri'=>"$base/fenced"],$actor);
             $api->ops->process($op['operationId']);
             self::assertTrue(Delivery::once($api->db,$root));
             self::assertFileExists("$dir/superseded");
@@ -207,7 +207,7 @@ final class CallbackDeliveryTest extends TestCase
             self::assertTrue(Delivery::once($api->db,$root));
             self::assertSame('delivered',$metadata($op['operationId'])['status']);
             foreach (['worker-stop','database-disconnect'] as $fault) {
-                $interrupted = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','expectedVersion'=>99,'callbackUri'=>"$base/$fault"],$actor);
+                $interrupted = $api->ops->accept((object)['appId'=>$initial['appId'],'action'=>'revoke','version'=>99,'callbackUri'=>"$base/$fault"],$actor);
                 $api->ops->process($interrupted['operationId']);
                 $this->verifyInterruptedDelivery($api,$dir,$fault,$interrupted['operationId'],$root);
             }

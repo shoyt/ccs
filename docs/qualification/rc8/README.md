@@ -1,5 +1,11 @@
 # Integrated rc.8 engineering evidence
 
+## Current evaluation image
+
+The Linux/amd64 application published as `stevenhoyt/ccs:rc.8-current` has manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`. This build uses `version` on reads and edits. Its packaged suite passed 219 tests with 3,596 assertions. Maximum-level PHPStan passed. The certificate-only database suite passed its role, signed restore and rotation checks. An offline Trivy 0.77.0 scan of the exported application found zero package vulnerabilities and zero secret matches using the December 26 advisory database. The disposable evaluation quickstart returned HTTP 200 from the readiness endpoint. The signed two-host Tier 1 report and final 24-hour soak are outstanding for this digest.
+
+## Previous rc.8 evidence
+
 The [December 26 refresh](refresh.md) gives the three scan-clean published runtime digests, regression totals, outage timing and frozen-input replay procedure. The release gate index below applies to the earlier published digests.
 
 **December 26 status.** The December 24 images failed the updated scan. All three December 26 published refresh images passed the scan and the two-host warm promotion. RPO was at most 30.147332 seconds and RTO was at most 62.106185 seconds. [Observed results](warm-promotion-20261226.json) Six stable-gate reports are prepared. [Engineering review and handoff](engineering-review.md) · [Digest-bound gate index](evidence-index.json)
@@ -8,7 +14,7 @@ The original clean baseline was `1f346e8edb35a3f8ba41c00d51dc77bec7cb96b3` on re
 
 The hardening source revision is `4a6fe1b`. Its rebuilt development image `sha256:345344b3eb8bc95118a32794252c1f7b1106798b734158fe1356e509755b6fc7` passed 207 tests and 3,468 assertions on PostgreSQL 18.7, with no errors, failures or skips. Maximum-level PHPStan 2.1.32 reported zero diagnostics on bootstrap, src, bin and public. The source checker examined 172 PHP files with zero findings. These checks preceded any production designation.
 
-## Current image
+### December 24 image
 
 On 24 December 2026, all six hosted qualification jobs passed for `0083b29107b900aa8f7c6ab46c99a3c43ef16157` on `master`. The run compared packaged production files with the checkout, reproduced the application, broker and database images, passed PostgreSQL 18.7 certificate-only checks and maximum-level static analysis, and ran 218 tests with 3,578 assertions. Push CI also exercised registration, inheritance, client editing, history and health in Chromium. [Qualification](https://github.com/shoyt/ccs/actions/runs/51622562053) · [Integration and browser verification](https://github.com/shoyt/ccs/actions/runs/51622553234)
 
@@ -38,6 +44,6 @@ The corrected restore fixture at `2e44fd2` passed both [push verification](https
 - [Rehearsal findings and off-host procedure](recovery.md)
 - [Architectural decisions](../../decisions), [failure-mode register](../failure-modes.md), [cryptographic inventory](../cryptographic-inventory.json) and [key custody](../../key-custody.md)
 - [Official-vector and interoperability commands](../../requirements.md), [standards mapping](../framework-map.md), [release evidence verifier](../../../scripts/qualify-release.php)
-- [Engineering assessment](../../../FINAL_ENGINEERING_ASSESSMENT.md), [operator actions](../../../OWNER_ACTIONS.md) and [material risks](../../../REMAINING_RISKS.md)
+- [Engineering assessment](../../assessments/FINAL_ENGINEERING_ASSESSMENT.md), [operator actions](../../assessments/OWNER_ACTIONS.md) and [material risks](../../assessments/REMAINING_RISKS.md)
 
 Reviewers should start from a clean archive of the indicated commit, independently rebuild and check package sets, run regression on the packaged image and review transaction boundaries for credential retirement and notification creation. Trace the promotion point, compare witness and receiver custody with the failed source and challenge whether the observer could have missed an accepted write. Run the published ML-DSA vector, envelope round trip and recipient interoperability tests using the pinned provider. Record provider version, key purpose and result alongside each test. The internal review does not substitute for independent cryptographic assessment.

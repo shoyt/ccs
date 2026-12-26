@@ -33,7 +33,7 @@ if ($view['version'] !== 2 || $view['configuration']['watermark'] !== $fixture['
     throw new RuntimeException('Operational endpoint did not recover the source watermark.');
 }
 $nonce = bin2hex(random_bytes(32));
-$accepted = $request('put',['appId'=>$query['appId'],'expectedVersion'=>2,'writeMode'=>'partial',
+$accepted = $request('put',['appId'=>$query['appId'],'version'=>2,'writeMode'=>'partial',
     'configuration'=>['promotion'=>$nonce]],202,$token);
 $deadline = hrtime(true) + 120_000_000_000;
 do {
