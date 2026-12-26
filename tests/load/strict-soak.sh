@@ -110,7 +110,7 @@ sha256sum "$repo/tests/load/strict-soak.php" "$repo/tests/load/strict-soak.sh" "
 dbSample() {
     docker exec -i "$api" php <"$repo/tests/load/database-sample.php"
 }
-dbSample >"$out/database.jsonl"
+dbSample | tee "$out/database.jsonl"
 name="$project-soak-$(date +%s)-$$"
 # No Docker socket, database password, signing keys or application secrets are mounted into the caller.
 docker run -d --name "$name" --pull never --network host --user "$callerUid:$callerGid" \
@@ -119,14 +119,16 @@ docker run -d --name "$name" --pull never --network host --user "$callerUid:$cal
     -v "$out/policy.json:/policy.json:ro" -v "$out/workload:/results" "$image" php /check.php /policy.json /results >/dev/null
 trap 'docker rm -f "$name" >/dev/null' EXIT
 while [[ $(docker inspect -f '{{.State.Running}}' "$name") == true ]]; do
-    date -u +%FT%TZ >>"$out/resources.txt"
-    docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}} {{.BlockIO}} {{.PIDs}}' "${ids[@]}" >>"$out/resources.txt"
-    dbSample >>"$out/database.jsonl"
+    {
+        date -u +%FT%TZ
+        docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}} {{.BlockIO}} {{.PIDs}}' "${ids[@]}"
+    } | tee -a "$out/resources.txt"
+    dbSample | tee -a "$out/database.jsonl"
     for ((tick=0; tick<12; tick++)); do
         [[ $(docker inspect -f '{{.State.Running}}' "$name") == true ]] || break
         sleep 5
     done
 done
-dbSample >>"$out/database.jsonl"
+dbSample | tee -a "$out/database.jsonl"
 docker logs "$name"
 finishCollection
