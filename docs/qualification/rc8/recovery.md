@@ -1,5 +1,11 @@
 # rc.8 recovery operator handoff
 
+## Current application, December 26 at 19:10 UTC
+
+On the first attempt with application manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`, PostgreSQL became healthy and the RabbitMQ TLS listener failed its standby health check. Compose removed the disposable stack. The observer never armed, so this attempt produced no RPO, RTO or signed promotion result. Shortly after cleanup, Calare reported one CPU, 202 MiB of available memory and fully allocated swap. The broker probe output was lost during cleanup, so the cause remains unconfirmed.
+
+The retry gives the cold broker a three-minute startup grace period and retains its health history and startup log in the private standby directory on failure. Arming still requires a healthy listener on port 61614, a verified empty database and closed ingress. The 900-second recovery limits apply after source loss. The measurements below belong to earlier application digests.
+
 ## December 26 refreshed warm promotion
 
 The refreshed application, PostgreSQL and RabbitMQ ran on two hosts. Calare accepted the signed shipment after the post-backup owner credential change. The isolated verifier compared the restored database with the source witness before replay. It decrypted five versions, replayed one operation, retained one deferred operation, checked the receiver acknowledgement and observed distinct wrapping keys. The fenced source refused the write probe. After reconciliation the promoted HTTPS endpoint accepted a new write and returned version 3 with the original watermark. The observer measured **RPO ≤30.147332 seconds and RTO ≤62.106185 seconds**. Both were below 900 seconds. The target then rotated a client credential, verified single-use collection and authenticated client access, and created a third signed backup. A separate target database restored that backup and decrypted nine versions.

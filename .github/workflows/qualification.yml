@@ -57,15 +57,16 @@ jobs:
           INPUT_IMAGE: ${{ vars.CCS_RC8_BUILD_INPUT_IMAGE }}
         run: |
           set -euo pipefail
-          if [[ ! $INPUT_IMAGE =~ ^stevenhoyt/ccs@sha256:[0-9a-f]{64}$ ]]; then
-            echo 'Supply the approved frozen build input image digest in CCS_RC8_BUILD_INPUT_IMAGE.' >&2
-            exit 1
+            inputs=$(mktemp -d "$RUNNER_TEMP/rc8-inputs-XXXXXXXX")
+            if [[ -z $INPUT_IMAGE ]]; then
+              bash scripts/fetch-rc8-inputs.sh "$inputs"
+            else
+              [[ $INPUT_IMAGE =~ ^stevenhoyt/ccs@sha256:[0-9a-f]{64}$ ]] || { echo 'Invalid input image digest.' >&2; exit 1; }
+              docker pull --platform linux/amd64 "$INPUT_IMAGE"
+              carrier=$(docker create --network none "$INPUT_IMAGE" /unused)
+              trap 'docker rm "$carrier" >/dev/null' EXIT
+              for item in main community repositories; do docker cp "$carrier:/$item" "$inputs/"; done
           fi
-          docker pull --platform linux/amd64 "$INPUT_IMAGE"
-          carrier=$(docker create --network none "$INPUT_IMAGE" /unused)
-          trap 'docker rm "$carrier" >/dev/null' EXIT
-          inputs=$(mktemp -d "$RUNNER_TEMP/rc8-inputs-XXXXXXXX")
-          for item in main community repositories; do docker cp "$carrier:/$item" "$inputs/"; done
           bash scripts/rebuild-rc8-refresh.sh "$inputs" "$RUNNER_TEMP/current-rebuild" --current
   runtime-rebuild:
     name: Previous published build receipt (${{ matrix.role }})

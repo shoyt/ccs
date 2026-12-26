@@ -68,6 +68,10 @@ EOF
     for role in init api worker dispatcher notifier maintenance backup verifier postgres restore-db rabbitmq; do
         case $role in postgres|restore-db) ref=$pg;; rabbitmq) ref=$broker;; *) ref=$app;; esac
         printf '  %s:\n    image: "%s"\n    pull_policy: never\n' "$role" "$ref"
+        if [[ $role == rabbitmq ]]; then
+            # A cold broker and its CLI compete for the single staging CPU during boot.
+            printf '    healthcheck:\n      start_period: 180s\n      start_interval: 30s\n'
+        fi
     done
     # All application traffic remains private during rehearsal.
     printf 'networks:\n  default:\n    internal: true\n'
@@ -76,8 +80,15 @@ stack=("${engine[@]}" compose --env-file "$workpath/standby.env" -p "$project" -
     -f deploy/compose.backup.yaml -f deploy/compose.backup.production.yaml -f deploy/compose.certificate.yaml -f "$workpath/standby.yaml" --profile backup)
 "${stack[@]}" config --quiet
 stack_started=true
-if ! "${stack[@]}" up -d --no-deps --no-build --pull never --wait --wait-timeout 150 postgres rabbitmq; then
-    "${stack[@]}" logs --tail 12 postgres rabbitmq >&2
+if ! "${stack[@]}" up -d --no-deps --no-build --pull never --wait --wait-timeout 300 postgres rabbitmq; then
+    # Preserve probe output in the operator's private directory before cleanup removes the container.
+    broker_id=$("${stack[@]}" ps --all --quiet rabbitmq)
+    if [[ -n $broker_id ]]; then
+        d inspect --format '{{json .State.Health}}' "$broker_id" >"$work/broker-health.json"
+        d inspect --format 'oomKilled={{.State.OOMKilled}} exit={{.State.ExitCode}}' "$broker_id" >&2
+        d logs --tail 150 "$broker_id" >"$work/broker-startup.log" 2>&1
+    fi
+    echo "Standby failed before arming. See private diagnostics in $work." >&2
     exit 1
 fi
 [[ $("${stack[@]}" ps --services --status running | sort) == $'postgres\nrabbitmq' ]]

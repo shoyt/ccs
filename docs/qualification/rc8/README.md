@@ -14,7 +14,7 @@ To reproduce the current manifests, use the checkout containing the replay comma
 bash scripts/rebuild-rc8-refresh.sh /path/to/frozen-inputs /path/to/new-output --current
 ```
 
-The manual GitHub qualification workflow can repeat this check when its runner can pull the approved frozen inputs. Set the repository variable `CCS_RC8_BUILD_INPUT_IMAGE` to the digest-qualified builder input image containing `/main`, `/community` and `/repositories`. The replay verifies the files against the lock before building and compares all three platform manifests. The hosted rebuild of the earlier package set uses the source recorded in its original receipt.
+The manual GitHub workflow downloads the exact Alpine 3.24 packages and signed repository indexes named in the lock from the distribution CDN. To repeat this step locally, create an empty directory and run `bash scripts/fetch-rc8-inputs.sh /path/to/empty-directory`. An upstream change fails the checksum check. A retained input image can also supply the original bytes. Set `CCS_RC8_BUILD_INPUT_IMAGE` to its digest-qualified reference in `stevenhoyt/ccs`. Both paths verify the lock and compare all three Linux/amd64 manifests.
 
 ## Previous rc.8 evidence
 
