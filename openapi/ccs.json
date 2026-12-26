@@ -18,7 +18,7 @@
             "idempotencyKey": {"type": "string","format": "uuid"}}
         }}}},
         "responses": {"202": {"description": "Queued. Poll the operation with the same credential.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Accepted"}}}},
-          "403": {"description": "Outside client scope"}}
+          "401": {"description": "Missing or invalid bearer token"}, "403": {"description": "Outside client scope"}}
       }
     },
     "/api/v1/history": {
@@ -29,7 +29,7 @@
           "query": {"type": "string","maxLength": 128}, "beforeVersion": {"type": "integer","minimum": 1}
         }}}}},
         "responses": {"200": {"description": "appId and up to 50 matching versions with version and committed_at, newest first. Pass the last version as the next exclusive cursor."},
-          "403": {"description": "Owner authentication required"}}
+          "401": {"description": "Missing or invalid bearer token"}, "403": {"description": "Authenticated principal is outside owner scope"}}
       }
     },
     "/api/v1/auth/recovery/enroll": {

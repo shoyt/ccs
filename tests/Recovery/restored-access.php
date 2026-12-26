@@ -5,6 +5,7 @@ declare(strict_types=1);
 use CCS\Api\Input;
 use CCS\Api\Problem;
 use CCS\Api\Service;
+use CCS\Crypto\Envelope;
 use CCS\Runtime;
 
 require dirname(__DIR__,2).'/bootstrap.php';
@@ -33,6 +34,27 @@ function auditFingerprint(Service $service, string $app): string
         JOIN configurations a ON a.id=e.configuration_id WHERE a.app_id=?",[$app]);
     verifyCondition(is_string($row['events']),'Missing fixture audit history.');
     return hash('sha256',$row['events']);
+}
+
+/** Observe the existing usage ledger while this disposable fixture has a single writer. */
+function chargedWrapFingerprint(Service $service, Envelope $crypto): string
+{
+    $read = static fn (): array => $service->db->query(
+        'SELECT id, spent FROM wrap_usage WHERE NOT retired ORDER BY id'
+    )->fetchAll(PDO::FETCH_KEY_PAIR);
+    $before = $read();
+    $crypto->seal('disposable recovery probe', 'ccs:test:recovery-key');
+    $changed = [];
+    foreach ($read() as $id => $spent) {
+        if (!array_key_exists($id, $before) || (int) $spent === (int) $before[$id]) {
+            continue;
+        }
+        verifyCondition((int) $spent === (int) $before[$id] + 1, 'Concurrent wrap in recovery fixture.');
+        $changed[] = $id;
+    }
+    verifyCondition(count($changed) === 1 && preg_match('/^[a-f0-9]{64}$/D', $changed[0]) === 1,
+        'Expected one charged recovery key.');
+    return $changed[0];
 }
 
 function seedAccess(bool $includeDeferred = false): void
@@ -104,6 +126,7 @@ function changeOwnerAfterBackup(): void
     denied(401,fn () => $s->auth->principal($f->retiredBearer));
     $s->auth->exchange($f->identity);
     $f->audit = auditFingerprint($s,$f->identity->appId);
+    $f->sourceWrapKeySha256 = chargedWrapFingerprint($s, $crypto);
     echo json_encode($crypto->seal($f,'ccs:test:restored-access'),JSON_THROW_ON_ERROR);
 }
 
@@ -126,6 +149,12 @@ function verifyAccess(string $backupId, bool $tierOne): void
     $app = $f->identity->appId;
     $owner = $s->auth->exchange($f->identity)['accessToken'];
     if ($tierOne) {
+        if (isset($f->sourceWrapKeySha256)) {
+            $targetKey = chargedWrapFingerprint($s, $crypto);
+            verifyCondition($f->sourceWrapKeySha256 !== $targetKey, 'Restore retained the source wrapping key.');
+            $report['sourceWrapKeySha256'] = $f->sourceWrapKeySha256;
+            $report['targetWrapKeySha256'] = $targetKey;
+        }
         denied(401,fn () => $s->auth->exchange($f->retiredIdentity));
         denied(401,fn () => $s->auth->principal($f->retiredBearer));
         $report['postBackupOwnerReplacementVerified'] = true;

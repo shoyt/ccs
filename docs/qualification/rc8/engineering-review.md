@@ -17,6 +17,10 @@ The compound harness first failed to start PostgreSQL 18 using the PostgreSQL 17
 
 ## Reproduction and custody
 
+The final [frozen-input refresh](refresh.md) reproduced all three runtime manifests from source. The complete per-path coverage inventory from the hosted run accounts for 52 lines, 193 basic blocks and 335 decision edges. Operations.php accounts for 37 of those edges, DocumentJson.php for 27, SignedBundle.php for 21 and ConfigurationLayers.php for 16. The route matrix exposed two undocumented 401 responses, on client overlay editing and version search. Both now appear in OpenAPI. [Hosted coverage log](https://github.com/shoyt/ccs/actions/runs/51961527983/job/160655677921)
+
+The post-rotation backup test initially followed deliberately invalid restore fixtures. Moving it before those faults and enrolling a separate checkpoint verified a fresh signed archive on an isolated database. The receiver fixture requires the same certificate signature type as the strict service profile. Its reconciliation process uses database read access and has no need for a signing or wrapping key.
+
 - Run `tests/Recovery/compound-outage.ps1 -Postgres18` with the application, PostgreSQL and RabbitMQ references from the index and a new private report path. The older data-volume profile remains available for the earlier database.
 - Run `tests/System/pg-cert-login.ps1 -Image IMAGE -MeasureReads` on Docker Desktop. Run `tests/load/history-plans.php` with `CCS_FAULT_FIXTURE=disposable` inside an empty published-image test project using `compose.test.yaml`, `compose.release-test.yaml` and `tests/System/pg18-tests.compose.yaml`. Set a disposable database password and the exact release image in the invoking environment. The sizing fixture refuses a populated database.
 - On the application image, mount the test directory read-only, use an isolated writable temporary directory and run `sh tests/Recovery/provider-interop.sh`. Run `php tests/Security/rfc9964-vector.php /path/to/rfc9964.txt` with the pinned RFC text. These checks cover provider interoperability and published examples.

@@ -1,5 +1,27 @@
 # rc.8 engineering assessment
 
+**Overall internal evidence-supported assessment: 8.5/10.** The historical external overall score was 9.5/10 at `0bb8081`. The implementation column carries those external design scores forward for the unchanged application source. The autonomous qualification column rates the evidence available on December 26. A 9 denotes broad verification with a named gap, 8.5 denotes representative verification with material scenarios open, and 7 denotes an open release-blocking qualification. The supported score is the lower of the implementation and qualification scores. Each category contributes equally to the mean. All stable gates must pass independently of the score.
+
+| Category | Previous | Implementation | Autonomous qualification | Supported | Remaining engineering evidence | Owner or external dependency |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| Architecture | 9.8 | 9.8 | 9.0 | 9.0 | Complete service lifecycle cross-check | Deployment topology |
+| Database | 9.8 | 9.8 | 8.5 | 8.5 | Larger histories and maintenance contention | Site volume targets |
+| Concurrency | 9.7 | 9.7 | 8.5 | 8.5 | Repeat conflicting operations during backup | — |
+| Authorization | 9.5 | 9.5 | 8.5 | 8.5 | Complete principal and state permutations | — |
+| Owner recovery | 9.7 | 9.7 | 9.0 | 9.0 | Exercise lost responses during receiver outage under load | Administrative receiver custody |
+| Secrets | 9.5 | 9.5 | 8.5 | 8.5 | Cross-service canary tracing through all sinks | Site key custody |
+| Cryptographic assurance | 9.1 | 9.1 | 9.0 | 9.0 | Catalog vector and lifecycle evidence by provider | Independent assessment |
+| API | 9.6 | 9.6 | 8.5 | 8.5 | Execute remaining documented examples through HTTPS | — |
+| Resilience | 9.7 | 9.7 | 8.5 | 8.5 | Combined notifier and maintenance outage under load | — |
+| Disaster recovery | 9.6 | 9.6 | 8.5 | 8.5 | Collect all receipts together on refreshed images | Calare Docker access |
+| Testing | 9.7 | 9.7 | 9.0 | 9.0 | Review remaining coverage paths and critical mutations | Independent mutation scope |
+| Maintainability | 9.2 | 9.2 | 8.5 | 8.5 | Finish component-level transactional review | — |
+| Documentation | 9.8 | 9.8 | 9.0 | 9.0 | Verify all deployment examples from a clean site | Site-specific operating details |
+| Supply chain | 8.9 | 8.9 | 7.0 | 7.0 | Requalify and distribute refreshed image set | Protected builder and release signer |
+| Production readiness | 9.0 | 9.0 | 7.0 | 7.0 | Final capacity evidence and 24-hour soak | Staging access and production approval |
+
+The [refreshed build record](docs/qualification/rc8/refresh.md) identifies the exact separately tested remediation manifests. The [gate index](docs/qualification/rc8/evidence-index.json) refers to the published December 24 candidate.
+
 **Decision as of 26 December 2026.** The published runtime images fail the current dependency scan. Three local remediation images scan clean. The warm-standby timing result remains valid for the published images. Six gate reports and a digest-verified private recovery handoff are prepared. Formal recovery qualification and the final soak remain open. [Evidence and separate image subjects](docs/qualification/rc8/engineering-review.md)
 
 The original baseline is `1f346e8`. The current packaged application was built at `efca3f1` and verified against the checkout at `0083b29`. The local and hosted suites passed 218 tests with 3,578 assertions. The browser workflow and all six hosted qualification jobs passed. [Candidate evidence and exact image](docs/qualification/rc8/README.md)

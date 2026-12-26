@@ -16,6 +16,8 @@ Use the rows below with [the original verification matrix](../../requirements.md
 
 ## Authorization matrix
 
+`tests/System/route-access.php` assigns every OpenAPI operation to a credential mode and fails on unclassified or duplicated operations. It classified 20 routes and verified 18 JSON rejections across all nine bearer-only routes. The principal and state checks below exercise additional authorization decisions.
+
 | Action | Allowed scope | Rejection / exceptional state | Verification |
 | --- | --- | --- | --- |
 | Register using put; lookup/retry pending registration | Unauthenticated creation; bound long-lived credential for operation lookup and eligible failed create retry | Keys, application identity, expiry and terminal state constrain retry | AdmissionTest, RetryTest, RegistrationRecoveryTest |

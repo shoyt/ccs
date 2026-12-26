@@ -1,9 +1,16 @@
-param([Parameter(Mandatory=$true)][string]$Image, [string]$CoverageDirectory, [switch]$MeasureReads, [string]$MinioBinary, [switch]$ExpiredResultFixture)
+param(
+    [Parameter(Mandatory=$true)][string]$Image,
+    [string]$CoverageDirectory,
+    [switch]$MeasureReads,
+    [string]$MinioBinary,
+    [switch]$ExpiredResultFixture,
+    [ValidatePattern('^sha256:[a-f0-9]{64}$')]
+    [string]$Postgres='sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'
+)
 # Disposable local PostgreSQL 18 qualification. The networks have no published ports.
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path "$PSScriptRoot/../..").Path
 $project='ccs-test-pgcert-'+[guid]::NewGuid().ToString('N')
-$postgres='sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'
 $config="${repo}/docker/transport:/etc/ccs-transport:ro"
 $tests="${repo}/tests:/app/tests:ro"
 $createdVolumes=@()
@@ -70,6 +77,7 @@ try {
     $keys=@('--mount',(mountPart state keys /run/ccs $false))
     $initialize=$keys+@('-e','CCS_PROVISION_ROLES=1')
     foreach ($i in 1,2) {client main init ccs ccs $initialize @('php','bin/initialize.php')}
+    $receiver=client main api ccs_runtime ccs ($keys+@('-e','CCS_FAULT_FIXTURE=disposable')) @('php','tests/Recovery/receiver-ledger.php','capture')
     client main init ccs ccs $initialize @('php','tests/System/admin-rotation-guard.php')
     client main init ccs ccs @('-e','CCS_FAULT_FIXTURE=disposable') @('php','tests/System/pg-cert/grants.php')
     client main api ccs_runtime ccs @() @('php','tests/load/database-sample.php')
@@ -152,6 +160,13 @@ try {
     $expected=if ($ExpiredResultFixture) {'expired-and-rotated'} else {'consumed'}
     if (($verified | ConvertFrom-Json).clientResultDisposition -ne $expected) {throw "Expected client result disposition $expected."}
     Write-Output $verified
+    $receiptId=($receiver | ConvertFrom-Json).deliveryId
+    $receiptDigest=($receiver | ConvertFrom-Json).eventSha256
+    if ($receiptId -notmatch '^[a-f0-9-]{36}$' -or $receiptDigest -notmatch '^[a-f0-9]{64}$') {throw 'Expected a receiver receipt.'}
+    # Keep the receiver's original digest on the test host, outside the signed database archive.
+    $encoded=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes([string]$receiver))
+    client restore verifier verify ccs_restore_verify @('-e','CCS_FAULT_FIXTURE=disposable', '-e',"CCS_TEST_RECEIPT=$encoded") `
+        @('sh','-ec','echo "$CCS_TEST_RECEIPT" | base64 -d | php tests/Recovery/receiver-ledger.php reconcile')
     client restore verifier verify postgres ($recover+@('-e','CCS_FAULT_FIXTURE=disposable')) @('php','tests/System/pg-cert/verifier-retry.php')
     dockerStep run -d --pull never --name "$project-live" --network "$project-main" --env-file "$PSScriptRoot/pg-cert/client.env.example" `
         -e PGHOST=postgres -e PGDATABASE=ccs -e PGUSER=ccs_runtime -e CCS_DB_USER=ccs_runtime -e 'CCS_DSN=pgsql:host=postgres;dbname=ccs' -e CCS_FAULT_FIXTURE=disposable `

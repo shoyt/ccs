@@ -12,6 +12,29 @@ use PHPUnit\Framework\TestCase;
 
 final class AdmissionTest extends TestCase
 {
+    public function testRecoveryAndOverlayRequestsUseTheirAssignedRateBudgets(): void
+    {
+        $db = Runtime::service()->db;
+        foreach ([
+            'write' => ['put', 'client-overlay'],
+            'auth' => [
+                'auth/token', 'auth/recovery/enroll', 'auth/recovery/redeem',
+                'operations/id/lookup', 'operations/id/retry',
+                'operations/id/recovery/status', 'operations/id/recovery/replace',
+            ],
+            'read' => ['get', 'operations/id'],
+        ] as $budget => $routes) {
+            foreach ($routes as $route) {
+                $address = Input::uuid();
+                Admission::check($db, $address, '/api/v1/' . $route);
+                $row = $db->row('SELECT hits FROM request_limits WHERE id = ?', [
+                    hash('sha256', $budget . "\0" . $address),
+                ]);
+                self::assertSame(1, (int) ($row['hits'] ?? 0), $route);
+            }
+        }
+    }
+
     public function testBurstPreservesAcceptedOperationsAndAllowsIdempotentReplay(): void
     {
         $service = Runtime::service();

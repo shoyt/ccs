@@ -32,7 +32,7 @@ upstream=$(d port "$api" 9000/tcp)
 [[ $upstream =~ ^127\.0\.0\.1:[0-9]+$ ]]
 bash "$repo/tests/System/apache-strict-staging.sh" --promotion "$upstream" "$secret" "$work"
 # Keep credential verification outside the clock interval ending at the authenticated write readback.
-"${stack[@]}" "${one[@]}" -v "$project-kit:/kit:ro" -e CCS_FAULT_FIXTURE=disposable api \
+"${stack[@]}" "${one[@]}" -v "$project-kit:/kit:ro" -e CCS_FAULT_FIXTURE=disposable -e PGHOST=postgres api \
     php /kit/tests/Recovery/promoted-credential.php <"$work/exchange/current.sealed" >"$work/.credential.tmp"
 mv "$work/.credential.tmp" "$work/credential.json"
 source "$repo/tests/Recovery/promotion-backup.sh"

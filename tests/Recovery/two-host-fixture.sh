@@ -115,6 +115,9 @@ if [[ $mode == source ]]; then
         -addext keyUsage=critical,digitalSignature -keyout /state/writer/key -out /state/writer/cert
     offline "$app" cat /state/writer/cert >"$work/exchange/signer.crt"
     client init ccs ccs -e CCS_PROVISION_ROLES=1 "$app" php bin/initialize.php
+    if [[ $timed == true ]]; then
+        client api ccs_runtime ccs "$app" php tests/Recovery/receiver-ledger.php capture >"$work/exchange/receiver.json"
+    fi
     writebackup() {
         client backup ccs_backup ccs -e CCS_BACKUP_PUBLIC_FILE=/state/writer/public -e CCS_BACKUP_CERT_FILE=/state/writer/cert \
             -e CCS_BACKUP_SIGNER_FILE=/state/writer/key "$app" php bin/backup.php create --local-only
@@ -164,6 +167,10 @@ else
     client verifier verify ccs_restore_verify -e CCS_BACKUP_PRIVATE_FILE=/state/private -e CCS_BACKUP_CERT_FILE=/state/cert \
         -e CCS_BACKUP_CHECKPOINT_FILE=/state/checkpoint/latest -e CCS_RECOVERY_WITNESS_FILE=/state/witness -e CCS_RESTORE_ISOLATED=1 \
         "$app" php tests/Recovery/restored-access.php verify "$after" --tier1 <"$exchange/current.sealed" >"$partial_receipt"
+    if [[ $timed == true ]]; then
+        client verifier verify ccs_restore_verify "$app" php tests/Recovery/receiver-ledger.php reconcile \
+            <"$exchange/receiver.json" >"$work/receiver-reconciled.json"
+    fi
     mv -- "$partial_receipt" "$work/restore-result.json"
     partial_receipt=
     if [[ $timed == true ]]; then

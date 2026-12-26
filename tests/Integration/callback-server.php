@@ -38,7 +38,24 @@ while (true) {
     }
     $length = (int) ($headers['content-length'] ?? 0);
     $body = $length ? stream_get_contents($conn, $length) : '';
-    file_put_contents("$dir/events", json_encode(['path'=>$route,'headers'=>$headers,'body'=>$body])."\n", FILE_APPEND);
+    if (($argv[3] ?? '') === '--recovery-receipt') {
+        $key = file_get_contents("$dir/receiver.key");
+        $id = $headers['x-ccs-delivery-id'] ?? '';
+        $time = $headers['x-ccs-timestamp'] ?? '';
+        if ($route !== '/recovery-drill' || !is_string($key) || strlen($key) !== 32 ||
+            !preg_match('/^[a-f0-9-]{36}$/D', $id) || !ctype_digit($time) ||
+            !hash_equals(hash_hmac('sha256', "$time\n$id\n$body", $key), $headers['x-ccs-signature'] ?? '')) {
+            exit(4);
+        }
+        $receipt = json_encode(['deliveryId'=>$id, 'eventSha256'=>hash('sha256', $body)], JSON_THROW_ON_ERROR)."\n";
+        $ledger = fopen("$dir/events", 'xb');
+        if (!$ledger || fwrite($ledger, $receipt) !== strlen($receipt) || !fflush($ledger) || !fsync($ledger)) {
+            exit(5);
+        }
+        fclose($ledger);
+    } else {
+        file_put_contents("$dir/events", json_encode(['path'=>$route,'headers'=>$headers,'body'=>$body])."\n", FILE_APPEND);
+    }
     if (in_array($route,['/worker-stop','/database-disconnect'],true) && !is_file($dir.$route.'.accepted')) {
         // Let the test interrupt finalization after this receiver has durably recorded the event.
         touch($dir.$route.'.accepted');

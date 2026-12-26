@@ -64,6 +64,17 @@ waitremote restore-result.json; stamp restored
 waitremote reconciled; stamp reconciled
 waitremote promoted; stamp promoted
 waitremote readback.json; stamp writeReadBack
+sshcall "cat '$remote/restore-result.json'" >"$work/restore-result.json"
+php -r '$v=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
+    foreach (["sourceWrapKeySha256","targetWrapKeySha256"] as $f) {
+        if (!preg_match("/^[0-9a-f]{64}$/D",$v[$f]??"")) exit(1);
+    }
+    if ($v["sourceWrapKeySha256"]===$v["targetWrapKeySha256"]) exit(1);' \
+    "$(cygpath -am "$work/restore-result.json")"
+sshcall "cat '$remote/receiver-reconciled.json'" >"$work/receiver-reconciled.json"
+php -r '$v=json_decode(file_get_contents($argv[1]),true,flags:JSON_THROW_ON_ERROR);
+    if (($v["deliveredAcknowledgementReconciled"]??null)!==true) exit(1);' \
+    "$(cygpath -am "$work/receiver-reconciled.json")"
 sshcall "cat '$remote/readback.json'" >"$work/readback.json"
 php -r '
     $dir=$argv[1]; $t=fn($name)=>(int)trim(file_get_contents("$dir/$name.us"));
