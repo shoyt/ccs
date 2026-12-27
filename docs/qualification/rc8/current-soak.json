@@ -1,0 +1,59 @@
+{
+    "harness": "92cb03291469082aa9563022eb15a47073a5f4b6",
+    "applicationManifest": "sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb",
+    "policySha256": "d4fab7a7a98c4fa31a06920a59b43755de098ba848e7d75c3e74e4073cf08c7b",
+    "runnerExit": 255,
+    "fullLogSha256": "e7b325fe0eea25a36df8cd8c028171404c46dcceb45c5927ce0487f408bc4f09",
+    "clientLogSha256": "894318d0c14ff5d3e4eed5f80f78bb62aba97a76ce359d8f75feef65ed7685f3",
+    "twoClientHeartbeats": 8492,
+    "otherFullPhaseHeartbeatsIncludingTeardown": 1,
+    "database": {
+        "samples": 1347,
+        "firstOperations": 46,
+        "lastOperations": 32363,
+        "firstVersions": 46,
+        "lastVersions": 32362,
+        "growthBytes": 510763008,
+        "maxSampledOutbox": 2,
+        "finalOutbox": 1,
+        "maxSampledPendingCallbacks": 0
+    },
+    "resources": {
+        "api": {
+            "samples": 1346,
+            "peakSampledCpuPercent": 37.19,
+            "peakSampledMemoryMiB": 29.09
+        },
+        "dispatcher": {
+            "samples": 1346,
+            "peakSampledCpuPercent": 4.9,
+            "peakSampledMemoryMiB": 12.38
+        },
+        "maintenance": {
+            "samples": 1346,
+            "peakSampledCpuPercent": 2.09,
+            "peakSampledMemoryMiB": 8.559
+        },
+        "notifier": {
+            "samples": 1346,
+            "peakSampledCpuPercent": 1.9,
+            "peakSampledMemoryMiB": 8.902
+        },
+        "postgres": {
+            "samples": 1346,
+            "peakSampledCpuPercent": 68.7,
+            "peakSampledMemoryMiB": 187.6
+        },
+        "rabbitmq": {
+            "samples": 1346,
+            "peakSampledCpuPercent": 51.34,
+            "peakSampledMemoryMiB": 93.04
+        },
+        "worker": {
+            "samples": 1346,
+            "peakSampledCpuPercent": 44.18,
+            "peakSampledMemoryMiB": 10.73
+        }
+    },
+    "verdict": "incomplete"
+}

@@ -2,7 +2,7 @@
 
 ## Current evaluation image
 
-The Linux/amd64 application published as `stevenhoyt/ccs:rc.8-current` has manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`. This build uses `version` on reads and edits. Its packaged suite passed 219 tests with 3,596 assertions. Maximum-level PHPStan passed. The certificate-only database suite passed its role, signed restore and rotation checks. An offline Trivy 0.77.0 scan of the exported application found zero package vulnerabilities and zero secret matches using the December 26 advisory database. The disposable evaluation quickstart returned HTTP 200 from the readiness endpoint. The current digest passed the two-host warm recovery drill. The staging witness signed the digest-bound evidence. The isolated preflight passed on December 26 and the 24-hour soak started at 20:19 UTC. Its terminal result is pending. [Measured recovery and signed handoff](current-promotion.json)
+The Linux/amd64 application published as `stevenhoyt/ccs:rc.8-current` has manifest `sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb`. This build uses `version` on reads and edits. Its packaged suite passed 219 tests with 3,596 assertions. Maximum-level PHPStan passed. The certificate-only database suite passed its role, signed restore and rotation checks. An offline Trivy 0.77.0 scan of the exported application found zero package vulnerabilities and zero secret matches using the December 26 advisory database. The disposable evaluation quickstart returned HTTP 200 from the readiness endpoint. The current digest passed the two-host warm recovery drill. The staging witness signed the digest-bound evidence. The isolated preflight passed on December 26 and the 24-hour soak started at 20:19 UTC. [Verified soak record](current-soak.json). [Measured recovery and signed handoff](current-promotion.json)
 
 The runtime source is commit `b0be89d384828b3e99ab7ebbae2f4a82afdf0c4c`. A second build with layer caching disabled matched the published application manifest. Windows Docker Desktop restored the pre-upgrade backup on its isolated verifier and then upgraded the preview application in place, retaining its existing volumes, database and broker. [Push CI](https://github.com/shoyt/ccs/actions/runs/51972686544)
 
@@ -17,6 +17,8 @@ bash scripts/rebuild-rc8-refresh.sh /path/to/frozen-inputs /path/to/new-output -
 The manual GitHub workflow downloads the exact Alpine 3.24 packages and signed repository indexes named in the lock from the distribution CDN. To repeat this step locally, create an empty directory and run `bash scripts/fetch-rc8-inputs.sh /path/to/empty-directory`. An upstream change fails the checksum check. A retained input image can also supply the original bytes. Set `CCS_RC8_BUILD_INPUT_IMAGE` to its digest-qualified reference in `stevenhoyt/ccs`. Both paths verify the lock and compare all three Linux/amd64 manifests.
 
 ### Final staging soak
+
+The rc.8 24-hour staging soak outcome was **incomplete**. [Verified soak record](current-soak.json)
 
 **December 26, 20:05 UTC — preflight failed.** Both synthetic clients completed their one-minute workload on Calare. The full run did not start. All 18 accepted writes committed, the database reconciled, and the seven services stayed up. Two latency objectives failed.
 
@@ -34,7 +36,7 @@ The operator export identified two competing seven-service projects, `ccs-system
 
 **December 26, 20:19 UTC — isolated preflight passed.** Stopping the two older projects reduced the running container count from 21 to the original seven candidate services. Both policy files matched the first attempt byte for byte. On harness `92cb03291469082aa9563022eb15a47073a5f4b6`, both clients completed preflight in an overall 65.46 seconds. The workload recorded 458 reads at 7.00 reads/s, a read p95 upper bound of 178 ms, and a write completion p99 upper bound of 558 ms. All 24 accepted writes committed. The collector confirmed service continuity and database reconciliation. The isolated preflight transcript has SHA-256 `19dc8bbdd49b9f1896e23dc4a370d57c84b13344cc34522efbf3a3a2452f5bd9`.
 
-The 24-hour collector began at 20:19:51 UTC with 46 operations and 46 versions. Both client processes appeared in the full-run heartbeat at 20:19:52 UTC. The frozen 24-hour policy has SHA-256 `d4fab7a7a98c4fa31a06920a59b43755de098ba848e7d75c3e74e4073cf08c7b`. The final verdict requires the completed workload summary and collector receipt.
+The 24-hour collector began at 20:19:51 UTC with 46 operations and 46 versions. Both client processes appeared in the full-run heartbeat at 20:19:52 UTC. The frozen 24-hour policy has SHA-256 `d4fab7a7a98c4fa31a06920a59b43755de098ba848e7d75c3e74e4073cf08c7b`. The terminal outcome is recorded above.
 
 Use a fresh `ccs-system-rc8-soak-*` project with the seven services running on Calare. The `rc8-current` profile checks every running service against the [two-builder manifest receipt](current-build.json). Supply the same performance objectives used for the earlier staging run. The one-minute preflight records the objectives, checkout revision and project before starting the workload. Run the 24-hour test only after the preflight passes.
 
