@@ -110,6 +110,10 @@ sha256sum "$repo/tests/load/strict-soak.php" "$repo/tests/load/strict-soak.sh" "
 dbSample() {
     docker exec -i "$api" php <"$repo/tests/load/database-sample.php"
 }
+if [[ $project == ccs-system-rc8-soak-* ]]; then
+    sha256sum "$repo/tests/load/soak-tls-horizon.sh" >>"$out/inputs.sha256"
+    bash "$repo/tests/load/soak-tls-horizon.sh" "$project" "$trust" | tee "$out/tls-horizon.txt"
+fi
 dbSample | tee "$out/database.jsonl"
 name="$project-soak-$(date +%s)-$$"
 # No Docker socket, database password, signing keys or application secrets are mounted into the caller.
@@ -117,13 +121,25 @@ docker run -d --name "$name" --pull never --network host --user "$callerUid:$cal
     --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp \
     -v "$repo/tests/load/strict-soak.php:/check.php:ro" -v "$out/trust:/trust:ro" \
     -v "$out/policy.json:/policy.json:ro" -v "$out/workload:/results" "$image" php /check.php /policy.json /results >/dev/null
-trap 'docker rm -f "$name" >/dev/null' EXIT
+cleanupCaller() {
+    local status=$?
+    if (( status != 0 )); then
+        docker inspect -f 'running={{.State.Running}} exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' "$name" >"$out/caller-state.txt" || true
+        docker logs "$name" >"$out/caller.log" 2>&1 || true
+        echo "Collection exited $status. Caller diagnostics saved under $out." >&2
+    fi
+    docker rm -f "$name" >/dev/null
+}
+trap cleanupCaller EXIT
 while [[ $(docker inspect -f '{{.State.Running}}' "$name") == true ]]; do
     {
         date -u +%FT%TZ
         docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}} {{.BlockIO}} {{.PIDs}}' "${ids[@]}"
     } | tee -a "$out/resources.txt"
     dbSample | tee -a "$out/database.jsonl"
+    for progress in "$out"/workload/progress-[0-9]*; do
+        [[ $progress == *.tmp || ! -f $progress ]] || cat "$progress"
+    done
     for ((tick=0; tick<12; tick++)); do
         [[ $(docker inspect -f '{{.State.Running}}' "$name") == true ]] || break
         sleep 5

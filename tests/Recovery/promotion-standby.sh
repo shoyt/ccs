@@ -57,13 +57,15 @@ cleanup() {
     if (( ${#pki[@]} )); then d volume rm "${pki[@]}" >/dev/null; fi
 }
 trap cleanup EXIT
+pkiArgs=()
+if [[ $project == ccs-system-rc8-soak-* ]]; then pkiArgs=(soak); fi
 for trust in db restore broker; do
     volume="$project-$trust-pki"
     if d volume inspect "$volume" >/dev/null 2>&1; then echo "Existing volume $volume" >&2; exit 1; fi
     d volume create --label "ccs.drill=$project" "$volume" >/dev/null
     pki+=("$volume")
     d run --rm -i --pull never --network none --read-only --tmpfs /tmp --user 0 \
-        -v "$volume:/fixture" "$app" sh -s <tests/System/service-pki.sh
+        -v "$volume:/fixture" "$app" sh -s -- "${pkiArgs[@]}" <tests/System/service-pki.sh
 done
 for secret in db broker restore; do
     openssl rand -hex 32 | tr -d '\r' >"$work/$secret.password"

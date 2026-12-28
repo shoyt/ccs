@@ -83,6 +83,7 @@ function client(int $slot, string $out): void
         $login = requireHttp($result,200);
         $version = 1;
         $iteration = 0;
+        $nextProgress = 0;
         $expires = time()+max(1,$login['expiresIn']-5);
         $end = hrtime(true)+$policy['seconds']*1000000000;
         do {
@@ -137,6 +138,14 @@ function client(int $slot, string $out): void
                 ++$committed;
             }
             ++$iteration;
+            if (hrtime(true) >= $nextProgress) {
+                $progress = "client=$slot reads=$reads committed=$committed\n";
+                $path = "$out/progress-$slot";
+                if (file_put_contents("$path.tmp", $progress) !== strlen($progress) || !rename("$path.tmp", $path)) {
+                    throw new RuntimeException('Could not persist client progress.');
+                }
+                $nextProgress = hrtime(true) + 30000000000;
+            }
             $wait = (int)($policy['intervalMs']*1000-(hrtime(true)-$tick)/1000);
             if ($wait > 0) {usleep($wait);}
         } while (hrtime(true)<$end);

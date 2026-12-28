@@ -4,12 +4,15 @@ set -eu
 umask 077
 cd /tmp
 test -z "$(ls -A /fixture)"
-openssl req -new -x509 -newkey ML-DSA-65 -noenc -days 2 -subj /CN=CCS-Test-Issuer \
+issuerDays=2
+identityDays=1
+if test "${1:-}" = soak; then issuerDays=7; identityDays=3; fi
+openssl req -new -x509 -newkey ML-DSA-65 -noenc -days "$issuerDays" -subj /CN=CCS-Test-Issuer \
     -addext basicConstraints=critical,CA:TRUE,pathlen:0 -addext keyUsage=critical,keyCertSign,cRLSign \
     -keyout ca.key -out ca.crt
 touch index.txt
 echo 01 >crlnumber
-cat >ca.conf <<'EOF'
+cat >ca.conf <<EOF
 [ca]
 default_ca = issuer
 [issuer]
@@ -17,7 +20,7 @@ database = index.txt
 certificate = ca.crt
 private_key = ca.key
 default_md = default
-default_crl_days = 1
+default_crl_days = $identityDays
 crlnumber = crlnumber
 EOF
 openssl ca -batch -config ca.conf -gencrl -out ca.crl
@@ -38,7 +41,7 @@ for role in postgres restore-db rabbitmq init api worker dispatcher notifier mai
     openssl req -new -newkey ML-DSA-65 -noenc -subj "/CN=$name" -keyout "$dir/leaf.key" -out leaf.csr
     printf '%s\n' 'basicConstraints=critical,CA:FALSE' 'keyUsage=critical,digitalSignature' \
         "extendedKeyUsage=$purpose" "subjectAltName=DNS:$name" > leaf.ext
-    set -- -days 1
+    set -- -days "$identityDays"
     if test "$role" = expired; then set -- -not_before 200101000000Z -not_after 200102000000Z; fi
     openssl x509 -req -in leaf.csr -CA ca.crt -CAkey ca.key -set_serial "$serial" \
         "$@" -extfile leaf.ext -out "$dir/leaf.crt"

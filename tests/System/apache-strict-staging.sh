@@ -44,7 +44,8 @@ port=19443
 if [[ ${1:-} == --promotion ]]; then port=19448; fi
 caUsage=keyCertSign
 days=1
-if [[ ${1:-} == --soak ]]; then port=19447; caUsage=keyCertSign,cRLSign; days=2; fi
+crlDays=2
+if [[ ${1:-} == --soak ]]; then port=19447; caUsage=keyCertSign,cRLSign; days=3; crlDays=3; fi
 if [[ ${1:-} == --certificate-lifecycle || ${1:-} == --session-resumption || ${1:-} == --strict-session-policy ]]; then
     port=19444
     caUsage=keyCertSign,cRLSign
@@ -192,7 +193,7 @@ if [[ $caUsage == keyCertSign,cRLSign ]]; then
     # A private CA database and signed list of revoked leaf serials for this run.
     : >index.txt
     printf '01\n' >crlnumber
-    cat >ca.conf <<'EOF'
+    cat >ca.conf <<EOF
 [ca]
 default_ca = issuer
 [issuer]
@@ -200,7 +201,7 @@ database = index.txt
 certificate = ca.crt
 private_key = ca.key
 default_md = default
-default_crl_days = 2
+default_crl_days = $crlDays
 crlnumber = crlnumber
 EOF
     ca=(openssl ca -batch -config ca.conf)
