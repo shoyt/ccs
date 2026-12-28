@@ -18,7 +18,9 @@ The manual GitHub workflow downloads the exact Alpine 3.24 packages and signed r
 
 ### Final staging soak
 
-The rc.8 24-hour staging soak outcome was **incomplete**. [Verified soak record](current-soak.json)
+**The rc.8 24-hour staging soak was incomplete.** The collector began at 20:19:51 UTC on December 26. Both clients were alive at 20:02:58 UTC on December 27. At 20:03:08 the count dropped to zero, and the runner exited with code 255 one second later, about 17 minutes short of the required duration. The collector's database sample failed when its PostgreSQL TLS connection returned `certificate verify failed`. Its exit handler removed the workload container. Neither a terminal workload summary nor a final collector reconciliation appears in the transcript. The 24-hour latency and throughput gates remain unverified. [Verified soak record](current-soak.json)
+
+The last successful sample at 20:02:07 UTC contained 32,363 operations, 32,362 versions and one item in the outbox. Its eventual disposition is unknown. The disposable service fixture issued one-day leaf certificates and one-day certificate revocation lists before preflight. That validity window could not cover the full run. The error does not identify the specific certificate or revocation list that failed validation. Before a fresh run, provision staging credentials with sufficient lifetime and verify the service chains and revocation lists through the planned finish, allowing time for setup and collection.
 
 **December 26, 20:05 UTC — preflight failed.** Both synthetic clients completed their one-minute workload on Calare. The full run did not start. All 18 accepted writes committed, the database reconciled, and the seven services stayed up. Two latency objectives failed.
 
