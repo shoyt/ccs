@@ -18,6 +18,8 @@ The manual GitHub workflow downloads the exact Alpine 3.24 packages and signed r
 
 ### Final staging soak
 
+The rc.8 soak retry with the 25-hour TLS check was **passed** (terminal phase: collector-passed). The workload recorded 653,496 reads at 7.56 reads/s and 32,676 committed writes from 32,676 accepted. Read p95 was 204 ms and completion p99 was 1108 ms. [Verified soak record](soak-horizon-retry.json)
+
 **December 28 Calare preflight passed.** Both callers completed 458 reads in total at 7.25 reads/s (minimum 5). Read p95 was 186 ms (maximum 250), and write-completion p99 was 802 ms (maximum 1,500). All 24 accepted writes committed. The collector verified service continuity and reconciled the database. The private preflight transcript has SHA-256 `8b9d211e94c59624dfe1e78d2ae50cef30aecd003cccdc88248f00786da18d0e`. At the full workload launch, all 15 transport paths passed verification through December 29 at 03:20:40 UTC. The final workload and collector receipts determine the 24-hour verdict.
 
 Both the one-minute preflight and the 24-hour run verify the mounted transport material at startup and 25 hours ahead. This covers the Apache listener, all five service identities that use PostgreSQL, and both broker clients, including each side's CA and applicable CRL. A failed check stops launch. Disposable soak service leaves and CRLs last three days. The database sampler and per-client counters report progress separately. The collector retains caller diagnostics on interruption. Performance thresholds and the requirement for a reconciled final receipt are unchanged.

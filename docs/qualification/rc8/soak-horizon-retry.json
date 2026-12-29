@@ -1,0 +1,101 @@
+{
+    "harness": "3ca8a8eba83b3c6468e3a96d2b532a080e74baf2",
+    "applicationManifest": "sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb",
+    "policySha256": "d4fab7a7a98c4fa31a06920a59b43755de098ba848e7d75c3e74e4073cf08c7b",
+    "runnerExit": 0,
+    "fullLogSha256": "fef3a9d3b8c924bd2a4e872f7a3027b418d82a080306c75ff349b8f071e2e10c",
+    "clientLogSha256": "fbdbc494a9289ebabebb5bfc1c5493c1b83db799809fd33457c92f862498eb7b",
+    "twoClientHeartbeats": 8591,
+    "otherFullPhaseHeartbeatsIncludingTeardown": 2,
+    "workload": {
+        "reads": 653496,
+        "accepted": 32676,
+        "committed": 32676,
+        "elapsedSeconds": 86403.249453348,
+        "readsPerSecond": 7.563326658829472,
+        "readP95Ms": 204,
+        "completionP99Ms": 1108,
+        "failedChecks": []
+    },
+    "collector": {
+        "serviceContinuity": true,
+        "databaseReconciled": true,
+        "passedCollection": true,
+        "workloadExitCode": 0
+    },
+    "database": {
+        "samples": 1364,
+        "firstOperations": 26,
+        "lastOperations": 32704,
+        "firstVersions": 26,
+        "lastVersions": 32704,
+        "growthBytes": 516587520,
+        "maxSampledOutbox": 2,
+        "finalOutbox": 0,
+        "maxSampledPendingCallbacks": 0
+    },
+    "tlsHorizonVerified": true,
+    "lastSampledClients": [
+        {
+            "reads": 326651,
+            "committed": 16333
+        },
+        {
+            "reads": 326609,
+            "committed": 16331
+        }
+    ],
+    "resources": {
+        "api": {
+            "samples": 1362,
+            "peakSampledCpuPercent": 31.08,
+            "peakSampledMemoryMiB": 26.73
+        },
+        "dispatcher": {
+            "samples": 1362,
+            "peakSampledCpuPercent": 5.05,
+            "peakSampledMemoryMiB": 9.863
+        },
+        "maintenance": {
+            "samples": 1362,
+            "peakSampledCpuPercent": 2.21,
+            "peakSampledMemoryMiB": 8.48
+        },
+        "notifier": {
+            "samples": 1362,
+            "peakSampledCpuPercent": 1.92,
+            "peakSampledMemoryMiB": 9.004
+        },
+        "postgres": {
+            "samples": 1362,
+            "peakSampledCpuPercent": 68.42,
+            "peakSampledMemoryMiB": 183.2
+        },
+        "rabbitmq": {
+            "samples": 1362,
+            "peakSampledCpuPercent": 50.21,
+            "peakSampledMemoryMiB": 95.45
+        },
+        "worker": {
+            "samples": 1362,
+            "peakSampledCpuPercent": 39.01,
+            "peakSampledMemoryMiB": 8.074
+        }
+    },
+    "verdict": "passed",
+    "terminalPhase": "collector-passed",
+    "preflightLogSha256": "8b9d211e94c59624dfe1e78d2ae50cef30aecd003cccdc88248f00786da18d0e",
+    "preflight": {
+        "passedWorkload": true,
+        "collector": {
+            "workloadExitCode": 0,
+            "serviceContinuity": true,
+            "databaseReconciled": true,
+            "passedCollection": true
+        },
+        "readsPerSecond": 7.254147545138616,
+        "readP95Ms": 186,
+        "completionP99Ms": 802,
+        "failedChecks": []
+    }
+}
