@@ -2,7 +2,7 @@
 
 CCS is a DevSecOps reference implementation built around a self-hosted JSON configuration and secrets service. An owner manages one versioned master and its overlays. A client sees one resolved document and can edit only its own overlay. An empty overlay inherits everything. Only the owner can add clients.
 
-**Current candidate: rc.8.** Start with the `master` checkout and the application image pinned in `deploy/compose.release.yaml`. This candidate uses `version` on reads and edits. The two-client Calare soak passed all 24-hour workload and reconciliation checks. Production qualification is in progress. [Candidate evidence](docs/qualification/rc8/README.md) · [Release history](CHANGELOG.md)
+**Current candidate: rc.8.** Use the `master` checkout and `stevenhoyt/ccs:rc.8-current@sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb` on Linux/amd64. The release Compose file pins that same manifest. This candidate uses `version` on reads and edits. The two-client Calare soak passed all 24-hour workload and reconciliation checks. Production qualification is in progress. [Candidate evidence](docs/qualification/rc8/README.md) · [Release history](CHANGELOG.md)
 
 ## Quickstart
 

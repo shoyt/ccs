@@ -158,7 +158,12 @@ try {
     if ($certificate) {$compose += @('-f','deploy/compose.certificate.yaml')}
     if ($VerifiedBuild -or $ReleaseImages) {
         if ($BuildFromSource) {throw 'Choose source build or a verified image receipt.'}
-        if ($VerifiedBuild) {$receipt = Get-Content -LiteralPath $VerifiedBuild -Raw | ConvertFrom-Json}
+        $publishedReceipt = Join-Path $PSScriptRoot 'docs/qualification/rc8/current-build.json'
+        $published = Get-Content -LiteralPath $publishedReceipt -Raw | ConvertFrom-Json
+        if ($VerifiedBuild) {
+            $fromRegistry = (Get-FileHash -LiteralPath $VerifiedBuild).Hash -ceq (Get-FileHash -LiteralPath $publishedReceipt).Hash
+            $receipt = if ($fromRegistry) {$published} else {Get-Content -LiteralPath $VerifiedBuild -Raw | ConvertFrom-Json}
+        }
         $services = @{}
         foreach ($role in 'app','postgres','rabbitmq') {
             if ($ReleaseImages) {
@@ -169,11 +174,11 @@ try {
                 $entry = $receipt.images.$role
                 $digests = @($entry.manifests)
                 if ($entry.matched -isnot [bool] -or !$entry.matched -or $digests.Count -ne 2 -or $digests[0] -cnotmatch '^sha256:[0-9a-f]{64}$' -or
-                    $digests[0] -cne $digests[1] -or $entry.localImage -cnotmatch ("^ccs-rebuild-[0-9a-f]{32}:"+$role+'-b$')) {
+                    $digests[0] -cne $digests[1] -or (!$fromRegistry -and $entry.localImage -cnotmatch ("^ccs-rebuild-[0-9a-f]{32}:"+$role+'-b$'))) {
                     throw "Invalid verified build receipt for $role."
                 }
                 $digest = $digests[0]
-                $name = $entry.localImage.Split(':')[0]+'@'+$digest
+                $name = if ($fromRegistry) {"stevenhoyt/ccs@$digest"} else {$entry.localImage.Split(':')[0]+'@'+$digest}
             }
             if ($ReleaseImages -and (dockerStep image inspect --format '{{.Descriptor.mediaType}}' $name) -notin @('application/vnd.oci.image.manifest.v1+json','application/vnd.docker.distribution.manifest.v2+json')) {throw "A signed platform manifest is required for $role."}
             if ((dockerStep image inspect --format '{{.Os}}/{{.Architecture}} {{.Descriptor.digest}}' $name) -cne "linux/amd64 $digest") {throw "Load the verified $role platform image first."}
@@ -182,7 +187,7 @@ try {
                 'postgres' {'postgres','restore-db'}
                 'rabbitmq' {'rabbitmq'}
             }
-            if ($certificate -and $role -eq 'postgres' -and $digest -cne 'sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413') {throw 'The package must contain the supported patched PostgreSQL 18.7 platform image.'}
+            if ($certificate -and $role -eq 'postgres' -and $digest -cnotin @($published.images.postgres.manifests[0],'sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413')) {throw 'The package must contain a supported patched PostgreSQL 18.7 platform image.'}
             foreach ($target in $targets) {$services[$target]=@{image=$name;pull_policy='never'}}
         }
         $imageOverride = Join-Path $dir '.verified-images.json'

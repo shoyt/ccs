@@ -1,5 +1,7 @@
 # December 26 engineering review
 
+This review records the earlier image set. Use the [post-soak gate index](post-soak-gates.json) for the tested `rc.8-current` manifests.
+
 **The December 24 rc.8 images failed the December 26 dependency scan.** The published refresh passed its scans and the [warm two-host drill](recovery.md). Six of the thirteen stable-gate reports have been assembled with SHA-512 hashes of their evidence. The machine-readable index identifies each prepared report, its immutable subject and the disposition of every other gate. The two recovery points have verified backup signatures. The offline release signer still needs a complete recovery transcript and the remaining mandatory reports. [Evidence index](evidence-index.json)
 
 | Exact-image check | Result |

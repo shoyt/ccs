@@ -1,6 +1,7 @@
 # Start in a separate PowerShell process. Only disposable test PKI is generated.
 param([Parameter(Mandatory=$true)][string]$Image,[switch]$WindowsInstaller,[string]$SourceProject,
-    [string]$Archive,[string]$RecoveryRecipient,[string]$BrokerImage='ccs-broker-install:local')
+    [string]$Archive,[string]$RecoveryRecipient,[string]$BrokerImage='ccs-broker-install:local',
+    [string]$VerifiedBuild)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
 $project = 'ccs-test-certcompose-' + [guid]::NewGuid().ToString('N')
@@ -36,10 +37,15 @@ try {
         $compose += @('-f',$file)
     }
     if ($WindowsInstaller) {
-        $digests = @{postgres='sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'}
-        $digests.app = dockerStep image inspect --format '{{.Descriptor.digest}}' $Image
-        $digests.rabbitmq = dockerStep image inspect --format '{{.Descriptor.digest}}' $BrokerImage
-        $options = @{Project=$project;ReleaseImages=$digests;FpmPort=0}
+        $options = @{Project=$project;FpmPort=0}
+        if ($VerifiedBuild) {
+            $options.VerifiedBuild = $VerifiedBuild
+        } else {
+            $digests = @{postgres='sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413'}
+            $digests.app = dockerStep image inspect --format '{{.Descriptor.digest}}' $Image
+            $digests.rabbitmq = dockerStep image inspect --format '{{.Descriptor.digest}}' $BrokerImage
+            $options.ReleaseImages = $digests
+        }
         if ($Archive) {
             $migration = @{FencedSourceProject=$SourceProject;MigrationArchive=$Archive;MigrationRecipient=$RecoveryRecipient}
             & "$repo/install.ps1" @options @migration

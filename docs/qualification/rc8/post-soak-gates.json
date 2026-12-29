@@ -1,0 +1,28 @@
+{
+    "scope": "Internal candidate gate reports for the tested Linux/amd64 manifests",
+    "sourceCommit": "b0be89d384828b3e99ab7ebbae2f4a82afdf0c4c",
+    "images": {
+        "application": "sha256:705b6f007adf700913d0773bba16abef2864d749e1486326648dec836ddc5acb",
+        "postgres": "sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f",
+        "rabbitmq": "sha256:3caacb85918639fc1c03c8a07eafa537d084e62f569dd8bb8474a34ae4e90fc5"
+    },
+    "hostedRun": "https://github.com/shoyt/ccs/actions/runs/51995524251",
+    "advisoryDatabaseUpdatedAt": "2026-12-29T01:15:59.26942473Z",
+    "preparedReportsSha512": {
+        "coverage": "d23748e2ced7ad79a440d067c8414bd9a699faef5d9aff9884ad877fe9d3f9f35430d1ecbb60aa67b618ea1f6120fe90f55dbf83f1d27f76c46916aaf1e3b350",
+        "recovery": "2a2a1b9b833342420c6a2da5272d1ec1368e16ffb413d4307be2e2233c1da6c18ebb6ca3bdc1bbc23dbd7a1f27d002c43b20798d6a5e37a5b7f4e6e544154dd7",
+        "regression": "8af24c9f53c7c6512f597cb93f69f3544a9658655baa238af1a9f985c4436cef8b5e4f01e0306aaebc36d77f0cf5c72ba2bb08fc57a011b979ef1825a36d3d46",
+        "reproducibility": "7616f2503a29803fce59fa342a53e3ef45ce52f190c28c746715d455f42787bf12c875c3952c30ca68967470c23808dd04af47cf2835f5a69730f022ade84418",
+        "scans": "52b1a89be93b0ce02b575b0755128792a1364b442c1b76ee6b489f37be8fca7172cf9744951cf49c692346db4df8db21371e94ce1d7dcbf1385d1592b8e25b46",
+        "security": "8b7b070a33351a8e1dabb18a9bb55b06d0d5ad5259d7dc9bb9c984e777ab50b5d1070922662a1e24c6182c1c420ff2a1fcc5204a7a35e6da64ad2ef00148bb05",
+        "soak": "4997c96c4ebfcccb38c773cf8126ff0922fcb60f0327cccf58b2c3b3451306d101e6fdcf68943439993e25d2b15e9605adcf284a2ab3cb0d9e08a1e03f9e9cb7",
+        "source": "bc31fc76e7050e99df73974ef3ddd938c759616c2cef07d1b336d1408ec09b88433e571de86111d64632bde64f0bc98b806e90ed5aa943f8b8a46597424c317d",
+        "staticAnalysis": "9edb012f7bf4d07755a34084c40493447807b30b41d80455ae97ac15bdb2b93fd49a9299968bd02d3b62f49a504251dcdd159f1eaaf064694faad581cf331616"
+    },
+    "pending": {
+        "mutation": "Independent critical catalog scope and survivor review",
+        "provenance": "Effective protected branch and builder attestation",
+        "transport": "Production fleet boundary and revocation receipts",
+        "independentReview": "Independent reviewer disposition and finding closure"
+    }
+}

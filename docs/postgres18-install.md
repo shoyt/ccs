@@ -1,6 +1,6 @@
 # PostgreSQL 18.7 installation and cutover
 
-For rc.6, use the `1.0.0-rc.6` checkout and the three Linux/amd64 runtime manifests listed in the [candidate record](qualification/rc6/README.md). The [staging handoff](staging.md#prepare-an-rc6-staging-handoff) identifies the separate checks for running image digests and database service identities. The following PowerShell examples use placeholder paths and volume names.
+For the current rc.8 candidate, use the `master` checkout and the three Linux/amd64 manifests in the [current build receipt](qualification/rc8/current-build.json). The following PowerShell examples use placeholder paths and volume names.
 
 ## Prepare identities and storage
 
@@ -24,7 +24,19 @@ $env:CCS_BROKER_PKI_VOLUME = 'ccs-broker-pki'
 
 For a reviewed source build, run `./install.ps1 -BuildFromSource -Project ccs18 -FpmPort 19000`. For signed packages, supply the independently provisioned verifier, release certificate and checkpoint to `scripts/verify-release.ps1 -Install`. A fresh installation and a repeat invocation use the same Docker context, project name, secrets directory and PKI volumes. Keep the FastCGI port on loopback behind the authorized TLS proxy.
 
-The supported PostgreSQL service image has platform digest `sha256:6f30542618c47a79a3ec44f0fd92c7ebcd39960d19bdb9da8ee87bde96714413`. In source-build mode the installer builds from the pinned 18.7 base, applies Alpine updates, removes the unused privilege-switching helper and checks the OCI manifest digest. In signed-package mode the verifier loads the packaged images and the installer checks the database digest. A package refresh that changes the digest requires a new inventory, security scan and qualification.
+To install the exact rc.8 images on a new disposable certificate-authenticated project, load all three images and use the matching receipt. Provision the backup and transport trust described above first.
+
+```powershell
+$receipt = Get-Content docs/qualification/rc8/current-build.json -Raw | ConvertFrom-Json
+foreach ($role in 'app','postgres','rabbitmq') {
+    $digest = $receipt.images.$role.manifests[0]
+    docker pull --platform linux/amd64 "stevenhoyt/ccs@$digest"
+    if ($LASTEXITCODE) { throw "Failed to pull $role" }
+}
+./install.ps1 -VerifiedBuild docs/qualification/rc8/current-build.json -Project ccs18 -FpmPort 19000
+```
+
+The tested PostgreSQL manifest is `sha256:44661ac4d868156ec9b0c6a4cf1331a0906a462f4f87e7324feafa46b0db756f`. The separate source-build and archived-package paths retain their original verification requirements.
 
 ## Migrate the authoritative database
 

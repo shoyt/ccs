@@ -16,6 +16,8 @@ The staging operator completed OA-01 on December 25 and OA-04 on December 26. Bo
 
 ## OA-03 · Protected release approval and external review
 
+For the current candidate, supply the independent review of critical mutation catalog scope and survivors, the protected builder attestation and the independent implementation and provider review with findings dispositions. Include production fleet evidence from OA-02. The nine prepared reports and the four pending gates are listed by image digest in the [current gate index](../qualification/rc8/post-soak-gates.json).
+
 **Why**: Protected builder policy, organization-level repository settings, signing authority and independent professional judgment belong to the owners of those systems.
 
 **Completed**: Repository release verification binds the exact source, images, evidence and gate reports. The reviewer can reproduce local tests from the recorded master revision.
